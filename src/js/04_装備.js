@@ -1,6 +1,6 @@
 /* ---------- 装備 ---------- */
 const SLOTS=[['weapon','武器'],['head','頭'],['body','体'],['hand','手'],['feet','足'],['ring','指輪'],['amulet','首飾り']];
-const RC=['#d6d0c2','#6fb4ff','#5be37a','#ff9a3c','#ff4a4a'];
+const RC=['#d6d0c2','#6fb4ff','#5be37a','#ff9a3c','#ff4a4a'],RCL=['#6b665e','#2563eb','#0f8a4c','#d35f00','#d9002a'];
 const UNI={
  blast:{n:'爆裂のガントレット',slot:'hand',rar:3,atk:4,fx:'blast',d:'吹っ飛んだ敵が壁にぶつかると大爆発'},
  pikon:{n:'ピコーンの剣',slot:'weapon',rar:4,atk:28,fx:'pikon',wt:'any',d:'どのジョブでも使える。ひらめく確率が2倍'},

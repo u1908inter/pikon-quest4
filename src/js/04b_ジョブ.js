@@ -1,8 +1,8 @@
 /* ---------- ジョブ ---------- */
 const JOBS={
- kenshi:{n:'剣士',w:'剣',wt:'sword',atk:'melee',d:'近接で斬る。3発目とJUSTで敵を吹っ飛ばし、壁で跳ね返らせる',pal:'hero',hp:110,techs:['senpu','ryusei'],wn:['銅の剣','鉄の剣','鋼の剣']},
- mahou:{n:'魔法使い',w:'杖',wt:'staff',atk:'magic',d:'離れて魔法弾を撃つ。3発目とJUSTの弾は着弾で爆ぜて、まわりを吹っ飛ばす',pal:'heroM',hp:85,techs:['meteor','frost'],wn:['木の杖','鉄の杖','魔石の杖']},
- kari:{n:'狩人',w:'弓',wt:'bow',atk:'bow',d:'遠くから矢を射る。矢は壁で跳ね返る。3発目とJUSTは3本同時に射って吹っ飛ばす',pal:'heroH',hp:95,techs:['rain','pierce'],wn:['短弓','長弓','合成弓']}};
+ kenshi:{c:'#1f5fff',n:'剣士',w:'剣',wt:'sword',atk:'melee',d:'近接で斬る。3発目とJUSTで敵を吹っ飛ばし、壁で跳ね返らせる',pal:'hero',hp:110,techs:['senpu','ryusei'],wn:['銅の剣','鉄の剣','鋼の剣']},
+ mahou:{c:'#7b3cf0',n:'魔法使い',w:'杖',wt:'staff',atk:'magic',d:'離れて魔法弾を撃つ。3発目とJUSTの弾は着弾で爆ぜて、まわりを吹っ飛ばす',pal:'heroM',hp:85,techs:['meteor','frost'],wn:['木の杖','鉄の杖','魔石の杖']},
+ kari:{c:'#0f9a5a',n:'狩人',w:'弓',wt:'bow',atk:'bow',d:'遠くから矢を射る。矢は壁で跳ね返る。3発目とJUSTは3本同時に射って吹っ飛ばす',pal:'heroH',hp:95,techs:['rain','pierce'],wn:['短弓','長弓','合成弓']}};
 const JK=Object.keys(JOBS),MASTER=20;
 const job=()=>JOBS[S.job]||JOBS.kenshi;
 const JW=()=>{const w=job().atk==='melee'?{min:.12,a:.31,b:.43,end:.62}:{min:.45,a:.56,b:.68,end:.95};if(bcOn('time')){const h=w.b-w.a;w.a=Math.max(w.min+.01,w.a-h);w.b+=h;w.end+=h}return w};

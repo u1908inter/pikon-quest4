@@ -2,85 +2,121 @@
 <html lang="ja"><head><meta charset="utf-8"><script data-goatcounter="https://u1908inter.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>ピコーン・クエスト 次回作 試作</title>
-<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Dela+Gothic+One&display=swap" rel="stylesheet">
 <style>
-/* VOICE: 夜のダンジョン、ドット絵、手触り重視
-   IDEA: 魔物を吹っ飛ばして壁で跳ね返す見下ろしハクスラの試作
-   PICTURE: 画面いっぱいの闘技場。松明の光と、レアの光の柱
-   COLOUR and TYPE: 深い藍の床、金のアクセント、雷の水色。DotGothic16
-   LAYOUT: 縦長の1画面。右下に攻撃・回避・技ボタン、左は自由にドラッグで移動 */
-:root{color-scheme:dark;--bg:#0b0812;--ink:#f3eedd;--dim:#a99fbe;--gold:#ffd34e;--sky:#7fe0ff;--panel:#191326;--line:#352a4a}
+/* VOICE: 冒険者の作戦ボード。紙とインクに、ジョブの色をひと筋。軽快で、ちょっと生意気
+   IDEA: 雑誌の見開きのような拠点。大きな縦書きのジョブ名、斜めに切った帯、ステッカーのようなタブ
+   PICTURE: 回転するボクセルの主人公を、ジョブ色の斜めの帯の上に大きく置く
+   COLOUR and TYPE: 生成りの紙とインクの黒、アクセントはジョブ色（剣士コバルト・魔法使い紫・狩人緑）、注意は朱。見出しはDela Gothic One、本文はDotGothic16
+   LAYOUT: 上に主人公のショーケース、その下に横に流れる斜めのタブ、角を切ったパネルを1列に */
+:root{color-scheme:light;--paper:#f2ede4;--paper2:#e8e1d4;--card:#fbf8f2;--ink:#15131a;--ink2:#5a5560;--line:#15131a;--ac:#1f5fff;--red:#e8352b;--gold:#f5b800;--dim:#6d6873;--sky:#1f5fff}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.55 'DotGothic16',system-ui,sans-serif;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+html,body{margin:0;height:100%;background:#0b0812;color:var(--ink);font:15px/1.55 'DotGothic16',system-ui,sans-serif;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
 #wrap{position:relative;width:100%;max-width:480px;height:100vh;height:100dvh;margin:0 auto;overflow:hidden;background:#000;display:flex;flex-direction:column}
 #cv{display:block;width:100%;flex:1 1 auto;min-height:0}
-#pad{position:relative;flex:none;height:calc(196px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:linear-gradient(#1c1430,#0c0814);border-top:2px solid #4a3c66;box-shadow:0 -6px 16px rgba(0,0,0,.5)}
+.dela{font-family:'Dela Gothic One','DotGothic16',sans-serif;font-weight:400}
+/* 操作エリア */
+#pad{position:relative;flex:none;height:calc(196px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:#121016;border-top:3px solid var(--ac);overflow:hidden}
+#pad::before{content:'';position:absolute;inset:-40% -10% auto 40%;height:180%;background:repeating-linear-gradient(-62deg,rgba(255,255,255,.035) 0 14px,transparent 14px 28px);pointer-events:none}
 #pad[hidden]{display:none}
 #zone{position:absolute;left:0;top:0;bottom:0;right:212px;touch-action:none}
-#base,#knob{position:absolute;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%)}
-#base{width:96px;height:96px;border:2px solid rgba(255,255,255,.22);background:rgba(255,255,255,.04);left:50%;top:50%}
-#knob{width:46px;height:46px;background:rgba(255,211,78,.35);border:2px solid rgba(255,211,78,.7);left:50%;top:50%}
-#zone .hint{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-size:11px;color:#6f6588;pointer-events:none}
+#base,#knob{position:absolute;pointer-events:none;transform:translate(-50%,-50%)}
+#base{width:96px;height:96px;border-radius:50%;border:2px dashed rgba(242,237,228,.35);left:50%;top:50%}
+#knob{width:44px;height:44px;border-radius:50%;background:var(--ac);box-shadow:0 0 0 3px #121016,0 0 0 5px rgba(242,237,228,.8);left:50%;top:50%}
+#zone .hint{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-size:11px;letter-spacing:.08em;color:#6f6a76;pointer-events:none}
 @media(max-width:340px){#zone{right:190px}}
 #ctl{position:absolute;right:8px;bottom:calc(10px + env(safe-area-inset-bottom));width:200px;height:176px;pointer-events:none}
-#ctl button{pointer-events:auto;position:absolute;border-radius:50%;border:2px solid rgba(255,255,255,.3);background:rgba(18,12,28,.55);color:#fff;font:inherit;touch-action:none;padding:0;line-height:1.1}
-#ctl button:active,#ctl button.on{background:rgba(255,211,78,.28)}
-#bA{width:86px;height:86px;right:0;bottom:0;font-size:18px;border-color:var(--gold)!important}
-#bB{width:62px;height:62px;right:98px;bottom:0;font-size:14px;border-color:var(--sky)!important}
+#ctl button{pointer-events:auto;position:absolute;border-radius:50%;border:2px solid var(--paper);background:#1d1a22;color:var(--paper);font:inherit;touch-action:none;padding:0;line-height:1.1;box-shadow:4px 4px 0 rgba(0,0,0,.5)}
+#ctl button:active,#ctl button.on{transform:translate(2px,2px);box-shadow:2px 2px 0 rgba(0,0,0,.5)}
+#bA{width:86px;height:86px;right:0;bottom:0;font-size:19px;background:var(--ac)!important;border-color:var(--paper)!important;font-family:'Dela Gothic One',sans-serif}
+#bB{width:62px;height:62px;right:98px;bottom:0;font-size:14px}
 #bC{width:58px;height:58px;right:4px;bottom:98px;font-size:13px}
 #bD{width:58px;height:58px;right:70px;bottom:78px;font-size:13px}
 #ctl button small{display:block;font-size:11px;color:var(--gold)}
-.ov{position:absolute;inset:0;overflow-y:auto;touch-action:pan-y;background:radial-gradient(120% 60% at 50% 0%,#2a1d44 0%,var(--bg) 60%);padding:20px 16px 40px}
+/* 紙の画面 */
+.ov{position:absolute;inset:0;overflow-y:auto;touch-action:pan-y;background:var(--paper);background-image:radial-gradient(rgba(21,19,26,.05) 1px,transparent 1px);background-size:6px 6px;padding:0 16px 48px;color:var(--ink)}
 .ov[hidden]{display:none}
-.logo{font-size:30px;line-height:1.05;color:var(--gold);text-shadow:0 3px 0 #6b3d10,0 0 18px rgba(255,211,78,.35);margin:6px 0 2px}
-.sub{color:var(--dim);font-size:13px;margin:0 0 16px}
-h2{font-size:16px;font-weight:400;color:var(--gold);margin:22px 0 8px;border-bottom:1px solid var(--line);padding-bottom:4px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}
-.stats{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px}
-.stats b{font-weight:400;color:var(--gold)}
-.lay{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
-.lay button,.mini{min-width:44px;height:44px;border-radius:8px;border:1px solid var(--line);background:#120d1d;color:var(--ink);font:inherit;font-size:15px}
-.lay button.sel{background:var(--gold);color:#2a1a00;border-color:var(--gold)}
-.go{display:block;width:100%;height:56px;margin-top:10px;border:0;border-radius:10px;background:linear-gradient(#ffe27a,#f2b62a);color:#2a1a00;font:inherit;font-size:20px;box-shadow:0 4px 0 #8a5a10}
-.go:active{transform:translateY(3px);box-shadow:0 1px 0 #8a5a10}
-.it{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:9px 10px;margin-bottom:6px;color:var(--ink);font:inherit;min-height:48px}
-.it .sl{flex:none;width:3.6em;color:var(--dim);font-size:13px}
-.it .nm{display:block;font-size:15px}
-.it .ds{display:block;font-size:12px;color:var(--dim)}
-.it .tag{margin-left:auto;flex:none;font-size:12px;color:var(--dim)}
-.set p{margin:2px 0;font-size:13px;color:#5c5470}
-.set p.on{color:#5be37a}
-.note{font-size:12px;color:var(--dim);margin:6px 0 0}
-.row2{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-.row2 button{flex:1 1 140px;min-height:44px;border-radius:8px;border:1px solid var(--line);background:#120d1d;color:var(--ink);font:inherit;font-size:13px;padding:6px}
-details{margin-top:8px}summary{cursor:pointer;color:var(--sky);min-height:32px}
-.res{text-align:center;padding-top:60px}
-.res .big{font-size:40px;color:var(--gold);margin:0}
-.res table{margin:16px auto;border-collapse:collapse;font-size:15px}
-.res td{padding:4px 12px;text-align:left}.res td+td{text-align:right;color:var(--gold)}
-.found{max-width:340px;margin:0 auto;text-align:left}
-.jobc{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px;color:var(--ink);font:inherit;min-height:96px}
-.jobc.sel{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
-.jobc canvas{flex:none;width:64px;height:72px;image-rendering:pixelated}
-.jobc .jn{font-size:19px;color:var(--gold);display:block}.jobc .jw{font-size:12px;color:var(--dim);margin-left:6px}
-.jobc .jd{display:block;font-size:12px;color:var(--dim);margin-top:2px}
-.xpb{display:block;height:5px;background:#000;border-radius:3px;margin-top:6px;overflow:hidden}.xpb i{display:block;height:100%;background:var(--sky)}
-.jobc.lock{opacity:.55;min-height:56px}
-.tabs{position:sticky;top:-20px;z-index:2;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 -16px 6px;padding:10px 16px;background:rgba(11,8,18,.92);border-bottom:1px solid var(--line)}
-.tabs button{min-height:44px;border-radius:8px;border:1px solid var(--line);background:#120d1d;color:var(--ink);font:inherit;font-size:15px}
-.tabs button.sel{background:var(--gold);color:#2a1a00;border-color:var(--gold)}
+.show{position:relative;height:236px;margin:0 -16px;overflow:hidden;border-bottom:3px solid var(--ink)}
+.show::before{content:'';position:absolute;left:-20%;right:-20%;top:58px;height:120px;background:var(--ac);transform:rotate(-9deg);transition:background .4s}
+.show::after{content:'';position:absolute;left:-20%;right:-20%;top:170px;height:14px;background:var(--ink);transform:rotate(-9deg)}
+.show .ttl{position:absolute;left:16px;top:14px;font-family:'Dela Gothic One',sans-serif;font-size:15px;letter-spacing:.06em;z-index:2}
+.show .ttl small{display:block;font-family:'DotGothic16',sans-serif;font-size:11px;color:var(--ink2);letter-spacing:.1em}
+.show canvas{position:absolute;left:12px;bottom:8px;width:176px;height:200px;image-rendering:pixelated;z-index:2;filter:drop-shadow(6px 6px 0 rgba(21,19,26,.25))}
+.show .jn{position:absolute;right:14px;top:12px;writing-mode:vertical-rl;font-family:'Dela Gothic One',sans-serif;font-size:56px;line-height:1;letter-spacing:.04em;z-index:2;color:var(--ink);text-shadow:4px 4px 0 var(--paper)}
+.show .lv{position:absolute;right:84px;bottom:18px;z-index:3;text-align:right}
+.show .lv b{display:block;font-family:'Dela Gothic One',sans-serif;font-weight:400;font-size:58px;line-height:.9;color:var(--paper);-webkit-text-stroke:2px var(--ink);text-shadow:4px 4px 0 var(--ink)}
+.show .lv span{font-size:11px;letter-spacing:.2em;background:var(--paper);border:1.5px solid var(--ink);padding:0 5px}
+.show .xp{position:absolute;right:84px;bottom:8px;z-index:3;width:120px;height:5px;background:rgba(21,19,26,.15);z-index:2}.show .xp i{display:block;height:100%;background:var(--ink)}
+.tabs{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:12px 16px 10px;background:var(--paper);border-bottom:2px solid var(--ink)}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;min-height:42px;padding:0 16px;border:2px solid var(--ink);background:var(--card);color:var(--ink);font:inherit;font-size:15px;transform:skewX(-12deg);box-shadow:3px 3px 0 var(--ink);transition:transform .12s}
+.tabs button.sel{background:var(--ink);color:var(--paper);box-shadow:3px 3px 0 var(--ac)}
+.tabs button:active{transform:skewX(-12deg) translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+section{animation:slide .28s cubic-bezier(.2,.9,.3,1)}@keyframes slide{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){section{animation:none}}
 section[hidden]{display:none}
-.rumor{font-size:13px;color:#e8d9a8;background:#21182f;border-left:3px solid var(--gold);padding:8px 10px;border-radius:6px;margin:10px 0}
-.album{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.acell{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px;min-height:74px;font-size:12px}
-.acell b{display:block;font-weight:400;font-size:13px;color:var(--ink)}.acell.boss{border-color:#a8822a;box-shadow:0 0 0 1px #6a5218 inset}.acell.boss b{color:var(--gold)}
-.acell.unk{color:#4a4060}.acell .cnt{color:var(--sky)}
-.cins{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px;margin-bottom:8px}
+h2{font-family:'Dela Gothic One',sans-serif;font-weight:400;font-size:19px;margin:26px 0 10px;display:flex;align-items:center;gap:10px}
+h2::before{content:'';flex:none;width:14px;height:14px;background:var(--ac);transform:rotate(45deg)}
+.logo{font-family:'Dela Gothic One',sans-serif;font-size:32px;line-height:1.05;margin:26px 0 4px}
+.sub{color:var(--ink2);font-size:13px;margin:0 0 14px}
+.card{background:var(--card);border:2px solid var(--ink);padding:12px;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 6px;font-size:12px;color:var(--ink2)}
+.stats span{display:flex;flex-direction:column}
+.stats b{font-family:'Dela Gothic One',sans-serif;font-weight:400;font-size:22px;line-height:1.1;color:var(--ink)}
+.stats span:first-child{grid-column:1/-1;flex-direction:row;align-items:baseline;gap:8px;font-size:13px;color:var(--ink)}
+.stats span:first-child b{font-size:18px;color:var(--ac)}
+.lay{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.lay button,.mini{min-width:46px;height:46px;border:2px solid var(--ink);background:var(--card);color:var(--ink);font:inherit;font-size:16px;box-shadow:3px 3px 0 var(--ink)}
+.lay button.sel{background:var(--ac);color:#fff}
+.go{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;width:100%;height:68px;margin-top:14px;border:3px solid var(--ink);background:var(--ink);color:var(--paper);font-family:'Dela Gothic One',sans-serif;font-size:26px;letter-spacing:.1em;box-shadow:6px 6px 0 var(--ac);overflow:hidden;clip-path:polygon(0 0,100% 0,100% 70%,calc(100% - 20px) 100%,0 100%)}
+.go::after{content:'';position:absolute;top:0;bottom:0;width:40px;left:-60px;background:rgba(255,255,255,.25);transform:skewX(-20deg);animation:shine 2.6s ease-in-out infinite}
+@keyframes shine{0%,60%{left:-60px}100%{left:110%}}
+@media(prefers-reduced-motion:reduce){.go::after{animation:none}}
+.go:active{transform:translate(3px,3px);box-shadow:3px 3px 0 var(--ac)}
+.it{position:relative;display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--card);border:2px solid var(--ink);padding:9px 10px 9px 0;margin-bottom:8px;color:var(--ink);font:inherit;min-height:52px;overflow:hidden}
+.it .sl{flex:none;align-self:stretch;display:grid;place-items:center;width:3.6em;background:var(--ink);color:var(--paper);font-size:12px;margin:-9px 0}
+.it .nm{display:block;font-size:15px}
+.it .ds{display:block;font-size:12px;color:var(--ink2)}
+.it .tag{margin-left:auto;flex:none;font-size:12px;color:var(--ink);border:1.5px solid var(--ink);padding:2px 8px;transform:skewX(-12deg)}
+.set p{margin:3px 0;font-size:13px;color:#9a94a0}
+.set p.on{color:var(--ink)}.set p.on::before{content:'■ ';color:var(--ac)}
+.set .sn{font-size:15px;color:var(--ink)!important}
+.note{font-size:12px;color:var(--ink2);margin:6px 0 0}
+.row2{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.row2 button{flex:1 1 140px;min-height:44px;border:2px solid var(--ink);background:var(--card);color:var(--ink);font:inherit;font-size:13px;padding:6px;box-shadow:3px 3px 0 var(--ink)}
+.row2 button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+details{margin-top:10px}summary{cursor:pointer;min-height:32px;font-size:14px}
+.res{text-align:center;padding-top:40px}
+.res .big{font-family:'Dela Gothic One',sans-serif;font-size:56px;margin:0;color:var(--ink);text-shadow:5px 5px 0 var(--ac)}
+.res table{margin:18px auto;border-collapse:collapse;font-size:15px;min-width:280px}
+.res td{padding:8px 12px;text-align:left;border-bottom:2px solid var(--ink)}.res td+td{text-align:right;font-family:'Dela Gothic One',sans-serif;font-size:20px}
+.found{max-width:360px;margin:0 auto;text-align:left}
+.jobc{position:relative;display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);border:2px solid var(--ink);padding:10px 12px;margin-bottom:10px;color:var(--ink);font:inherit;min-height:92px;overflow:hidden;box-shadow:4px 4px 0 var(--ink)}
+.jobc::before{content:'';position:absolute;left:-30px;top:-20px;width:110px;height:160px;background:var(--jc,var(--paper2));transform:rotate(14deg)}
+.jobc canvas{position:relative;flex:none;width:64px;height:72px;image-rendering:pixelated}
+.jobc>span{position:relative}
+.jobc.sel{box-shadow:4px 4px 0 var(--ac);border-color:var(--ink)}
+.jobc.sel::after{content:'いまのジョブ';position:absolute;right:-30px;top:12px;background:var(--ink);color:var(--paper);font-size:10px;padding:2px 34px;transform:rotate(35deg)}
+.jobc .jn{font-family:'Dela Gothic One',sans-serif;font-size:21px;display:block;line-height:1.2}.jobc .jw{font-family:'DotGothic16',sans-serif;font-size:12px;color:var(--ink2);margin-left:8px}
+.jobc .jd{display:block;font-size:12px;color:var(--ink2);margin-top:2px}
+.xpb{display:block;height:5px;background:rgba(21,19,26,.12);margin-top:6px}.xpb i{display:block;height:100%;background:var(--ink)}
+.jobc.lock{opacity:.5;min-height:56px;box-shadow:none;border-style:dashed}
+.pa{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--card);border:2px solid var(--ink);padding:8px 10px;margin-bottom:8px;color:var(--ink);font:inherit;min-height:52px}
+.pa.on{background:var(--ink);color:var(--paper)}.pa.on .ds{color:#cfc9d4!important}.pa.on .nm{color:var(--paper)!important}
+.pa.lock{opacity:.45;border-style:dashed}
+.pa .ck{flex:none;width:22px;height:22px;border:2px solid currentColor;display:grid;place-items:center;transform:rotate(45deg);font-size:12px}.pa.on .ck{background:var(--ac);border-color:var(--ac);color:#fff}
+.rumor{position:relative;font-size:13px;background:var(--ink);color:var(--paper);padding:10px 12px 10px 44px;margin:14px 0 4px;clip-path:polygon(0 0,100% 0,100% 100%,14px 100%,0 calc(100% - 14px))}
+.rumor::before{content:'噂';position:absolute;left:10px;top:50%;transform:translateY(-50%);width:24px;height:24px;display:grid;place-items:center;background:var(--gold);color:var(--ink);font-family:'Dela Gothic One',sans-serif;font-size:13px}
+.album{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.acell{background:var(--card);border:2px solid var(--ink);padding:8px;min-height:80px;font-size:11px;color:var(--ink2)}
+.acell b{display:block;font-weight:400;font-size:13px;color:var(--ink);margin-bottom:2px}
+.acell.boss{background:var(--ink);color:#cfc9d4;border-color:var(--gold);box-shadow:inset 0 0 0 2px var(--gold)}.acell.boss b{color:var(--gold)}
+.acell.unk{background:repeating-linear-gradient(-45deg,var(--paper2) 0 6px,var(--card) 6px 12px);color:#a49ea8}.acell.unk b{color:#a49ea8}
+.acell.boss.unk{background:repeating-linear-gradient(-45deg,#24202a 0 6px,#15131a 6px 12px)}
+.acell .cnt{color:var(--ac)}
+.cins{background:var(--card);border:2px solid var(--ink);padding:10px;margin-bottom:10px}
 .cins .row2 button{flex:0 1 auto}
-.pa{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-bottom:6px;color:var(--ink);font:inherit;min-height:48px}
-.pa.on{border-color:var(--sky);background:#13233a}.pa.lock{opacity:.45}
-.pa .ck{flex:none;width:22px;height:22px;border-radius:6px;border:2px solid var(--line);display:grid;place-items:center;color:var(--sky)}.pa.on .ck{border-color:var(--sky)}
-.set p{margin:2px 0}.set .sn{font-size:14px}
+hr{border:0;border-top:2px dashed var(--ink)!important}
 </style></head><body>
 <div id="wrap">
 <canvas id="cv"></canvas>
@@ -94,18 +130,17 @@ section[hidden]{display:none}
 </div>
 </div>
 <div id="camp" class="ov">
-<div class="logo">ピコーン・クエスト</div>
-<p class="sub">見下ろしハクスラ　開発版</p>
+<header class="show"><div class="ttl">ピコーン・クエスト<small>見下ろしハクスラ　開発版</small></div><canvas id="heroCv" width="176" height="200"></canvas><div class="jn" id="showJob"></div><div class="lv"><span>LEVEL</span><b id="showLv"></b></div><div class="xp"><i id="showXp"></i></div></header>
 <nav class="tabs" id="tabs"><button data-tab="go" class="sel">出撃</button><button data-tab="job">ジョブ</button><button data-tab="eq">装備</button><button data-tab="card">カード</button><button data-tab="ally">仲間</button><button data-tab="etc">その他</button></nav>
 <section data-t="go">
 <p class="rumor" id="rumor"></p>
 <div class="card">
 <div class="stats" id="stats"></div>
 </div>
-<h2>層をえらぶ（層ごとにステージが変わる）</h2>
+<h2>層をえらぶ</h2>
 <div class="lay" id="lay"></div>
 <p class="note" id="best"></p>
-<button class="go" id="go">出撃する</button>
+<button class="go" id="go">出撃</button>
 <details><summary>あそびかた</summary>
 <p class="note">移動：画面下の操作エリアの左側をドラッグ（キーボードは WASD か 矢印）<br>
 攻撃：攻撃ボタン（J か スペース）。3回目で敵を吹っ飛ばす。<br>
@@ -246,7 +281,7 @@ function save(){try{localStorage.setItem('pq4-save',JSON.stringify(S))}catch(e){
 
 /* ---------- 装備 ---------- */
 const SLOTS=[['weapon','武器'],['head','頭'],['body','体'],['hand','手'],['feet','足'],['ring','指輪'],['amulet','首飾り']];
-const RC=['#d6d0c2','#6fb4ff','#5be37a','#ff9a3c','#ff4a4a'];
+const RC=['#d6d0c2','#6fb4ff','#5be37a','#ff9a3c','#ff4a4a'],RCL=['#6b665e','#2563eb','#0f8a4c','#d35f00','#d9002a'];
 const UNI={
  blast:{n:'爆裂のガントレット',slot:'hand',rar:3,atk:4,fx:'blast',d:'吹っ飛んだ敵が壁にぶつかると大爆発'},
  pikon:{n:'ピコーンの剣',slot:'weapon',rar:4,atk:28,fx:'pikon',wt:'any',d:'どのジョブでも使える。ひらめく確率が2倍'},
@@ -280,9 +315,9 @@ function calc(){const J=job(),jl=S.job?jst().lv:1,s={atk:6+Math.round((jl-1)*1.2
 function dmgMul(e){const P=G.P;let m=1;if(hasP('oiuchi')&&e.fly)m+=.4;if(hasP('fukutsu')&&P.hp<P.max*.3)m+=.4;if(hasP('shuchu')){const[ix,iy]=inputVec();if(!ix&&!iy)m+=.35}if(hasP('hyoketsu')&&e.sl>0)m+=.5;if(hasP('sogeki')&&Math.hypot(e.x-P.x,e.y-P.y)>150)m+=.4;return m}
 /* ---------- ジョブ ---------- */
 const JOBS={
- kenshi:{n:'剣士',w:'剣',wt:'sword',atk:'melee',d:'近接で斬る。3発目とJUSTで敵を吹っ飛ばし、壁で跳ね返らせる',pal:'hero',hp:110,techs:['senpu','ryusei'],wn:['銅の剣','鉄の剣','鋼の剣']},
- mahou:{n:'魔法使い',w:'杖',wt:'staff',atk:'magic',d:'離れて魔法弾を撃つ。3発目とJUSTの弾は着弾で爆ぜて、まわりを吹っ飛ばす',pal:'heroM',hp:85,techs:['meteor','frost'],wn:['木の杖','鉄の杖','魔石の杖']},
- kari:{n:'狩人',w:'弓',wt:'bow',atk:'bow',d:'遠くから矢を射る。矢は壁で跳ね返る。3発目とJUSTは3本同時に射って吹っ飛ばす',pal:'heroH',hp:95,techs:['rain','pierce'],wn:['短弓','長弓','合成弓']}};
+ kenshi:{c:'#1f5fff',n:'剣士',w:'剣',wt:'sword',atk:'melee',d:'近接で斬る。3発目とJUSTで敵を吹っ飛ばし、壁で跳ね返らせる',pal:'hero',hp:110,techs:['senpu','ryusei'],wn:['銅の剣','鉄の剣','鋼の剣']},
+ mahou:{c:'#7b3cf0',n:'魔法使い',w:'杖',wt:'staff',atk:'magic',d:'離れて魔法弾を撃つ。3発目とJUSTの弾は着弾で爆ぜて、まわりを吹っ飛ばす',pal:'heroM',hp:85,techs:['meteor','frost'],wn:['木の杖','鉄の杖','魔石の杖']},
+ kari:{c:'#0f9a5a',n:'狩人',w:'弓',wt:'bow',atk:'bow',d:'遠くから矢を射る。矢は壁で跳ね返る。3発目とJUSTは3本同時に射って吹っ飛ばす',pal:'heroH',hp:95,techs:['rain','pierce'],wn:['短弓','長弓','合成弓']}};
 const JK=Object.keys(JOBS),MASTER=20;
 const job=()=>JOBS[S.job]||JOBS.kenshi;
 const JW=()=>{const w=job().atk==='melee'?{min:.12,a:.31,b:.43,end:.62}:{min:.45,a:.56,b:.68,end:.95};if(bcOn('time')){const h=w.b-w.a;w.a=Math.max(w.min+.01,w.a-h);w.b+=h;w.end+=h}return w};
@@ -624,7 +659,7 @@ function wallHit(e){const sp=Math.hypot(e.vx,e.vy);if(sp<110)return;if(bcOn('fro
  if(ST.fx.blast)blast(e.x,e.y-e.r);if(ST.rj>=3)chain(e)}
 function finish(){const k=G.end.k,L=G.L,t=G.t;if(k==='clear')for(const o of G.D)if(!o.it.heart){S.inv.push(o.it);G.found.push(o.it)}if(k==='clear'){S.clr=Math.max(S.clr,L);if(!S.best[L]||t<S.best[L])S.best[L]=t;selL=Math.min(30,L+1)}
  save();const f=G.found.filter(i=>i.rar>=1).sort((a,b)=>b.rar-a.rar);
- $('#res').innerHTML=`<p class="big">${k==='clear'?'撃破！':'力尽きた…'}</p><p class="sub">${TH.n} 第${L}層</p><table><tr><td>時間</td><td>${fmt(t)}</td></tr><tr><td>最大コンボ</td><td>${G.maxc}</td></tr><tr><td>JUST とジャスト回避</td><td>${G.jc}回</td></tr><tr><td>拾った装備</td><td>${G.found.length}個</td></tr></table><div class="found">${f.map(i=>`<div class="it"><span><span class="nm" style="color:${RC[i.rar]}">${esc(i.n)}</span><span class="ds">${esc(desc(i))}</span></span></div>`).join('')}</div><button class="go" id="back" style="max-width:340px;margin:16px auto 0">拠点にもどる</button>`;
+ $('#res').innerHTML=`<p class="big">${k==='clear'?'撃破！':'力尽きた…'}</p><p class="sub">${TH.n} 第${L}層</p><table><tr><td>時間</td><td>${fmt(t)}</td></tr><tr><td>最大コンボ</td><td>${G.maxc}</td></tr><tr><td>JUST とジャスト回避</td><td>${G.jc}回</td></tr><tr><td>拾った装備</td><td>${G.found.length}個</td></tr></table><div class="found">${f.map(i=>`<div class="it"><span><span class="nm" style="color:${RCL[i.rar]}">${esc(i.n)}</span><span class="ds">${esc(desc(i))}</span></span></div>`).join('')}</div><button class="go" id="back" style="max-width:340px;margin:16px auto 0">拠点にもどる</button>`;
  G=null;stick=null;$('#pad').hidden=true;fit();$('#res').hidden=false;$('#back').onclick=()=>{$('#res').hidden=true;camp()}}
 const fmt=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -732,7 +767,9 @@ function hud(rdt){const P=G.P;g.setTransform(SC,0,0,SC,0,0);g.textAlign='left';
 let last=0;
 function loop(ts){requestAnimationFrame(loop);const dt=Math.min(.033,(ts-last)/1000||0);last=ts;
  if(G){if(G.cardShow){}else if(G.stop>0)G.stop-=dt;else{const s=G.slow>0?.3:1;if(G.slow>0)G.slow-=dt;update(dt*s)}}
- draw(dt)}
+ draw(dt);if(!G&&S&&S.job&&!$('#camp').hidden)drawShow()}
+const hcv=$('#heroCv'),hg=hcv.getContext('2d');
+function drawShow(){const f=frame('hero3',job().pal,3,rt*.9);hg.setTransform(1,0,0,1,0,0);hg.clearRect(0,0,hcv.width,hcv.height);hg.imageSmoothingEnabled=false;const sc=Math.min(hcv.width/(f.c.width/2),hcv.height/(f.c.height/2))*.74,w=f.c.width/2*sc,h=f.c.height/2*sc;hg.drawImage(f.c,(hcv.width-w)/2,hcv.height-h+Math.sin(rt*2)*3,w,h)}
 
 /* ---------- カード ---------- */
 const ENN={slime:'スライム',bat:'コウモリ',wolf:'オオカミ',eSlime:'大スライム',mush:'キノコ',trent:'トレント',skull:'ガイコツ',ghost:'ゴースト',golemS:'ゴーレム',cactus:'サボテン',scorpion:'サソリ',giant:'砂の巨人',snowman:'雪だるま',icebat:'氷コウモリ',yeti:'イエティ',imp:'インプ',darkskull:'黒ガイコツ',maknight:'魔騎士'};
@@ -786,29 +823,29 @@ const skipCard=()=>{if(G&&G.cardShow&&G.cardShow.t>1.6)G.cardShow=null};addEvent
 /* ---------- 拠点 ---------- */
 function jobCv(k){const f=frame('hero3',JOBS[k].pal,3,.5),c=document.createElement('canvas');c.width=f.c.width;c.height=f.c.height;c.getContext('2d').drawImage(f.c,0,0);return c}
 function jobSel(){const o=$('#jobsel');o.hidden=false;$('#camp').hidden=true;
- o.innerHTML=`<div class="logo">ジョブをえらぶ</div><p class="sub">あとから拠点でいつでも替えられます。レベルはジョブごとに別々です。</p>`+JK.map(k=>`<button class="jobc" data-pick="${k}"><span class="pv"></span><span><span class="jn">${JOBS[k].n}<span class="jw">${JOBS[k].w}</span></span><span class="jd">${esc(JOBS[k].d)}</span></span></button>`).join('')+`<p class="note">遊んでいると、新しいジョブが少しずつ開放されます。</p>`;
+ o.innerHTML=`<div class="logo">ジョブをえらぶ</div><p class="sub">あとから拠点でいつでも替えられます。レベルはジョブごとに別々です。</p>`+JK.map(k=>`<button class="jobc" data-pick="${k}" style="--jc:${JOBS[k].c}"><span class="pv"></span><span><span class="jn">${JOBS[k].n}<span class="jw">${JOBS[k].w}</span></span><span class="jd">${esc(JOBS[k].d)}</span></span></button>`).join('')+`<p class="note">遊んでいると、新しいジョブが少しずつ開放されます。</p>`;
  o.querySelectorAll('[data-pick]').forEach(b=>b.querySelector('.pv').replaceWith(jobCv(b.dataset.pick)))}
 $('#jobsel').addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(!b)return;au();setJob(b.dataset.pick);SE.pikon();$('#jobsel').hidden=true;camp()});
-function camp(){if(!S.job)return jobSel();$('#jobsel').hidden=true;calc();const c=$('#camp');c.hidden=false;
- $('#jobs').innerHTML=JK.map(k=>{const j=S.jobs[k],lv=j?j.lv:1,cur=k===S.job,xp=j?(lv>=MASTER?1:j.xp/xpNeed(lv)):0;return`<button class="jobc${cur?' sel':''}" data-job="${k}"><span class="pv"></span><span style="flex:1"><span class="jn">${JOBS[k].n}<span class="jw">${JOBS[k].w}　Lv${lv}${lv>=MASTER?'　マスター':''}</span></span><span class="jd">${cur?'いまのジョブ':'タップで替える'}</span><span class="xpb"><i style="width:${Math.round(xp*100)}%"></i></span></span></button>`}).join('')+`<div class="jobc lock"><span>？？？　遊んでいると開放されるジョブがあと11ある</span></div>`;
+function camp(){if(!S.job)return jobSel();$('#jobsel').hidden=true;calc();const jj=jst();$('#wrap').style.setProperty('--ac',job().c);$('#showJob').textContent=job().n;$('#showJob').style.fontSize=(job().n.length<=2?56:job().n.length<=3?48:40)+'px';$('#showLv').textContent=jj.lv;$('#showXp').style.width=(jj.lv>=MASTER?100:Math.round(jj.xp/xpNeed(jj.lv)*100))+'%';const c=$('#camp');c.hidden=false;
+ $('#jobs').innerHTML=JK.map(k=>{const j=S.jobs[k],lv=j?j.lv:1,cur=k===S.job,xp=j?(lv>=MASTER?1:j.xp/xpNeed(lv)):0;return`<button class="jobc${cur?' sel':''}" data-job="${k}" style="--jc:${JOBS[k].c}"><span class="pv"></span><span style="flex:1"><span class="jn">${JOBS[k].n}<span class="jw">${JOBS[k].w}　Lv${lv}${lv>=MASTER?'　マスター':''}</span></span><span class="jd">${cur?'いまのジョブ':'タップで替える'}</span><span class="xpb"><i style="width:${Math.round(xp*100)}%"></i></span></span></button>`}).join('')+`<div class="jobc lock"><span>？？？　遊んでいると開放されるジョブがあと11ある</span></div>`;
  $('#jobs').querySelectorAll('[data-job]').forEach(b=>b.querySelector('.pv').replaceWith(jobCv(b.dataset.job)));
- $('#stats').innerHTML=`<span><b>${job().n}</b> Lv${jst().lv}</span><span>攻撃 <b>${ST.atk}</b></span><span>HP <b>${ST.hp}</b></span><span>会心 <b>${ST.crit}%</b></span><span>範囲 <b>+${ST.area}%</b></span><span>速さ <b>+${ST.spd}%</b></span>`;$('#stats2').innerHTML=`<span><b>${job().n}</b> Lv${jst().lv}</span><span>攻撃 <b>${ST.atk}</b></span><span>HP <b>${ST.hp}</b></span><span>会心 <b>${ST.crit}%</b></span><span>範囲 <b>+${ST.area}%</b></span><span>速さ <b>+${ST.spd}%</b></span>`;
+ $('#stats').innerHTML=`<span><b>${job().n}</b>Lv${jst().lv}　${THEMES[thOf(selL)].n}へ</span><span>攻撃 <b>${ST.atk}</b></span><span>HP <b>${ST.hp}</b></span><span>会心 <b>${ST.crit}%</b></span><span>範囲 <b>+${ST.area}%</b></span><span>速さ <b>+${ST.spd}%</b></span>`;$('#stats2').innerHTML=`<span><b>${job().n}</b>Lv${jst().lv}</span><span>攻撃 <b>${ST.atk}</b></span><span>HP <b>${ST.hp}</b></span><span>会心 <b>${ST.crit}%</b></span><span>範囲 <b>+${ST.area}%</b></span><span>速さ <b>+${ST.spd}%</b></span>`;
  const mx=Math.min(30,S.clr+1);selL=Math.min(selL,mx);$('#lay').innerHTML=Array.from({length:mx},(_,i)=>`<button class="${i+1===selL?'sel':''}" data-l="${i+1}">${i+1}</button>`).join('');
  $('#best').textContent='第'+selL+'層：'+THEMES[thOf(selL)].n+'　'+(S.best[selL]?'自己ベスト '+fmt(S.best[selL]):'まだ突破していない');if(dbgSt)$('#best').textContent+='（ステージは'+THEMES[dbgSt].n+'に固定中）';if(setTheme(dbgSt||thOf(selL)))fit();
  $('#dbg').innerHTML=[['','自動'],...STG.map(k=>[k,THEMES[k].n])].map(([k,n])=>`<button class="${k===dbgSt?'sel':''}" data-st="${k}" style="padding:0 10px">${n}</button>`).join('');
- $('#eq').innerHTML=SLOTS.map(([s,n])=>{const it=find(S.eq[s]);return `<button class="it" data-un="${s}"><span class="sl">${n}</span><span><span class="nm" style="color:${it?RC[it.rar]:'#5c5470'}">${it?esc(it.n):'なし'}</span><span class="ds">${it?esc(desc(it)):''}</span></span>${it?'<span class="tag">外す</span>':''}</button>`}).join('');
- $('#set').innerHTML=[JSETOF[S.job],'raijin'].map(sk=>{const st=SET[sk],n=ST.set[sk]||0,mx=sk==='raijin'?3:6;return`<p class="sn" style="color:${n?'#5be37a':'#a99fbe'}">${st.n}セット（${n}/${mx}）${st.job?'　'+JOBS[st.job].n+'専用':''}</p>`+st.b.map(([k,t])=>`<p class="${n>=k?'on':''}">${k}つ：${t}</p>`).join('')}).join('<hr style="border:0;border-top:1px solid var(--line);margin:8px 0">');
+ $('#eq').innerHTML=SLOTS.map(([s,n])=>{const it=find(S.eq[s]);return `<button class="it" data-un="${s}"><span class="sl">${n}</span><span><span class="nm" style="color:${it?RCL[it.rar]:'#9a94a0'}">${it?esc(it.n):'なし'}</span><span class="ds">${it?esc(desc(it)):''}</span></span>${it?'<span class="tag">外す</span>':''}</button>`}).join('');
+ $('#set').innerHTML=[JSETOF[S.job],'raijin'].map(sk=>{const st=SET[sk],n=ST.set[sk]||0,mx=sk==='raijin'?3:6;return`<p class="sn" style="color:${n?'var(--ink)':'#9a94a0'}">${st.n}セット（${n}/${mx}）${st.job?'　'+JOBS[st.job].n+'専用':''}</p>`+st.b.map(([k,t])=>`<p class="${n>=k?'on':''}">${k}つ：${t}</p>`).join('')}).join('<hr style="border:0;border-top:1px solid var(--line);margin:8px 0">');
  const pl=pas(),lv=jst().lv;$('#pas').innerHTML=PASS[S.job].map(([k,n,d,need])=>{const lock=lv<need,on=pl.includes(k);return`<button class="pa${on?' on':''}${lock?' lock':''}" data-pa="${k}"><span class="ck">${on?'✓':''}</span><span><span class="nm">${lock?'？？？':n}</span><span class="ds" style="display:block;font-size:12px;color:var(--dim)">${lock?'Lv'+need+'で開放':esc(d)}</span></span></button>`}).join('')+`<p class="note">付けているパッシブ ${pl.length}/${PSLOT}</p>`;
  const eqd=new Set(Object.values(S.eq));const inv=S.inv.filter(i=>!eqd.has(i.u)).sort((a,b)=>b.rar-a.rar||b.u-a.u).slice(0,60);
- $('#inv').innerHTML=inv.length?inv.map(i=>`<button class="it" data-eq="${i.u}"><span class="sl">${SLOTS.find(s=>s[0]===i.slot)[1]}</span><span><span class="nm" style="color:${RC[i.rar]}">${esc(i.n)}</span><span class="ds">${esc(desc(i))}</span></span><span class="tag">${i.slot==='weapon'&&wtOf(i)!==job().wt&&wtOf(i)!=='any'?'このジョブは不可':'装備'}</span></button>`).join(''):'<p class="note">まだ何も持っていない</p>';
+ $('#inv').innerHTML=inv.length?inv.map(i=>`<button class="it" data-eq="${i.u}"><span class="sl">${SLOTS.find(s=>s[0]===i.slot)[1]}</span><span><span class="nm" style="color:${RCL[i.rar]}">${esc(i.n)}</span><span class="ds">${esc(desc(i))}</span></span><span class="tag">${i.slot==='weapon'&&wtOf(i)!==job().wt&&wtOf(i)!=='any'?'このジョブは不可':'装備'}</span></button>`).join(''):'<p class="note">まだ何も持っていない</p>';
  $('#rumor').textContent='うわさ：'+RUMOR[RI(0,RUMOR.length-1)];campCards();campAllies();
- $('#tech').innerHTML=tk().map(k=>S.tech[k]?`<p style="margin:2px 0">${TECH[k].n}　Lv${tlv(k)}　<span class="note">使った回数 ${S.tech[k].n}</span></p>`:`<p style="margin:2px 0;color:#5c5470">？？？（${job().n}の技。JUST やジャスト回避でひらめく）</p>`).join('')}
+ $('#tech').innerHTML=tk().map(k=>S.tech[k]?`<p style="margin:2px 0">${TECH[k].n}　Lv${tlv(k)}　<span class="note">使った回数 ${S.tech[k].n}</span></p>`:`<p style="margin:2px 0;color:#9a94a0">？？？（${job().n}の技。JUST やジャスト回避でひらめく）</p>`).join('')}
 $('#camp').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;au();
  if(b.dataset.st!==undefined){dbgSt=b.dataset.st;camp()}else if(b.dataset.l){selL=+b.dataset.l;camp()}else if(b.dataset.un){S.eq[b.dataset.un]=0;save();camp()}else if(b.dataset.bc!==undefined){S.bc=S.bc===b.dataset.bc?'':b.dataset.bc;SE.pick();save();camp()}else if(b.dataset.cput){const[u,k]=b.dataset.cput.split(':'),it=find(+u);if(it&&S.cards[k]>0&&(it.cards||[]).length<it.cs){it.cards=(it.cards||[]).concat(k);S.cards[k]--;SE.lv();save();camp()}}else if(b.dataset.ally){const id=+b.dataset.ally,i=S.party.indexOf(id);if(i>=0)S.party.splice(i,1);else if(S.party.length<2)S.party.push(id);else{SE.hurt();return}SE.pick();save();camp()}else if(b.dataset.pa){const k=b.dataset.pa,pl=pas(),def=PASS[S.job].find(q=>q[0]===k);if(jst().lv<def[3]){SE.hurt();return}const i=pl.indexOf(k);if(i>=0)pl.splice(i,1);else if(pl.length<PSLOT)pl.push(k);else{SE.hurt();return}SE.pick();save();camp()}else if(b.dataset.job){if(b.dataset.job!==S.job){setJob(b.dataset.job);SE.lv();camp()}}else if(b.dataset.eq){const it=find(+b.dataset.eq);if(it&&it.slot==='weapon'&&wtOf(it)!==job().wt&&wtOf(it)!=='any'){SE.hurt();return}if(it){S.eq[it.slot]=it.u;save();SE.pick();camp()}}});
 function campCards(){const bk=Object.keys(S.bcards).filter(k=>S.bcards[k]>0);
- $('#bcard').innerHTML=bk.length?bk.map(k=>`<button class="pa${S.bc===k?' on':''}" data-bc="${k}"><span class="ck">${S.bc===k?'✓':''}</span><span><span class="nm" style="color:var(--gold)">${cardName(k)}</span><span class="ds" style="display:block;font-size:12px;color:var(--dim)">${BCARD[k].d}<br><span style="color:#ff9a9a">代償：${BCARD[k].dd}</span></span></span></button>`).join(''):'<p class="note">まだ持っていない。ボスがごくまれに落とす。</p>';
+ $('#bcard').innerHTML=bk.length?bk.map(k=>`<button class="pa${S.bc===k?' on':''}" data-bc="${k}"><span class="ck">${S.bc===k?'✓':''}</span><span><span class="nm" style="color:#b07800">${cardName(k)}</span><span class="ds" style="display:block;font-size:12px;color:var(--dim)">${BCARD[k].d}<br><span style="color:#ff9a9a">代償：${BCARD[k].dd}</span></span></span></button>`).join(''):'<p class="note">まだ持っていない。ボスがごくまれに落とす。</p>';
  const own=Object.keys(S.cards).filter(k=>S.cards[k]>0),slots=SLOTS.map(([s])=>find(S.eq[s])).filter(it=>it&&it.cs&&(it.cards||[]).length<it.cs);
- $('#cins').innerHTML=!own.length?'<p class="note">挿せるカードを持っていない。</p>':!slots.length?'<p class="note">◇のあいた装備をしていない。</p>':slots.map(it=>`<div class="cins"><span class="nm" style="color:${RC[it.rar]}">${esc(it.n)}</span><span class="ds" style="display:block;font-size:12px;color:var(--dim)">${esc(desc(it))}</span><div class="row2">${own.map(k=>`<button data-cput="${it.u}:${k}">${ENN[k]}×${S.cards[k]}</button>`).join('')}</div></div>`).join('');
+ $('#cins').innerHTML=!own.length?'<p class="note">挿せるカードを持っていない。</p>':!slots.length?'<p class="note">◇のあいた装備をしていない。</p>':slots.map(it=>`<div class="cins"><span class="nm" style="color:${RCL[it.rar]}">${esc(it.n)}</span><span class="ds" style="display:block;font-size:12px;color:var(--dim)">${esc(desc(it))}</span><div class="row2">${own.map(k=>`<button data-cput="${it.u}:${k}">${ENN[k]}×${S.cards[k]}</button>`).join('')}</div></div>`).join('');
  $('#album').innerHTML=Object.keys(CARD).map(k=>S.album[k]?`<div class="acell"><b>${cardName(k)}</b>${cardDesc(k)}<br><span class="cnt">所持 ${S.cards[k]||0}</span></div>`:`<div class="acell unk"><b>？？？</b>未発見</div>`).join('')+Object.keys(BCARD).map(k=>S.album[k]?`<div class="acell boss"><b>${cardName(k)}</b>${BCARD[k].d}</div>`:`<div class="acell boss unk"><b>？？？</b>ボスカード</div>`).join('')}
 function campAllies(){const L=S.allies.slice().sort((a,b)=>S.party.includes(b.id)-S.party.includes(a.id)||b.lv-a.lv);
  $('#allies').innerHTML=L.length?L.map(a=>{const on=S.party.includes(a.id);return`<button class="jobc${on?' sel':''}" data-ally="${a.id}"><span class="pv" data-spr="${a.t}"></span><span style="flex:1"><span class="jn">${ENN[a.t]}<span class="jw">Lv${a.lv}</span></span><span class="jd">${a.lv>=a.cap?'成長の限界 Lv'+a.cap:'成長の限界 ？？？'}　${on?'連れていく':'待機'}</span><span class="xpb"><i style="width:${a.lv>=a.cap?100:Math.round(a.xp/xpNeed(a.lv)*100)}%"></i></span></span></button>`}).join(''):'<p class="note">まだ仲間がいない。</p>';
