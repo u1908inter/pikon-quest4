@@ -16,9 +16,9 @@ function draw(rdt){rt+=rdt;rdtH=rdt;g.setTransform(SC,0,0,SC,0,0);g.imageSmoothi
  // 影と体（奥から順に）
  const list=[...G.E.map(e=>({y:e.y,e})),{y:P.y,p:1},...PIL.map(q=>({y:q.y+q.w/2,q}))].sort((a,b)=>a.y-b.y);
  for(const it of list){if(it.p){drawHero(P);continue}if(it.q){drawProp(it.q);continue}const e=it.e,s=e.d.sc,[x,y,k]=pj(e.x,e.y);g.fillStyle='rgba(0,0,0,.35)';g.beginPath();g.ellipse(x,y,e.r*1.1*k,e.r*.45*k,0,0,TAU);g.fill();
-  const pal=e.hf>0?'W':e.dead?'D:'+e.d.p:e.d.p,an=Math.atan2(P.y-e.y,P.x-e.x),side=e.type==='wolf',flip=!e.fly&&side&&P.x>e.x,yaw=e.fly?e.rot:side?Math.sin(an)*.6*(flip?-1:1):Math.cos(an)*.7;
+  const pal=e.hf>0?'W':e.dead?'D:'+e.d.p:e.d.p,an=Math.atan2(P.y-e.y,P.x-e.x),side=!!e.d.side,flip=!e.fly&&side&&P.x>e.x,yaw=e.fly?e.rot:side?Math.sin(an)*.6*(flip?-1:1):Math.cos(an)*.7;
   if(e.fly){e.trail.forEach((q,i)=>{const[tx,ty,tk]=pj(q[0],q[1]);g.globalAlpha=.12+i*.05;put(e.d.s,e.dead?'D:'+e.d.p:e.d.p,tx,ty-6*tk,s,false,Math.sin(q[2])*.5,q[2],tk)});g.globalAlpha=1}
-  e.yv=e.fly?yaw:angTo(e.yv===undefined?yaw:e.yv,yaw,rdt*10);const wph=(e.wd||0)%1,bob=e.fly?-6:e.type==='slime'?0:-Math.abs(Math.sin(wph*TAU))*(e.d.boss?3:1.6),sq=e.type==='slime'&&!e.fly?1+.13*Math.sin((e.wd||0)*TAU+e.sp*9):1,lean=e.fly||e.dead?0:Math.max(-.12,Math.min(.12,e.vx*.0008));
+  e.yv=e.fly?yaw:angTo(e.yv===undefined?yaw:e.yv,yaw,rdt*10);const wph=(e.wd||0)%1,bob=e.fly?-6:e.d.sq?0:-Math.abs(Math.sin(wph*TAU))*(e.d.boss?3:1.6),sq=e.d.sq&&!e.fly?1+.13*Math.sin((e.wd||0)*TAU+e.sp*9):1,lean=e.fly||e.dead?0:Math.max(-.12,Math.min(.12,e.vx*.0008));
   put(e.d.s,pal,x,y+bob*k,s,flip,e.fly?Math.sin(e.rot)*.5:lean,e.yv,k,e.fly||e.dead?0:phOf(e.wd||0),sq);
   if(!e.dead&&e.d.elite){const w=40*k,hy=y-e.r*2.9*k;g.fillStyle='#000';g.fillRect(x-w/2,hy,w,4);g.fillStyle='#ff9a3c';g.fillRect(x-w/2,hy,w*Math.max(0,e.hp/e.max),4);g.font='10px DotGothic16';g.textAlign='center';g.fillStyle='#ff9a3c';g.fillText('エリート',x,hy-4)}}
  // ひと続きの攻撃の輪
@@ -84,7 +84,7 @@ function hud(rdt){const P=G.P;g.setTransform(SC,0,0,SC,0,0);g.textAlign='left';
  g.font='11px DotGothic16';g.fillStyle='#a99fbe';g.fillText('HP',10,17);g.fillStyle='#000';g.fillRect(30,8,120,11);g.fillStyle=P.hp/P.max<.3?'#ff4a4a':'#5be37a';g.fillRect(31,9,118*P.hp/P.max,9);g.fillStyle='#fff';g.font='10px DotGothic16';g.fillText(Math.ceil(P.hp)+'/'+P.max,34,17);
  g.font='12px DotGothic16';g.fillStyle='#ffd34e';g.fillText(TH.n+' 第'+G.L+'層',10,36);g.fillStyle='#a99fbe';g.fillText(fmt(G.t),100,36);
  if(!G.boss){const p=Math.min(1,G.kills/G.need);g.fillStyle='#000';g.fillRect(160,28,110,8);g.fillStyle='#ff9a3c';g.fillRect(161,29,108*p,6);g.fillStyle='#a99fbe';g.font='10px DotGothic16';g.fillText('ボスまで',160,22)}
- else if(!G.boss.dead){const b=G.boss;g.fillStyle='#ff6b6b';g.font='11px DotGothic16';g.fillText('魔将ガルドン',160,18);g.fillStyle='#000';g.fillRect(160,24,110,10);g.fillStyle='#d23a3a';g.fillRect(161,25,108*Math.max(0,b.hp/b.max),8)}
+ else if(!G.boss.dead){const b=G.boss;g.fillStyle='#ff6b6b';g.font='11px DotGothic16';g.fillText(G.boss.d.n,160,18);g.fillStyle='#000';g.fillRect(160,24,110,10);g.fillStyle='#d23a3a';g.fillRect(161,25,108*Math.max(0,b.hp/b.max),8)}
  // 技の待ち時間
  tk().forEach((k,i)=>{if(!S.tech[k])return;const b=$(TBTN[i]).querySelector('small'),c=Math.max(0,P.cd[i]);const s=c>0?c.toFixed(1):'Lv'+tlv(k);if(b.textContent!==s)b.textContent=s});
  // コンボ

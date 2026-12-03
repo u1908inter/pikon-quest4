@@ -128,8 +128,16 @@ wolf:["............","............",".g.g........",".ggg........","gegg........"
 golem:["...rrrrrr...","..rrrrrrrr..","..rerrrrer..","..rrrddrrr..","rrrrrrrrrrrr","rrdrrrrrrdrr","rr.rrrrrr.rr","rr.rrddrr.rr","...rrrrrr...","...rr..rr...","..rrr..rrr..","..ddd..ddd.."],
 demon:["yy........yy",".yy.mmmm.yy.","..ymmmmmmy..","..mrmmmmrm..","..mmmkkmmm..","c..mmmmmm..c","cc.mmmmmm.cc","ccmmmmmmmmcc","ccmmmmmmmmcc","cc.mmmmmm.cc","c..mm..mm..c","...kk..kk..."],
 heroB:["....hhhhh...","...hhhhhhh..","...hhhhhhh..","...hhhhhhh..","....hhhhh...",".w..bbbbbb..",".w.bbbbbbbs.",".wsbbbbbbbs.",".w..cccccc..","....bb..bb..","....ll..ll..","...lll..lll."],
+cactus:["....ff......","....gg......","...gggg.....","...gegeg....","g..gggg.....","g..gggg..g..","gggggggg.g..","...ggggggg..","...gggg.....","...gdgg.....","..dddddd....","..dddddd...."],
+scorpion:["............","............","............","........oo..",".........oo.","..........o.","..........o.",".....ooooo..","o...oooooo..","oo.oeoeooo..",".ooooooooo..","..d.d.d.d..."],
+skull:["...wwwwww...","..wwwwwwww..","..wkkwwkkw..","..wwwkkwww..","...wkwkww...","....bbbb....","..bbbbbbbb..","..b.bbbb.b..","..b.bbbb.b..","....b..b....","....b..b....","...bb..bb..."],
+mush:["............","....rrrr....","..rrwrrrrr..",".rrrrrrwrrr.",".rwrrrrrrrr.","..ssssssss..","...sesses...","...ssssss...","...ssssss...","....s..s....","...dd..dd...","............"],
+ghost:["............","....wwww....","...wwwwww...","..wwkwwkww..","..wwwwwwww..","..wwwkkwww..","..wwwwwwww..","..wwwwwwww..","..wwwwwwww..","..w.ww.ww.w.","............","............"],
+snowman:["....hhhh....","....hhhh....","...hhhhhh...","...wwwwww...","...wkwwkw...","...wwoowww..","..wwwwwwww..",".bwwwwwwwwb.","..wwwkwwww..","..wwwwwwww..","...wwwwww...","............"],
+trent:["...gggggg...","..gggggggg..",".gggggggggg.",".ggglggglgg.","..gggggggg..","....bbbb....","...bkbbkb...","...bbbbbb...","..bbbkkbbb..",".bb.bbbb.bb.",".b..bbbb..b.","...bb..bb..."],
+bat:["............","............","p....pp....p","pp..pppp..pp","ppppeppepppp",".pppppppppp.","..pp.pp.pp..","..p..dd..p..","............","............","............","............"],
 heart:["............","..rr...rr...",".rrrr.rrrr..",".rwrrrrrrr..",".rrrrrrrrr..","..rrrrrrr...","...rrrrr....","....rrr.....",".....r......","............","............","............"]};
-const PAL={heroM:{h:'#2b2340',s:'#ffd2a8',e:'#222',b:'#8a4fd1',w:'#a0703a',l:'#4a2a78',c:'#5e2fa0'},heroH:{h:'#a0522d',s:'#ffd2a8',e:'#222',b:'#3f9a45',w:'#8d6e63',l:'#3b2a20',c:'#2c7232'},hero:{h:'#7a4a2a',s:'#ffd2a8',e:'#222',b:'#3a7bd5',w:'#e8eef5',l:'#3b2a20',c:'#26509a'},
+const PAL={slimeR:{g:'#ff6b6b',d:'#a83232',e:'#111',w:'#fff'},king:{g:'#ffd34e',d:'#c08a1e',e:'#111',w:'#fff'},bat:{p:'#8a5cc8',d:'#4a2a78',e:'#ff4040'},mush:{r:'#e04a3a',w:'#fff',s:'#f1dcb4',e:'#222',d:'#7a5a36'},trent:{g:'#2e7a34',l:'#5fbf5f',b:'#6a4424',k:'#1a1208'},lord:{g:'#7a3ab8',l:'#c08aff',b:'#3a2a20',k:'#ffdd33'},skull:{w:'#f0f0f0',k:'#111',b:'#c8c8c8'},ghost:{w:'#dfe8ff',k:'#2a2a55'},golemS:{r:'#8a8f99',d:'#4a4e57',e:'#7fe0ff'},cactus:{g:'#4caf50',d:'#8d6e63',f:'#ff7ab8',e:'#111'},scorpion:{o:'#e07a2e',d:'#7a3a10',e:'#111'},scorpionB:{o:'#5a5ad8',d:'#20206a',e:'#ff0'},giant:{r:'#c9a063',d:'#7a5a2a',e:'#ffef5a'},snowman:{h:'#222',w:'#ffffff',k:'#222',o:'#ff8a2a',b:'#7a5a36'},icebat:{p:'#8fd0ff',d:'#3a7ab8',e:'#ffffff'},yeti:{r:'#eef4fa',d:'#9cb4cc',e:'#3366d6'},fenrir:{g:'#dfe9f5',e:'#3fa9ff',d:'#7a8ca8'},imp:{y:'#ff5a4e',m:'#c0442c',r:'#ffdd33',k:'#111',c:'#5a1a1a'},darkskull:{w:'#9a8fb0',k:'#111',b:'#5a4e70'},maknight:{w:'#3a2a50',k:'#ff3030',b:'#6a4a8a'},heroM:{h:'#2b2340',s:'#ffd2a8',e:'#222',b:'#8a4fd1',w:'#a0703a',l:'#4a2a78',c:'#5e2fa0'},heroH:{h:'#a0522d',s:'#ffd2a8',e:'#222',b:'#3f9a45',w:'#8d6e63',l:'#3b2a20',c:'#2c7232'},hero:{h:'#7a4a2a',s:'#ffd2a8',e:'#222',b:'#3a7bd5',w:'#e8eef5',l:'#3b2a20',c:'#26509a'},
  slime:{g:'#5fd068',d:'#2f8a3a',e:'#111',w:'#fff'},wolf:{g:'#8a8f99',e:'#ffdd33',d:'#4a4e57'},
  golem:{r:'#6b7280',d:'#3a3f48',e:'#ff5a4e'},demon:{y:'#ffd34e',m:'#7a3ab8',r:'#ff3030',k:'#111',c:'#8a1a2a'},heart:{r:'#ff4f7a',w:'#fff'}};
 const cache={};
@@ -139,8 +147,8 @@ const hx=c=>c.length===4?c.replace(/#(.)(.)(.)/,'#$1$1$2$2$3$3'):c;
 function grey(B){const o={};for(const k in B){const h=hx(B[k]),r=parseInt(h.slice(1,3),16),gg=parseInt(h.slice(3,5),16),b=parseInt(h.slice(5,7),16),v=Math.round(90+(.3*r+.59*gg+.11*b)*.4);o[k]='rgb('+v+','+v+','+(v+16)+')'}return o}
 function spr(k,p){const key=k+p;if(cache[key])return cache[key];const P=p==='W'?null:p.startsWith('D:')?grey(PAL[p.slice(2)]):PAL[p],c=document.createElement('canvas');c.width=c.height=12;const x=c.getContext('2d');SPR[k].forEach((r,y)=>[...r].forEach((ch,i)=>{if(ch==='.')return;const col=P?P[ch]:'#fff';if(col){x.fillStyle=col;x.fillRect(i,y,1,1)}}));return cache[key]=c}
 /* ドット絵を立体（ボクセル）にして、向きごとの絵を作っておく */
-const THK={slime:[3,1],golem:[3,1],heart:[2,1],demon:[3,0]},VOX={},FR={},SHD={},CP=Math.cos(.62),SP=Math.sin(.62),NF=48,NPH=8;
-const WALK={hero3:{h:2,ax:'z',amp:1.7,arm:1},wolf:{h:3,ax:'x',amp:1.3},golem:{h:2,ax:'z',amp:1.3},demon:{h:1,ax:'z',amp:1.1}};
+const THK={ghost:[2,1],snowman:[3,1],mush:[3,1],slime:[3,1],golem:[3,1],heart:[2,1],demon:[3,0]},VOX={},FR={},SHD={},CP=Math.cos(.62),SP=Math.sin(.62),NF=48,NPH=8;
+const WALK={skull:{h:2,ax:'z',amp:1.2},trent:{h:2,ax:'z',amp:1.1},mush:{h:1,ax:'z',amp:1},scorpion:{h:1,ax:'x',amp:1},hero3:{h:2,ax:'z',amp:1.7,arm:1},wolf:{h:3,ax:'x',amp:1.3},golem:{h:2,ax:'z',amp:1.3},demon:{h:1,ax:'z',amp:1.1}};
 function vox3(fk,bk){const F=SPR[fk],B=SPR[bk],on=(x,y)=>x>=0&&y>=0&&x<12&&y<12&&F[y][x]!=='.',v=[];
  for(let y=0;y<12;y++)for(let x=0;x<12;x++){if(!on(x,y))continue;let d=1;for(;d<4;d++){let ok=true;for(let j=-d;j<=d&&ok;j++)for(let i=-d;i<=d;i++)if(!on(x+i,y+j)){ok=false;break}if(!ok)break}
   const t=y<=4?3:Math.min(3,d),bc=B[y][11-x];for(let z=-t;z<=t;z++)v.push([x-5.5,11-y,z*1.15,z<0&&bc!=='.'?bc:F[y][x]])}return v}
@@ -418,8 +426,16 @@ const bind=(id,f)=>$(id).addEventListener('pointerdown',e=>{e.preventDefault();e
 bind('#bA',()=>atkPress());bind('#bB',()=>dodgePress());bind('#bC',()=>useTech(0));bind('#bD',()=>useTech(1));
 
 /* ---------- 冒険 ---------- */
-const ET={slime:{s:'slime',p:'slime',hp:26,sp:42,dmg:6,r:11,sc:3},wolf:{s:'wolf',p:'wolf',hp:44,sp:58,dmg:10,r:12,sc:3},
- golem:{s:'golem',p:'golem',hp:170,sp:24,dmg:20,r:18,sc:4.5,elite:1,kb:.55},boss:{s:'demon',p:'demon',hp:1000,sp:28,dmg:24,r:28,sc:7,boss:1,kb:.12}};
+const ET={
+ slime:{s:'slime',p:'slime',hp:26,sp:42,dmg:6,r:11,sc:3,ai:'chase',sq:1},bat:{s:'bat',p:'bat',hp:20,sp:66,dmg:6,r:10,sc:2.6,ai:'fly'},wolf:{s:'wolf',p:'wolf',hp:44,sp:58,dmg:10,r:12,sc:3,ai:'charge',side:1},
+ eSlime:{s:'slime',p:'slimeR',hp:170,sp:26,dmg:18,r:18,sc:4.5,elite:1,kb:.55,ai:'slam',sq:1},kingS:{s:'slime',p:'king',hp:900,sp:30,dmg:20,r:28,sc:7,boss:1,kb:.12,sq:1,n:'キングスライム'},
+ mush:{s:'mush',p:'mush',hp:34,sp:40,dmg:7,r:11,sc:3,ai:'chase'},trent:{s:'trent',p:'trent',hp:200,sp:20,dmg:20,r:18,sc:4.5,elite:1,kb:.55,ai:'slam'},lord:{s:'trent',p:'lord',hp:1000,sp:24,dmg:22,r:28,sc:7,boss:1,kb:.12,n:'森の主'},
+ skull:{s:'skull',p:'skull',hp:36,sp:44,dmg:8,r:11,sc:3,ai:'chase'},ghost:{s:'ghost',p:'ghost',hp:28,sp:58,dmg:7,r:11,sc:3,ai:'fly'},golemS:{s:'golem',p:'golemS',hp:180,sp:24,dmg:20,r:18,sc:4.5,elite:1,kb:.55,ai:'slam'},golem:{s:'golem',p:'golem',hp:1100,sp:24,dmg:24,r:28,sc:7,boss:1,kb:.12,n:'岩窟の巨人'},
+ cactus:{s:'cactus',p:'cactus',hp:40,sp:34,dmg:9,r:11,sc:3,ai:'chase'},scorpion:{s:'scorpion',p:'scorpion',hp:46,sp:56,dmg:10,r:12,sc:3,ai:'charge',side:1},giant:{s:'golem',p:'giant',hp:200,sp:22,dmg:22,r:18,sc:4.5,elite:1,kb:.55,ai:'slam'},scorpionB:{s:'scorpion',p:'scorpionB',hp:1100,sp:34,dmg:24,r:28,sc:7,boss:1,kb:.12,side:1,n:'砂の大蠍'},
+ snowman:{s:'snowman',p:'snowman',hp:44,sp:36,dmg:9,r:12,sc:3,ai:'chase'},icebat:{s:'bat',p:'icebat',hp:26,sp:70,dmg:8,r:10,sc:2.6,ai:'fly'},yeti:{s:'golem',p:'yeti',hp:220,sp:24,dmg:22,r:18,sc:4.5,elite:1,kb:.55,ai:'slam'},fenrir:{s:'wolf',p:'fenrir',hp:1150,sp:40,dmg:26,r:28,sc:7,boss:1,kb:.12,side:1,n:'氷狼フェンリル'},
+ imp:{s:'demon',p:'imp',hp:40,sp:52,dmg:10,r:11,sc:3,ai:'chase'},darkskull:{s:'skull',p:'darkskull',hp:46,sp:46,dmg:11,r:11,sc:3,ai:'chase'},maknight:{s:'skull',p:'maknight',hp:240,sp:26,dmg:24,r:18,sc:4.5,elite:1,kb:.55,ai:'slam'},boss:{s:'demon',p:'demon',hp:1200,sp:28,dmg:26,r:28,sc:7,boss:1,kb:.12,n:'魔将ガルドン'}};
+const STE={grass:{m:['slime','slime','bat'],f:'wolf',e:'eSlime',b:'kingS'},forest:{m:['mush','mush','bat'],f:'wolf',e:'trent',b:'lord'},cave:{m:['skull','skull','ghost'],f:'',e:'golemS',b:'golem'},desert:{m:['cactus'],f:'scorpion',e:'giant',b:'scorpionB'},snow:{m:['snowman','snowman','icebat'],f:'wolf',e:'yeti',b:'fenrir'},hell:{m:['imp','darkskull'],f:'',e:'maknight',b:'boss'}};
+const stE=()=>STE[THK_]||STE.grass;
 let G=null;
 function start(L){calc();$('#camp').hidden=true;$('#jobsel').hidden=true;$('#res').hidden=true;setTheme(dbgSt||thOf(L));$('#pad').hidden=false;stick=null;stickUI();fit();
  G={L,t:0,kills:0,need:40+L*5,boss:null,end:0,P:{x:LW/2,y:(A.y0+A.y1)/2,hp:ST.hp,max:ST.hp,face:-Math.PI/2,sw:-9,step:0,just:0,dash:0,dx:0,dy:0,thrust:0,hitT:new Set(),inv:0,dcd:0,cd:[0,0],kx:0,ky:0},
@@ -427,7 +443,7 @@ function start(L){calc();$('#camp').hidden=true;$('#jobsel').hidden=true;$('#res
  techBtns();SE.lv();G.banner={a:TH.n,b:'輪が金色に光った瞬間に攻撃すると JUST',t:0,d:2.6,c:'#ffd34e'}}
 function techBtns(){tk().forEach((k,i)=>{const b=$(TBTN[i]);b.hidden=!S.tech[k];b.firstChild.nodeValue=TECH[k].s})}
 function spawn(type,x,y){const d=ET[type];if(x===undefined){const s=RI(0,3);x=s===0?A.x0+14:s===1?A.x1-14:R(A.x0+20,A.x1-20);y=s===2?A.y0+14:s===3?A.y1-14:R(A.y0+20,A.y1-20)}
- const hp=d.hp*G.hm;const e={type,d,x,y,vx:0,vy:0,hp,max:hp,r:d.r,at:R(1.5,3.5),st:'',hf:0,ib:0,fly:0,rot:0,trail:[],bn:0,dead:0,sp:R(.85,1.15)};G.E.push(e);if(d.boss){G.boss=e;SE.boss();G.banner={a:'魔将ガルドン',b:'深淵の番人があらわれた',t:0,d:2,c:'#ff6b6b'}}return e}
+ const hp=d.hp*G.hm;const e={type,d,x,y,vx:0,vy:0,hp,max:hp,r:d.r,at:R(1.5,3.5),st:'',hf:0,ib:0,fly:0,rot:0,trail:[],bn:0,dead:0,sp:R(.85,1.15)};G.E.push(e);if(d.boss){G.boss=e;SE.boss();G.banner={a:d.n,b:TH.n+'の番人があらわれた',t:0,d:2,c:'#ff6b6b'}}return e}
 function txt(x,y,s,c,z,d){G.TX.push({x,y,s,c,z:z||12,t:0,d:d||.8})}
 function part(x,y,n,c,sp,gl){for(let i=0;i<n;i++){const a=R(0,TAU),v=R(.3,1)*(sp||120);G.PT.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-30,t:0,d:R(.3,.7),c,s:R(1.5,3.5),gl})}}
 
@@ -488,9 +504,9 @@ function clearStage(){G.end={k:'clear',t:0};SE.clear();G.banner={a:'撃破！',b
 function update(dt){const P=G.P;G.t+=dt;
  if(!G.end){
   // 出現
-  if(!G.boss){G.spawnT-=dt;if(G.spawnT<=0){const n=RI(3,5)+Math.floor(G.t/40);const s=RI(0,3);for(let i=0;i<n;i++){const type=G.t>12&&Math.random()<.3?'wolf':'slime';const e=spawn(type);if(i>0){const f=G.E[G.E.length-2];e.x=Math.min(A.x1-14,Math.max(A.x0+14,f.x+R(-30,30)));e.y=Math.min(A.y1-14,Math.max(A.y0+14,f.y+R(-30,30)))}}G.spawnT=Math.max(1.6,4-G.t/50)}
-   G.eliteT-=dt;if(G.eliteT<=0){spawn('golem');G.eliteT=30;txt(LW/2,A.y0+30,'エリートが現れた','#ff9a3c',14,1.4)}
-   if(G.kills>=G.need){G.bossT+=dt;if(G.bossT>1.2)spawn('boss',LW/2,A.y0+50)}}
+  if(!G.boss){G.spawnT-=dt;if(G.spawnT<=0){const n=RI(3,5)+Math.floor(G.t/40);const s=RI(0,3);for(let i=0;i<n;i++){const se=stE(),type=G.t>12&&se.f&&Math.random()<.3?se.f:se.m[RI(0,se.m.length-1)];const e=spawn(type);if(i>0){const f=G.E[G.E.length-2];e.x=Math.min(A.x1-14,Math.max(A.x0+14,f.x+R(-30,30)));e.y=Math.min(A.y1-14,Math.max(A.y0+14,f.y+R(-30,30)))}}G.spawnT=Math.max(1.6,4-G.t/50)}
+   G.eliteT-=dt;if(G.eliteT<=0){spawn(stE().e);G.eliteT=30;txt(LW/2,A.y0+30,'エリートが現れた','#ff9a3c',14,1.4)}
+   if(G.kills>=G.need){G.bossT+=dt;if(G.bossT>1.2)spawn(stE().b,LW/2,A.y0+50)}}
   else{G.spawnT-=dt;if(G.spawnT<=0){G.spawnT=9}}
  }
  // 主人公
@@ -520,10 +536,10 @@ function update(dt){const P=G.P;G.t+=dt;
   e.at-=dt;
   if(e.st==='charge'){e.x+=Math.cos(e.ca)*400*dt;e.y+=Math.sin(e.ca)*400*dt;e.ct-=dt;if(e.ct<=0){e.st='';e.at=R(2.5,4)}}
   else if(e.st==='aim'||e.st==='slam'){if(!e.tele||e.tele.dead){if(e.st==='aim'){e.st='charge';e.ct=.45}else{e.st='';e.at=R(2.2,3.4)}}}
-  else{let sp=e.d.sp*e.sp*(e.sl>0?.35:1);e.x+=dx/d*sp*dt;e.y+=dy/d*sp*dt;e.wd=(e.wd||0)+sp*dt/(e.type==='wolf'?22:e.d.boss?60:34);
-   if(e.type==='wolf'&&e.at<=0&&d<230){e.st='aim';e.ca=Math.atan2(dy,dx);e.tele={k:'l',x:e.x,y:e.y,a:e.ca,len:190,w:26,t:0,d:.7,dmg:0};G.tele.push(e.tele)}
-   if(e.type==='golem'&&e.at<=0&&d<150){e.st='slam';e.tele={k:'c',x:e.x,y:e.y,r:76,t:0,d:1,dmg:20};G.tele.push(e.tele)}
-   if(e.type==='boss'&&e.at<=0){bossAct(e)}}
+  else{let sp=e.d.sp*e.sp*(e.sl>0?.35:1);e.x+=dx/d*sp*dt;e.y+=dy/d*sp*dt;e.wd=(e.wd||0)+sp*dt/(e.d.side?22:e.d.boss?60:34);if(e.d.ai==='fly'){e.x+=Math.cos(G.t*3.2+e.sp*20)*44*dt;e.y+=Math.sin(G.t*2.6+e.sp*13)*30*dt}
+   if((e.d.ai==='charge'||(e.d.boss&&e.d.side&&Math.random()<.4))&&e.at<=0&&d<230){e.st='aim';e.ca=Math.atan2(dy,dx);e.tele={k:'l',x:e.x,y:e.y,a:e.ca,len:190,w:26,t:0,d:.7,dmg:0};G.tele.push(e.tele)}
+   if(e.d.ai==='slam'&&e.at<=0&&d<150){e.st='slam';e.tele={k:'c',x:e.x,y:e.y,r:76,t:0,d:1,dmg:20};G.tele.push(e.tele)}
+   if(e.d.boss&&e.at<=0&&e.st===''){bossAct(e)}}
   // 押し合い
   for(const o of G.E){if(o===e||o.dead||o.fly)continue;const ox=e.x-o.x,oy=e.y-o.y,od=Math.hypot(ox,oy);const m=e.r+o.r-6;if(od<m&&od>0){const push=(m-od)*.5;e.x+=ox/od*push*(o.d.boss?1:.5);e.y+=oy/od*push*(o.d.boss?1:.5)}}
   e.x=Math.min(A.x1-e.r,Math.max(A.x0+e.r,e.x));e.y=Math.min(A.y1-4,Math.max(A.y0+e.r,e.y));
@@ -540,7 +556,7 @@ function update(dt){const P=G.P;G.t+=dt;
 function bossAct(e){const P=G.P,k=RI(0,3);e.at=2.3-Math.min(.8,G.L*.08);
  if(k===0)G.tele.push({k:'c',x:P.x,y:P.y,r:72,t:0,d:1,dmg:24});
  else if(k===1)for(let i=0;i<3;i++){const a=i*TAU/3+R(0,1);G.tele.push({k:'c',x:P.x+Math.cos(a)*60,y:P.y+Math.sin(a)*60,r:50,t:0,d:1.15,dmg:20})}
- else if(k===2){for(let i=0;i<5;i++)spawn('slime',e.x+R(-60,60),e.y+R(20,60));txt(e.x,e.y-90,'しもべを呼んだ','#ff9a3c',12)}
+ else if(k===2){for(let i=0;i<5;i++)spawn(stE().m[0],e.x+R(-60,60),e.y+R(20,60));txt(e.x,e.y-90,'しもべを呼んだ','#ff9a3c',12)}
  else{G.tele.push({k:'c',x:e.x,y:e.y,r:120,t:0,d:1.3,dmg:28});e.st='slam';e.tele=G.tele[G.tele.length-1]}}
 function wallHit(e){const sp=Math.hypot(e.vx,e.vy);if(sp<110)return;e.bn++;SE.bounce();G.shake=Math.max(G.shake,4);part(e.x,e.y-e.r,8,'#ffe9b0',150,1);G.FX.push({k:'ring',x:e.x,y:e.y-e.r,t:0,d:.25,r:26});
  if(!e.dead)damage(e,ST.atk*(.8+e.bn*.3),{src:'wall'});else{G.combo++;G.ct=2.6}
@@ -570,9 +586,9 @@ function draw(rdt){rt+=rdt;rdtH=rdt;g.setTransform(SC,0,0,SC,0,0);g.imageSmoothi
  // 影と体（奥から順に）
  const list=[...G.E.map(e=>({y:e.y,e})),{y:P.y,p:1},...PIL.map(q=>({y:q.y+q.w/2,q}))].sort((a,b)=>a.y-b.y);
  for(const it of list){if(it.p){drawHero(P);continue}if(it.q){drawProp(it.q);continue}const e=it.e,s=e.d.sc,[x,y,k]=pj(e.x,e.y);g.fillStyle='rgba(0,0,0,.35)';g.beginPath();g.ellipse(x,y,e.r*1.1*k,e.r*.45*k,0,0,TAU);g.fill();
-  const pal=e.hf>0?'W':e.dead?'D:'+e.d.p:e.d.p,an=Math.atan2(P.y-e.y,P.x-e.x),side=e.type==='wolf',flip=!e.fly&&side&&P.x>e.x,yaw=e.fly?e.rot:side?Math.sin(an)*.6*(flip?-1:1):Math.cos(an)*.7;
+  const pal=e.hf>0?'W':e.dead?'D:'+e.d.p:e.d.p,an=Math.atan2(P.y-e.y,P.x-e.x),side=!!e.d.side,flip=!e.fly&&side&&P.x>e.x,yaw=e.fly?e.rot:side?Math.sin(an)*.6*(flip?-1:1):Math.cos(an)*.7;
   if(e.fly){e.trail.forEach((q,i)=>{const[tx,ty,tk]=pj(q[0],q[1]);g.globalAlpha=.12+i*.05;put(e.d.s,e.dead?'D:'+e.d.p:e.d.p,tx,ty-6*tk,s,false,Math.sin(q[2])*.5,q[2],tk)});g.globalAlpha=1}
-  e.yv=e.fly?yaw:angTo(e.yv===undefined?yaw:e.yv,yaw,rdt*10);const wph=(e.wd||0)%1,bob=e.fly?-6:e.type==='slime'?0:-Math.abs(Math.sin(wph*TAU))*(e.d.boss?3:1.6),sq=e.type==='slime'&&!e.fly?1+.13*Math.sin((e.wd||0)*TAU+e.sp*9):1,lean=e.fly||e.dead?0:Math.max(-.12,Math.min(.12,e.vx*.0008));
+  e.yv=e.fly?yaw:angTo(e.yv===undefined?yaw:e.yv,yaw,rdt*10);const wph=(e.wd||0)%1,bob=e.fly?-6:e.d.sq?0:-Math.abs(Math.sin(wph*TAU))*(e.d.boss?3:1.6),sq=e.d.sq&&!e.fly?1+.13*Math.sin((e.wd||0)*TAU+e.sp*9):1,lean=e.fly||e.dead?0:Math.max(-.12,Math.min(.12,e.vx*.0008));
   put(e.d.s,pal,x,y+bob*k,s,flip,e.fly?Math.sin(e.rot)*.5:lean,e.yv,k,e.fly||e.dead?0:phOf(e.wd||0),sq);
   if(!e.dead&&e.d.elite){const w=40*k,hy=y-e.r*2.9*k;g.fillStyle='#000';g.fillRect(x-w/2,hy,w,4);g.fillStyle='#ff9a3c';g.fillRect(x-w/2,hy,w*Math.max(0,e.hp/e.max),4);g.font='10px DotGothic16';g.textAlign='center';g.fillStyle='#ff9a3c';g.fillText('エリート',x,hy-4)}}
  // ひと続きの攻撃の輪
@@ -638,7 +654,7 @@ function hud(rdt){const P=G.P;g.setTransform(SC,0,0,SC,0,0);g.textAlign='left';
  g.font='11px DotGothic16';g.fillStyle='#a99fbe';g.fillText('HP',10,17);g.fillStyle='#000';g.fillRect(30,8,120,11);g.fillStyle=P.hp/P.max<.3?'#ff4a4a':'#5be37a';g.fillRect(31,9,118*P.hp/P.max,9);g.fillStyle='#fff';g.font='10px DotGothic16';g.fillText(Math.ceil(P.hp)+'/'+P.max,34,17);
  g.font='12px DotGothic16';g.fillStyle='#ffd34e';g.fillText(TH.n+' 第'+G.L+'層',10,36);g.fillStyle='#a99fbe';g.fillText(fmt(G.t),100,36);
  if(!G.boss){const p=Math.min(1,G.kills/G.need);g.fillStyle='#000';g.fillRect(160,28,110,8);g.fillStyle='#ff9a3c';g.fillRect(161,29,108*p,6);g.fillStyle='#a99fbe';g.font='10px DotGothic16';g.fillText('ボスまで',160,22)}
- else if(!G.boss.dead){const b=G.boss;g.fillStyle='#ff6b6b';g.font='11px DotGothic16';g.fillText('魔将ガルドン',160,18);g.fillStyle='#000';g.fillRect(160,24,110,10);g.fillStyle='#d23a3a';g.fillRect(161,25,108*Math.max(0,b.hp/b.max),8)}
+ else if(!G.boss.dead){const b=G.boss;g.fillStyle='#ff6b6b';g.font='11px DotGothic16';g.fillText(G.boss.d.n,160,18);g.fillStyle='#000';g.fillRect(160,24,110,10);g.fillStyle='#d23a3a';g.fillRect(161,25,108*Math.max(0,b.hp/b.max),8)}
  // 技の待ち時間
  tk().forEach((k,i)=>{if(!S.tech[k])return;const b=$(TBTN[i]).querySelector('small'),c=Math.max(0,P.cd[i]);const s=c>0?c.toFixed(1):'Lv'+tlv(k);if(b.textContent!==s)b.textContent=s});
  // コンボ
