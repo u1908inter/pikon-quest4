@@ -7,7 +7,7 @@ golem:["...rrrrrr...","..rrrrrrrr..","..rerrrrer..","..rrrddrrr..","rrrrrrrrrrrr
 demon:["yy........yy",".yy.mmmm.yy.","..ymmmmmmy..","..mrmmmmrm..","..mmmkkmmm..","c..mmmmmm..c","cc.mmmmmm.cc","ccmmmmmmmmcc","ccmmmmmmmmcc","cc.mmmmmm.cc","c..mm..mm..c","...kk..kk..."],
 heroB:["....hhhhh...","...hhhhhhh..","...hhhhhhh..","...hhhhhhh..","....hhhhh...",".w..bbbbbb..",".w.bbbbbbbs.",".wsbbbbbbbs.",".w..cccccc..","....bb..bb..","....ll..ll..","...lll..lll."],
 heart:["............","..rr...rr...",".rrrr.rrrr..",".rwrrrrrrr..",".rrrrrrrrr..","..rrrrrrr...","...rrrrr....","....rrr.....",".....r......","............","............","............"]};
-const PAL={hero:{h:'#7a4a2a',s:'#ffd2a8',e:'#222',b:'#3a7bd5',w:'#e8eef5',l:'#3b2a20',c:'#26509a'},
+const PAL={heroM:{h:'#2b2340',s:'#ffd2a8',e:'#222',b:'#8a4fd1',w:'#a0703a',l:'#4a2a78',c:'#5e2fa0'},heroH:{h:'#a0522d',s:'#ffd2a8',e:'#222',b:'#3f9a45',w:'#8d6e63',l:'#3b2a20',c:'#2c7232'},hero:{h:'#7a4a2a',s:'#ffd2a8',e:'#222',b:'#3a7bd5',w:'#e8eef5',l:'#3b2a20',c:'#26509a'},
  slime:{g:'#5fd068',d:'#2f8a3a',e:'#111',w:'#fff'},wolf:{g:'#8a8f99',e:'#ffdd33',d:'#4a4e57'},
  golem:{r:'#6b7280',d:'#3a3f48',e:'#ff5a4e'},demon:{y:'#ffd34e',m:'#7a3ab8',r:'#ff3030',k:'#111',c:'#8a1a2a'},heart:{r:'#ff4f7a',w:'#fff'}};
 const cache={};

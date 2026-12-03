@@ -15,7 +15,7 @@ function update(dt){const P=G.P;G.t+=dt;
  P.kx*=Math.pow(.001,dt);P.ky*=Math.pow(.001,dt);
  P.x=Math.min(A.x1-10,Math.max(A.x0+10,P.x));P.y=Math.min(A.y1-6,Math.max(A.y0+12,P.y));
  // 雷（回避の跡）
- for(const b of G.B){b.t-=dt;if(b.t<=0&&!b.done){b.done=1;strike(b.x,b.y,ST.atk*1.6,58)}}G.B=G.B.filter(b=>!b.done);
+ for(const b of G.B){b.t-=dt;if(b.t<=0&&!b.done){b.done=1;if(b.f)b.f();else strike(b.x,b.y,ST.atk*1.6,58)}}G.B=G.B.filter(b=>!b.done);updShots(dt);
  // 予兆
  for(const t of G.tele){if(t.dead)continue;t.t+=dt;if(t.t>=t.d){t.dead=1;if(t.dmg){G.FX.push({k:'shock',x:t.x,y:t.y,r:t.r,t:0,d:.35});SE.slam();G.shake=Math.max(G.shake,t.r>90?9:5);part(t.x,t.y,14,'#ff8a6a',200);if(inTele(t,P.x,P.y))hurt(t.dmg)}}}
  G.tele=G.tele.filter(t=>!t.dead);
@@ -34,7 +34,7 @@ function update(dt){const P=G.P;G.t+=dt;
   e.at-=dt;
   if(e.st==='charge'){e.x+=Math.cos(e.ca)*400*dt;e.y+=Math.sin(e.ca)*400*dt;e.ct-=dt;if(e.ct<=0){e.st='';e.at=R(2.5,4)}}
   else if(e.st==='aim'||e.st==='slam'){if(!e.tele||e.tele.dead){if(e.st==='aim'){e.st='charge';e.ct=.45}else{e.st='';e.at=R(2.2,3.4)}}}
-  else{let sp=e.d.sp*e.sp;e.x+=dx/d*sp*dt;e.y+=dy/d*sp*dt;e.wd=(e.wd||0)+sp*dt/(e.type==='wolf'?22:e.d.boss?60:34);
+  else{let sp=e.d.sp*e.sp*(e.sl>0?.35:1);e.x+=dx/d*sp*dt;e.y+=dy/d*sp*dt;e.wd=(e.wd||0)+sp*dt/(e.type==='wolf'?22:e.d.boss?60:34);
    if(e.type==='wolf'&&e.at<=0&&d<230){e.st='aim';e.ca=Math.atan2(dy,dx);e.tele={k:'l',x:e.x,y:e.y,a:e.ca,len:190,w:26,t:0,d:.7,dmg:0};G.tele.push(e.tele)}
    if(e.type==='golem'&&e.at<=0&&d<150){e.st='slam';e.tele={k:'c',x:e.x,y:e.y,r:76,t:0,d:1,dmg:20};G.tele.push(e.tele)}
    if(e.type==='boss'&&e.at<=0){bossAct(e)}}

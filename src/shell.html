@@ -59,6 +59,13 @@ details{margin-top:8px}summary{cursor:pointer;color:var(--sky);min-height:32px}
 .res table{margin:16px auto;border-collapse:collapse;font-size:15px}
 .res td{padding:4px 12px;text-align:left}.res td+td{text-align:right;color:var(--gold)}
 .found{max-width:340px;margin:0 auto;text-align:left}
+.jobc{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px;color:var(--ink);font:inherit;min-height:96px}
+.jobc.sel{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
+.jobc canvas{flex:none;width:64px;height:72px;image-rendering:pixelated}
+.jobc .jn{font-size:19px;color:var(--gold);display:block}.jobc .jw{font-size:12px;color:var(--dim);margin-left:6px}
+.jobc .jd{display:block;font-size:12px;color:var(--dim);margin-top:2px}
+.xpb{display:block;height:5px;background:#000;border-radius:3px;margin-top:6px;overflow:hidden}.xpb i{display:block;height:100%;background:var(--sky)}
+.jobc.lock{opacity:.55;min-height:56px}
 </style></head><body>
 <div id="wrap">
 <canvas id="cv"></canvas>
@@ -73,10 +80,12 @@ details{margin-top:8px}summary{cursor:pointer;color:var(--sky);min-height:32px}
 </div>
 <div id="camp" class="ov">
 <div class="logo">ピコーン・クエスト</div>
-<p class="sub">次回作 試作版　見下ろしハクスラ</p>
+<p class="sub">見下ろしハクスラ　開発版</p>
 <div class="card">
 <div class="stats" id="stats"></div>
 </div>
+<h2>ジョブ</h2>
+<div id="jobs"></div>
 <h2>層をえらぶ（層ごとにステージが変わる）</h2>
 <div class="lay" id="lay"></div>
 <p class="note" id="best"></p>
@@ -102,6 +111,7 @@ JUST とジャスト回避のあとは「ひらめき」やすい。技は U・I
 <p class="note">装備の効果は、外して出撃したときと付けて出撃したときで比べてみてください。</p>
 </div>
 <div id="res" class="ov res" hidden></div>
+<div id="jobsel" class="ov" hidden></div>
 </div>
 <script>
 /*@@JS@@*/
