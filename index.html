@@ -216,7 +216,7 @@ const JOBS={
  kari:{n:'狩人',w:'弓',wt:'bow',atk:'bow',d:'遠くから矢を射る。矢は壁で跳ね返る。3発目とJUSTは3本同時に射って吹っ飛ばす',pal:'heroH',hp:95,techs:['rain','pierce'],wn:['短弓','長弓','合成弓']}};
 const JK=Object.keys(JOBS),MASTER=20;
 const job=()=>JOBS[S.job]||JOBS.kenshi;
-const JW=()=>job().atk==='melee'?{min:.12,a:.31,b:.43,end:.62}:{min:.34,a:.46,b:.58,end:.82};
+const JW=()=>job().atk==='melee'?{min:.12,a:.31,b:.43,end:.62}:{min:.45,a:.56,b:.68,end:.95};
 const tk=()=>job().techs;
 const jst=k=>(S.jobs[k||S.job]=S.jobs[k||S.job]||{lv:1,xp:0});
 const xpNeed=lv=>Math.round(24+lv*lv*7);
@@ -231,17 +231,17 @@ function aimFace(range){const P=G.P,[ix,iy]=inputVec(),n=nearest(P.x,P.y,range);
 function shoot(step,just){const P=G.P,J=job();aimFace(300);P.sw=G.t;P.just=just;
  if(just){SE.just();G.jc++;txt(P.x,P.y-56,'JUST!','#ffd34e',18,.7);part(P.x,P.y-16,14,'#ffd34e',160,1);justEvent()}
  const big=step===2||just,m=just?1.8:1,sx=P.x+Math.cos(P.face)*12,sy=P.y+Math.sin(P.face)*12;
- if(J.atk==='magic'){const sp=340;G.SH.push({k:'orb',x:sx,y:sy,vx:Math.cos(P.face)*sp,vy:Math.sin(P.face)*sp,dmg:ST.atk*(big?1.15:.72)*m,boom:big?(just?66:48):0,life:1.1,hit:new Set(),just});tone('sine',big?520:760,.14,.06,big?260:1200);part(sx,sy-14,6,'#c08aff',80,1)}
- else{const n=big?3:1;for(let i=0;i<n;i++){const a=P.face+(i-(n-1)/2)*.17,sp=560;G.SH.push({k:'arrow',x:sx,y:sy,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,dmg:ST.atk*(big?.62:.7)*m,launch:big,bn:0,maxbn:just?3:2,life:1.4,hit:new Set(),just})}noise(.07,.08,2500);tone('triangle',big?380:520,.08,.05,200)}
+ if(J.atk==='magic'){const sp=340;G.SH.push({k:'orb',x:sx,y:sy,vx:Math.cos(P.face)*sp,vy:Math.sin(P.face)*sp,dmg:ST.atk*(big?.95:.55)*m,boom:big?(just?56:40):0,life:1.1,hit:new Set(),just});tone('sine',big?520:760,.14,.06,big?260:1200);part(sx,sy-14,6,'#c08aff',80,1)}
+ else{const n=big?3:1;for(let i=0;i<n;i++){const a=P.face+(i-(n-1)/2)*.17,sp=560;G.SH.push({k:'arrow',x:sx,y:sy,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,dmg:ST.atk*(big?.48:.55)*m,launch:big,bn:0,maxbn:just?2:1,life:1.4,hit:new Set(),just})}noise(.07,.08,2500);tone('triangle',big?380:520,.08,.05,200)}
  P.kx=-Math.cos(P.face)*40;P.ky=-Math.sin(P.face)*40}
 function magicBoom(x,y,r,dmg,col){G.FX.push({k:'boom',x,y,t:0,d:.35,r});part(x,y,18,col||'#c08aff',220,1);SE.boom();G.shake=Math.max(G.shake,5);G.stop=Math.max(G.stop,.04);
  for(const e of G.E){if(e.dead)continue;const dx=e.x-x,dy=e.y-y,d=Math.hypot(dx,dy);if(d>r+e.r)continue;const a=Math.atan2(dy,dx);damage(e,dmg,{kx:Math.cos(a)*440,ky:Math.sin(a)*440,launch:true,src:'magic'})}}
 function updShots(dt){for(const e of G.E)if(e.sl>0)e.sl-=dt;
  for(const s of G.SH){s.life-=dt;s.x+=s.vx*dt;s.y+=s.vy*dt;if(s.k==='orb'&&Math.random()<.7)G.PT.push({x:s.x,y:s.y,vx:R(-20,20),vy:R(-20,20),t:0,d:.3,c:s.just?'#ffd34e':'#c08aff',s:3,gl:1,h:14,vh:0,ghost:1});
   let w=0;if(s.x<A.x0){s.x=A.x0;s.vx=Math.abs(s.vx);w=1}if(s.x>A.x1){s.x=A.x1;s.vx=-Math.abs(s.vx);w=1}if(s.y<A.y0){s.y=A.y0;s.vy=Math.abs(s.vy);w=1}if(s.y>A.y1){s.y=A.y1;s.vy=-Math.abs(s.vy);w=1}
-  if(w){if(s.k==='orb'){if(s.boom)magicBoom(s.x,s.y,s.boom,s.dmg*1.2);else part(s.x,s.y,6,'#c08aff',90,1);s.dead=1;continue}if(s.bn>=s.maxbn){s.dead=1;continue}s.bn++;s.dmg*=1.15;s.hit.clear();part(s.x,s.y,5,'#ffe9b0',100,1);SE.bounce()}
+  if(w){if(s.k==='orb'){if(s.boom)magicBoom(s.x,s.y,s.boom,s.dmg);else part(s.x,s.y,6,'#c08aff',90,1);s.dead=1;continue}if(s.bn>=s.maxbn){s.dead=1;continue}s.bn++;s.dmg*=1.08;s.hit.clear();part(s.x,s.y,5,'#ffe9b0',100,1);SE.bounce()}
   for(const e of G.E){if(e.dead||s.hit.has(e))continue;if(Math.hypot(e.x-s.x,e.y-s.y)>e.r+6)continue;s.hit.add(e);const a=Math.atan2(s.vy,s.vx);
-   if(s.k==='orb'){if(s.boom)magicBoom(s.x,s.y,s.boom,s.dmg*1.2);else damage(e,s.dmg,{kx:Math.cos(a)*120,ky:Math.sin(a)*120});s.dead=1;break}
+   if(s.k==='orb'){if(s.boom)magicBoom(s.x,s.y,s.boom,s.dmg);else damage(e,s.dmg,{kx:Math.cos(a)*120,ky:Math.sin(a)*120});s.dead=1;break}
    const kn=s.k==='pierce'?560:s.launch?440:110;damage(e,s.dmg,{kx:Math.cos(a)*kn,ky:Math.sin(a)*kn,launch:s.k==='pierce'||s.launch,src:'atk'});G.stop=Math.max(G.stop,s.launch||s.k==='pierce'?.04:.015);if(s.k!=='pierce'){s.dead=1;break}}
   if(s.life<=0)s.dead=1}
  G.SH=G.SH.filter(s=>!s.dead)}
