@@ -10,5 +10,5 @@ function inputVec(){let x=0,y=0;if(keys.ArrowLeft||keys.KeyA)x--;if(keys.ArrowRi
 addEventListener('keydown',e=>{au();keys[e.code]=true;if(!G||e.repeat)return;if(e.code==='KeyJ'||e.code==='Space'){atkPress();e.preventDefault()}if(e.code==='KeyK'||e.code==='ShiftLeft'||e.code==='ShiftRight')dodgePress();if(e.code==='KeyU')useTech(0);if(e.code==='KeyI')useTech(1)});
 addEventListener('keyup',e=>{keys[e.code]=false});
 const bind=(id,f)=>$(id).addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();au();if(G)f()});
-bind('#bA',()=>atkPress());bind('#bB',()=>dodgePress());bind('#bC',()=>useTech(0));bind('#bD',()=>useTech(1));
+bind('#bA',()=>atkPress());let btnA=null;$('#bA').addEventListener('pointerdown',e=>{btnA=e.pointerId});addEventListener('pointerup',e=>{if(e.pointerId===btnA)btnA=null});addEventListener('pointercancel',e=>{if(e.pointerId===btnA)btnA=null});const heldAtk=()=>!!(keys.KeyJ||keys.Space||btnA!==null);bind('#bB',()=>dodgePress());bind('#bC',()=>useTech(0));bind('#bD',()=>useTech(1));
 

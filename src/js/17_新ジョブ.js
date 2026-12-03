@@ -32,3 +32,20 @@ function techJob2(k,lv,mult,n){const P=G.P;
  if(k==='seichu'){const N=(3+lv)*(sb('seija')>=6?2:1),used=new Set();for(let i=0;i<N;i++){let t=null,bd=260;for(const e of G.E){if(e.dead||used.has(e))continue;const d=Math.hypot(e.x-P.x,e.y-P.y);if(d<bd){bd=d;t=e}}if(t)used.add(t);
    const a=R(0,TAU),x=t?t.x:P.x+Math.cos(a)*R(40,110),y=t?t.y:P.y+Math.sin(a)*R(40,110);pillar(x,y,ST.atk*2.2*mult*(sb('seija')>=6?5:1),.25+i*.08)}return 1}
  return 0}
+/* ---------- 鞭を振り回す（攻撃ボタン押しっぱなし） ---------- */
+function updDangle(dt){const P=G.P,J=job(),on=J.wt==='whip'&&heldAtk()&&!G.end&&P.dash<=0&&G.t-P.sw>.3;if(!on){P.dang=0;return}
+ const[ix,iy]=inputVec(),aim=!!(ix||iy),N=12,L0=J.mel.r[0]*(1+ST.area/100)*.92;
+ if(!P.dang){P.dang=1;P.wL=18;P.wr=[];for(let i=0;i<=N;i++)P.wr.push({x:P.x,y:P.y,h:14,px:P.x,py:P.y})}
+ P.wL+=((aim?L0:22)-P.wL)*Math.min(1,dt*9);const bx=P.x+Math.cos(P.face)*5,by=P.y+Math.sin(P.face)*5,seg=P.wL/N;
+ const r0=P.wr[0];r0.x=bx;r0.y=by;
+ for(let i=1;i<=N;i++){const q=i/N,pt=P.wr[i];pt.px=pt.x;pt.py=pt.y;let tx,ty;
+  if(aim){tx=P.x+Math.cos(P.face)*P.wL*q;ty=P.y+Math.sin(P.face)*P.wL*q}else{tx=bx+Math.sin(G.t*3.2+q*2.5)*5*q;ty=by+q*22}
+  const f=Math.min(1,dt*(36*Math.pow(.8,i)+7));pt.x+=(tx-pt.x)*f;pt.y+=(ty-pt.y)*f;
+  const pr=P.wr[i-1],dx=pt.x-pr.x,dy=pt.y-pr.y,d=Math.hypot(dx,dy)||1;if(d>seg*1.25){pt.x=pr.x+dx/d*seg*1.25;pt.y=pr.y+dy/d*seg*1.25}
+  pt.h=aim?14+Math.sin(q*Math.PI)*4-q*5:14*(1-q*.9)}
+ for(let i=N-4;i<=N;i++){const pt=P.wr[i],v=Math.hypot(pt.x-pt.px,pt.y-pt.py)/Math.max(dt,1e-3);
+  for(const e of G.E){if(e.dead||(e.wh||0)>G.t)continue;if(Math.hypot(e.x-pt.x,e.y-pt.y)>e.r+7)continue;e.wh=G.t+.22;const sp=Math.min(1,v/700),a=Math.atan2(pt.y-pt.py,pt.x-pt.px);
+   damage(e,ST.atk*(.3+sp*.55),{kx:Math.cos(a)*(60+sp*240),ky:Math.sin(a)*(60+sp*240),src:'whip'});part(pt.x,pt.y-pt.h,4,sp>.5?'#ffd34e':'#fff',100,1);noise(.025,.06,5000)}}}
+function drawDangle(){const P=G.P;if(!P.dang||!P.wr)return;const pts=P.wr.map(q=>{const[x,y,k]=pj(q.x,q.y);return[x,y-q.h*k]});g.save();g.globalCompositeOperation='source-over';g.lineCap='round';g.lineJoin='round';
+ for(const[w,c]of[[6,'rgba(21,19,26,.75)'],[3.6,'#7a4a2a'],[1.2,'rgba(255,240,210,.7)']]){g.lineWidth=w;g.strokeStyle=c;g.beginPath();pts.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.stroke()}
+ const t=pts[pts.length-1];g.fillStyle='#5a3010';g.beginPath();g.arc(t[0],t[1],2.6,0,TAU);g.fill();g.restore()}
