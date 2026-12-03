@@ -4,13 +4,18 @@ const RC=['#d6d0c2','#6fb4ff','#5be37a','#ff9a3c','#ff4a4a'],RCL=['#6b665e','#25
 const UNI={
  blast:{n:'爆裂のガントレット',slot:'hand',rar:3,atk:4,fx:'blast',d:'吹っ飛んだ敵が壁にぶつかると大爆発'},
  pikon:{n:'ピコーンの剣',slot:'weapon',rar:4,atk:28,fx:'pikon',wt:'any',d:'どのジョブでも使える。ひらめく確率が2倍'},
+ shadow:{n:'盗賊王の首飾り',slot:'amulet',rar:3,crit:8,fx:'shadow',d:'ボスから盗むことでしか手に入らない。ジャスト回避のあと2秒間、すべての攻撃が会心になる'},
  rjH:{n:'雷神の兜',slot:'head',rar:2,hp:20,set:'raijin'},rjB:{n:'雷神の鎧',slot:'body',rar:2,hp:40,set:'raijin'},rjF:{n:'雷神の靴',slot:'feet',rar:2,spd:12,set:'raijin'}};
 /* セット装備：雷神（どのジョブでも）と、ジョブ専用の6部位セット */
 const SET={raijin:{n:'雷神',p:['rjH','rjB','rjF'],b:[[2,'回避した場所に雷が落ちる'],[3,'吹っ飛ばした敵から雷が連鎖する／技のダメージ×4']]},
  kensei:{n:'剣聖',job:'kenshi',b:[[2,'吹っ飛ばす力+30%、壁にぶつけたダメージ+50%'],[4,'壁にぶつかった敵から衝撃波が出る'],[6,'3段目とJUSTの斬撃ダメージ×5']]},
  taiken:{n:'大賢者',job:'mahou',b:[[2,'爆発の範囲+30%'],[4,'爆発した場所に炎が残る'],[6,'魔法弾がすべて爆発し、爆発のダメージ×5']]},
- kaze:{n:'風の射手',job:'kari',b:[[2,'矢が壁で跳ね返る回数+1'],[4,'跳ね返った矢が近くの敵へ向かう'],[6,'3本同時の矢が5本になり、矢のダメージ×5']]}};
-const JSETOF={kenshi:'kensei',mahou:'taiken',kari:'kaze'},SETSL=['head','body','hand','feet','ring','amulet'];
+ kaze:{n:'風の射手',job:'kari',b:[[2,'矢が壁で跳ね返る回数+1'],[4,'跳ね返った矢が近くの敵へ向かう'],[6,'3本同時の矢が5本になり、矢のダメージ×5']]},
+ bushin:{n:'武神',job:'bu',b:[[2,'反撃の受付が2倍の長さになる'],[4,'ジャスト回避すると、まわりに衝撃波が出る'],[6,'反撃のダメージ×5']]},
+ juuou:{n:'獣王',job:'mamono',b:[[2,'倒れた仲間が10秒で起き上がる'],[4,'仲間の攻撃が敵を吹っ飛ばす'],[6,'仲間の攻撃ダメージ×5']]},
+ kaitou:{n:'怪盗',job:'tozoku',b:[[2,'ぬすむの成功率が2倍'],[4,'会心が出ると、まれに敵がアイテムを落とす'],[6,'会心のダメージ×5']]},
+ seija:{n:'聖者',job:'soryo',b:[[2,'敵を倒すとHPが2回復'],[4,'回復するたびに、まわりの敵へ光の衝撃'],[6,'光の柱のダメージ×5、柱が2倍']]}};
+const JSETOF={kenshi:'kensei',mahou:'taiken',kari:'kaze',bu:'bushin',mamono:'juuou',tozoku:'kaitou',soryo:'seija'},SETSL=['head','body','hand','feet','ring','amulet'];
 const BASE={weapon:['銅の剣','鉄の剣','鋼の剣'],hand:['革の小手','鉄の小手','鋼の小手'],head:['革の帽子','鉄の兜','鋼の兜'],body:['布の服','革の鎧','鋼の鎧'],feet:['革の靴','鉄の靴','鋼の靴'],ring:['銅の指輪','銀の指輪','金の指輪'],amulet:['木の首飾り','銀の首飾り','金の首飾り']};
 const SETPN={head:'兜',body:'鎧',hand:'小手',feet:'靴',ring:'指輪',amulet:'首飾り'};
 const AFX=[['crit','鋭い',5,15],['area','広い',10,30],['atk','強い',3,8],['spd','速い',5,15]];
@@ -26,9 +31,13 @@ const find=u=>S.inv.find(i=>i.u===u);
 const PASS={
  kenshi:[['tekkai','鉄壁','受けるダメージ-15%',2],['oiuchi','追い打ち','吹っ飛んでいる敵へのダメージ+40%',4],['mikiri','見切り','ジャスト回避の受付が長くなる',6],['shippu','疾風','移動速度+12%',9],['fukutsu','不屈','HPが30%以下のとき、ダメージ+40%',12],['kenki','剣気','JUSTのあと2秒間、攻撃範囲+40%',15]],
  mahou:[['junkan','魔力循環','技の待ち時間-20%',2],['yoha','余波','爆発のあと、小さな爆発がもう1回起きる',4],['shoheki','魔法障壁','8秒ごとに1回、ダメージを防ぐ',6],['shuchu','集中','止まっている間、ダメージ+35%',9],['hyoketsu','氷結強化','凍った敵へのダメージ+50%',12],['shippu','疾風','移動速度+12%',15]],
+ bu:[['kaishin','会心の拳','会心+12%',2],['tekken','鉄拳','吹っ飛ばす力+40%',4],['mikiri','見切り','ジャスト回避の受付が長くなる',6],['hangeki','反撃強化','反撃のダメージ+100%',9],['kiai','気合','JUSTのたびにHPが4回復',12],['shippu','疾風','移動速度+12%',15]],
+ mamono:[['kizuna','絆','仲間の攻撃+40%',2],['yobikake','呼びかけ','魔物が仲間になる確率2倍',4],['mamori','守りの心得','仲間が受けるダメージ-40%',6],['shiiku','飼育','仲間の経験値+50%',9],['muchi','鞭さばき','攻撃範囲+20%',12],['shippu','疾風','移動速度+12%',15]],
+ tozoku:[['ansatsu','暗殺','HPが満タンの敵へのダメージ+60%',2],['gouyoku','強欲','ふつうの敵がアイテムを落としやすくなる',4],['karuwaza','軽業','回避の間隔-35%',6],['takara','宝の勘','壁のひびが見つかりやすくなる',9],['kyusho','急所','会心のダメージが2倍から3倍に',12],['shippu','疾風','移動速度+12%',15]],
+ soryo:[['shinko','信仰','回復量+50%',2],['tekkai','鉄壁','受けるダメージ-15%',4],['seigeki','聖撃','JUSTの一撃で光の柱が落ちる',6],['kago','加護','HPが満タンのとき、ダメージ+30%',9],['saisei','再生','毎秒HPが1%回復',12],['shoheki','魔法障壁','8秒ごとに1回、ダメージを防ぐ',15]],
  kari:[['sogeki','狙撃','遠くの敵へのダメージ+40%',2],['chodan','跳弾','矢が壁で跳ね返る回数+1',4],['karuwaza','軽業','回避の間隔-35%',6],['takanome','鷹の目','会心+10%',9],['kyusho','急所','会心のダメージが2倍から3倍に',12],['shippu','疾風','移動速度+12%',15]]};
 const PSLOT=4,pas=()=>(S.pas[S.job]=S.pas[S.job]||[]),hasP=k=>ST&&ST.pa.has(k),sb=k=>ST&&ST.set[k]||0;
-function calc(){const J=job(),jl=S.job?jst().lv:1,s={atk:6+Math.round((jl-1)*1.2),hp:J.hp+(jl-1)*4,crit:5,area:0,spd:0,def:0,fx:{},set:{},pa:new Set(S.job?pas():[])};if(S.extOn)s.fx[S.extOn]=1;for(const [sl] of SLOTS){const it=find(S.eq[sl]);if(!it)continue;s.atk+=it.atk||0;s.hp+=it.hp||0;s.crit+=it.crit||0;s.area+=it.area||0;s.spd+=it.spd||0;if(it.fx)s.fx[it.fx]=1;if(it.set&&(!SET[it.set].job||SET[it.set].job===S.job))s.set[it.set]=(s.set[it.set]||0)+1}
- cardFx(s);if(s.pa.has('shippu'))s.spd+=12;if(s.pa.has('takanome'))s.crit+=10;s.rj=s.set.raijin||0;return ST=s}
+function calc(){const J=job(),jl=S.job?jst().lv:1,s={atk:6+Math.round((jl-1)*1.2),hp:J.hp+(jl-1)*4,crit:5+(J.crit||0),area:0,spd:J.spd||0,def:0,fx:{},set:{},pa:new Set(S.job?pas():[])};if(S.extOn)s.fx[S.extOn]=1;for(const [sl] of SLOTS){const it=find(S.eq[sl]);if(!it)continue;s.atk+=it.atk||0;s.hp+=it.hp||0;s.crit+=it.crit||0;s.area+=it.area||0;s.spd+=it.spd||0;if(it.fx)s.fx[it.fx]=1;if(it.set&&(!SET[it.set].job||SET[it.set].job===S.job))s.set[it.set]=(s.set[it.set]||0)+1}
+ cardFx(s);if(s.pa.has('shippu'))s.spd+=12;if(s.pa.has('takanome'))s.crit+=10;if(s.pa.has('kaishin'))s.crit+=12;if(s.pa.has('muchi'))s.area+=20;s.rj=s.set.raijin||0;return ST=s}
 /* パッシブと条件でダメージを増やす（すべてたし算でまとめる） */
-function dmgMul(e){const P=G.P;let m=1;if(hasP('oiuchi')&&e.fly)m+=.4;if(hasP('fukutsu')&&P.hp<P.max*.3)m+=.4;if(hasP('shuchu')){const[ix,iy]=inputVec();if(!ix&&!iy)m+=.35}if(hasP('hyoketsu')&&e.sl>0)m+=.5;if(hasP('sogeki')&&Math.hypot(e.x-P.x,e.y-P.y)>150)m+=.4;return m}
+function dmgMul(e){const P=G.P;let m=1;if(hasP('oiuchi')&&e.fly)m+=.4;if(hasP('fukutsu')&&P.hp<P.max*.3)m+=.4;if(hasP('shuchu')){const[ix,iy]=inputVec();if(!ix&&!iy)m+=.35}if(hasP('hyoketsu')&&e.sl>0)m+=.5;if(hasP('sogeki')&&Math.hypot(e.x-P.x,e.y-P.y)>150)m+=.4;if(hasP('ansatsu')&&e.hp>=e.max)m+=.6;if(hasP('kago')&&P.hp>=P.max)m+=.3;return m}

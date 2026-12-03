@@ -10,9 +10,9 @@ function update(dt){const P=G.P;G.t+=dt;
  // 主人公
  const[ix,iy]=inputVec();P.dcd-=dt;P.inv-=dt;P.cd[0]-=dt;P.cd[1]-=dt;
  if(P.dash>0){P.dash-=dt;const sp=P.thrust?820:540;P.x+=P.dx*sp*dt;P.y+=P.dy*sp*dt;if(Math.random()<.8)G.PT.push({x:P.x,y:P.y-12,vx:0,vy:0,t:0,d:.25,c:P.thrust?'#ffd34e':'#7fe0ff',s:4,gl:1,ghost:1});
-  if(P.thrust){for(const e of G.E){if(e.dead||P.hitT.has(e))continue;if(Math.hypot(e.x-P.x,e.y-P.y)<26+e.r){P.hitT.add(e);damage(e,ST.atk*3*P.thrust,{kx:P.dx*640,ky:P.dy*640,launch:true,src:'tech'});G.stop=Math.max(G.stop,.04);G.shake=Math.max(G.shake,4)}}if(P.dash<=0)P.thrust=0}}
+  if(P.thrust){for(const e of G.E){if(e.dead||P.hitT.has(e))continue;if(Math.hypot(e.x-P.x,e.y-P.y)<26+e.r){P.hitT.add(e);if(P.steal)stealFrom(e);damage(e,ST.atk*3*P.thrust,{kx:P.dx*640,ky:P.dy*640,launch:true,src:'tech'});G.stop=Math.max(G.stop,.04);G.shake=Math.max(G.shake,4)}}if(P.dash<=0){P.thrust=0;P.steal=0}}}
  else if(!G.end||G.end.k==='clear'){const sp=118*(1+ST.spd/100)*(bcOn('time')?.5:1)*(G.t-P.sw<.18?.35:1);P.x+=ix*sp*dt+P.kx*dt;P.y+=iy*sp*dt+P.ky*dt;P.wd=(P.wd||0)+Math.hypot(ix,iy)*sp*dt/34;if(ix||iy){if(G.t-P.sw>.25)P.face=Math.atan2(iy,ix)}}
- P.kx*=Math.pow(.001,dt);P.ky*=Math.pow(.001,dt);
+ if(hasP('saisei')&&!G.end&&P.hp<P.max){P.rg=(P.rg||0)+P.max*.01*dt;if(P.rg>=1){const a=Math.floor(P.rg);P.rg-=a;P.hp=Math.min(P.max,P.hp+a)}}P.kx*=Math.pow(.001,dt);P.ky*=Math.pow(.001,dt);
  P.x=Math.min(A.x1-10,Math.max(A.x0+10,P.x));P.y=Math.min(A.y1-6,Math.max(A.y0+12,P.y));
  // 雷（回避の跡）
  for(const b of G.B){b.t-=dt;if(b.t<=0&&!b.done){b.done=1;if(b.f)b.f();else strike(b.x,b.y,ST.atk*1.6,58)}}G.B=G.B.filter(b=>!b.done);updShots(dt);updAllies(dt);updSecret(dt);
@@ -60,8 +60,9 @@ function wallHit(e){const sp=Math.hypot(e.vx,e.vy);crackHit(e,sp);if(sp<110)retu
  if(!e.dead)damage(e,ST.atk*(.8+e.bn*.3)*(sb('kensei')>=2?1.5:1),{src:'wall'});if(sb('kensei')>=4){G.FX.push({k:'ring',x:e.x,y:e.y,t:0,d:.3,r:50});for(const o of G.E){if(o===e||o.dead||o.fly)continue;const dx=o.x-e.x,dy=o.y-e.y,dd=Math.hypot(dx,dy);if(dd<50+o.r){const a=Math.atan2(dy,dx);damage(o,ST.atk*1.2,{kx:Math.cos(a)*380,ky:Math.sin(a)*380,launch:true,src:'shock'})}}}else{G.combo++;G.ct=2.6}
  if(ST.fx.blast)blast(e.x,e.y-e.r);if(ST.rj>=3)chain(e)}
 function finish(){const k=G.end.k,L=G.L,t=G.t;if(k==='clear')for(const o of G.D)if(!o.it.heart){S.inv.push(o.it);G.found.push(o.it)}if(k==='clear'){S.clr=Math.max(S.clr,L);if(!S.best[L]||t<S.best[L])S.best[L]=t;selL=Math.min(30,L+1)}
+ if(k==='clear'){S.st.streak++;if(L>=5&&S.st.streak>=5)S.st.p5=1}else S.st.streak=0;checkUnlock();const nu=G.newJ||[];
  save();const f=G.found.filter(i=>i.rar>=1).sort((a,b)=>b.rar-a.rar);
- $('#res').innerHTML=`<p class="big">${k==='clear'?'撃破！':'力尽きた…'}</p><p class="sub">${TH.n} 第${L}層</p><table><tr><td>時間</td><td>${fmt(t)}</td></tr><tr><td>最大コンボ</td><td>${G.maxc}</td></tr><tr><td>JUST とジャスト回避</td><td>${G.jc}回</td></tr><tr><td>拾った装備</td><td>${G.found.length}個</td></tr></table><div class="found">${f.map(i=>`<div class="it"><span><span class="nm" style="color:${RCL[i.rar]}">${esc(i.n)}</span><span class="ds">${esc(desc(i))}</span></span></div>`).join('')}</div><button class="go" id="back" style="max-width:340px;margin:16px auto 0">拠点にもどる</button>`;
+ $('#res').innerHTML=`<p class="big">${k==='clear'?'撃破！':'力尽きた…'}</p><p class="sub">${TH.n} 第${L}層</p><table><tr><td>時間</td><td>${fmt(t)}</td></tr><tr><td>最大コンボ</td><td>${G.maxc}</td></tr><tr><td>JUST とジャスト回避</td><td>${G.jc}回</td></tr><tr><td>拾った装備</td><td>${G.found.length}個</td></tr></table>${nu.map(j=>`<p class="unl" style="--jc:${JOBS[j].c}">新しいジョブ「${JOBS[j].n}」が開放された！</p>`).join('')}<div class="found">${f.map(i=>`<div class="it"><span><span class="nm" style="color:${RCL[i.rar]}">${esc(i.n)}</span><span class="ds">${esc(desc(i))}</span></span></div>`).join('')}</div><button class="go" id="back" style="max-width:340px;margin:16px auto 0">拠点にもどる</button>`;
  G=null;stick=null;$('#pad').hidden=true;fit();$('#res').hidden=false;$('#back').onclick=()=>{$('#res').hidden=true;camp()}}
 const fmt=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

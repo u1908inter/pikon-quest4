@@ -93,6 +93,8 @@ h2::before{content:'';flex:none;width:14px;height:14px;background:var(--ac);tran
 details{margin-top:10px}summary{cursor:pointer;min-height:32px;font-size:14px}
 .res{text-align:center;padding-top:40px}
 .res .big{font-family:'M PLUS Rounded 1c',sans-serif;font-weight:800;letter-spacing:.04em;font-size:58px;margin:0;color:var(--ink);text-shadow:5px 5px 0 var(--ac)}
+.unl{margin:10px auto;max-width:320px;padding:10px;border:2px solid var(--ink);background:var(--jc);color:#fff;font-weight:800;transform:skewX(-8deg);box-shadow:4px 4px 0 var(--ink)}
+.jobc.lock{opacity:.75}.jobc.lock .pv{filter:brightness(0) opacity(.55)}
 .res table{margin:18px auto;border-collapse:collapse;font-size:15px;min-width:280px}
 .res td{padding:8px 12px;text-align:left;border-bottom:2px solid var(--ink)}.res td+td{text-align:right;font-family:'Dela Gothic One',sans-serif;font-size:20px}
 .found{max-width:360px;margin:0 auto;text-align:left}
@@ -195,7 +197,7 @@ JUST とジャスト回避のあとは「ひらめき」やすい。技は U・I
 <div id="album" class="album"></div>
 </section>
 <section data-t="ally" hidden>
-<h2>仲間（2体まで連れていける）</h2>
+<h2 id="allyH">仲間（2体まで連れていける）</h2>
 <p class="note">倒した魔物が、まれに起き上がって仲間になる。仲間は戦うほど育つが、どこまで育つかは魔物しだい。</p>
 <div id="allies"></div>
 </section>
@@ -203,7 +205,7 @@ JUST とジャスト回避のあとは「ひらめき」やすい。技は U・I
 <h2>試作用</h2>
 <p class="note" style="margin:0 0 6px">ステージを選ぶ（デバッグ）</p>
 <div class="lay" id="dbg"></div>
-<div class="row2"><button id="dcard">カードを3枚もらう</button><button id="dbcard">ボスカードを1枚もらう</button><button id="dally">仲間を1体もらう</button></div>
+<div class="row2"><button id="dcard">カードを3枚もらう</button><button id="dbcard">ボスカードを1枚もらう</button><button id="dally">仲間を1体もらう</button><button id="dunl">ジョブを全部開放する</button></div>
 <div class="row2"><button id="gift">ユニーク＋雷神3点をもらう</button><button id="trash">ふつうの装備を全部捨てる</button><button id="reset">データを消す</button></div>
 <p class="note">装備の効果は、外して出撃したときと付けて出撃したときで比べてみてください。</p>
 </section>
