@@ -14,13 +14,13 @@ const JSETOF={kenshi:'kensei',mahou:'taiken',kari:'kaze'},SETSL=['head','body','
 const BASE={weapon:['銅の剣','鉄の剣','鋼の剣'],hand:['革の小手','鉄の小手','鋼の小手'],head:['革の帽子','鉄の兜','鋼の兜'],body:['布の服','革の鎧','鋼の鎧'],feet:['革の靴','鉄の靴','鋼の靴'],ring:['銅の指輪','銀の指輪','金の指輪'],amulet:['木の首飾り','銀の首飾り','金の首飾り']};
 const SETPN={head:'兜',body:'鎧',hand:'小手',feet:'靴',ring:'指輪',amulet:'首飾り'};
 const AFX=[['crit','鋭い',5,15],['area','広い',10,30],['atk','強い',3,8],['spd','速い',5,15]];
-function mk(k){const it=Object.assign({k},UNI[k]);it.u=S.uid++;return it}
+function mk(k){const it=Object.assign({k},UNI[k]);it.u=S.uid++;it.cs=1;return it}
 function baseSt(it,sl,t,L){if(sl==='weapon')it.atk=RI(5,11)+t*4+L*2;else if(sl==='ring')it.atk=RI(2,4)+t+Math.floor(L/2);else if(sl==='amulet')it.crit=RI(3,6)+t;else it.hp=RI(4,12)+t*5+L*2}
-function gen(rar,L){const sl=SLOTS[RI(0,SLOTS.length-1)][0],t=Math.min(2,RI(0,1)+Math.floor(L/3)),it={slot:sl,rar,u:S.uid++};let n=sl==='weapon'?job().wn[t]:BASE[sl][t];if(sl==='weapon')it.wt=job().wt;
+function gen(rar,L){const sl=SLOTS[RI(0,SLOTS.length-1)][0],t=Math.min(2,RI(0,1)+Math.floor(L/3)),it={slot:sl,rar,u:S.uid++,cs:slotRoll()};let n=sl==='weapon'?job().wn[t]:BASE[sl][t];if(sl==='weapon')it.wt=job().wt;
  baseSt(it,sl,t,L);
  if(rar===1){const a=AFX[RI(0,3)];it[a[0]]=(it[a[0]]||0)+RI(a[2],a[3]);n=a[1]+n}it.n=n;return it}
-function mkSet(sk,L){const own=S.inv.filter(i=>i.set===sk).map(i=>i.slot),miss=SETSL.filter(s=>!own.includes(s)),sl=(miss.length?miss:SETSL)[RI(0,(miss.length?miss:SETSL).length-1)],t=Math.min(2,1+Math.floor(L/3)),it={slot:sl,rar:2,set:sk,u:S.uid++,n:SET[sk].n+'の'+SETPN[sl]};baseSt(it,sl,t,L);return it}
-function desc(it){const p=[];if(it.atk)p.push('攻撃+'+it.atk);if(it.hp)p.push('HP+'+it.hp);if(it.crit)p.push('会心+'+it.crit+'%');if(it.area)p.push('範囲+'+it.area+'%');if(it.spd)p.push('速さ+'+it.spd+'%');if(it.set)p.push(SET[it.set].n+'セット'+(SET[it.set].job?'（'+JOBS[SET[it.set].job].n+'専用）':''));if(it.d)p.push(it.d);return p.join('　')}
+function mkSet(sk,L){const own=S.inv.filter(i=>i.set===sk).map(i=>i.slot),miss=SETSL.filter(s=>!own.includes(s)),sl=(miss.length?miss:SETSL)[RI(0,(miss.length?miss:SETSL).length-1)],t=Math.min(2,1+Math.floor(L/3)),it={slot:sl,rar:2,set:sk,u:S.uid++,cs:1,n:SET[sk].n+'の'+SETPN[sl]};baseSt(it,sl,t,L);return it}
+function desc(it){const p=[];if(it.atk)p.push('攻撃+'+it.atk);if(it.hp)p.push('HP+'+it.hp);if(it.crit)p.push('会心+'+it.crit+'%');if(it.area)p.push('範囲+'+it.area+'%');if(it.spd)p.push('速さ+'+it.spd+'%');if(it.set)p.push(SET[it.set].n+'セット'+(SET[it.set].job?'（'+JOBS[SET[it.set].job].n+'専用）':''));if(it.d)p.push(it.d);if(it.cs){const cc=it.cards||[];p.push('カード'+cc.map(c=>'['+ENN[c]+']').join('')+'◇'.repeat(it.cs-cc.length))}return p.join('　')}
 const find=u=>S.inv.find(i=>i.u===u);
 /* パッシブ：ジョブごとに6つ。レベルで開放し、4つまで付けられる */
 const PASS={
@@ -28,7 +28,7 @@ const PASS={
  mahou:[['junkan','魔力循環','技の待ち時間-20%',2],['yoha','余波','爆発のあと、小さな爆発がもう1回起きる',4],['shoheki','魔法障壁','8秒ごとに1回、ダメージを防ぐ',6],['shuchu','集中','止まっている間、ダメージ+35%',9],['hyoketsu','氷結強化','凍った敵へのダメージ+50%',12],['shippu','疾風','移動速度+12%',15]],
  kari:[['sogeki','狙撃','遠くの敵へのダメージ+40%',2],['chodan','跳弾','矢が壁で跳ね返る回数+1',4],['karuwaza','軽業','回避の間隔-35%',6],['takanome','鷹の目','会心+10%',9],['kyusho','急所','会心のダメージが2倍から3倍に',12],['shippu','疾風','移動速度+12%',15]]};
 const PSLOT=4,pas=()=>(S.pas[S.job]=S.pas[S.job]||[]),hasP=k=>ST&&ST.pa.has(k),sb=k=>ST&&ST.set[k]||0;
-function calc(){const J=job(),jl=S.job?jst().lv:1,s={atk:6+Math.round((jl-1)*1.2),hp:J.hp+(jl-1)*4,crit:5,area:0,spd:0,fx:{},set:{},pa:new Set(S.job?pas():[])};for(const [sl] of SLOTS){const it=find(S.eq[sl]);if(!it)continue;s.atk+=it.atk||0;s.hp+=it.hp||0;s.crit+=it.crit||0;s.area+=it.area||0;s.spd+=it.spd||0;if(it.fx)s.fx[it.fx]=1;if(it.set&&(!SET[it.set].job||SET[it.set].job===S.job))s.set[it.set]=(s.set[it.set]||0)+1}
- if(s.pa.has('shippu'))s.spd+=12;if(s.pa.has('takanome'))s.crit+=10;s.rj=s.set.raijin||0;return ST=s}
+function calc(){const J=job(),jl=S.job?jst().lv:1,s={atk:6+Math.round((jl-1)*1.2),hp:J.hp+(jl-1)*4,crit:5,area:0,spd:0,def:0,fx:{},set:{},pa:new Set(S.job?pas():[])};for(const [sl] of SLOTS){const it=find(S.eq[sl]);if(!it)continue;s.atk+=it.atk||0;s.hp+=it.hp||0;s.crit+=it.crit||0;s.area+=it.area||0;s.spd+=it.spd||0;if(it.fx)s.fx[it.fx]=1;if(it.set&&(!SET[it.set].job||SET[it.set].job===S.job))s.set[it.set]=(s.set[it.set]||0)+1}
+ cardFx(s);if(s.pa.has('shippu'))s.spd+=12;if(s.pa.has('takanome'))s.crit+=10;s.rj=s.set.raijin||0;return ST=s}
 /* パッシブと条件でダメージを増やす（すべてたし算でまとめる） */
 function dmgMul(e){const P=G.P;let m=1;if(hasP('oiuchi')&&e.fly)m+=.4;if(hasP('fukutsu')&&P.hp<P.max*.3)m+=.4;if(hasP('shuchu')){const[ix,iy]=inputVec();if(!ix&&!iy)m+=.35}if(hasP('hyoketsu')&&e.sl>0)m+=.5;if(hasP('sogeki')&&Math.hypot(e.x-P.x,e.y-P.y)>150)m+=.4;return m}

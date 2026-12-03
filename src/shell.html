@@ -66,10 +66,17 @@ details{margin-top:8px}summary{cursor:pointer;color:var(--sky);min-height:32px}
 .jobc .jd{display:block;font-size:12px;color:var(--dim);margin-top:2px}
 .xpb{display:block;height:5px;background:#000;border-radius:3px;margin-top:6px;overflow:hidden}.xpb i{display:block;height:100%;background:var(--sky)}
 .jobc.lock{opacity:.55;min-height:56px}
-.tabs{position:sticky;top:-20px;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 -16px 6px;padding:10px 16px;background:rgba(11,8,18,.92);border-bottom:1px solid var(--line)}
+.tabs{position:sticky;top:-20px;z-index:2;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 -16px 6px;padding:10px 16px;background:rgba(11,8,18,.92);border-bottom:1px solid var(--line)}
 .tabs button{min-height:44px;border-radius:8px;border:1px solid var(--line);background:#120d1d;color:var(--ink);font:inherit;font-size:15px}
 .tabs button.sel{background:var(--gold);color:#2a1a00;border-color:var(--gold)}
 section[hidden]{display:none}
+.rumor{font-size:13px;color:#e8d9a8;background:#21182f;border-left:3px solid var(--gold);padding:8px 10px;border-radius:6px;margin:10px 0}
+.album{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.acell{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px;min-height:74px;font-size:12px}
+.acell b{display:block;font-weight:400;font-size:13px;color:var(--ink)}.acell.boss{border-color:#a8822a;box-shadow:0 0 0 1px #6a5218 inset}.acell.boss b{color:var(--gold)}
+.acell.unk{color:#4a4060}.acell .cnt{color:var(--sky)}
+.cins{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px;margin-bottom:8px}
+.cins .row2 button{flex:0 1 auto}
 .pa{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-bottom:6px;color:var(--ink);font:inherit;min-height:48px}
 .pa.on{border-color:var(--sky);background:#13233a}.pa.lock{opacity:.45}
 .pa .ck{flex:none;width:22px;height:22px;border-radius:6px;border:2px solid var(--line);display:grid;place-items:center;color:var(--sky)}.pa.on .ck{border-color:var(--sky)}
@@ -89,8 +96,9 @@ section[hidden]{display:none}
 <div id="camp" class="ov">
 <div class="logo">ピコーン・クエスト</div>
 <p class="sub">見下ろしハクスラ　開発版</p>
-<nav class="tabs" id="tabs"><button data-tab="go" class="sel">出撃</button><button data-tab="job">ジョブ</button><button data-tab="eq">装備</button><button data-tab="etc">その他</button></nav>
+<nav class="tabs" id="tabs"><button data-tab="go" class="sel">出撃</button><button data-tab="job">ジョブ</button><button data-tab="eq">装備</button><button data-tab="card">カード</button><button data-tab="ally">仲間</button><button data-tab="etc">その他</button></nav>
 <section data-t="go">
+<p class="rumor" id="rumor"></p>
 <div class="card">
 <div class="stats" id="stats"></div>
 </div>
@@ -124,10 +132,25 @@ JUST とジャスト回避のあとは「ひらめき」やすい。技は U・I
 <h2>持ち物</h2>
 <div id="inv"></div>
 </section>
+<section data-t="card" hidden>
+<h2>ボスカード（1枚だけ付けられる）</h2>
+<div id="bcard"></div>
+<h2>カードを挿す</h2>
+<p class="note">装備の◇にカードを挿すと効果が加わる。挿したカードは外せない。</p>
+<div id="cins"></div>
+<h2>カード帖</h2>
+<div id="album" class="album"></div>
+</section>
+<section data-t="ally" hidden>
+<h2>仲間（2体まで連れていける）</h2>
+<p class="note">倒した魔物が、まれに起き上がって仲間になる。仲間は戦うほど育つが、どこまで育つかは魔物しだい。</p>
+<div id="allies"></div>
+</section>
 <section data-t="etc" hidden>
 <h2>試作用</h2>
 <p class="note" style="margin:0 0 6px">ステージを選ぶ（デバッグ）</p>
 <div class="lay" id="dbg"></div>
+<div class="row2"><button id="dcard">カードを3枚もらう</button><button id="dbcard">ボスカードを1枚もらう</button><button id="dally">仲間を1体もらう</button></div>
 <div class="row2"><button id="gift">ユニーク＋雷神3点をもらう</button><button id="trash">ふつうの装備を全部捨てる</button><button id="reset">データを消す</button></div>
 <p class="note">装備の効果は、外して出撃したときと付けて出撃したときで比べてみてください。</p>
 </section>
