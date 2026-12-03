@@ -1,8 +1,10 @@
 /* ---------- 画面と床 ---------- */
 const KF=.62;let S0=104,SB=600;
-function fit(){const r=cv.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);cv.width=Math.max(1,Math.round(r.width*d));cv.height=Math.max(1,Math.round(r.height*d));SC=cv.width/LW;LH=cv.height/SC;S0=110;SB=LH-20;A={x0:16,y0:100,x1:LW-16,y1:100+(SB-S0)/.72};makePillars();makeFloor()}
+function fit(){const r=cv.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);cv.width=Math.max(1,Math.round(r.width*d));cv.height=Math.max(1,Math.round(r.height*d));SC=cv.width/LW;LH=cv.height/SC;S0=110;SB=LH-20-9*CURV;A={x0:16,y0:100,x1:LW-16,y1:100+(SB-S0)/.72};makePillars();makeFloor()}
 /* 奥行き：奥ほど小さく、手前ほど大きく見せる */
-function pj(x,y){const t=(y-A.y0)/(A.y1-A.y0),k=KF+(1-KF)*t,n=(1+KF)/2;return[LW/2+(x-LW/2)*k,S0+(SB-S0)*(KF*t+(1-KF)*t*t/2)/n,k,(SB-S0)*k/n/(A.y1-A.y0)]}
+const CURV=1.4;
+function pj(x,y){const t=(y-A.y0)/(A.y1-A.y0),k=KF+(1-KF)*t,n=(1+KF)/2,nx=(x-LW/2)/((A.x1-A.x0)/2),ny=t*2-1,dr=CURV*(nx*nx*14+ny*ny*(ny<0?18:9))*k;return[LW/2+(x-LW/2)*k*(1-.06*CURV*nx*nx),S0+(SB-S0)*(KF*t+(1-KF)*t*t/2)/n+dr,k,(SB-S0)*k/n/(A.y1-A.y0)]}
+const wxB=sx=>LW/2+(sx-LW/2)/KF,wyB=sx=>pj(wxB(sx),A.y0)[1];
 let PIL=[];
 function makePillars(){PIL=[];const n=4;for(let i=0;i<n;i++){const y=A.y0+30+(A.y1-A.y0-60)*i/(n-1);PIL.push({x:A.x0+4,y,w:18,h:84,t:i===1||i===2,v:RI(0,2),ph:R(0,6),fl:Math.random()<.5,sc:R(.85,1.15),cj:R(-14,14)},{x:A.x1-4,y,w:18,h:84,t:i===1||i===2,v:RI(0,2),ph:R(0,6),fl:Math.random()<.5,sc:R(.85,1.15),cj:R(-14,14)})}}
 function fpoly(pts,f){g.fillStyle=f;g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();g.fill()}
