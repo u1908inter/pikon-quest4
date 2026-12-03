@@ -85,6 +85,11 @@ h2::before{content:'';flex:none;width:14px;height:14px;background:var(--ac);tran
 .row2{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 .row2 button{flex:1 1 140px;min-height:44px;border:2px solid var(--ink);background:var(--card);color:var(--ink);font:inherit;font-size:13px;padding:6px;box-shadow:3px 3px 0 var(--ink)}
 .row2 button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.mat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;font-size:12px;color:var(--ink2)}
+.mat span{display:flex;flex-direction:column}.mat b{font-family:'Dela Gothic One',sans-serif;font-weight:400;font-size:22px;color:var(--ink)}
+#craft button,#craftC button,#smMode button{padding:0 12px}.lay button:disabled{opacity:.4;box-shadow:none}
+#toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--ink);color:var(--paper);padding:10px 18px;font-size:14px;border:2px solid var(--ac);opacity:0;pointer-events:none;z-index:50;transition:opacity .2s,transform .2s;max-width:90%}
+#toast.on{animation:toast 2s ease forwards}@keyframes toast{0%{opacity:0;transform:translate(-50%,20px)}10%,80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,0)}}
 details{margin-top:10px}summary{cursor:pointer;min-height:32px;font-size:14px}
 .res{text-align:center;padding-top:40px}
 .res .big{font-family:'M PLUS Rounded 1c',sans-serif;font-weight:800;letter-spacing:.04em;font-size:58px;margin:0;color:var(--ink);text-shadow:5px 5px 0 var(--ac)}
@@ -131,7 +136,7 @@ hr{border:0;border-top:2px dashed var(--ink)!important}
 </div>
 <div id="camp" class="ov">
 <header class="show"><div class="ttl">ピコーン・クエスト<small>見下ろしハクスラ　開発版</small></div><canvas id="heroCv" width="176" height="200"></canvas><div class="jn" id="showJob"></div><div class="lv"><span>LEVEL</span><b id="showLv"></b></div><div class="xp"><i id="showXp"></i></div></header>
-<nav class="tabs" id="tabs"><button data-tab="go" class="sel">出撃</button><button data-tab="job">ジョブ</button><button data-tab="eq">装備</button><button data-tab="card">カード</button><button data-tab="ally">仲間</button><button data-tab="etc">その他</button></nav>
+<nav class="tabs" id="tabs"><button data-tab="go" class="sel">出撃</button><button data-tab="job">ジョブ</button><button data-tab="eq">装備</button><button data-tab="smith">鍛冶</button><button data-tab="card">カード</button><button data-tab="ally">仲間</button><button data-tab="etc">その他</button></nav>
 <section data-t="go">
 <p class="rumor" id="rumor"></p>
 <div class="card">
@@ -167,6 +172,19 @@ JUST とジャスト回避のあとは「ひらめき」やすい。技は U・I
 <h2>持ち物</h2>
 <div id="inv"></div>
 </section>
+<section data-t="smith" hidden>
+<div class="card"><div class="mat" id="mat"></div></div>
+<h2>作る</h2>
+<div class="lay" id="craftC"></div>
+<div class="lay" id="craft"></div>
+<h2>手を加える</h2>
+<div class="lay" id="smMode"></div>
+<p class="note" id="smNote" style="margin:-2px 0 10px"></p>
+<div id="smList"></div>
+<div class="row2"><button id="svAll">ふつうの装備をまとめて分解</button></div>
+<h2>身にまとう力</h2>
+<div id="ext"></div>
+</section>
 <section data-t="card" hidden>
 <h2>ボスカード（1枚だけ付けられる）</h2>
 <div id="bcard"></div>
@@ -196,4 +214,5 @@ JUST とジャスト回避のあとは「ひらめき」やすい。技は U・I
 <script>
 /*@@JS@@*/
 </script>
+<div id="toast"></div>
 </body></html>

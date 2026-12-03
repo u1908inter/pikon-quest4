@@ -3,7 +3,7 @@ let rt=0;
 function draw(rdt){rt+=rdt;rdtH=rdt;g.setTransform(SC,0,0,SC,0,0);g.imageSmoothingEnabled=false;
  if(!G){g.drawImage(FLOOR,0,0,LW,FLOOR.height/FLOOR.q);torches();for(const q of PIL)drawProp(q);pillarLight();g.fillStyle='rgba(8,4,16,.5)';g.fillRect(0,0,LW,LH);return}
  const P=G.P;let sx=0,sy=0;if(G.shake>0){sx=R(-G.shake,G.shake);sy=R(-G.shake,G.shake);G.shake=Math.max(0,G.shake-rdt*40)}
- g.save();g.translate(sx,sy);g.drawImage(FLOOR,0,0,LW,FLOOR.height/FLOOR.q);torches();skyFx();floorLight(P);
+ g.save();g.translate(sx,sy);g.drawImage(FLOOR,0,0,LW,FLOOR.height/FLOOR.q);torches();skyFx();floorLight(P);drawCrack();
  // 予兆（床の上に遠近をつけて）
  for(const t of G.tele){const p=Math.min(1,t.t/t.d);g.save();g.lineWidth=1.5;g.fillStyle='rgba(255,40,40,.16)';g.strokeStyle='rgba(255,90,90,.8)';
   if(t.k==='c'){const[cx,cy,k,vy]=pj(t.x,t.y);g.beginPath();g.ellipse(cx,cy,t.r*k,t.r*vy,0,0,TAU);g.fill();g.stroke();g.fillStyle='rgba(255,60,60,.35)';g.beginPath();g.ellipse(cx,cy,t.r*k*p,t.r*vy*p,0,0,TAU);g.fill()}
@@ -14,8 +14,8 @@ function draw(rdt){rt+=rdt;rdtH=rdt;g.setTransform(SC,0,0,SC,0,0);g.imageSmoothi
   if(o.it.heart){put('heart','heart',x,y-o.z*k+2,1.5,false,0,rt*3,k);continue}
   const yy=y-(o.z+5+(o.z?0:Math.sin(rt*4+o.x)*1.5))*k;g.fillStyle=RC[o.it.rar];g.beginPath();g.moveTo(x,yy-5*k);g.lineTo(x+4*k,yy);g.lineTo(x,yy+5*k);g.lineTo(x-4*k,yy);g.closePath();g.fill();g.fillStyle='rgba(255,255,255,.8)';g.fillRect(x-1,yy-3*k,2,2)}
  // 影と体（奥から順に）
- const list=[...G.E.map(e=>({y:e.y,e})),{y:P.y,p:1},...G.AL.map(o=>({y:o.y,o})),...PIL.map(q=>({y:q.y+q.w/2,q}))].sort((a,b)=>a.y-b.y);
- for(const it of list){if(it.p){drawHero(P);continue}if(it.o){drawAlly(it.o);continue}if(it.q){drawProp(it.q);continue}const e=it.e,s=e.d.sc,[x,y,k]=pj(e.x,e.y);g.fillStyle='rgba(0,0,0,.35)';g.beginPath();g.ellipse(x,y,e.r*1.1*k,e.r*.45*k,0,0,TAU);g.fill();
+ const list=[...G.E.map(e=>({y:e.y,e})),{y:P.y,p:1},...G.AL.map(o=>({y:o.y,o})),...PIL.map(q=>({y:q.y+q.w/2,q})),...G.CH.map(c=>({y:c.y,c}))].sort((a,b)=>a.y-b.y);
+ for(const it of list){if(it.p){drawHero(P);continue}if(it.o){drawAlly(it.o);continue}if(it.c){drawChest(it.c);continue}if(it.q){drawProp(it.q);continue}const e=it.e,s=e.d.sc,[x,y,k]=pj(e.x,e.y);g.fillStyle='rgba(0,0,0,.35)';g.beginPath();g.ellipse(x,y,e.r*1.1*k,e.r*.45*k,0,0,TAU);g.fill();
   const pal=e.hf>0?'W':e.dead?'D:'+e.d.p:e.d.p,an=Math.atan2(P.y-e.y,P.x-e.x),side=!!e.d.side,flip=!e.fly&&side&&P.x>e.x,yaw=e.fly?e.rot:side?Math.sin(an)*.6*(flip?-1:1):Math.cos(an)*.7;
   if(e.fly){e.trail.forEach((q,i)=>{const[tx,ty,tk]=pj(q[0],q[1]);g.globalAlpha=.12+i*.05;put(e.d.s,e.dead?'D:'+e.d.p:e.d.p,tx,ty-6*tk,s,false,Math.sin(q[2])*.5,q[2],tk)});g.globalAlpha=1}
   e.yv=e.fly?yaw:angTo(e.yv===undefined?yaw:e.yv,yaw,rdt*10);const wph=(e.wd||0)%1,bob=e.fly?-6:e.d.sq?0:-Math.abs(Math.sin(wph*TAU))*(e.d.boss?3:1.6),sq=e.d.sq&&!e.fly?1+.13*Math.sin((e.wd||0)*TAU+e.sp*9):1,lean=e.fly||e.dead?0:Math.max(-.12,Math.min(.12,e.vx*.0008));
