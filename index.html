@@ -2,19 +2,19 @@
 <html lang="ja"><head><meta charset="utf-8"><script data-goatcounter="https://u1908inter.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>ピコーン・クエスト 次回作 試作</title>
-<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Dela+Gothic+One&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Dela+Gothic+One&display=swap" rel="stylesheet">
 <style>
 /* VOICE: 冒険者の作戦ボード。紙とインクに、ジョブの色をひと筋。軽快で、ちょっと生意気
    IDEA: 雑誌の見開きのような拠点。大きな縦書きのジョブ名、斜めに切った帯、ステッカーのようなタブ
    PICTURE: 回転するボクセルの主人公を、ジョブ色の斜めの帯の上に大きく置く
-   COLOUR and TYPE: 生成りの紙とインクの黒、アクセントはジョブ色（剣士コバルト・魔法使い紫・狩人緑）、注意は朱。見出しはDela Gothic One、本文はDotGothic16
+   COLOUR and TYPE: 生成りの紙とインクの黒、アクセントはジョブ色（剣士コバルト・魔法使い紫・狩人緑）、注意は朱。見出しと数字はDela Gothic One、本文はZen Kaku Gothic New
    LAYOUT: 上に主人公のショーケース、その下に横に流れる斜めのタブ、角を切ったパネルを1列に */
 :root{color-scheme:light;--paper:#f2ede4;--paper2:#e8e1d4;--card:#fbf8f2;--ink:#15131a;--ink2:#5a5560;--line:#15131a;--ac:#1f5fff;--red:#e8352b;--gold:#f5b800;--dim:#6d6873;--sky:#1f5fff}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;height:100%;background:#0b0812;color:var(--ink);font:15px/1.55 'DotGothic16',system-ui,sans-serif;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+html,body{margin:0;height:100%;background:#0b0812;color:var(--ink);font:500 15px/1.6 'Zen Kaku Gothic New',system-ui,sans-serif;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
 #wrap{position:relative;width:100%;max-width:480px;height:100vh;height:100dvh;margin:0 auto;overflow:hidden;background:#000;display:flex;flex-direction:column}
 #cv{display:block;width:100%;flex:1 1 auto;min-height:0}
-.dela{font-family:'Dela Gothic One','DotGothic16',sans-serif;font-weight:400}
+.dela{font-family:'Dela Gothic One','Zen Kaku Gothic New',sans-serif;font-weight:400}
 /* 操作エリア */
 #pad{position:relative;flex:none;height:calc(196px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:#121016;border-top:3px solid var(--ac);overflow:hidden}
 #pad::before{content:'';position:absolute;inset:-40% -10% auto 40%;height:180%;background:repeating-linear-gradient(-62deg,rgba(255,255,255,.035) 0 14px,transparent 14px 28px);pointer-events:none}
@@ -40,7 +40,7 @@ html,body{margin:0;height:100%;background:#0b0812;color:var(--ink);font:15px/1.5
 .show::before{content:'';position:absolute;left:-20%;right:-20%;top:58px;height:120px;background:var(--ac);transform:rotate(-9deg);transition:background .4s}
 .show::after{content:'';position:absolute;left:-20%;right:-20%;top:170px;height:14px;background:var(--ink);transform:rotate(-9deg)}
 .show .ttl{position:absolute;left:16px;top:14px;font-family:'Dela Gothic One',sans-serif;font-size:15px;letter-spacing:.06em;z-index:2}
-.show .ttl small{display:block;font-family:'DotGothic16',sans-serif;font-size:11px;color:var(--ink2);letter-spacing:.1em}
+.show .ttl small{display:block;font-family:'Zen Kaku Gothic New',sans-serif;font-size:11px;color:var(--ink2);letter-spacing:.1em}
 .show canvas{position:absolute;left:12px;bottom:8px;width:176px;height:200px;image-rendering:pixelated;z-index:2;filter:drop-shadow(6px 6px 0 rgba(21,19,26,.25))}
 .show .jn{position:absolute;right:14px;top:12px;writing-mode:vertical-rl;font-family:'Dela Gothic One',sans-serif;font-size:56px;line-height:1;letter-spacing:.04em;z-index:2;color:var(--ink);text-shadow:4px 4px 0 var(--paper)}
 .show .lv{position:absolute;right:84px;bottom:18px;z-index:3;text-align:right}
@@ -97,7 +97,7 @@ details{margin-top:10px}summary{cursor:pointer;min-height:32px;font-size:14px}
 .jobc>span{position:relative}
 .jobc.sel{box-shadow:4px 4px 0 var(--ac);border-color:var(--ink)}
 .jobc.sel::after{content:'いまのジョブ';position:absolute;right:-30px;top:12px;background:var(--ink);color:var(--paper);font-size:10px;padding:2px 34px;transform:rotate(35deg)}
-.jobc .jn{font-family:'Dela Gothic One',sans-serif;font-size:21px;display:block;line-height:1.2}.jobc .jw{font-family:'DotGothic16',sans-serif;font-size:12px;color:var(--ink2);margin-left:8px}
+.jobc .jn{font-family:'Dela Gothic One',sans-serif;font-size:21px;display:block;line-height:1.2}.jobc .jw{font-family:'Zen Kaku Gothic New',sans-serif;font-size:12px;color:var(--ink2);margin-left:8px}
 .jobc .jd{display:block;font-size:12px;color:var(--ink2);margin-top:2px}
 .xpb{display:block;height:5px;background:rgba(21,19,26,.12);margin-top:6px}.xpb i{display:block;height:100%;background:var(--ink)}
 .jobc.lock{opacity:.5;min-height:56px;box-shadow:none;border-style:dashed}
@@ -686,7 +686,7 @@ function draw(rdt){rt+=rdt;rdtH=rdt;g.setTransform(SC,0,0,SC,0,0);g.imageSmoothi
   if(e.fly){e.trail.forEach((q,i)=>{const[tx,ty,tk]=pj(q[0],q[1]);g.globalAlpha=.12+i*.05;put(e.d.s,e.dead?'D:'+e.d.p:e.d.p,tx,ty-6*tk,s,false,Math.sin(q[2])*.5,q[2],tk)});g.globalAlpha=1}
   e.yv=e.fly?yaw:angTo(e.yv===undefined?yaw:e.yv,yaw,rdt*10);const wph=(e.wd||0)%1,bob=e.fly?-6:e.d.sq?0:-Math.abs(Math.sin(wph*TAU))*(e.d.boss?3:1.6),sq=e.d.sq&&!e.fly?1+.13*Math.sin((e.wd||0)*TAU+e.sp*9):1,lean=e.fly||e.dead?0:Math.max(-.12,Math.min(.12,e.vx*.0008));
   put(e.d.s,pal,x,y+bob*k,s,flip,e.fly?Math.sin(e.rot)*.5:lean,e.yv,k,e.fly||e.dead?0:phOf(e.wd||0),sq);
-  if(!e.dead&&e.d.elite){const w=40*k,hy=y-e.r*2.9*k;g.fillStyle='#000';g.fillRect(x-w/2,hy,w,4);g.fillStyle='#ff9a3c';g.fillRect(x-w/2,hy,w*Math.max(0,e.hp/e.max),4);g.font='10px DotGothic16';g.textAlign='center';g.fillStyle='#ff9a3c';g.fillText('エリート',x,hy-4)}}
+  if(!e.dead&&e.d.elite){const w=40*k,hy=y-e.r*2.9*k;g.fillStyle='#000';g.fillRect(x-w/2,hy,w,4);g.fillStyle='#ff9a3c';g.fillRect(x-w/2,hy,w*Math.max(0,e.hp/e.max),4);g.font='700 10px Zen Kaku Gothic New,sans-serif';g.textAlign='center';g.fillStyle='#ff9a3c';g.fillText('エリート',x,hy-4)}}
  // ひと続きの攻撃の輪
  const el=G.t-P.sw,W=JW(),mid=(W.a+W.b)/2;if(el>W.min&&el<W.end&&!G.end){const[x,y,k]=pj(P.x,P.y),r=Math.max(15,15+34*(mid-.02-el)/(mid-.02-W.min)),perfect=el>=W.a&&el<=W.b;g.save();g.globalCompositeOperation='lighter';g.strokeStyle=perfect?'rgba(255,211,78,.95)':'rgba(255,255,255,.45)';g.lineWidth=perfect?3:1.5;g.beginPath();g.ellipse(x,y-14*k,r*k,r*.8*k,0,0,TAU);g.stroke();if(perfect){g.fillStyle='rgba(255,211,78,.18)';g.fill()}g.restore()}
  // 効果
@@ -709,7 +709,7 @@ function draw(rdt){rt+=rdt;rdtH=rdt;g.setTransform(SC,0,0,SC,0,0);g.imageSmoothi
  // 光と影
  const[hx,hy]=pj(P.x,P.y);const vg=g.createRadialGradient(hx,hy-20,50,hx,hy-20,Math.max(LW,LH)*.75);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,TH.vg);g.fillStyle=vg;g.fillRect(-20,-20,LW+40,LH+40);
  // 文字
- g.textAlign='center';for(const t of G.TX){t.t+=rdt;const p=t.t/t.d;if(p>1){t.dead=1;continue}const[x,y]=pj(t.x,t.y);const yy=y-p*22,pop=p<.15?1+(.15-p)*4:1;g.font=Math.round(t.z*pop)+'px DotGothic16';g.globalAlpha=p>.7?(1-p)/.3:1;g.fillStyle='#000';g.fillText(t.s,x+1,yy+1);g.fillStyle=t.c;g.fillText(t.s,x,yy)}g.globalAlpha=1;G.TX=G.TX.filter(t=>!t.dead);
+ g.textAlign='center';for(const t of G.TX){t.t+=rdt;const p=t.t/t.d;if(p>1){t.dead=1;continue}const[x,y]=pj(t.x,t.y);const yy=y-p*22,pop=p<.15?1+(.15-p)*4:1;g.font=Math.round(t.z*pop)+"px 'Dela Gothic One',sans-serif";g.globalAlpha=p>.7?(1-p)/.3:1;g.fillStyle='#000';g.fillText(t.s,x+1,yy+1);g.fillStyle=t.c;g.fillText(t.s,x,yy)}g.globalAlpha=1;G.TX=G.TX.filter(t=>!t.dead);
  g.restore();
  hud(rdt)}
 function torches(){if(TH.back!=='brick')return;g.save();g.globalCompositeOperation='lighter';for(const tx of torchX()){const wy=wyB(tx)-WH;const f=1+Math.sin(rt*13+tx)*.08+Math.sin(rt*7.3+tx)*.06,r=46*f;const gr=g.createRadialGradient(tx,wy+12,0,tx,wy+12,r);gr.addColorStop(0,TH.light===2?'rgba(255,80,40,.6)':'rgba(255,170,70,.55)');gr.addColorStop(1,'rgba(255,120,30,0)');g.fillStyle=gr;g.beginPath();g.arc(tx,wy+12,r,0,TAU);g.fill();g.fillStyle='#ffd27a';g.fillRect(tx-2,wy+7+Math.sin(rt*20+tx),4,6);g.fillStyle='#fff3c0';g.fillRect(tx-1,wy+10,2,3)}g.restore()}
@@ -746,7 +746,7 @@ function drawHero(P){const[x,y,k]=pj(P.x,P.y);g.fillStyle='rgba(0,0,0,.4)';g.beg
  put('hero3',job().pal,x,y+bob*k,3,false,lean,spin?G.t*40:P.yv,k,moving&&!spin?phOf(P.wd||0):0,sq);
  if(!back)sword()}
 /* HUD：紙とインクの札に、ジョブの色 */
-const DF="'Dela Gothic One',DotGothic16,sans-serif";
+const DF="'Dela Gothic One','Zen Kaku Gothic New',sans-serif";
 function para(x,y,w,h,sk){g.beginPath();g.moveTo(x+sk,y);g.lineTo(x+w+sk,y);g.lineTo(x+w,y+h);g.lineTo(x,y+h);g.closePath()}
 function plate(x,y,w,h,sk,fill,sh){para(x+(sh||3),y+(sh||3),w,h,sk);g.fillStyle='#15131a';g.fill();para(x,y,w,h,sk);g.fillStyle=fill;g.fill();g.lineWidth=2;g.strokeStyle='#15131a';g.stroke()}
 function otext(t,x,y,font,fill,lw){g.font=font;g.lineJoin='round';g.lineWidth=lw||4;g.strokeStyle='#15131a';g.strokeText(t,x,y);g.fillStyle=fill;g.fillText(t,x,y)}
@@ -757,19 +757,19 @@ function hud(rdt){const P=G.P,ac=job().c,ink='#15131a',paper='#f2ede4';g.setTran
  G.hpT=G.hpT===undefined?hr:G.hpT+(hr-G.hpT)*Math.min(1,rdt*3);if(G.hpT<hr)G.hpT=hr;
  plate(10,10,150,22,8,paper);const bw=140;para(14,14,bw*G.hpT,14,6);g.fillStyle='#ffb3a8';g.fill();para(14,14,bw*hr,14,6);g.fillStyle=hr<.3&&Math.floor(rt*6)%2?'#e8352b':ac;g.fill();
  g.save();para(14,14,bw*hr,14,6);g.clip();g.fillStyle='rgba(255,255,255,.28)';g.fillRect(14,14,bw,5);g.restore();
- otext('HP',18,9,'9px DotGothic16',paper,3);
- g.textAlign='right';otext(Math.ceil(P.hp)+'',150,28,'15px '+DF,paper,4);g.textAlign='left';otext('/ '+P.max,40,9,'9px DotGothic16',paper,3);
+ otext('HP',18,9,'700 9px Zen Kaku Gothic New,sans-serif',paper,3);
+ g.textAlign='right';otext(Math.ceil(P.hp)+'',150,28,'15px '+DF,paper,4);g.textAlign='left';otext('/ '+P.max,40,9,'700 9px Zen Kaku Gothic New,sans-serif',paper,3);
  // ステージと時間
- plate(10,38,112,18,6,ink,2);g.font='11px DotGothic16';g.fillStyle=paper;g.fillText(TH.n+'　第'+G.L+'層',20,51);
+ plate(10,38,112,18,6,ink,2);g.font='700 11px Zen Kaku Gothic New,sans-serif';g.fillStyle=paper;g.fillText(TH.n+'　第'+G.L+'層',20,51);
  plate(126,38,50,18,6,paper,2);g.fillStyle=ink;g.textAlign='center';g.fillText(fmt(G.t),154,51);g.textAlign='left';
  // ボス
- if(!G.boss){const p=Math.min(1,G.kills/G.need),n=10,on=Math.floor(p*n);g.textAlign='right';otext('BOSS',LW-12,9,'9px DotGothic16',paper,3);g.textAlign='left';
+ if(!G.boss){const p=Math.min(1,G.kills/G.need),n=10,on=Math.floor(p*n);g.textAlign='right';otext('BOSS',LW-12,9,'700 9px Zen Kaku Gothic New,sans-serif',paper,3);g.textAlign='left';
   for(let i=0;i<n;i++){const x=LW-14-(n-i)*12;para(x+2,14+2,9,16,4);g.fillStyle=ink;g.fill();para(x,14,9,16,4);g.fillStyle=i<on?ac:paper;g.fill();g.lineWidth=1.5;g.strokeStyle=ink;g.stroke()}
-  if(on>=n-1&&Math.floor(rt*4)%2){g.font='10px DotGothic16';g.fillStyle='#e8352b';g.textAlign='right';g.fillText('まもなく',LW-138,9);g.textAlign='left'}}
+  if(on>=n-1&&Math.floor(rt*4)%2){g.font='700 10px Zen Kaku Gothic New,sans-serif';g.fillStyle='#e8352b';g.textAlign='right';g.fillText('まもなく',LW-138,9);g.textAlign='left'}}
  else if(!G.boss.dead){const b=G.boss,r=Math.max(0,b.hp/b.max);plate(LW-150,10,138,22,8,paper);para(LW-146,14,128*r,14,6);g.fillStyle='#e8352b';g.fill();
-  plate(LW-176,8,34,16,5,'#e8352b',2);g.font='9px '+DF;g.fillStyle=paper;g.fillText('BOSS',LW-170,20);g.textAlign='right';otext(b.d.n,LW-16,9,'10px DotGothic16',paper,3);g.textAlign='left'}
+  plate(LW-176,8,34,16,5,'#e8352b',2);g.font='9px '+DF;g.fillStyle=paper;g.fillText('BOSS',LW-170,20);g.textAlign='right';otext(b.d.n,LW-16,9,'700 10px Zen Kaku Gothic New,sans-serif',paper,3);g.textAlign='left'}
  // JUST
- plate(LW-82,38,70,18,6,paper,2);g.save();g.translate(LW-70,47);g.rotate(Math.PI/4);g.fillStyle=ac;g.fillRect(-3.5,-3.5,7,7);g.restore();g.font='11px DotGothic16';g.fillStyle=ink;g.fillText('JUST '+G.jc,LW-61,51);
+ plate(LW-82,38,70,18,6,paper,2);g.save();g.translate(LW-70,47);g.rotate(Math.PI/4);g.fillStyle=ac;g.fillRect(-3.5,-3.5,7,7);g.restore();g.font='700 11px Zen Kaku Gothic New,sans-serif';g.fillStyle=ink;g.fillText('JUST '+G.jc,LW-61,51);
  // 技の待ち時間
  tk().forEach((k,i)=>{if(!S.tech[k])return;const b=$(TBTN[i]).querySelector('small'),c=Math.max(0,P.cd[i]);const s=c>0?c.toFixed(1):'Lv'+tlv(k);if(b.textContent!==s)b.textContent=s});
  // コンボ
@@ -782,7 +782,7 @@ function hud(rdt){const P=G.P,ac=job().c,ink='#15131a',paper='#f2ede4';g.setTran
   g.fillStyle='rgba(255,255,255,.14)';for(let i=0;i<8;i++){para(i*56-20,cy-40,14,62,22);g.fill()}
   if(b.bulb){const bx=LW/2,by=cy-70;const gr=g.createRadialGradient(bx,by,0,bx,by,40);gr.addColorStop(0,'rgba(255,240,150,.9)');gr.addColorStop(1,'rgba(255,211,78,0)');g.fillStyle=gr;g.beginPath();g.arc(bx,by,40,0,TAU);g.fill();g.fillStyle='#fff6c0';g.beginPath();g.arc(bx,by-2,11,0,TAU);g.fill();g.fillStyle='#c9a24a';g.fillRect(bx-5,by+8,10,6);for(let i=0;i<8;i++){const a=i*TAU/8+rt;g.fillStyle='#ffd34e';g.fillRect(bx+Math.cos(a)*22-1.5,by-2+Math.sin(a)*22-1.5,3,3)}}
   const sc=b.t<.25?1+(.25-b.t)*2:1;g.textAlign='center';otext(b.a,LW/2,cy+4,Math.round(30*sc)+'px '+DF,paper,6);
-  g.font='12px DotGothic16';const tw=Math.min(LW-30,g.measureText(b.b).width+24);plate(LW/2-tw/2,cy+28,tw,20,6,paper,3);g.fillStyle=ink;g.fillText(b.b,LW/2+3,cy+42,LW-40);g.restore();g.textAlign='left'}}
+  g.font='700 12px Zen Kaku Gothic New,sans-serif';const tw=Math.min(LW-30,g.measureText(b.b).width+24);plate(LW/2-tw/2,cy+28,tw,20,6,paper,3);g.fillStyle=ink;g.fillText(b.b,LW/2+3,cy+42,LW-40);g.restore();g.textAlign='left'}}
  if(G.cardShow)drawCardShow(rdt);
  if(G.flash>0){g.globalAlpha=Math.min(.5,G.flash*2);g.fillStyle=G.flashC;g.fillRect(0,0,LW,LH);g.globalAlpha=1;G.flash-=rdt}}
 
@@ -814,12 +814,12 @@ function drawCardShow(rdt){const c=G.cardShow;c.t+=rdt;const t=c.t,cx=LW/2,cy=LH
  if(t>=1.5&&!c.rev){c.rev=1;SE.pikon();setTimeout(()=>SE.clear(),350);G.flash=.3;G.flashC=c.boss?'#ffd34e':'#fff'}
  g.save();g.globalCompositeOperation='lighter';const gr=g.createRadialGradient(cx,y,0,cx,y,150);gr.addColorStop(0,c.boss?'rgba(255,200,80,.5)':'rgba(180,200,255,.35)');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(0,0,LW,LH);for(let i=0;i<14;i++){const a=i/14*TAU+t*.8;g.strokeStyle=c.boss?'rgba(255,220,120,.18)':'rgba(200,220,255,.12)';g.lineWidth=6;g.beginPath();g.moveTo(cx,y);g.lineTo(cx+Math.cos(a)*260,y+Math.sin(a)*260);g.stroke()}g.restore();
  g.save();g.translate(cx,y);g.scale(Math.max(.04,Math.abs(flip)),1);
- if(!face){g.fillStyle='#2a1d44';g.fillRect(-W/2,-H/2,W,H);g.strokeStyle=c.boss?'#ffd34e':'#c8d2e8';g.lineWidth=3;g.strokeRect(-W/2+4,-H/2+4,W-8,H-8);g.fillStyle=c.boss?'#ffd34e':'#c8d2e8';g.font='30px DotGothic16';g.textAlign='center';g.fillText('？',0,10)}
+ if(!face){g.fillStyle='#2a1d44';g.fillRect(-W/2,-H/2,W,H);g.strokeStyle=c.boss?'#ffd34e':'#c8d2e8';g.lineWidth=3;g.strokeRect(-W/2+4,-H/2+4,W-8,H-8);g.fillStyle=c.boss?'#ffd34e':'#c8d2e8';g.font='700 30px Zen Kaku Gothic New,sans-serif';g.textAlign='center';g.fillText('？',0,10)}
  else{const d=ET[c.k];g.fillStyle=c.boss?'#3a2410':'#1d2333';g.fillRect(-W/2,-H/2,W,H);const bg=g.createLinearGradient(0,-H/2,0,H/2);bg.addColorStop(0,c.boss?'#8a5a18':'#3a4a6a');bg.addColorStop(1,c.boss?'#2a1806':'#141a28');g.fillStyle=bg;g.fillRect(-W/2+6,-H/2+6,W-12,H*.62);
   const f=frame(d.s,d.p,c.boss?4:5,.5);g.imageSmoothingEnabled=false;const sc=Math.min((W-20)/(f.c.width/2),(H*.55)/(f.c.height/2))*.9;g.drawImage(f.c,-f.c.width/4*sc,-H/2+10,f.c.width/2*sc,f.c.height/2*sc);
-  g.strokeStyle=c.boss?'#ffd34e':'#d6dceb';g.lineWidth=c.boss?4:2.5;g.strokeRect(-W/2+2,-H/2+2,W-4,H-4);g.fillStyle=c.boss?'#ffd34e':'#fff';const nm=cardName(c.k);g.font=(nm.length>8?10:12)+'px DotGothic16';g.textAlign='center';g.fillText(nm,0,H*.25);g.fillStyle='#ddd';g.font='10px DotGothic16';g.fillText(c.boss?'BOSS':'CARD',0,H*.38)}
+  g.strokeStyle=c.boss?'#ffd34e':'#d6dceb';g.lineWidth=c.boss?4:2.5;g.strokeRect(-W/2+2,-H/2+2,W-4,H-4);g.fillStyle=c.boss?'#ffd34e':'#fff';const nm=cardName(c.k);g.font=(nm.length>8?10:12)+'px Zen Kaku Gothic New,sans-serif';g.textAlign='center';g.fillText(nm,0,H*.25);g.fillStyle='#ddd';g.font='700 10px Zen Kaku Gothic New,sans-serif';g.fillText(c.boss?'BOSS':'CARD',0,H*.38)}
  g.restore();
- if(t>=1.5){g.textAlign='center';g.font='20px DotGothic16';g.fillStyle=c.boss?'#ffd34e':'#fff';g.fillText(c.boss?'ボスカードを手に入れた！':'カードを手に入れた！',cx,cy-H/2-26);g.font='12px DotGothic16';g.fillStyle='#fff';const txt2=c.boss?BCARD[c.k].d:cardDesc(c.k);g.fillText(txt2,cx,cy+H/2+24);if(c.boss){g.fillStyle='#ff9a9a';g.fillText('代償：'+BCARD[c.k].dd,cx,cy+H/2+42)}g.fillStyle='rgba(255,255,255,'+(.5+.5*Math.sin(t*5))+')';g.fillText('タップで続ける',cx,cy+H/2+(c.boss?66:48))}
+ if(t>=1.5){g.textAlign='center';g.font='700 20px Zen Kaku Gothic New,sans-serif';g.fillStyle=c.boss?'#ffd34e':'#fff';g.fillText(c.boss?'ボスカードを手に入れた！':'カードを手に入れた！',cx,cy-H/2-26);g.font='700 12px Zen Kaku Gothic New,sans-serif';g.fillStyle='#fff';const txt2=c.boss?BCARD[c.k].d:cardDesc(c.k);g.fillText(txt2,cx,cy+H/2+24);if(c.boss){g.fillStyle='#ff9a9a';g.fillText('代償：'+BCARD[c.k].dd,cx,cy+H/2+42)}g.fillStyle='rgba(255,255,255,'+(.5+.5*Math.sin(t*5))+')';g.fillText('タップで続ける',cx,cy+H/2+(c.boss?66:48))}
  if(t>6)G.cardShow=null}
 const RUMOR=['キングスライムのカードを持つ者は、ひと振りで二度斬るらしい…','森の主のカードは、赤い印の一撃を寄せつけないという','砂の大蠍のカードを持つと、時の流れがゆるやかに見えるとか','氷狼のカードを持つ者が吹き飛ばした魔物は、凍りついて砕けるそうだ','魔将ガルドンのカード…爆炎をまとい、自らも焼くという','倒した魔物が、まれに起き上がって仲間になりたがるらしい','4つの穴があいた装備を見た者がいるらしい','ジャスト回避を極めた者のもとに、拳ひとつで戦う師匠が現れるという'];
 
@@ -840,7 +840,7 @@ function updAllies(dt){const P=G.P;for(const o of G.AL){if(o.down)continue;o.cd-
 function drawAlly(o){const d=ET[o.a.t],[x,y,k]=pj(o.x,o.y),s=Math.min(3,d.sc*.75);g.fillStyle='rgba(0,0,0,.35)';g.beginPath();g.ellipse(x,y,d.r*.9*k,d.r*.36*k,0,0,TAU);g.fill();
  if(o.down){g.globalAlpha=.4}const P=G.P,yaw=d.side?Math.sin(o.face||0)*.6:Math.cos(o.face||0)*.7,flip=d.side&&Math.cos(o.face||0)>0,bob=-Math.abs(Math.sin((o.wd||0)*TAU))*1.4;
  put(d.s,o.hf>0?'W':d.p,x,y+bob*k,s,flip,0,yaw,k,o.down?0:phOf(o.wd||0));o.hf=(o.hf||0)-.016;g.globalAlpha=1;
- const hy=y-12*s*k-8;g.fillStyle='#ff7ab8';g.font='10px DotGothic16';g.textAlign='center';g.fillText('♥',x,hy);g.fillStyle='#000';g.fillRect(x-12,hy+3,24,3);g.fillStyle='#ff9ac0';g.fillRect(x-12,hy+3,24*o.hp/o.max,3)}
+ const hy=y-12*s*k-8;g.fillStyle='#ff7ab8';g.font='700 10px Zen Kaku Gothic New,sans-serif';g.textAlign='center';g.fillText('♥',x,hy);g.fillStyle='#000';g.fillRect(x-12,hy+3,24,3);g.fillStyle='#ff9ac0';g.fillRect(x-12,hy+3,24*o.hp/o.max,3)}
 
 const skipCard=()=>{if(G&&G.cardShow&&G.cardShow.t>1.6)G.cardShow=null};addEventListener('pointerdown',skipCard,true);addEventListener('keydown',skipCard,true);
 /* ---------- 拠点 ---------- */
