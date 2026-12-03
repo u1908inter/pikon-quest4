@@ -202,6 +202,8 @@ JUST とジャスト回避のあとは「ひらめき」やすい。技は U・I
 <div id="allies"></div>
 </section>
 <section data-t="etc" hidden>
+<h2>設定</h2>
+<div class="row2"><button id="bgmT">BGM：オン</button></div>
 <h2>試作用</h2>
 <p class="note" style="margin:0 0 6px">ステージを選ぶ（デバッグ）</p>
 <div class="lay" id="dbg"></div>
@@ -280,6 +282,13 @@ let AC=null,M=null;const thr={};
 function au(){try{if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)();M=AC.createGain();M.gain.value=.5;M.connect(AC.destination)}AC.resume()}catch(e){}}
 function tone(t,f,d,v,f2,dl){if(!AC)return;const s=AC.currentTime+(dl||0),o=AC.createOscillator(),n=AC.createGain();o.type=t;o.frequency.setValueAtTime(f,s);if(f2)o.frequency.exponentialRampToValueAtTime(f2,s+d);n.gain.setValueAtTime(v,s);n.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(n).connect(M);o.start(s);o.stop(s+d+.02)}
 function noise(d,v,f){if(!AC)return;const b=AC.createBuffer(1,Math.floor(AC.sampleRate*d),AC.sampleRate),a=b.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=(Math.random()*2-1)*(1-i/a.length);const s=AC.createBufferSource(),fl=AC.createBiquadFilter(),n=AC.createGain();s.buffer=b;fl.type='lowpass';fl.frequency.value=f;n.gain.value=v;s.connect(fl).connect(n).connect(M);s.start()}
+/* BGM（拠点の曲など。ファイルは bgm/ に置く） */
+const BGM={el:null,want:null,fade:null};
+function bgm(name){BGM.want=name;const el=BGM.el;clearInterval(BGM.fade);
+ if(!name||S.bgmOff){if(el&&!el.paused){BGM.fade=setInterval(()=>{el.volume=Math.max(0,el.volume-.05);if(el.volume<=0){el.pause();clearInterval(BGM.fade)}},40)}return}
+ if(!el||el.dataset.n!==name){if(el)el.pause();BGM.el=new Audio('bgm/'+name+'.mp3');BGM.el.loop=true;BGM.el.dataset.n=name}
+ const a=BGM.el;a.volume=.45;if(a.paused)a.play().catch(()=>{})}
+addEventListener('pointerdown',()=>{if(BGM.want&&!S.bgmOff&&(!BGM.el||BGM.el.paused))bgm(BGM.want)},true);
 const mid=m=>440*Math.pow(2,(m-69)/12);
 function once(k,ms){const n=performance.now();if(n-(thr[k]||0)<ms)return false;thr[k]=n;return true}
 const SE={
@@ -570,7 +579,7 @@ const ET={
 const STE={grass:{m:['slime','slime','bat'],f:'wolf',e:'eSlime',b:'kingS'},forest:{m:['mush','mush','bat'],f:'wolf',e:'trent',b:'lord'},cave:{m:['skull','skull','ghost'],f:'',e:'golemS',b:'golem'},desert:{m:['cactus'],f:'scorpion',e:'giant',b:'scorpionB'},snow:{m:['snowman','snowman','icebat'],f:'wolf',e:'yeti',b:'fenrir'},hell:{m:['imp','darkskull'],f:'',e:'maknight',b:'boss'}};
 const stE=()=>STE[THK_]||STE.grass;
 let G=null;
-function start(L){calc();$('#camp').hidden=true;$('#jobsel').hidden=true;$('#res').hidden=true;setTheme(dbgSt||thOf(L));$('#pad').hidden=false;stick=null;stickUI();fit();
+function start(L){bgm(null);calc();$('#camp').hidden=true;$('#jobsel').hidden=true;$('#res').hidden=true;setTheme(dbgSt||thOf(L));$('#pad').hidden=false;stick=null;stickUI();fit();
  G={L,t:0,kills:0,need:40+L*5,boss:null,end:0,P:{x:LW/2,y:(A.y0+A.y1)/2,hp:ST.hp,max:ST.hp,face:-Math.PI/2,sw:-9,step:0,just:0,dash:0,dx:0,dy:0,thrust:0,hitT:new Set(),inv:0,dcd:0,cd:[0,0],kx:0,ky:0},
   E:[],D:[],SH:[],AL:[],FX:[],cardShow:null,cardBoost:1,scoutBoost:1,PT:[],TX:[],B:[],tele:[],combo:0,ct:0,maxc:0,jc:0,found:[],spawnT:1,eliteT:25,bossT:0,slow:0,stop:0,shake:0,flash:0,flashC:'#fff',banner:null,pity:0,CH:[],crack:Math.random()<(hasP('takara')?.75:.4)?makeCrack():null,dm:Math.pow(1.15,L-1),hm:Math.pow(1.3,L-1)};
  startAllies();techBtns();SE.lv();G.banner={a:TH.n,b:'輪が金色に光った瞬間に攻撃すると JUST',t:0,d:2.6,c:'#ffd34e'}}
@@ -987,7 +996,7 @@ function updDangle(dt){const P=G.P,J=job(),on=J.wt==='whip'&&heldAtk()&&!G.end&&
   const f=Math.min(1,dt*(36*Math.pow(.8,i)+7));pt.x+=(tx-pt.x)*f;pt.y+=(ty-pt.y)*f;
   const pr=P.wr[i-1],dx=pt.x-pr.x,dy=pt.y-pr.y,d=Math.hypot(dx,dy)||1;if(d>seg*1.25){pt.x=pr.x+dx/d*seg*1.25;pt.y=pr.y+dy/d*seg*1.25}
   pt.h=aim?14+Math.sin(q*Math.PI)*4-q*5:14*(1-q*.9)}
- for(let i=N-4;i<=N;i++){const pt=P.wr[i],v=Math.hypot(pt.x-pt.px,pt.y-pt.py)/Math.max(dt,1e-3);
+ for(let i=N-4;i<=N;i++){const pt=P.wr[i],v=Math.hypot(pt.x-pt.px,pt.y-pt.py)/Math.max(dt,1e-3);if(v<160)continue;
   for(const e of G.E){if(e.dead||(e.wh||0)>G.t)continue;if(Math.hypot(e.x-pt.x,e.y-pt.y)>e.r+7)continue;e.wh=G.t+.22;const sp=Math.min(1,v/700),a=Math.atan2(pt.y-pt.py,pt.x-pt.px);
    damage(e,ST.atk*(.3+sp*.55),{kx:Math.cos(a)*(60+sp*240),ky:Math.sin(a)*(60+sp*240),src:'whip'});part(pt.x,pt.y-pt.h,4,sp>.5?'#ffd34e':'#fff',100,1);noise(.025,.06,5000)}}}
 function drawDangle(){const P=G.P;if(!P.dang||!P.wr)return;const pts=P.wr.map(q=>{const[x,y,k]=pj(q.x,q.y);return[x,y-q.h*k]});g.save();g.globalCompositeOperation='source-over';g.lineCap='round';g.lineJoin='round';
@@ -999,7 +1008,7 @@ function jobSel(){const o=$('#jobsel');o.hidden=false;$('#camp').hidden=true;
  o.innerHTML=`<div class="logo">ジョブをえらぶ</div><p class="sub">あとから拠点でいつでも替えられます。レベルはジョブごとに別々です。</p>`+JK.filter(jobOpen).map(k=>`<button class="jobc" data-pick="${k}" style="--jc:${JOBS[k].c}"><span class="pv"></span><span><span class="jn">${JOBS[k].n}<span class="jw">${JOBS[k].w}</span></span><span class="jd">${esc(JOBS[k].d)}</span></span></button>`).join('')+`<p class="note">遊んでいると、新しいジョブが少しずつ開放されます。</p>`;
  o.querySelectorAll('[data-pick]').forEach(b=>b.querySelector('.pv').replaceWith(jobCv(b.dataset.pick)))}
 $('#jobsel').addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(!b)return;au();setJob(b.dataset.pick);SE.pikon();$('#jobsel').hidden=true;camp()});
-function camp(){if(!S.job)return jobSel();$('#jobsel').hidden=true;calc();const jj=jst();$('#wrap').style.setProperty('--ac',job().c);$('#showJob').textContent=job().n;$('#showJob').style.fontSize=(job().n.length<=2?56:job().n.length<=3?48:40)+'px';$('#showLv').textContent=jj.lv;$('#showXp').style.width=(jj.lv>=MASTER?100:Math.round(jj.xp/xpNeed(jj.lv)*100))+'%';const c=$('#camp');c.hidden=false;
+function camp(){bgm('camp');$('#bgmT').textContent='BGM：'+(S.bgmOff?'オフ':'オン');if(!S.job)return jobSel();$('#jobsel').hidden=true;calc();const jj=jst();$('#wrap').style.setProperty('--ac',job().c);$('#showJob').textContent=job().n;$('#showJob').style.fontSize=(job().n.length<=2?56:job().n.length<=3?48:40)+'px';$('#showLv').textContent=jj.lv;$('#showXp').style.width=(jj.lv>=MASTER?100:Math.round(jj.xp/xpNeed(jj.lv)*100))+'%';const c=$('#camp');c.hidden=false;
  $('#jobs').innerHTML=JK.map(k=>{if(!jobOpen(k))return`<div class="jobc lock" style="--jc:#9a94a0"><span class="pv" data-lk="${k}"></span><span style="flex:1"><span class="jn">？？？<span class="jw">${JOBS[k].w}</span></span><span class="jd">うわさ：${JOBS[k].hint}</span></span></div>`;const j=S.jobs[k],lv=j?j.lv:1,cur=k===S.job,xp=j?(lv>=MASTER?1:j.xp/xpNeed(lv)):0;return`<button class="jobc${cur?' sel':''}" data-job="${k}" style="--jc:${JOBS[k].c}"><span class="pv"></span><span style="flex:1"><span class="jn">${JOBS[k].n}<span class="jw">${JOBS[k].w}　Lv${lv}${lv>=MASTER?'　マスター':''}</span></span><span class="jd">${cur?'いまのジョブ':'タップで替える'}</span><span class="xpb"><i style="width:${Math.round(xp*100)}%"></i></span></span></button>`}).join('')+`<div class="jobc lock"><span>？？？　まだ見ぬジョブがあと${14-JK.length}ある</span></div>`;
  $('#jobs').querySelectorAll('[data-lk]').forEach(el=>el.replaceWith(Object.assign(jobCv(el.dataset.lk),{className:'pv'})));$('#allyH').textContent='仲間（'+PMAX()+'体まで連れていける）';
  $('#jobs').querySelectorAll('[data-job]').forEach(b=>b.querySelector('.pv').replaceWith(jobCv(b.dataset.job)));
@@ -1027,7 +1036,7 @@ function campAllies(){const L=S.allies.slice().sort((a,b)=>S.party.includes(b.id
 $('#dcard').onclick=()=>{const ks=Object.keys(CARD);for(let i=0;i<3;i++){const k=ks[RI(0,ks.length-1)];S.cards[k]=(S.cards[k]||0)+1;S.album[k]=(S.album[k]||0)+1}save();camp()};
 $('#dbcard').onclick=()=>{const ks=Object.keys(BCARD),k=ks[RI(0,ks.length-1)];S.bcards[k]=(S.bcards[k]||0)+1;S.album[k]=(S.album[k]||0)+1;save();camp()};
 $('#dally').onclick=()=>{const ks=Object.keys(ENN),t=ks[RI(0,ks.length-1)],a={t,lv:1,xp:0,cap:rollCap(),id:S.uid++};S.allies.push(a);if(S.party.length<PMAX())S.party.push(a.id);save();camp()};
-let camTab='go';$('#dunl').onclick=()=>{S.unl=JK.slice();save();toast('すべてのジョブを開放した');camp()};$('#svAll').onclick=()=>{salvageAll();camp()};
+let camTab='go';$('#bgmT').onclick=()=>{S.bgmOff=S.bgmOff?0:1;save();bgm(S.bgmOff?null:'camp');$('#bgmT').textContent='BGM：'+(S.bgmOff?'オフ':'オン')};$('#dunl').onclick=()=>{S.unl=JK.slice();save();toast('すべてのジョブを開放した');camp()};$('#svAll').onclick=()=>{salvageAll();camp()};
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;au();camTab=b.dataset.tab;document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('sel',x===b));document.querySelectorAll('#camp section').forEach(x=>x.hidden=x.dataset.t!==camTab);$('#camp').scrollTop=0});
 $('#go').onclick=()=>{au();start(selL)};
 $('#gift').onclick=()=>{for(const k of ['blast','rjH','rjB','rjF'])if(!S.inv.some(i=>i.k===k))S.inv.push(mk(k));save();$('#gift').textContent='持ち物に入れました';camp()};
