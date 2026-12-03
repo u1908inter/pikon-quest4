@@ -66,6 +66,10 @@ details{margin-top:8px}summary{cursor:pointer;color:var(--sky);min-height:32px}
 .jobc .jd{display:block;font-size:12px;color:var(--dim);margin-top:2px}
 .xpb{display:block;height:5px;background:#000;border-radius:3px;margin-top:6px;overflow:hidden}.xpb i{display:block;height:100%;background:var(--sky)}
 .jobc.lock{opacity:.55;min-height:56px}
+.pa{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-bottom:6px;color:var(--ink);font:inherit;min-height:48px}
+.pa.on{border-color:var(--sky);background:#13233a}.pa.lock{opacity:.45}
+.pa .ck{flex:none;width:22px;height:22px;border-radius:6px;border:2px solid var(--line);display:grid;place-items:center;color:var(--sky)}.pa.on .ck{border-color:var(--sky)}
+.set p{margin:2px 0}.set .sn{font-size:14px}
 </style></head><body>
 <div id="wrap">
 <canvas id="cv"></canvas>
@@ -95,6 +99,8 @@ details{margin-top:8px}summary{cursor:pointer;color:var(--sky);min-height:32px}
 <div class="card set" id="set"></div>
 <h2>持ち物</h2>
 <div id="inv"></div>
+<h2>パッシブ（4つまで付けられる）</h2>
+<div id="pas"></div>
 <h2>覚えた技</h2>
 <div id="tech" class="card"></div>
 <details><summary>あそびかた</summary>
