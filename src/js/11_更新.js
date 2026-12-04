@@ -2,7 +2,7 @@
 function update(dt){const P=G.P;G.t+=dt;
  if(!G.end){
   // 出現
-  if(!G.boss){G.spawnT-=dt;if(G.spawnT<=0){const n=RI(3,5)+Math.floor(G.t/40);const s=RI(0,3);for(let i=0;i<n;i++){const se=stE(),type=G.t>12&&se.f&&Math.random()<.3?se.f:se.m[RI(0,se.m.length-1)];const e=spawn(type);if(i>0){const f=G.E[G.E.length-2];e.x=Math.min(A.x1-14,Math.max(A.x0+14,f.x+R(-30,30)));e.y=Math.min(A.y1-14,Math.max(A.y0+14,f.y+R(-30,30)))}}G.spawnT=Math.max(1.6,4-G.t/50)}
+  if(!G.boss){G.spawnT-=dt;if(G.spawnT<=0){const n=RI(3,5)+Math.floor(G.t/40);const s=RI(0,3);for(let i=0;i<n;i++){const se=stE(),type=G.t>12&&se.f&&Math.random()<.3?se.f:se.m[RI(0,se.m.length-1)];const e=spawn(type);if(i>0){const f=G.E[G.E.length-2];e.x=Math.min(A.x1-14,Math.max(A.x0+14,f.x+R(-30,30)));e.y=Math.min(A.y1-14,Math.max(A.y0+14,f.y+R(-30,30)))}}G.spawnT=Math.max(1.6,4-G.t/50);ginRoll()}
    G.eliteT-=dt;if(G.eliteT<=0){spawn(stE().e);G.eliteT=30;txt(LW/2,A.y0+30,'エリートが現れた','#ff9a3c',14,1.4)}
    if(G.kills>=G.need){G.bossT+=dt;if(G.bossT>1.2)spawn(stE().b,LW/2,A.y0+50)}}
   else{G.spawnT-=dt;if(G.spawnT<=0){G.spawnT=9}}
@@ -34,6 +34,7 @@ function update(dt){const P=G.P;G.t+=dt;
   e.at-=dt;
   if(e.st==='charge'){e.x+=Math.cos(e.ca)*400*dt;e.y+=Math.sin(e.ca)*400*dt;e.ct-=dt;if(e.ct<=0){e.st='';e.at=R(2.5,4)}}
   else if(e.st==='aim'||e.st==='slam'){if(!e.tele||e.tele.dead){if(e.st==='aim'){e.st='charge';e.ct=.45}else{e.st='';e.at=R(2.2,3.4)}}}
+  else if(e.d.ai==='flee'){ginMove(e,dt);continue}
   else{let sp=e.d.sp*e.sp*(e.sl>0?.35:1);e.x+=dx/d*sp*dt;e.y+=dy/d*sp*dt;e.wd=(e.wd||0)+sp*dt/(e.d.side?22:e.d.boss?60:34);if(e.d.ai==='fly'){e.x+=Math.cos(G.t*3.2+e.sp*20)*44*dt;e.y+=Math.sin(G.t*2.6+e.sp*13)*30*dt}
    if((e.d.ai==='charge'||(e.d.boss&&e.d.side&&Math.random()<.4))&&e.at<=0&&d<230){e.st='aim';e.ca=Math.atan2(dy,dx);e.tele={k:'l',x:e.x,y:e.y,a:e.ca,len:190,w:26,t:0,d:.7,dmg:0};G.tele.push(e.tele)}
    if(e.d.ai==='slam'&&e.at<=0&&d<150){e.st='slam';e.tele={k:'c',x:e.x,y:e.y,r:76,t:0,d:1,dmg:20};G.tele.push(e.tele)}
@@ -41,7 +42,7 @@ function update(dt){const P=G.P;G.t+=dt;
   // 押し合い
   for(const o of G.E){if(o===e||o.dead||o.fly)continue;const ox=e.x-o.x,oy=e.y-o.y,od=Math.hypot(ox,oy);const m=e.r+o.r-6;if(od<m&&od>0){const push=(m-od)*.5;e.x+=ox/od*push*(o.d.boss?1:.5);e.y+=oy/od*push*(o.d.boss?1:.5)}}
   e.x=Math.min(A.x1-e.r,Math.max(A.x0+e.r,e.x));e.y=Math.min(A.y1-4,Math.max(A.y0+e.r,e.y));
-  if(d<e.r+9)hurt(e.d.dmg*(e.st==='charge'?1.5:1))}
+  if(d<e.r+9&&e.d.dmg)hurt(e.d.dmg*(e.st==='charge'?1.5:1))}
  G.E=G.E.filter(e=>!e.gone);
  // ドロップ
  for(const o of G.D){o.t+=dt;o.vz-=520*dt;o.z+=o.vz*dt;if(o.z<0){o.z=0;o.vz=-o.vz*.35;o.vx*=.6;o.vy*=.6}o.x+=o.vx*dt;o.y+=o.vy*dt;o.x=Math.min(A.x1-8,Math.max(A.x0+8,o.x));o.y=Math.min(A.y1-6,Math.max(A.y0+8,o.y));

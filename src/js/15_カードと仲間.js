@@ -1,5 +1,5 @@
 /* ---------- カード ---------- */
-const ENN={slime:'スライム',bat:'コウモリ',wolf:'オオカミ',eSlime:'大スライム',mush:'キノコ',trent:'トレント',skull:'ガイコツ',ghost:'ゴースト',golemS:'ゴーレム',cactus:'サボテン',scorpion:'サソリ',giant:'砂の巨人',snowman:'雪だるま',icebat:'氷コウモリ',yeti:'イエティ',imp:'インプ',darkskull:'黒ガイコツ',maknight:'魔騎士'};
+const ENN={gin:'はぐれ銀スライム',slime:'スライム',bat:'コウモリ',wolf:'オオカミ',eSlime:'大スライム',mush:'キノコ',trent:'トレント',skull:'ガイコツ',ghost:'ゴースト',golemS:'ゴーレム',cactus:'サボテン',scorpion:'サソリ',giant:'砂の巨人',snowman:'雪だるま',icebat:'氷コウモリ',yeti:'イエティ',imp:'インプ',darkskull:'黒ガイコツ',maknight:'魔騎士'};
 /* ふつうのカード：敵ごとに1枚。効果は控えめで、たし算の枠に入る */
 const CARD={slime:{hp:15},bat:{spd:5},wolf:{crit:3},eSlime:{hp:40},mush:{atk:2},trent:{hp:30},skull:{atk:3},ghost:{area:8},golemS:{def:5},cactus:{crit:4},scorpion:{atk:3},giant:{atk:6},snowman:{hp:20},icebat:{spd:6},yeti:{hp:45},imp:{atk:4},darkskull:{crit:5},maknight:{atk:8}};
 /* ボスカード：ルールを変える効果と、大きな代償 */
@@ -25,16 +25,16 @@ function drawCardShow(rdt){const c=G.cardShow;c.t+=rdt;const t=c.t,cx=LW/2,cy=LH
  g.restore();
  if(t>=1.5){g.textAlign='center';g.font='700 20px "M PLUS Rounded 1c",sans-serif';g.fillStyle=c.boss?'#ffd34e':'#fff';g.fillText(c.boss?'ボスカードを手に入れた！':'カードを手に入れた！',cx,cy-H/2-26);g.font='700 12px "M PLUS Rounded 1c",sans-serif';g.fillStyle='#fff';const txt2=c.boss?BCARD[c.k].d:cardDesc(c.k);g.fillText(txt2,cx,cy+H/2+24);if(c.boss){g.fillStyle='#ff9a9a';g.fillText('代償：'+BCARD[c.k].dd,cx,cy+H/2+42)}g.fillStyle='rgba(255,255,255,'+(.5+.5*Math.sin(t*5))+')';g.fillText('タップで続ける',cx,cy+H/2+(c.boss?66:48))}
  if(t>6)G.cardShow=null}
-const RUMOR=['キングスライムのカードを持つ者は、ひと振りで二度斬るらしい…','森の主のカードは、赤い印の一撃を寄せつけないという','砂の大蠍のカードを持つと、時の流れがゆるやかに見えるとか','氷狼のカードを持つ者が吹き飛ばした魔物は、凍りついて砕けるそうだ','魔将ガルドンのカード…爆炎をまとい、自らも焼くという','倒した魔物が、まれに起き上がって仲間になりたがるらしい','4つの穴があいた装備を見た者がいるらしい','ジャスト回避を極めた者のもとに、拳ひとつで戦う師匠が現れるという'];
+const RUMOR=['第8層より深くでは、金色に輝く伝説の装備が眠っているらしい','銀色に光るスライムを見たら、逃がしてはならない。とても硬いが、会心なら…','キングスライムのカードを持つ者は、ひと振りで二度斬るらしい…','森の主のカードは、赤い印の一撃を寄せつけないという','砂の大蠍のカードを持つと、時の流れがゆるやかに見えるとか','氷狼のカードを持つ者が吹き飛ばした魔物は、凍りついて砕けるそうだ','魔将ガルドンのカード…爆炎をまとい、自らも焼くという','倒した魔物が、まれに起き上がって仲間になりたがるらしい','4つの穴があいた装備を見た者がいるらしい','ジャスト回避を極めた者のもとに、拳ひとつで戦う師匠が現れるという'];
 
 /* ---------- 仲間 ---------- */
-const allyHp=a=>Math.round((ET[a.t].hp*.6+30+a.lv*9)*(S.job==='mamono'?1.4:1)),allyAtk=a=>(ST.atk*.35+a.lv*1.3)*(S.job==='mamono'?1.6:1)*(hasP('kizuna')?1.4:1)*(sb('juuou')>=6?5:1),PMAX=()=>S.job==='mamono'?3:2;
+const allyHp=a=>Math.round((Math.max(40,ET[a.t].hp)*.6+30+a.lv*9)*(S.job==='mamono'?1.4:1)),allyAtk=a=>(ST.atk*.35+a.lv*1.3)*(ET[a.t].metal?1.5:1)*(S.job==='mamono'?1.6:1)*(hasP('kizuna')?1.4:1)*(sb('juuou')>=6?5:1),PMAX=()=>S.job==='mamono'?3:2;
 function rollCap(){const r=Math.random();return r<.7?RI(10,20):r<.95?RI(21,40):RI(41,99)}
-function scoutRoll(e){if(e.d.boss||G.end||!ENN[e.type])return;const p=(e.d.elite?1/30:1/80)*G.scoutBoost*(hasP('yobikake')?2:1)*(G.nawaT>G.t?8:1);if(Math.random()>=p)return;
- const a={t:e.type,lv:1,xp:0,cap:rollCap(),id:S.uid++};S.allies.push(a);let joined=false;if(S.party.length<PMAX()){S.party.push(a.id);joined=true;const o={a,x:e.x,y:e.y,hp:allyHp(a),max:allyHp(a),cd:0,wd:0,inv:1};G.AL.push(o)}
+function scoutRoll(e){if(e.d.boss||G.end||!ENN[e.type])return;const p=e.d.metal?.2:(e.d.elite?1/30:1/80)*G.scoutBoost*(hasP('yobikake')?2:1)*(G.nawaT>G.t?8:1);if(Math.random()>=p)return;
+ const a={t:e.type,lv:1,xp:0,cap:e.d.metal?RI(60,99):rollCap(),id:S.uid++};S.allies.push(a);let joined=false;if(S.party.length<PMAX()){S.party.push(a.id);joined=true;const o={a,x:e.x,y:e.y,hp:allyHp(a),max:allyHp(a),cd:0,wd:0,inv:1};G.AL.push(o)}
  part(e.x,e.y-e.r,16,'#ff7ab8',120,1);SE.pikon();G.banner={a:'仲間になった！',b:ENN[e.type]+'が起き上がって、仲間になりたそうにこちらを見ている',t:0,d:2.6,c:'#ff9ac0'};G.stop=Math.max(G.stop,.3);setTimeout(checkUnlock,2800);if(!joined)txt(e.x,e.y-40,'拠点で待っている','#ff9ac0',11,1.4);save()}
 function startAllies(){G.AL=[];for(const id of S.party.slice(0,PMAX())){const a=S.allies.find(q=>q.id===id);if(!a)continue;const h=allyHp(a);G.AL.push({a,x:G.P.x+[-22,22,0][G.AL.length],y:G.P.y+18+(G.AL.length>1?14:0),hp:h,max:h,cd:0,wd:0,inv:0})}}
-function allyXP(e){const add=Math.max(1,Math.round(e.max/G.hm/14*(hasP('shiiku')?1.5:1)));for(const o of G.AL){if(o.down)continue;const a=o.a;if(a.lv>=a.cap)continue;a.xp+=add;while(a.lv<a.cap&&a.xp>=xpNeed(a.lv)){a.xp-=xpNeed(a.lv);a.lv++;const h=allyHp(a);o.max=h;o.hp=Math.min(h,o.hp+12);txt(o.x,o.y-30,ENN[a.t]+' Lv'+a.lv,'#ff9ac0',11,1.1);if(a.lv>=a.cap)txt(o.x,o.y-44,'成長の限界に達した','#ffd34e',10,1.4)}}}
+function allyXP(e){const add=e.d.metal?60:Math.max(1,Math.round(e.max/G.hm/14*(hasP('shiiku')?1.5:1)));for(const o of G.AL){if(o.down)continue;const a=o.a;if(a.lv>=a.cap)continue;a.xp+=add;while(a.lv<a.cap&&a.xp>=xpNeed(a.lv)){a.xp-=xpNeed(a.lv);a.lv++;const h=allyHp(a);o.max=h;o.hp=Math.min(h,o.hp+12);txt(o.x,o.y-30,ENN[a.t]+' Lv'+a.lv,'#ff9ac0',11,1.1);if(a.lv>=a.cap)txt(o.x,o.y-44,'成長の限界に達した','#ffd34e',10,1.4)}}}
 function updAllies(dt){const P=G.P;for(const o of G.AL){if(o.down){if(sb('juuou')>=2){o.dt=(o.dt||0)+dt;if(o.dt>=10){o.down=0;o.dt=0;o.hp=Math.round(o.max*.5);o.inv=1.5;txt(o.x,o.y-30,ENN[o.a.t]+'が起き上がった','#ff9ac0',11,1.2);part(o.x,o.y-10,10,'#ff9ac0',90,1)}}continue}o.cd-=dt;o.inv-=dt;const tgt=nearest(o.x,o.y,230);let tx,ty,sp=118;
   if(tgt&&!G.end){tx=tgt.x;ty=tgt.y;const d=Math.hypot(tx-o.x,ty-o.y);if(d<tgt.r+16){sp=0;if(o.cd<=0){o.cd=.75;const an=Math.atan2(ty-o.y,tx-o.x);const lj=sb('juuou')>=4&&!tgt.d.boss;damage(tgt,allyAtk(o.a),{kx:Math.cos(an)*(lj?420:160),ky:Math.sin(an)*(lj?420:160),launch:lj,src:'ally'});part((o.x+tx)/2,(o.y+ty)/2-10,4,'#ff9ac0',80)}}}
   else{const i=G.AL.indexOf(o);tx=P.x+[-24,24,0][i];ty=P.y+20+(i>1?16:0);if(Math.hypot(tx-o.x,ty-o.y)<14)sp=0}
