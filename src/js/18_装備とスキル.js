@@ -38,23 +38,26 @@ function bulkClick(b){const d=b.dataset;if(d.bulk!==undefined){bulkR=+d.bulk;bul
 // 技ごとの枝（威力・短縮・派生・極意）と、ジョブの基礎の枝
 const TN={pow:{n:'威力',d:'技のダメージ+15%',max:3},cd:{n:'短縮',d:'待ち時間-10%',max:3},
  dbl:{n:'派生：二連',d:'0.4秒後にもう一度、威力60%で出る',max:1,need:2,ex:'big'},big:{n:'派生：一撃',d:'威力+80%、待ち時間+30%',max:1,need:2,ex:'dbl'},
- yoin:{n:'極意：余韻',d:'使ったあと3秒間、通常攻撃のダメージ+40%',max:1,need:5,ex:'junk'},junk:{n:'極意：循環',d:'この技で敵を倒すと、もう一方の技の待ち時間が1秒縮む',max:1,need:5,ex:'yoin'}};
+ tri:{n:'極意：三連',d:'0.8秒後にさらにもう一度、威力40%で出る',max:1,need:5,par:'dbl',ex:'junk'},junk:{n:'極意：循環',d:'この技で敵を倒すと、もう一方の技の待ち時間が1秒縮む',max:1,need:5,par:'dbl',ex:'tri'},
+ tcrit:{n:'極意：必殺',d:'この技は必ず会心になる',max:1,need:5,par:'big',ex:'yoin'},yoin:{n:'極意：余韻',d:'使ったあと3秒間、通常攻撃のダメージ+40%',max:1,need:5,par:'big',ex:'tcrit'}};
 const TB={hp:{n:'体力',d:'最大HP+6%',max:5},just:{n:'技量',d:'JUSTの受付+6%',max:3},crit:{n:'集中',d:'会心+2%',max:5},pk:{n:'ひらめき',d:'技を覚えていないとき、ひらめく確率+25%',max:2}};
-const TORD=['pow','cd','dbl','big','yoin','junk'],BORD=['hp','just','crit','pk'];
+const TORD=['pow','cd','dbl','big','tri','junk','tcrit','yoin'],BORD=['hp','just','crit','pk'];
 function jtree(k){k=k||S.job;if(!k)return{};const j=S.jobs[k]||(S.jobs[k]={lv:1,xp:0});j.tr=j.tr||{};return j.tr}
 function spTotal(k){k=k||S.job;const j=S.jobs[k];if(!j)return 0;return(j.lv-1)+(j.lv>=MASTER?3:0)}
 function spUsed(k){const t=jtree(k);let n=0;for(const q in t)n+=t[q];return n}
 const trk=(tech,node)=>(jtree()[tech+'.'+node]||0),trb=node=>(jtree()['b.'+node]||0);
 function branchPts(tech){let n=0;for(const q of TORD)n+=trk(tech,q);return n}
-function canBuy(tech,node){const D=tech==='b'?TB[node]:TN[node],cur=tech==='b'?trb(node):trk(tech,node);if(cur>=D.max)return'最大';if(spUsed()>=spTotal())return'ポイント不足';if(D.need&&branchPts(tech)<D.need)return`この枝に${D.need}ポイント必要`;if(D.ex&&trk(tech,D.ex))return'どちらか1つ';return''}
+function canBuy(tech,node){const D=tech==='b'?TB[node]:TN[node],cur=tech==='b'?trb(node):trk(tech,node);if(cur>=D.max)return'最大';if(spUsed()>=spTotal())return'ポイント不足';if(D.need&&branchPts(tech)<D.need)return`この枝に${D.need}ポイント必要`;if(D.par&&!trk(tech,D.par))return'上の「'+TN[D.par].n.replace(/^派生：/,'')+'」が必要';if(D.ex&&trk(tech,D.ex))return'どちらか1つ';return''}
 let trTab=0;
 function campTree(){const J=job(),sp=spTotal()-spUsed();$('#spN').textContent=sp;const tabs=J.techs.concat(['b']);if(trTab>=tabs.length)trTab=0;
  $('#trTabs').innerHTML=tabs.map((t,i)=>{const pts=t==='b'?BORD.reduce((a,q)=>a+trb(q),0):branchPts(t);return`<button class="${trTab===i?'sel':''}" data-trt="${i}">${t==='b'?'基礎':TECH[t].n}<small>${pts}</small></button>`}).join('');
  const t=tabs[trTab],nodeB=(q,D,cur,x,y)=>{const why=canBuy(t,q);return`<button class="tn${cur?' on':''}${why&&!cur?' lk':''}" style="left:${x}%;top:${y}px" data-tn="${t}|${q}"><span class="tnn">${D.n.replace(/^(派生|極意)：/,'')}</span><span class="tnp">${'●'.repeat(cur)}${'○'.repeat(D.max-cur)}</span><span class="tnd">${D.d}</span>${why&&why!=='最大'&&why!=='ポイント不足'&&!cur?'<i>'+why+'</i>':''}</button>`};
  const L=(x1,y1,x2,y2,on)=>`<path d="M${x1} ${y1} L${x1} ${(y1+y2)/2} L${x2} ${(y1+y2)/2} L${x2} ${y2}" class="${on===2?'on':on?'av':''}"/>`;let h,svg,nodes;
- if(t!=='b'){const bp=branchPts(t),g2=bp>=2,g3=bp>=5,dv=trk(t,'dbl')||trk(t,'big'),ky=trk(t,'yoin')||trk(t,'junk');h=470;
-  nodes=nodeB('pow',TN.pow,trk(t,'pow'),27,0)+nodeB('cd',TN.cd,trk(t,'cd'),73,0)+`<div class="gate${g2?' on':''}" style="top:128px">派生　この枝に2ポイントで開放（${Math.min(bp,2)}/2）</div>`+nodeB('dbl',TN.dbl,trk(t,'dbl'),27,160)+nodeB('big',TN.big,trk(t,'big'),73,160)+`<div class="gate${g3?' on':''}" style="top:288px">極意　この枝に5ポイントで開放（${Math.min(bp,5)}/5）</div>`+nodeB('yoin',TN.yoin,trk(t,'yoin'),27,320)+nodeB('junk',TN.junk,trk(t,'junk'),73,320);
-  svg=L(27,100,50,140,trk(t,'pow')?2:1)+L(73,100,50,140,trk(t,'cd')?2:1)+L(50,150,27,160,trk(t,'dbl')?2:g2&&!dv?1:0)+L(50,150,73,160,trk(t,'big')?2:g2&&!dv?1:0)+L(27,260,50,300,trk(t,'dbl')?2:0)+L(73,260,50,300,trk(t,'big')?2:0)+L(50,310,27,320,trk(t,'yoin')?2:g3&&!ky?1:0)+L(50,310,73,320,trk(t,'junk')?2:g3&&!ky?1:0);
+ if(t!=='b'){const bp=branchPts(t),g2=bp>=2,g3=bp>=5,dv=trk(t,'dbl')||trk(t,'big'),dl=trk(t,'dbl'),bg=trk(t,'big');h=560;
+  const cB=(q,par,x,y)=>nodeB(q,TN[q],trk(t,q),x,y).replace('class="tn','class="tn ch');
+  nodes=nodeB('pow',TN.pow,trk(t,'pow'),27,0)+nodeB('cd',TN.cd,trk(t,'cd'),73,0)+`<div class="gate${g2?' on':''}" style="top:128px">派生　この枝に2ポイントで開放（${Math.min(bp,2)}/2）</div>`+nodeB('dbl',TN.dbl,dl,27,160)+nodeB('big',TN.big,bg,73,160)+`<div class="gate${g3?' on':''}" style="top:285px">極意　5ポイントで、選んだ派生の先が開く（${Math.min(bp,5)}/5）</div>`+cB('tri','dbl',29,320)+cB('junk','dbl',29,440)+cB('tcrit','big',75,320)+cB('yoin','big',75,440);
+  const ch=(px,cx,cy,q,par)=>{const st=trk(t,q)?2:trk(t,par)&&g3&&!trk(t,TN[q].ex)?1:0;return`<path d="M${px} 260 L${px} ${cy} L${cx} ${cy}" class="${st===2?'on':st?'av':''}"/>`};
+  svg=L(27,100,50,140,trk(t,'pow')?2:1)+L(73,100,50,140,trk(t,'cd')?2:1)+L(50,150,27,160,dl?2:g2&&!dv?1:0)+L(50,150,73,160,bg?2:g2&&!dv?1:0)+[ch(9,10,365,'tri','dbl'),ch(9,10,485,'junk','dbl'),ch(55,56,365,'tcrit','big'),ch(55,56,485,'yoin','big')].sort((p,q)=>(p.includes('"on"')?2:p.includes('"av"')?1:0)-(q.includes('"on"')?2:q.includes('"av"')?1:0)).join('');
   if(!S.tech[t])nodes=`<p class="note tnote">この技はまだ覚えていない。ポイントは先に振っておける。</p>`+nodes}
  else{h=330;nodes=`<div class="hub">基礎</div>`+nodeB('hp',TB.hp,trb('hp'),27,70)+nodeB('just',TB.just,trb('just'),73,70)+nodeB('crit',TB.crit,trb('crit'),27,210)+nodeB('pk',TB.pk,trb('pk'),73,210);
   svg=L(50,38,27,70,trb('hp')?2:1)+L(50,38,73,70,trb('just')?2:1)+`<path d="M50 38 L50 190 L27 190 L27 210" class="${trb('crit')?'on':'av'}"/><path d="M50 190 L73 190 L73 210" class="${trb('pk')?'on':'av'}"/>`}
