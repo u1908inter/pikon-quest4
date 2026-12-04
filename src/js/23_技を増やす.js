@@ -1,7 +1,7 @@
 /* ---------- 技を増やす（各ジョブ6つ）と、付ける技2つ ---------- */
 Object.assign(TECH,{
  kabuto:{n:'兜割り',s:'兜割',cd:5},shinku:{n:'真空斬',s:'真空',cd:4},kiaitame:{n:'気合ため',s:'気合',cd:12},hayate:{n:'疾風連斬',s:'疾風',cd:7},
- thunder:{n:'サンダー',s:'雷',cd:5},ignis:{n:'火炎放射',s:'火炎',cd:6},gravity:{n:'グラビティ',s:'重力',cd:8},barrier:{n:'マジックバリア',s:'障壁',cd:14},
+ thunder:{n:'メテオ',s:'メテオ',cd:5},ignis:{n:'火炎放射',s:'火炎',cd:6},gravity:{n:'グラビティ',s:'重力',cd:8},barrier:{n:'マジックバリア',s:'障壁',cd:14},
  kakusan:{n:'拡散矢',s:'拡散',cd:4},bakuya:{n:'爆裂矢',s:'爆矢',cd:5},takame:{n:'鷹の目',s:'鷹目',cd:14},backstep:{n:'飛びのき撃ち',s:'飛退',cd:6},
  shoryu:{n:'昇竜拳',s:'昇竜',cd:5},senpuk:{n:'旋風脚',s:'旋脚',cd:5},moko:{n:'猛虎の構え',s:'猛虎',cd:12},tenshin:{n:'転身',s:'転身',cd:6},
  kyoka:{n:'強化の笛',s:'強化',cd:12},muchiarashi:{n:'鞭嵐',s:'鞭嵐',cd:5},iyauta:{n:'いやしの歌',s:'歌',cd:12},hoko:{n:'魔獣の咆哮',s:'咆哮',cd:8},
@@ -30,7 +30,7 @@ function techJob3(k,lv,mult,n){const P=G.P,fa=P.face,cx=Math.cos(fa),cy=Math.sin
  case'shinku':for(let i=-1;i<=1;i++){const a=fa+i*.28;G.SH.push({k:'pierce',wave:1,x:P.x,y:P.y,vx:Math.cos(a)*460,vy:Math.sin(a)*460,dmg:A2*1.4,bn:0,maxbn:0,life:.9,hit:new Set()})}noise(.12,.1,3000);return 1
  case'kiaitame':P.atkB=.5;buff('atkT',6+lv,'攻撃+50%','#ff9a3c');return 1
  case'hayate':nearN(3,220).forEach((e,i)=>G.B.push({x:0,y:0,t:i*.12,f:()=>{if(!G||G.end||e.dead)return;hopTo(e);P.inv=.3;damage(e,A2*1.8,{kx:Math.cos(P.face)*460,ky:Math.sin(P.face)*460,launch:!e.d.boss,src:'tech'});G.FX.push({k:'slash',x:P.x,y:P.y-16,a:P.face,r:50,arc:2,t:0,d:.14,just:true,step:2,wt:'sword'});SE.hit()}}));return 1
- case'thunder':nearN(4+lv,300).forEach((e,i)=>G.B.push({x:e.x,y:e.y,t:i*.08,f:()=>{if(G&&!G.end)strike(e.x,e.y,A2*1.6,40)}}));return 1
+ case'thunder':{const P=G.P,tg=nearN(4+lv,300).map(e=>[e.x,e.y]);for(let i=0;i<3;i++)tg.push([P.x+R(-150,150),P.y+R(-120,90)]);tg.forEach(([x,y],i)=>meteoFall(x,y,A2*1.6,46,i*.11));tone('sawtooth',160,.5,.06,50);return 1}
  case'ignis':for(let i=0;i<8;i++)G.B.push({x:0,y:0,t:i*.09,f:()=>{if(!G||G.end)return;const d=30+i*12;magicBoom(P.x+Math.cos(P.face)*d,P.y+Math.sin(P.face)*d,22+i*2,A2*.6,'#ff7a3c',1)}});return 1
  case'gravity':{const[x,y]=front(70);G.FX.push({k:'ring',x,y,t:0,d:.6,r:130});for(const e of G.E){if(e.dead||e.d.boss)continue;const d=Math.hypot(e.x-x,e.y-y);if(d<130){e.vx+=(x-e.x)*4;e.vy+=(y-e.y)*4}}G.B.push({x,y,t:.45,f:()=>{if(G&&!G.end)magicBoom(x,y,60,A2*2.4,'#9a6aff',0)}});tone('sine',120,.5,.08,60);return 1}
  case'barrier':P.bar=3;buff('barT',8,'バリア×3','#c08aff');return 1

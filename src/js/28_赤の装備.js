@@ -24,3 +24,12 @@ function redDodge(){if(!ST.fx.kegawa)return;const P=G.P;for(const e of G.E){if(e
 function redJust(){if(!ST.fx.sunadokei)return;const P=G.P;G.slow=Math.max(G.slow,1.4);if(P.cd)for(let i=0;i<P.cd.length;i++)P.cd[i]=0;txt(P.x,P.y-88,'時よ、ゆるやかに','#ffe08a',11,1)}
 const redHurtMul=()=>ST.fx.maouyubi?1.3:1,redDmg=()=>ST.fx.maouyubi?.4:0;
 const crackP=()=>ST.fx.ougon?1:hasP('takara')?.75:.4;
+
+/* 隕石：空から斜めに落ちて、着いたところで爆ぜる */
+function meteoFall(x,y,dmg,r,delay){x=Math.max(A.x0+10,Math.min(A.x1-10,x));y=Math.max(A.y0+10,Math.min(A.y1-10,y));G.B.push({x,y,t:delay,f:()=>{if(!G||G.end)return;G.FX.push({k:'meteo',x,y,t:0,d:.36,s:R(.8,1.25)});G.B.push({x,y,t:.36,f:()=>{if(!G||G.end)return;G.FX.push({k:'shock',x,y,t:0,d:.35,r:r*1.1});G.FX.push({k:'ring',x,y,t:0,d:.3,r:r*.7});part(x,y,14,'#ff9a3c',200,1);part(x,y,6,'#5a3a2a',120);G.shake=Math.max(G.shake,5);if(once('mt',50))noise(.22,.18,700);
+ for(const e of G.E){if(e.dead)continue;if(Math.hypot(e.x-x,e.y-y)<r+e.r)damage(e,dmg,{src:'meteor',kx:(e.x-x)*2,ky:(e.y-y)*2})}}})}})}
+function drawMeteo(f,p){const[x,y,k]=pj(f.x,f.y),s=f.s*k,q=1-p,mx=x+150*k*q,my=y-320*k*q;g.save();
+ g.fillStyle=`rgba(0,0,0,${.3*p})`;g.beginPath();g.ellipse(x,y,16*s*p,6*s*p,0,0,TAU);g.fill();
+ g.globalCompositeOperation='lighter';const tx=mx+60*k,ty=my-130*k,gr=g.createLinearGradient(tx,ty,mx,my);gr.addColorStop(0,'rgba(200,40,10,0)');gr.addColorStop(1,'rgba(255,110,30,.75)');g.strokeStyle=gr;g.lineWidth=16*s;g.lineCap='round';g.beginPath();g.moveTo(tx,ty);g.lineTo(mx,my);g.stroke();g.lineWidth=5*s;g.strokeStyle='rgba(255,200,120,.55)';g.beginPath();g.moveTo(mx+25*k,my-55*k);g.lineTo(mx,my);g.stroke();
+ const gl=g.createRadialGradient(mx,my,0,mx,my,20*s);gl.addColorStop(0,'rgba(255,140,50,.8)');gl.addColorStop(1,'rgba(255,60,10,0)');g.fillStyle=gl;g.beginPath();g.arc(mx,my,24*s,0,TAU);g.fill();g.globalCompositeOperation='source-over';g.globalAlpha=1;
+ g.fillStyle='#3a241c';g.beginPath();g.moveTo(mx-12*s,my-3*s);g.lineTo(mx-5*s,my-11*s);g.lineTo(mx+7*s,my-10*s);g.lineTo(mx+12*s,my);g.lineTo(mx+5*s,my+10*s);g.lineTo(mx-8*s,my+9*s);g.closePath();g.fill();g.fillStyle='#ff7a2a';g.beginPath();g.arc(mx-3*s,my+3*s,5*s,0,TAU);g.fill();g.fillStyle='#ffd27a';g.beginPath();g.arc(mx-4*s,my+4*s,2.2*s,0,TAU);g.fill();g.restore()}
