@@ -15,13 +15,13 @@ Object.assign(TECH,{mfire:{n:'魔法剣・炎',s:'炎剣',cd:9},mthun:{n:'魔法
 Object.assign(PAL,{heroMK:{h:'#2a1a50',s:'#ffd2a8',e:'#222',b:'#5b3cc4',w:'#c9b8ff',l:'#2a2050',c:'#3a2690'},heroNJ:{h:'#111',s:'#ffd2a8',e:'#222',b:'#2b2d42',w:'#8d99ae',l:'#1a1b26',c:'#ef233c'}});
 CHG.mken='魔法回転斬り';CHG.ninja='影走り';
 // 斬った敵ごとの追加効果（魔法剣）
-function meleeOnHit(e,dmg,just){const P=G.P;if(!P.ench||G.t>P.ench.t)return;const m=(hasP('tsuima')?1.6:1)*(sb('madoken')>=6?5:1),both=sb('madoken')>=4;
+function meleeOnHit(e,dmg,just){const P=G.P;techHitExtra(e,dmg);if(!P.ench||G.t>P.ench.t)return;const m=(hasP('tsuima')?1.6:1)*(sb('madoken')>=6?5:1),both=sb('madoken')>=4;
  if(P.ench.k==='fire'||both)G.B.push({x:0,y:0,t:.05,f:()=>{if(G&&!G.end)magicBoom(e.x,e.y,30,ST.atk*.55*m,'#ff7a3c',1)}});
  if(P.ench.k==='thun'||both){let src=e;const hit=new Set([e]);for(let i=0;i<2;i++){let n=null,bd=95;for(const o of G.E){if(o.dead||hit.has(o))continue;const d=Math.hypot(o.x-src.x,o.y-src.y);if(d<bd){bd=d;n=o}}if(!n)break;hit.add(n);G.FX.push({k:'bolt',x1:src.x,y1:src.y-src.r,x2:n.x,y2:n.y-n.r,t:0,d:.18});damage(n,ST.atk*.6*m,{kx:0,ky:0,src:'thunder'});src=n}}}
 // 近接の当たり判定（忍者の2撃目と分身で使う）
 function meleeHit(x,y,face,rng,arc,dmg,kn,launch){let n=0;for(const e of G.E){if(e.dead)continue;const dx=e.x-x,dy=e.y-y,d=Math.hypot(dx,dy);if(d>rng+e.r)continue;let a=Math.atan2(dy,dx)-face;a=Math.atan2(Math.sin(a),Math.cos(a));if(Math.abs(a)>arc/2&&d>e.r+8)continue;const an=Math.atan2(dy,dx);damage(e,dmg,{kx:Math.cos(an)*kn,ky:Math.sin(an)*kn,launch:launch&&!e.d.boss});n++}return n}
 function clonePos(i){const P=G.P,s=i?1:-1,a=P.face+Math.PI*.75*s;return[P.x+Math.cos(a)*26,P.y+Math.sin(a)*26]}
-function advSwing(step,just,rng,arc,dmg){const P=G.P;
+function advSwing(step,just,rng,arc,dmg){const P=G.P;runeSwing();
  if(S.job==='ninja'){const m=hasP('nito')?.8:.5;G.B.push({x:0,y:0,t:.07,f:()=>{if(!G||G.end)return;const n=meleeHit(P.x,P.y,P.face,rng,arc,dmg*m,step===2?300:90,false);G.FX.push({k:'slash',x:P.x,y:P.y-16,a:P.face,r:rng*.9,arc,t:0,d:.12,just:false,step:0,wt:'dagger',dir:-1});if(n)SE.hit()}})}
  if(P.cloneT>G.t){const nc=sb('kagero')>=2?2:1,cm=.6*(sb('kagero')>=6?5:1);for(let i=0;i<nc;i++){const[cx,cy]=clonePos(i);G.B.push({x:0,y:0,t:.04+i*.03,f:()=>{if(!G||G.end)return;meleeHit(cx,cy,P.face,rng,arc,dmg*cm,step===2?420:120,step===2||just);G.FX.push({k:'slash',x:cx,y:cy-16,a:P.face,r:rng,arc,t:0,d:.14,just,step,wt:'dagger'})}})}}}
 function drawClones(){const P=G.P;if(!(P.cloneT>G.t))return;const nc=sb('kagero')>=2?2:1,ox=P.x,oy=P.y;for(let i=0;i<nc;i++){const[cx,cy]=clonePos(i);P.x=cx;P.y=cy;g.save();g.globalAlpha=.42+.08*Math.sin(rt*10+i);g.filter='brightness(.35) saturate(.5)';drawHero(P);g.restore()}P.x=ox;P.y=oy}
