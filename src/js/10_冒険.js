@@ -21,7 +21,7 @@ function spawn(type,x,y){const d=ET[type];if(x===undefined){const s=RI(0,3);x=s=
 function txt(x,y,s,c,z,d){G.TX.push({x,y,s,c,z:z||12,t:0,d:d||.8})}
 function part(x,y,n,c,sp,gl){for(let i=0;i<n;i++){const a=R(0,TAU),v=R(.3,1)*(sp||120);G.PT.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-30,t:0,d:R(.3,.7),c,s:R(1.5,3.5),gl})}}
 
-function atkPress(){const P=G.P;if(G.end||P.dash>0)return;const e=G.t-P.sw,W=JW();if(e<W.min)return;let just=false;
+function atkPress(){const P=G.P;if(G.end||P.dash>0||P.jump)return;const e=G.t-P.sw,W=JW();if(e<W.min)return;let just=false;
  if(e<=W.end){if(e>=W.a&&e<=W.b)just=true;P.step=(P.step+1)%3}else P.step=0;(job().atk==='melee'?swing:shoot)(P.step,just);if(bcOn('twin')){const st=P.step;G.B.push({x:0,y:0,t:.09,f:()=>{if(!G||G.end)return;const sw0=P.sw;(job().atk==='melee'?swing:shoot)(st,false);P.sw=sw0}})}}
 function nearest(x,y,max,skip){let b=null,bd=max;for(const e of G.E){if(e.dead||e===skip)continue;const d=Math.hypot(e.x-x,e.y-y);if(d<bd){bd=d;b=e}}return b}
 function swing(step,just){const P=G.P,[ix,iy]=inputVec(),M=job().mel||{r:[48,60],arc:[1.9,2.4],dm:[1,1.6],kn:1};let ctr=0;if(P.ctr&&G.t<P.ctr){ctr=1;just=true;P.ctr=0}if(ix||iy)P.face=Math.atan2(iy,ix);else{const n=nearest(P.x,P.y,150);if(n)P.face=Math.atan2(n.y-P.y,n.x-P.x)}
@@ -48,7 +48,7 @@ function blast(x,y){G.FX.push({k:'boom',x,y,t:0,d:.4,r:70});part(x,y,26,'#ff9a3c
 function strike(x,y,dmg,r){G.FX.push({k:'strike',x,y,t:0,d:.25});part(x,y,16,'#7fe0ff',200,1);SE.thunder();G.shake=Math.max(G.shake,3);
  for(const e of G.E){if(e.dead)continue;if(Math.hypot(e.x-x,e.y-y)<r+e.r)damage(e,dmg,{src:'thunder',kx:0,ky:0})}}
 
-function dodgePress(){const P=G.P;if(G.end)return;cmdPush('d');if(P.dcd>0||P.dash>0)return;P.chg=0;P.chgF=0;let[ix,iy]=inputVec();if(!ix&&!iy){ix=Math.cos(P.face);iy=Math.sin(P.face)}const l=Math.hypot(ix,iy);P.dx=ix/l;P.dy=iy/l;P.dash=.18;P.inv=.32;P.dcd=.5*(hasP('karuwaza')?.65:1);P.thrust=0;SE.dodge();
+function dodgePress(){const P=G.P;if(G.end)return;cmdPush('d');if(P.dcd>0||P.dash>0||P.jump)return;P.chg=0;P.chgF=0;let[ix,iy]=inputVec();if(!ix&&!iy){ix=Math.cos(P.face);iy=Math.sin(P.face)}const l=Math.hypot(ix,iy);P.dx=ix/l;P.dy=iy/l;P.dash=.18;P.inv=.32;P.dcd=.5*(hasP('karuwaza')?.65:1);P.thrust=0;SE.dodge();
  let j=false;for(const t of G.tele){if(!t.dead&&t.dmg&&t.t>t.d-(hasP('mikiri')?.55:.35)&&inTele(t,P.x,P.y))j=true}
  for(const e of G.E)if(!e.dead&&e.st==='charge'&&Math.hypot(e.x-P.x,e.y-P.y)<(hasP('mikiri')?115:80))j=true;
  if(j){S.st.jd=(S.st.jd||0)+1;jdodgeHook();G.slow=.75;SE.jdodge();txt(P.x,P.y-56,'ジャスト回避！','#7fe0ff',16,.9);G.flash=.18;G.flashC='#7fe0ff';P.inv=.7;G.jc++;justEvent()}
@@ -56,7 +56,7 @@ function dodgePress(){const P=G.P;if(G.end)return;cmdPush('d');if(P.dcd>0||P.das
 function justEvent(){const left=job().techs.filter(k=>!S.tech[k]);if(!left.length)return;G.pity++;const p=bcOn('time')||G.sp==='secret'?1:(S.job==='hirame'?3:1)*(hasP('hpk')?3:1)*.12*(ST.fx.pikon?2:1)*(1+.25*trb('pk'));if(Math.random()<p||G.pity>=6){G.pity=0;learn(S.job==='hirame'?left[RI(0,left.length-1)]:left[0])}}
 function learn(k){S.tech[k]={n:0};S.st.learnN=(S.st.learnN||0)+1;autoEquip(k);save();SE.pikon();G.stop=Math.max(G.stop,.45);G.flash=.3;G.flashC='#ffd34e';G.banner={a:'ピコーン！',b:TECH[k].n+' をひらめいた！',t:0,d:2.4,c:'#ffd34e',bulb:1};techBtns()}
 function useTech(i){cmdPush('t'+i);const k=tk()[i],P=G.P;if(G.end||!S.tech[k]||P.cd[i]>0||P.dash>0)return;const lv0=tlv(k);S.tech[k].n++;const lv=tlv(k);if(lv>lv0){txt(P.x,P.y-74,TECH[k].n+' Lv'+lv+'！','#ffd34e',14,1.2);SE.lv()}
- kiwamiCheck(k);const big=trk(k,'big'),mult=(ST.rj>=3?4:1)*(1+.35*(lv-1))*(1+.15*trk(k,'pow'))*(big?1.8:1)*kiwamiMult(k);P.cd[i]=bcOn('abyss')?.4:TECH[k].cd*(hasP('junkan')?.8:1)*(1-.1*trk(k,'cd'))*(big?1.3:1);G.lt={k,i,t:G.t};if(trk(k,'big')&&trk(k,'yoin'))P.yoinT=G.t+3;SE.swing();
+ kiwamiCheck(k);const big=trk(k,'big'),mult=(ST.rj>=3?4:1)*(1+.35*(lv-1))*(1+.15*trk(k,'pow'))*(big?1.8:1)*kiwamiMult(k);P.cd[i]=bcOn('abyss')?.4:TECH[k].cd*(hasP('junkan')?.8:1)*(1-.1*trk(k,'cd'))*(big?1.3:1)*(TECH[k].sm&&sb('genju')>=2?.75:1);G.lt={k,i,t:G.t};if(trk(k,'big')&&trk(k,'yoin'))P.yoinT=G.t+3;SE.swing();
  const n=nearest(P.x,P.y,170),[ix,iy]=inputVec();if(ix||iy)P.face=Math.atan2(iy,ix);else if(n)P.face=Math.atan2(n.y-P.y,n.x-P.x);
  techFire(k,lv,mult,n);if(trk(k,'dbl'))G.B.push({x:0,y:0,t:.4,f:()=>{if(!G||G.end)return;txt(P.x,P.y-64,'二連！','#ffd34e',12,.6);techFire(k,lv,mult*.6,nearest(P.x,P.y,170))}});if(trk(k,'dbl')&&trk(k,'tri'))G.B.push({x:0,y:0,t:.8,f:()=>{if(!G||G.end)return;txt(P.x,P.y-64,'三連！','#ffd34e',13,.6);techFire(k,lv,mult*.4,nearest(P.x,P.y,170))}})}
 function techFire(k,lv,mult,n){const P=G.P;
@@ -66,7 +66,7 @@ function techFire(k,lv,mult,n){const P=G.P;
  else if(k!=='ryusei')techJob(k,lv,mult,nearest(P.x,P.y,300));
  else{P.dx=Math.cos(P.face);P.dy=Math.sin(P.face);P.dash=.22;P.inv=.3;P.thrust=mult;P.hitT=new Set();G.FX.push({k:'streak',x:P.x,y:P.y-14,a:P.face,t:0,d:.35,lv});tone('square',600,.2,.06,1600)}}
 function inTele(t,x,y){if(t.k==='c')return Math.hypot(x-t.x,y-t.y)<t.r;const dx=x-t.x,dy=y-t.y,c=Math.cos(t.a),s=Math.sin(t.a),u=dx*c+dy*s,v=-dx*s+dy*c;return u>0&&u<t.len&&Math.abs(v)<t.w/2}
-function hurt(dmg){const P=G.P;if(P.inv>0||G.end)return;if(P.bar>0&&G.t<(P.barT||0)){P.bar--;P.inv=.5;txt(P.x,P.y-50,'バリア！','#c08aff',13);tone('sine',1100,.15,.05,500);G.FX.push({k:'ring',x:P.x,y:P.y,t:0,d:.3,r:30});return}if(hasP('shoheki')&&G.t-(P.shT===undefined?-99:P.shT)>=8){P.shT=G.t;P.inv=.5;txt(P.x,P.y-50,'障壁！','#c08aff',13);tone('sine',1200,.2,.06,600);return}dmg=Math.round(dmg*G.dm*(G.t<(P.defT||0)?.5:1)*(hasP('tekkai')?.85:1)*(1-Math.min(50,ST.def)/100)*(bcOn('abyss')?3:1));P.hp-=dmg;G.hurtN=(G.hurtN||0)+1;P.inv=.7;SE.hurt();G.shake=Math.max(G.shake,6);G.flash=.12;G.flashC='#ff3040';txt(P.x,P.y-50,'-'+dmg,'#ff6b6b',14);G.combo=0;
+function hurt(dmg){const P=G.P;if(P.inv>0||G.end)return;if(P.bar>0&&G.t<(P.barT||0)){P.bar--;P.inv=.5;txt(P.x,P.y-50,'バリア！','#c08aff',13);tone('sine',1100,.15,.05,500);G.FX.push({k:'ring',x:P.x,y:P.y,t:0,d:.3,r:30});return}if(paladinBlock())return;if(hasP('shoheki')&&G.t-(P.shT===undefined?-99:P.shT)>=8){P.shT=G.t;P.inv=.5;txt(P.x,P.y-50,'障壁！','#c08aff',13);tone('sine',1200,.2,.06,600);return}dmg=Math.round(dmg*G.dm*(G.t<(P.defT||0)?.5:1)*(hasP('tekkai')?.85:1)*(1-Math.min(50,ST.def)/100)*(bcOn('abyss')?3:1));P.hp-=dmg;G.hurtN=(G.hurtN||0)+1;P.inv=.7;SE.hurt();G.shake=Math.max(G.shake,6);G.flash=.12;G.flashC='#ff3040';txt(P.x,P.y-50,'-'+dmg,'#ff6b6b',14);G.combo=0;
  if(P.hp<=0){P.hp=0;G.end={k:'over',t:0};G.banner={a:'力尽きた…',b:'拾った装備は持ち帰れる',t:0,d:9,c:'#ff6b6b'}}}
 function rjPick(){const miss=SET.raijin.p.filter(k=>!S.inv.some(i=>i.k===k));const a=miss.length?miss:SET.raijin.p;return a[RI(0,a.length-1)]}
 function roll(e){const L=G.L;if(e.mini)return;mapRoll(e);mapBossLoot(e);goldLoot(e);legendRoll(e);if(e.d.metal){drop(e,gen(1,L));drop(e,gen(1,L));return}if(Math.random()<1/400)return drop(e,mk('pikon'));

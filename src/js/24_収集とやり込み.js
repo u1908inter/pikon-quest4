@@ -59,14 +59,14 @@ function pikonGiri(){const P=G.P;const first=!S.hidden.pikon;S.hidden.pikon=1;sa
  for(const e of G.E){if(e.dead)continue;const a=Math.atan2(e.y-P.y,e.x-P.x);damage(e,ST.atk*8,{kx:Math.cos(a)*600,ky:Math.sin(a)*600,launch:!e.d.boss,src:'chg'})}for(let i=0;i<8;i++)G.FX.push({k:'pillar',x:R(A.x0+20,A.x1-20),y:R(A.y0+20,A.y1-20),t:0,d:.6})}
 /* 隠しジョブ（ものまね師・ひらめき師） */
 Object.assign(JOBS,{
- mono:{c:'#d6336c',n:'ものまね師',w:'何でも',wt:'any',atk:'melee',adv:1,d:'どの武器でも使え、すべてのジョブで覚えた技とパッシブを自由に付けられる。パッシブは5つまで',pal:'heroMN',hp:105,techs:[],wn:['ものまねの剣','ものまねの剣','ものまねの剣'],unl:()=>['kenshi','mahou','kari','bu','mamono','tozoku','soryo','mken','ninja'].every(mastered),hint:'すべての道をきわめた者は、すべてをまねられるという'},
+ mono:{c:'#868e96',n:'すっぴん',w:'何でも',wt:'any',atk:'melee',adv:1,d:'ジョブの服をぬいだ素の姿。どの武器でも使え、すべてのジョブで覚えた技と、マスターしたジョブのパッシブを自由に付けられる。パッシブは5つまで',pal:'heroMN',hp:105,techs:[],wn:['旅人の剣','旅人の剣','旅人の剣'],unl:()=>JK.filter(j=>j!=='mono'&&j!=='hirame').every(mastered),hint:'すべての道をきわめた者は、何も身につけない姿で最も強くなるという'},
  hirame:{c:'#f5b800',n:'ひらめき師',w:'何でも',wt:'any',atk:'melee',adv:1,d:'ひらめきやすさが段違い。どのジョブの技でも、偶然ひらめくことがある',pal:'heroHR',hp:100,techs:[],wn:['ひらめきの杖','ひらめきの杖','ひらめきの杖'],crit:5,unl:()=>(S.st.learnN||0)>=100,hint:'百の技をひらめいた者の頭上には、いつも電球が光っているという'}});
 JK.push('mono','hirame');
-const ALLT=()=>JK.filter(j=>!JOBS[j].adv||j==='mken'||j==='ninja').flatMap(j=>JOBS[j].techs);
+const ALLT=()=>JK.filter(j=>j!=='mono'&&j!=='hirame').flatMap(j=>JOBS[j].techs);
 Object.defineProperty(JOBS.mono,'techs',{get:()=>ALLT().filter(k=>S.tech[k])});Object.defineProperty(JOBS.hirame,'techs',{get:()=>ALLT()});
 PASS.mono=[];PASS.hirame=[['hpk','ひらめきの才','ひらめく確率3倍',1],['shippu','疾風','移動速度+12%',3],['karuwaza','軽業','回避の間隔-35%',6],['mikiri','見切り','ジャスト回避の受付が長くなる',9],['tekkai','鉄壁','受けるダメージ-15%',12],['kyusho','急所','会心のダメージが2倍から3倍に',15]];
 Object.defineProperty(PASS,'mono',{get:()=>{const L=[],seen=new Set();for(const j of JK){if(j==='mono'||j==='hirame'||!mastered(j))continue;for(const p of PASS[j])if(!seen.has(p[0])){seen.add(p[0]);L.push([p[0],p[1],p[2],1])}}return L}});
-Object.assign(PAL,{heroMN:{h:'#d6336c',s:'#ffd2a8',e:'#222',b:'#f8f0fb',w:'#d6336c',l:'#5a2a4a',c:'#a61e4d'},heroHR:{h:'#f5b800',s:'#ffd2a8',e:'#222',b:'#fff3bf',w:'#f5b800',l:'#6a5a2a',c:'#e0a800'}});
+Object.assign(PAL,{heroMN:{h:'#5a3a20',s:'#ffd2a8',e:'#222',b:'#f1ece0',w:'#ffd2a8',l:'#7a6a50',c:'#c8bfae'},heroHR:{h:'#f5b800',s:'#ffd2a8',e:'#222',b:'#fff3bf',w:'#f5b800',l:'#6a5a2a',c:'#e0a800'}});
 JSETOF.mono='kensei';JSETOF.hirame='taiken';CHG.mono='回転斬り';CHG.hirame='回転斬り';
 function campSpecial(){const d=dailyInfo(),b=[];if(S.maps>0)b.push(`<button class="spb" data-sp="map"><b>宝の地図で出撃</b><small>残り${S.maps}枚。強い番人と宝箱</small></button>`);b.push(`<button class="spb" data-sp="daily"><b>今日の深淵</b><small>${d.date}　${THEMES[d.th].n}・${d.mod.n}${S.daily[d.date]?'　最速 '+fmt(S.daily[d.date]):''}</small></button>`);if(secretOpen())b.push(`<button class="spb secret" data-sp="secret"><b>ひみつの階層</b><small>？？？</small></button>`);$('#special').innerHTML=b.join('')}
 document.addEventListener('click',e=>{const b=e.target.closest('#res [data-sp]');if(!b)return;$('#res').hidden=true;au();startSp(b.dataset.sp)});
