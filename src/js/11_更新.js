@@ -1,9 +1,9 @@
 /* ---------- 更新 ---------- */
-function update(dt){const P=G.P;G.t+=dt;if(G.fade){roomFade(dt);return}
+function update(dt){const P=G.P;G.t+=dt;if(G.fade){roomFade(dt);return}previewUpd(dt);if(G.crack&&G.t>6&&!G.crack.broken)hint('crack');
  if(!G.end){
   // 出現
   if(G.ns){}else if(!G.boss){G.spawnT-=dt;if(G.spawnT<=0){const n=RI(3,5)+Math.floor(G.t/40);const s=RI(0,3);for(let i=0;i<n;i++){const se=stE(),type=G.t>12&&se.f&&Math.random()<.3?se.f:se.m[RI(0,se.m.length-1)];const e=spawn(type);if(i>0){const f=G.E[G.E.length-2];e.x=Math.min(A.x1-14,Math.max(A.x0+14,f.x+R(-30,30)));e.y=Math.min(A.y1-14,Math.max(A.y0+14,f.y+R(-30,30)))}}G.spawnT=Math.max(1.6,4-G.t/50);ginRoll()}
-   G.eliteT-=dt;if(G.eliteT<=0){const el=spawn(stE().e);G.eliteT=30;txt(LW/2,A.y0+30,'エリートが現れた'+(el.aff?'（'+el.aff.map(a=>AFF[a].n).join('・')+'）':''),'#ff9a3c',14,1.6)}
+   G.eliteT-=dt;if(G.eliteT<=0){const el=spawn(stE().e);G.eliteT=30;hint('elite');txt(LW/2,A.y0+30,'エリートが現れた'+(el.aff?'（'+el.aff.map(a=>AFF[a].n).join('・')+'）':''),'#ff9a3c',14,1.6)}
    midBoss();if(roomKills()>=G.need){G.bossT+=dt;if(G.bossT>1.2){if(G.rooms)roomBoss();else spawn(G.ab?abyssBossType():G.L===MAXL?'maou':stE().b,LW/2,A.y0+50)}}}
   else{G.spawnT-=dt;if(G.spawnT<=0){G.spawnT=9}}
  }

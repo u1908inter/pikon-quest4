@@ -12,7 +12,7 @@ function cardFx(s){for(const[sl]of SLOTS){const it=find(S.eq[sl]);if(!it||!it.ca
  const b=S.bc&&BCARD[S.bc];s.bc=b?b.k:'';if(s.bc==='twin')s.hp=Math.round(s.hp*.5);if(s.bc==='frost')s.hp=Math.round(s.hp*.7)}
 function cardRoll(e){if(e.d.boss){const t=Math.min(1,(G.L-1)/14),p=1/600+(1/200-1/600)*t;if(BCARD[e.type]&&Math.random()<p*G.cardBoost)gotCard(e.type,1,e);return}
  if(CARD[e.type]&&Math.random()<(e.d.elite?1/300:1/1500)*G.cardBoost)gotCard(e.type,0,e)}
-function gotCard(k,boss,e){const box=boss?S.bcards:S.cards;box[k]=(box[k]||0)+1;S.album[k]=(S.album[k]||0)+1;G.cardShow={k,boss,t:0,x:e?e.x:G.P.x,y:e?e.y:G.P.y};SE.drop(3);save()}
+function gotCard(k,boss,e){hint('card');const box=boss?S.bcards:S.cards;box[k]=(box[k]||0)+1;S.album[k]=(S.album[k]||0)+1;G.cardShow={k,boss,t:0,x:e?e.x:G.P.x,y:e?e.y:G.P.y};SE.drop(3);save()}
 function drawCardShow(rdt){const c=G.cardShow;c.t+=rdt;const t=c.t,cx=LW/2,cy=LH*.42;g.fillStyle=`rgba(4,2,10,${Math.min(.78,t*1.6)})`;g.fillRect(0,0,LW,LH);
  const rise=Math.min(1,t/.6),ease=1-Math.pow(1-rise,3),y=cy+(1-ease)*LH*.4,flip=t<.6?1:t<1.5?Math.cos((t-.6)*Math.PI*4):1,face=t>=1.5||(t>=.6&&Math.floor((t-.6)*4)%2===1),W=118,H=164;
  if(t>=1.5&&!c.rev){c.rev=1;SE.pikon();setTimeout(()=>SE.clear(),350);G.flash=.3;G.flashC=c.boss?'#ffd34e':'#fff'}
@@ -32,7 +32,7 @@ const allyHp=a=>Math.round((Math.max(40,ET[a.t].hp)*.6+30+a.lv*9)*1.6*(S.job==='
 function rollCap(){const r=Math.random();return r<.7?RI(10,20):r<.95?RI(21,40):RI(41,99)}
 function scoutRoll(e){if(e.d.boss||G.end||!ENN[e.type])return;const p=e.d.metal?.2:(e.d.elite?1/30:1/80)*G.scoutBoost*(hasP('yobikake')?2:1)*(G.nawaT>G.t?8:1);if(Math.random()>=p)return;
  const a={t:e.type,lv:1,xp:0,cap:e.d.metal?RI(60,99):rollCap(),id:S.uid++};S.allies.push(a);let joined=false;if(S.party.length<PMAX()){S.party.push(a.id);joined=true;const o={a,x:e.x,y:e.y,hp:allyHp(a),max:allyHp(a),cd:0,wd:0,inv:1};G.AL.push(o)}
- part(e.x,e.y-e.r,16,'#ff7ab8',120,1);SE.pikon();G.banner={a:'仲間になった！',b:ENN[e.type]+'が起き上がって、仲間になりたそうにこちらを見ている',t:0,d:2.6,c:'#ff9ac0'};G.stop=Math.max(G.stop,.3);setTimeout(checkUnlock,2800);if(!joined)txt(e.x,e.y-40,'拠点で待っている','#ff9ac0',11,1.4);save()}
+ part(e.x,e.y-e.r,16,'#ff7ab8',120,1);SE.pikon();G.banner={a:'仲間になった！',b:ENN[e.type]+'が起き上がって、仲間になりたそうにこちらを見ている',t:0,d:2.6,c:'#ff9ac0'};G.stop=Math.max(G.stop,.3);hint('ally');setTimeout(checkUnlock,2800);if(!joined)txt(e.x,e.y-40,'拠点で待っている','#ff9ac0',11,1.4);save()}
 function startAllies(){G.AL=[];for(const id of S.party.slice(0,PMAX())){const a=S.allies.find(q=>q.id===id);if(!a)continue;const h=allyHp(a);G.AL.push({a,x:G.P.x+[-22,22,0][G.AL.length],y:G.P.y+18+(G.AL.length>1?14:0),hp:h,max:h,cd:0,wd:0,inv:0})}}
 function allyXP(e){const add=e.d.metal?60:Math.max(1,Math.round(e.max/G.hm/14*(hasP('shiiku')?1.5:1)));for(const o of G.AL){if(o.down)continue;const a=o.a;if(a.lv>=a.cap)continue;a.xp+=add;while(a.lv<a.cap&&a.xp>=xpNeed(a.lv)){a.xp-=xpNeed(a.lv);a.lv++;allyLearn(a);const h=allyHp(a);o.max=h;o.hp=Math.min(h,o.hp+12);txt(o.x,o.y-30,ENN[a.t]+' Lv'+a.lv,'#ff9ac0',11,1.1);if(a.lv>=a.cap)txt(o.x,o.y-44,'成長の限界に達した','#ffd34e',10,1.4)}}}
 function updAllies(dt){const P=G.P;for(const o of G.AL){if(o.down){if(sb('juuou')>=2){o.dt=(o.dt||0)+dt;if(o.dt>=10){o.down=0;o.dt=0;o.hp=Math.round(o.max*.5);o.inv=1.5;txt(o.x,o.y-30,ENN[o.a.t]+'が起き上がった','#ff9ac0',11,1.2);part(o.x,o.y-10,10,'#ff9ac0',90,1)}}continue}o.cd-=dt;o.inv-=dt;allySkill(o,dt);const tgt=nearest(o.x,o.y,230);let tx,ty,sp=118;

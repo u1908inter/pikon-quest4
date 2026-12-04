@@ -110,6 +110,11 @@ h2::before{content:'';flex:none;width:14px;height:14px;background:var(--ac);tran
 .go.gold{background:#f5b800!important;color:#15131a!important;margin-top:8px}.share{width:100%;max-width:320px;height:54px;font:12px "M PLUS Rounded 1c",sans-serif;margin:4px auto;display:block}
 .bookn{display:grid;grid-template-columns:repeat(3,1fr);font-size:12px;gap:4px}.bookn b{font-family:'Dela Gothic One',sans-serif;font-weight:400;font-size:16px;display:block}.booku{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0}.booku span{font-size:11px;padding:2px 8px;border:1px dashed #9a94a0;color:#9a94a0}.booku span.on{border:1px solid #d35f00;color:#d35f00}
 h3.sub{font-size:13px;margin:10px 0 4px}.coll{margin:2px 0;font-size:12px;display:flex;gap:6px;color:#9a94a0}.coll span{margin-left:auto}.coll.on{color:var(--ink)}.coll.on b{color:var(--ac)}
+.tabnote{font-size:12px;line-height:1.6;margin:0 0 10px;padding:6px 10px;border-left:4px solid var(--ac);background:rgba(255,255,255,.5)}
+.tutb{width:100%;margin:10px 0 0;height:40px}
+.tlr{display:flex;gap:4px;align-items:stretch}.tlr .tl{flex:1}.pvb{width:52px;margin:0 0 4px;border:2px solid var(--ink);background:var(--ink);color:var(--paper);font:800 12px "M PLUS Rounded 1c",sans-serif}.tl .td{color:var(--ink)!important;font-size:11.5px!important}.pvc{width:100%;height:38px;margin:4px 0 0}
+#pvBox{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#15131a;color:#f2ede4;padding:12px 14px 18px;display:flex;flex-direction:column;gap:4px;border-top:3px solid var(--ac)}#pvBox[hidden]{display:none}#pvBox b{font-size:17px}#pvBox span{font-size:12px;color:#d6d0c2}#pvBack{margin-top:6px;height:44px;font:800 14px "M PLUS Rounded 1c",sans-serif}
+#tut{position:fixed;inset:0;z-index:70;background:rgba(13,10,20,.72);display:flex;align-items:center;justify-content:center;padding:20px}#tut[hidden]{display:none}.tutc{background:var(--paper);border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ac);padding:18px;max-width:340px;width:100%}.tutc small{color:var(--dim)}.tutc h3{font-size:20px;margin:4px 0 8px}.tutc p{font-size:14px;line-height:1.7;margin:0 0 14px;min-height:96px}.tutr{display:flex;gap:8px}.tutr button{flex:1;height:44px}
 details{margin-top:10px}summary{cursor:pointer;min-height:32px;font-size:14px}
 .res{text-align:center;padding-top:40px}
 .res .big{font-family:'M PLUS Rounded 1c',sans-serif;font-weight:800;letter-spacing:.04em;font-size:58px;margin:0;color:var(--ink);text-shadow:5px 5px 0 var(--ac)}
@@ -160,6 +165,7 @@ hr{border:0;border-top:2px dashed var(--ink)!important}
 <header class="show"><div class="ttl">ピコーン・クエスト4<small>見下ろしハクスラ</small></div><canvas id="heroCv" width="176" height="200"></canvas><div class="jn" id="showJob"></div><div class="lv"><span>LEVEL</span><b id="showLv"></b></div><div class="xp"><i id="showXp"></i></div></header>
 <nav class="tabs" id="tabs"><button data-tab="go" class="sel">出撃</button><button data-tab="job">ジョブ</button><button data-tab="eq">装備</button><button data-tab="smith">鍛冶</button><button data-tab="card">カード</button><button data-tab="ally">仲間</button><button data-tab="etc">その他</button></nav>
 <section data-t="go">
+<p class="tabnote">層を選んで出撃する。1つの層は4部屋で、4部屋目の番人を倒すと突破。</p>
 <p class="rumor" id="rumor"></p>
 <div class="card">
 <div class="stats" id="stats"></div>
@@ -179,15 +185,20 @@ hr{border:0;border-top:2px dashed var(--ink)!important}
 <p class="note" style="margin:-4px 0 8px">深淵を突破するともらえる。上限はなく、ずっと伸び続ける。</p>
 <div id="pg" class="pgw"></div>
 </div>
+<button id="tutOpen" class="tutb">はじめての方へ（説明をもう一度見る）</button>
 <details><summary>あそびかた</summary>
 <p class="note">移動：画面下の操作エリアの左側をドラッグ（キーボードは WASD か 矢印）<br>
 攻撃：攻撃ボタン（J か スペース）。3回目で敵を吹っ飛ばす。<br>
 JUST：攻撃のあと、主人公のまわりの輪が縮みきって金色に光った瞬間にもう一度攻撃。必ず吹っ飛ばし、ダメージ1.8倍。<br>
 回避：回避ボタン（K か Shift）。赤い予兆が消える直前によけるとジャスト回避。<br>
 吹っ飛んだ敵は壁で跳ね返り、ほかの敵を巻きこむ。<br>
-JUST とジャスト回避のあとは「ひらめき」やすい。技は U・I キーでも出せる。</p></details>
+JUST とジャスト回避のあとは「ひらめき」やすい。技は U・I キーでも出せる。<br>
+ため攻撃：攻撃ボタンを長押しして離す。1秒ためると最大。<br>
+部屋：1つの層は4部屋。敵を倒すと部屋のボスが出て、倒すと奥へ。4部屋目の番人を倒すと突破。途中で倒れても、突破した部屋までの装備は持ち帰れる。<br>
+技の見本：ジョブタブの技の「見る」で、かかし相手に技を試せる。</p></details>
 </section>
 <section data-t="job" hidden>
+<p class="tabnote">ジョブを選んで育てる。レベルが上がるとパッシブ（常に効く能力）とスキルポイントが増える。技はJUSTなどでひらめき、2つまで付けられる。</p>
 <h2>ジョブ</h2>
 <div id="jobs"></div>
 <h2>パッシブ（4つまで付けられる）</h2>
@@ -203,6 +214,7 @@ JUST とジャスト回避のあとは「ひらめき」やすい。技は U・I
 <div id="tree"></div>
 </section>
 <section data-t="eq" hidden>
+<p class="tabnote">拾った装備を付ける・外す。色はめずらしさ（白＜青＜緑のセット＜橙のユニーク＜赤＜金の伝説）。いらない装備はまとめて分解できる。</p>
 <div class="card">
 <div class="stats" id="stats2"></div>
 </div>
@@ -214,6 +226,7 @@ JUST とジャスト回避のあとは「ひらめき」やすい。技は U・I
 <div id="inv"></div>
 </section>
 <section data-t="smith" hidden>
+<p class="tabnote">素材（装備を分解すると手に入る）で装備を作る・効果を付け直す。ユニーク装備の力を取り出して身にまとうこともできる。行商人もここ。</p>
 <div class="card"><div class="mat" id="mat"></div></div>
 <h2>作る</h2>
 <div class="lay" id="craftC"></div>
@@ -230,6 +243,7 @@ JUST とジャスト回避のあとは「ひらめき」やすい。技は U・I
 <div id="ext"></div>
 </section>
 <section data-t="card" hidden>
+<p class="tabnote">魔物がまれに落とすカードを、装備の◇に挿すと効果が加わる。ボスカードは強力だが代償もある。</p>
 <h2>ボスカード（1枚だけ付けられる）</h2>
 <div id="bcard"></div>
 <h2>カードを挿す</h2>
@@ -241,11 +255,13 @@ JUST とジャスト回避のあとは「ひらめき」やすい。技は U・I
 <div id="album" class="album"></div>
 </section>
 <section data-t="ally" hidden>
+<p class="tabnote">倒した魔物がまれに仲間になる。連れていくと一緒に戦い、戦うほど育つ。</p>
 <h2 id="allyH">仲間（2体まで連れていける）</h2>
 <p class="note">倒した魔物が、まれに起き上がって仲間になる。仲間は戦うほど育つが、どこまで育つかは魔物しだい。</p>
 <div id="allies"></div>
 </section>
 <section data-t="etc" hidden>
+<p class="tabnote">設定と、試作用の便利なボタン。</p>
 <h2>設定</h2>
 <div class="row2"><button id="endAgain">エンディングをもう一度見る</button></div>
 <div class="row2"><button id="bgmT">BGM：オン</button></div>
@@ -265,4 +281,6 @@ JUST とジャスト回避のあとは「ひらめき」やすい。技は U・I
 </script>
 <div id="toast"></div>
 <div id="ending" hidden><div class="crawl"></div><button class="go" id="endClose">拠点へ</button></div>
+<div id="pvBox" hidden><b id="pvName"></b><span id="pvDesc"></span><button id="pvBack">拠点にもどる</button></div>
+<div id="tut" hidden><div class="tutc"><small id="tutN"></small><h3 id="tutT"></h3><p id="tutD"></p><div class="tutr"><button id="tutPrev">もどる</button><button id="tutNext" class="go">つぎへ</button></div></div></div>
 </body></html>

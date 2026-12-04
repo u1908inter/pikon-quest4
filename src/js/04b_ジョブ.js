@@ -14,7 +14,7 @@ const JW=()=>{const J=job(),w=J.win?Object.assign({},J.win):J.atk==='melee'?{min
 const tk=()=>tkEq();
 const jst=k=>(S.jobs[k||S.job]=S.jobs[k||S.job]||{lv:1,xp:0});
 const xpNeed=lv=>Math.round(60+lv*18+lv*lv*6);
-function gainXP(e){if(!S.job)return;const j=jst(),add=(e.pk?3:1)*(e.d.metal?Math.round(xpNeed(Math.min(j.lv,MASTER-1))*1.3):Math.max(1,Math.round(e.max/G.hm/11*(e.d.boss?3:1)*(1+.08*(G.L-1)+(G.ab?.05*G.ab:0))*.32*xpCatch())));if(j.lv>=MASTER){j.xp=0;return}j.xp+=add;let up=0;while(j.lv<MASTER&&j.xp>=xpNeed(j.lv)){j.xp-=xpNeed(j.lv);j.lv++;up++}
+function gainXP(e){if(!S.job||G.sp==='preview')return;const j=jst(),add=(e.pk?3:1)*(e.d.metal?Math.round(xpNeed(Math.min(j.lv,MASTER-1))*1.3):Math.max(1,Math.round(e.max/G.hm/11*(e.d.boss?3:1)*(1+.08*(G.L-1)+(G.ab?.05*G.ab:0))*.32*xpCatch())));if(j.lv>=MASTER){j.xp=0;return}j.xp+=add;let up=0;while(j.lv<MASTER&&j.xp>=xpNeed(j.lv)){j.xp-=xpNeed(j.lv);j.lv++;up++}
  if(up){const old=ST.hp;calc();G.P.max=ST.hp;G.P.hp=Math.min(ST.hp,G.P.hp+(ST.hp-old)+10);SE.lv();txt(G.P.x,G.P.y-70,job().n+' Lv'+j.lv+(j.lv>=MASTER?' マスター！':'！'),'#7fe0ff',14,1.4)}}
 const wtOf=it=>it.wt||(it.slot==='weapon'?'sword':'');
 function starterWeapon(k){const J=JOBS[k];let w=S.inv.find(i=>i.slot==='weapon'&&wtOf(i)===J.wt);if(!w){w={slot:'weapon',rar:0,n:J.wn[0],atk:8,wt:J.wt,u:S.uid++};S.inv.push(w)}return w}
