@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ピコーン・クエスト次回作のビルド。
+"""ピコーン・クエスト4のビルド。
 src/shell.html に src/js/ の各ファイル（ORDER.txt の順）を埋めこんで 1つの HTML に する。
   python3 build.py        → index.html（GitHub Pages 用、アクセス解析 GoatCounter あり）
                              artifact.html（Claude の アーティファクト用。アクセス解析なし）

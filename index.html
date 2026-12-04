@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><script data-goatcounter="https://u1908inter.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>ピコーン・クエスト 次回作 試作</title>
+<title>ピコーン・クエスト4</title>
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Dela+Gothic+One&display=swap" rel="stylesheet">
 <style>
 /* VOICE: 冒険者の作戦ボード。紙とインクに、ジョブの色をひと筋。軽快で、ちょっと生意気
@@ -157,7 +157,7 @@ hr{border:0;border-top:2px dashed var(--ink)!important}
 </div>
 </div>
 <div id="camp" class="ov">
-<header class="show"><div class="ttl">ピコーン・クエスト<small>見下ろしハクスラ　開発版</small></div><canvas id="heroCv" width="176" height="200"></canvas><div class="jn" id="showJob"></div><div class="lv"><span>LEVEL</span><b id="showLv"></b></div><div class="xp"><i id="showXp"></i></div></header>
+<header class="show"><div class="ttl">ピコーン・クエスト4<small>見下ろしハクスラ</small></div><canvas id="heroCv" width="176" height="200"></canvas><div class="jn" id="showJob"></div><div class="lv"><span>LEVEL</span><b id="showLv"></b></div><div class="xp"><i id="showXp"></i></div></header>
 <nav class="tabs" id="tabs"><button data-tab="go" class="sel">出撃</button><button data-tab="job">ジョブ</button><button data-tab="eq">装備</button><button data-tab="smith">鍛冶</button><button data-tab="card">カード</button><button data-tab="ally">仲間</button><button data-tab="etc">その他</button></nav>
 <section data-t="go">
 <p class="rumor" id="rumor"></p>
@@ -1224,7 +1224,7 @@ const STORY={
  9:['嵐の砂漠','砂嵐の中に、浮かぶ城の影が見えた。','最後の鍵がそろった。城の門がひらく。'],
  10:['魔王の城','すべての番人を越えて、魔王のもとへ。','魔王はくずれ落ち、空がもとの色にもどった。']};
 const thOf2=L=>L===MAXL?'hell':STG[(L-1)%STG.length];
-const ENDING=['魔王はくずれ落ち、','空はもとの色にもどった。','','王国の人びとは、','名もない旅人のうわさをした。','「ひらめく勇者がいたらしい」','','けれど、魔王の玉座の下には、','まだ底の見えない穴がひらいていた。','','──深淵。','','そこには、伝説の装備と、','かつての番人たちが待っている。','','ピコーン・クエスト４','THE END','','つくった人：原 雄一','つくるのを手伝った：Claude','','遊んでくれて、ありがとう'];
+const ENDING=['魔王はくずれ落ち、','空はもとの色にもどった。','','王国の人びとは、','名もない旅人のうわさをした。','「ひらめく勇者がいたらしい」','','けれど、魔王の玉座の下には、','まだ底の見えない穴がひらいていた。','','──深淵。','','そこには、伝説の装備と、','かつての番人たちが待っている。','','ピコーン・クエスト4','THE END','','つくった人：原 雄一','つくるのを手伝った：Claude','','遊んでくれて、ありがとう'];
 function showEnding(){const o=$('#ending');o.hidden=false;o.querySelector('.crawl').innerHTML=ENDING.map(l=>l?`<p${/THE END|ピコーン/.test(l)?' class="big"':''}>${esc(l)}</p>`:'<p>&nbsp;</p>').join('');const c=o.querySelector('.crawl');c.style.animation='none';void c.offsetWidth;c.style.animation='';bgm('camp')}
 /* ---------- 深淵（エンディング後。段階難易度・3分の制限時間・自己ベスト） ---------- */
 let abSel=1;const AB_T=180;
