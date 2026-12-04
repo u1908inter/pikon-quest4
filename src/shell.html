@@ -106,6 +106,10 @@ h2::before{content:'';flex:none;width:14px;height:14px;background:var(--ac);tran
 @keyframes crawl{to{transform:translateY(-100%)}}#endClose{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);width:200px}
 .tslots{display:grid;grid-template-columns:1fr 1fr;gap:6px}.tslots button{height:auto;display:flex;flex-direction:column;align-items:flex-start;padding:6px 10px;border:2px solid var(--ink);background:var(--paper);font:inherit;color:var(--ink);box-shadow:3px 3px 0 var(--ink)}.tslots button.sel{background:var(--ac);color:#fff}.tslots small{font-size:10px;opacity:.8}.tslots b{font-size:14px}
 .tl{display:flex;flex-direction:column;align-items:flex-start;width:100%;height:auto;text-align:left;margin:0 0 4px;padding:6px 8px;border:2px solid var(--ink);background:var(--paper);font:inherit;color:var(--ink);position:relative}.tl.on{border-color:var(--ac);box-shadow:3px 3px 0 var(--ac)}.tl b{font-size:13px}.tl span{font-size:11px;color:var(--dim)}.tl em{font-style:normal;color:#b8860b;font-weight:800}.tl i{position:absolute;right:8px;top:6px;font-style:normal;font-size:11px;background:var(--ac);color:#fff;padding:0 6px}p.tl.dim{border-style:dashed;color:#9a94a0;font-size:12px}
+.spb{display:flex;flex-direction:column;align-items:flex-start;width:100%;height:auto;margin:0 0 6px;padding:8px 12px;border:2px solid var(--ink);background:var(--paper);box-shadow:3px 3px 0 var(--ink);font:inherit;color:var(--ink);text-align:left}.spb b{font-size:15px}.spb small{font-size:11px;color:var(--dim)}.spb.secret{background:#fff3bf}
+.go.gold{background:#f5b800!important;color:#15131a!important;margin-top:8px}.share{width:100%;max-width:320px;height:54px;font:12px "M PLUS Rounded 1c",sans-serif;margin:4px auto;display:block}
+.bookn{display:grid;grid-template-columns:repeat(3,1fr);font-size:12px;gap:4px}.bookn b{font-family:'Dela Gothic One',sans-serif;font-weight:400;font-size:16px;display:block}.booku{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0}.booku span{font-size:11px;padding:2px 8px;border:1px dashed #9a94a0;color:#9a94a0}.booku span.on{border:1px solid #d35f00;color:#d35f00}
+h3.sub{font-size:13px;margin:10px 0 4px}.coll{margin:2px 0;font-size:12px;display:flex;gap:6px;color:#9a94a0}.coll span{margin-left:auto}.coll.on{color:var(--ink)}.coll.on b{color:var(--ac)}
 details{margin-top:10px}summary{cursor:pointer;min-height:32px;font-size:14px}
 .res{text-align:center;padding-top:40px}
 .res .big{font-family:'M PLUS Rounded 1c',sans-serif;font-weight:800;letter-spacing:.04em;font-size:58px;margin:0;color:var(--ink);text-shadow:5px 5px 0 var(--ac)}
@@ -164,6 +168,8 @@ hr{border:0;border-top:2px dashed var(--ink)!important}
 <div class="lay" id="lay"></div>
 <p class="note" id="best"></p>
 <button class="go" id="go">出撃</button>
+<h2>特別な出撃</h2>
+<div id="special"></div>
 <div id="abyssBox" hidden>
 <h2>深淵</h2>
 <div class="card abx"><div class="abrow"><button data-ab="-10">−10</button><button data-ab="-1">−</button><b id="abLv">1</b><button data-ab="1">＋</button><button data-ab="10">＋10</button></div><p class="note" id="abInfo"></p><p class="note">3分以内に番人を倒すと先の層がひらく。速いほど多くひらく（2分以内で2層、1分半以内で3層）。</p></div>
@@ -217,6 +223,9 @@ JUST とジャスト回避のあとは「ひらめき」やすい。技は U・I
 <p class="note" id="smNote" style="margin:-2px 0 10px"></p>
 <div id="smList"></div>
 <div class="row2"><button id="svAll">ふつうの装備をまとめて分解</button></div>
+<h2>行商人</h2>
+<p class="note">品ぞろえは出撃するたびに変わる。素材で買える。</p>
+<div id="shop"></div>
 <h2>身にまとう力</h2>
 <div id="ext"></div>
 </section>
@@ -226,6 +235,8 @@ JUST とジャスト回避のあとは「ひらめき」やすい。技は U・I
 <h2>カードを挿す</h2>
 <p class="note">装備の◇にカードを挿すと効果が加わる。挿したカードは外せない。</p>
 <div id="cins"></div>
+<h2>装備図鑑</h2>
+<div id="book" class="card"></div>
 <h2>カード帖</h2>
 <div id="album" class="album"></div>
 </section>

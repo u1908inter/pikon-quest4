@@ -49,7 +49,7 @@ const trk=(tech,node)=>(jtree()[tech+'.'+node]||0),trb=node=>(jtree()['b.'+node]
 function branchPts(tech){let n=0;for(const q of TORD)n+=trk(tech,q);return n}
 function canBuy(tech,node){const D=tech==='b'?TB[node]:TN[node],cur=tech==='b'?trb(node):trk(tech,node);if(cur>=D.max)return'最大';if(spUsed()>=spTotal())return'ポイント不足';if(D.par&&trk(tech,D.par)<(D.pmax||1))return'「'+TN[D.par].n.replace(/^(派生|極意)：/,'')+'」'+(D.pmax?'が'+D.pmax+'で開く':'が必要');if(D.ex&&trk(tech,D.ex))return'どちらか1つ';return''}
 let trTab=0;
-function campTree(){const J=job(),sp=spTotal()-spUsed();$('#spN').textContent=sp;const tabs=J.techs.concat(['b']);if(trTab>=tabs.length)trTab=0;
+function campTree(){const J=job(),sp=spTotal()-spUsed();$('#spN').textContent=sp;const tabs=tkEq().filter(Boolean).concat(['b']);if(trTab>=tabs.length)trTab=0;
  $('#trTabs').innerHTML=tabs.map((t,i)=>{const pts=t==='b'?BORD.reduce((a,q)=>a+trb(q),0):branchPts(t);return`<button class="${trTab===i?'sel':''}" data-trt="${i}">${t==='b'?'基礎':TECH[t].n}<small>${pts}</small></button>`}).join('');
  const t=tabs[trTab],nodeB=(q,D,cur,x,y)=>{const why=canBuy(t,q);return`<button class="tn${cur?' on':''}${why&&!cur?' lk':''}" style="left:${x}%;top:${y}px" data-tn="${t}|${q}"><span class="tnn">${D.n.replace(/^(派生|極意)：/,'')}</span><span class="tnp">${'●'.repeat(cur)}${'○'.repeat(D.max-cur)}</span><span class="tnd">${D.d}</span>${why&&why!=='最大'&&why!=='ポイント不足'&&!cur?'<i>'+why+'</i>':''}</button>`};
  const L=(x1,y1,x2,y2,on)=>`<path d="M${x1} ${y1} L${x1} ${(y1+y2)/2} L${x2} ${(y1+y2)/2} L${x2} ${y2}" class="${on===2?'on':on?'av':''}"/>`;let h,svg,nodes;
