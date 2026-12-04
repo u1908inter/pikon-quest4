@@ -50,7 +50,7 @@ function techJob3(k,lv,mult,n){const P=G.P,fa=P.face,cx=Math.cos(fa),cy=Math.sin
  case'kosoku':for(let i=0;i<5;i++)G.B.push({x:0,y:0,t:i*.06,f:()=>{if(!G||G.end)return;meleeHit(P.x,P.y,P.face,52,1.8,A2*.7,i===4?420:60,i===4);G.FX.push({k:'slash',x:P.x,y:P.y-16,a:P.face+R(-.3,.3),r:50,arc:1.8,t:0,d:.1,just:i===4,step:i===4?2:0,wt:'dagger'});SE.hit()}});return 1
  case'dokuha':buff('poisT',8+lv,'刃に毒をぬった','#9be15d');return 1
  case'tozokuri':buff('stealT',8+lv,'盗みの極意','#7fe0ff');return 1
- case'seiheki':for(let i=0;i<6;i++){const a=i/6*TAU;pillar(P.x+Math.cos(a)*70,P.y+Math.sin(a)*70,A2*1.6*(sb('seija')>=6?5:1),.2+i*.05)}return 1
+ case'seiheki':holyWall(A2*(sb('seija')>=6?5:1),lv);return 1
  case'shukufuku':buff('defT',8+lv,'受けるダメージ半分','#fff6c8');return 1
  case'sabaki':{const e=G.E.filter(e=>!e.dead).sort((a,b)=>(b.d.boss?3:b.d.elite?2:1)-(a.d.boss?3:a.d.elite?2:1)||b.hp-a.hp)[0];pillar(e?e.x:front(70)[0],e?e.y:front(70)[1],A2*5*(sb('seija')>=6?5:1),.35);return 1}
  case'jouka':{let n=0;for(const e of G.E){if(e.dead||Math.hypot(e.x-P.x,e.y-P.y)>160)continue;if(e.sh>0){e.sh=0;n++;part(e.x,e.y-e.r,10,'#9ccfff',150,1)}damage(e,A2*.8,{kx:0,ky:0,src:'tech'})}G.EB=[];G.HZ=[];G.FX.push({k:'ring',x:P.x,y:P.y,t:0,d:.5,r:160});G.FX.push({k:'pillar',x:P.x,y:P.y,t:0,d:.5});txt(P.x,P.y-64,n?'盾を消し去った':'浄化','#fff6c8',13,1);return 1}

@@ -901,7 +901,7 @@ function draw(rdt){rt+=rdt;rdtH=rdt;g.setTransform(SC,0,0,SC,0,0);g.imageSmoothi
  g.save();g.globalCompositeOperation='lighter';
  for(const f of G.FX){f.t+=rdt*(G.slow>0?.4:1);const p=f.t/f.d;if(p>1){f.dead=1;continue}
   if(f.k==='pillar'){const[x,y,k]=pj(f.x,f.y),w=(14*(1-p)+4)*k,h=150;g.save();g.globalCompositeOperation='lighter';const gr=g.createLinearGradient(0,y-h,0,y);gr.addColorStop(0,'rgba(255,246,200,0)');gr.addColorStop(.7,`rgba(255,240,170,${.7*(1-p)})`);gr.addColorStop(1,`rgba(255,255,240,${1-p})`);g.fillStyle=gr;g.fillRect(x-w,y-h,w*2,h);g.fillStyle=`rgba(255,250,210,${.5*(1-p)})`;g.beginPath();g.ellipse(x,y,w*2.2,w*.8,0,0,TAU);g.fill();g.restore();continue}
-  if(f.k==='summon'){drawSummon(f,p);continue}if(f.k==='meteo'){drawMeteo(f,p);continue}if(f.k==='arrowS'){drawArrowS(f,p);continue}if(f.k==='arrowV'){drawArrowV(f,p);continue}
+  if(f.k==='summon'){drawSummon(f,p);continue}if(f.k==='meteo'){drawMeteo(f,p);continue}if(f.k==='arrowS'){drawArrowS(f,p);continue}if(f.k==='gcross'){drawGCross(f,p);continue}if(f.k==='hwall'){drawHWall(f,p);continue}if(f.k==='arrowV'){drawArrowV(f,p);continue}
   if(f.k==='punch'){const ex=p<.4?1-Math.pow(1-p/.4,3):1-(p-.4)/.6,sd=f.side*7,ca=Math.cos(f.a),sa=Math.sin(f.a),ox=-sa*sd,oy=ca*sd,d=f.r*.85*ex,PL=PAL[job().pal]||PAL.heroF;
    const W=(a,b,h)=>{const[x,y,k]=pj(a,b);return[x,y-h*k,k]},sh=W(f.x+ox+ca*4,f.y+oy+sa*4,17),wr=W(f.x+ox*(1-ex*.6)+ca*(4+d),f.y+oy*(1-ex*.6)+sa*(4+d),15),k=wr[2],bend=(1-ex)*7*f.side+2*f.side,el=[(sh[0]+wr[0])/2-Math.sin(Math.atan2(wr[1]-sh[1],wr[0]-sh[0]))*bend*k,(sh[1]+wr[1])/2+Math.cos(Math.atan2(wr[1]-sh[1],wr[0]-sh[0]))*bend*k],an=Math.atan2(wr[1]-el[1],wr[0]-el[0]),sc=(f.big?1.4:1.15)*(1+ex*.15)*k;
    g.save();g.globalCompositeOperation='source-over';g.lineCap='round';g.lineJoin='round';
@@ -1426,7 +1426,7 @@ function techJob3(k,lv,mult,n){const P=G.P,fa=P.face,cx=Math.cos(fa),cy=Math.sin
  case'kosoku':for(let i=0;i<5;i++)G.B.push({x:0,y:0,t:i*.06,f:()=>{if(!G||G.end)return;meleeHit(P.x,P.y,P.face,52,1.8,A2*.7,i===4?420:60,i===4);G.FX.push({k:'slash',x:P.x,y:P.y-16,a:P.face+R(-.3,.3),r:50,arc:1.8,t:0,d:.1,just:i===4,step:i===4?2:0,wt:'dagger'});SE.hit()}});return 1
  case'dokuha':buff('poisT',8+lv,'刃に毒をぬった','#9be15d');return 1
  case'tozokuri':buff('stealT',8+lv,'盗みの極意','#7fe0ff');return 1
- case'seiheki':for(let i=0;i<6;i++){const a=i/6*TAU;pillar(P.x+Math.cos(a)*70,P.y+Math.sin(a)*70,A2*1.6*(sb('seija')>=6?5:1),.2+i*.05)}return 1
+ case'seiheki':holyWall(A2*(sb('seija')>=6?5:1),lv);return 1
  case'shukufuku':buff('defT',8+lv,'受けるダメージ半分','#fff6c8');return 1
  case'sabaki':{const e=G.E.filter(e=>!e.dead).sort((a,b)=>(b.d.boss?3:b.d.elite?2:1)-(a.d.boss?3:a.d.elite?2:1)||b.hp-a.hp)[0];pillar(e?e.x:front(70)[0],e?e.y:front(70)[1],A2*5*(sb('seija')>=6?5:1),.35);return 1}
  case'jouka':{let n=0;for(const e of G.E){if(e.dead||Math.hypot(e.x-P.x,e.y-P.y)>160)continue;if(e.sh>0){e.sh=0;n++;part(e.x,e.y-e.r,10,'#9ccfff',150,1)}damage(e,A2*.8,{kx:0,ky:0,src:'tech'})}G.EB=[];G.HZ=[];G.FX.push({k:'ring',x:P.x,y:P.y,t:0,d:.5,r:160});G.FX.push({k:'pillar',x:P.x,y:P.y,t:0,d:.5});txt(P.x,P.y-64,n?'盾を消し去った':'浄化','#fff6c8',13,1);return 1}
@@ -1568,7 +1568,7 @@ function techJob4(k,lv,mult){const P=G.P,fa=P.face,cx=Math.cos(fa),cy=Math.sin(f
  case'holycross':[[0,0],[1,0],[2,0],[1,-1],[1,1]].forEach(([a,b],i)=>{const d=40+a*36;pillar(P.x+cx*d-cy*b*36,P.y+cy*d+cx*b*36,A2*1.8*pm,.15+i*.06)});return 1
  case'aegis':buff('aegisT',6+lv,'女神の盾：すべて防ぐ','#ffe9a8');return 1
  case'holyblade':G.SH.push({k:'pierce',wave:1,x:P.x,y:P.y,vx:cx*520,vy:cy*520,dmg:A2*3,bn:0,maxbn:0,life:.9,hit:new Set()});G.FX.push({k:'pillar',x:P.x,y:P.y,t:0,d:.3});tone('sine',880,.3,.06,1760);return 1
- case'grandcross':shock(P.x,P.y,110,A2*2.2*pm,500,true);[0,1,2,3].forEach(i=>{const a=i/4*TAU+Math.PI/4;pillar(P.x+Math.cos(a)*80,P.y+Math.sin(a)*80,A2*1.5*pm,.25)});heal(P.max*.1);G.flash=.2;G.flashC='#fff6c8';return 1
+ case'grandcross':grandCross(P.x,P.y,A2*pm);heal(P.max*.1);return 1
  case'inori':heal(P.max*(.25+.05*lv));P.regT=G.t+6;txt(P.x,P.y-70,'祈り','#7dffa0',13,1);G.FX.push({k:'pillar',x:P.x,y:P.y,t:0,d:.6});return 1
  case'tatebash':{const x=P.x+cx*30,y=P.y+cy*30;shock(x,y,44,A2*1.6,380,false,2);G.FX.push({k:'impact',x,y,t:0,d:.2,big:true});noise(.15,.15,1200);return 1}
  case'jump':dragoonJump(mult,false);return 1
@@ -1605,10 +1605,10 @@ const TDESC={senpu:'まわりをぐるりと斬り、まとめて吹っ飛ばす
  hyaku:'目の前を拳の連打で打ちまくり、最後に吹っ飛ばす',kikou:'気の弾を前へ放ち、敵をつらぬく',shoryu:'突き上げて大きく吹っ飛ばす',senpuk:'回し蹴りでまわりを吹っ飛ばす',moko:'しばらく攻撃+60%',tenshin:'敵の背後へ回りこみ、反撃の構え',
  gorei:'仲間が敵へ飛びかかる。倒れた仲間も起きる',nawa:'縄で敵を縛る。しばらく魔物が仲間になりやすい',kyoka:'しばらく仲間の攻撃2倍',muchiarashi:'まわりを鞭でなぎ払う',iyauta:'仲間を全回復、自分も回復',hoko:'まわりの敵をすくませて止める',
  nusumu:'駆け抜けて、触れた敵から物を盗む',kagenui:'短剣を扇形に投げて足止め',kemuri:'煙で姿をくらまし、まわりの敵を止める',kosoku:'目の前を5回すばやく斬る',dokuha:'しばらく攻撃に毒がつく',tozokuri:'しばらく攻撃のたびに盗める',
- iyashi:'自分と仲間を回復し、一瞬無敵',seichu:'近くの敵の足もとに光の柱',seiheki:'まわりに光の柱を6本立てる',shukufuku:'しばらく受けるダメージ半分',sabaki:'いちばん強い敵に特大の光の柱',jouka:'敵の盾・弾・炎の床を消す',
+ iyashi:'自分と仲間を回復し、一瞬無敵',seichu:'近くの敵の足もとに光の柱',seiheki:'まわりに光の壁を張る。ふれた敵を押しかえして焼き、敵の弾を消す（3秒）',shukufuku:'しばらく受けるダメージ半分',sabaki:'いちばん強い敵に特大の光の柱',jouka:'敵の盾・弾・炎の床を消す',
  mfire:'剣が炎をまとい、斬った敵が爆発する',mthun:'剣が雷をまとい、斬った敵から雷が連鎖する',mice:'剣が氷をまとい、斬った敵が凍る',makenha:'衝撃波を飛ばし、先で爆発',rune:'しばらく振るたびに小爆発',retsu:'魔法剣をまとって3回転斬り',
  bunshin:'影の分身が一緒に斬りかかる',shuri:'まわり全方向に手裏剣を投げる',kawari:'1回だけダメージを防ぎ、分身も出る',enbu:'5体の間を飛び回って斬る',kunai:'まわりに苦無が降りそそぐ',shinobi:'しばらく速さ+50%、すべて会心',
- holycross:'十字に光の柱を立てる',aegis:'しばらく攻撃をすべて盾で防ぐ',holyblade:'光の衝撃波を放つ',grandcross:'まわりを吹っ飛ばし、光の柱で囲み、回復',inori:'回復して、しばらく自動回復',tatebash:'盾で殴って前の敵を止める',
+ holycross:'十字に光の柱を立てる',aegis:'しばらく攻撃をすべて盾で防ぐ',holyblade:'光の衝撃波を放つ',grandcross:'足もとに光の十字架を刻み、十字に沿って敵を焼き払う。少し回復',inori:'回復して、しばらく自動回復',tatebash:'盾で殴って前の敵を止める',
  s_fire:'炎の魔人：近くの敵を次々と爆発',s_ice:'氷の女王：画面中の敵を凍らせる',s_thun:'雷の老人：たくさんの敵に雷',s_earth:'大地の巨人：地面の敵をまとめて吹っ飛ばす',s_gem:'宝石獣：4回まで防いで回復',s_dragon:'竜王：敵の群れの真ん中に特大の爆発',
  jump:'高く飛び上がり、近くの敵へ落ちて打ち砕く',highjump:'もっと高く飛んで、威力2倍',rasen:'前へ6回すばやく突く',yarinage:'敵をつらぬく槍を投げる',ryunoiki:'前へ竜の炎を吐く',ryukon:'しばらく攻撃+50%'};
 for(const k in TDESC)if(TECH[k])TECH[k].d=TDESC[k];
@@ -1694,6 +1694,35 @@ function drawArrowS(f,p){const[x,y,k]=pj(f.x,f.y),fall=.14/f.d,ang=-1.38;g.save(
  if(p>=fall){g.fillStyle='rgba(0,0,0,.25)';g.beginPath();g.ellipse(2*s,1*s,4*s,1.5*s,0,0,TAU);g.fill()}g.restore()}
 /* 撃ち上げ：弓から空へ矢の束が飛んでいく */
 function drawArrowV(f,p){const[x,y,k]=pj(f.x,f.y);g.save();g.globalCompositeOperation='source-over';g.globalAlpha=1-p;g.strokeStyle='#5a3a1e';g.lineWidth=1.8*k;for(let i=-2;i<=2;i++){const ox=x+i*5*k,oy=y-30*k-p*220*k;g.beginPath();g.moveTo(ox,oy);g.lineTo(ox+i*2*k,oy-16*k);g.stroke()}g.restore()}
+
+/* グランドクロス：足もとに光の十字架を刻み、空に十字架が立ちのぼる */
+function grandCross(x,y,A2){const L=170*(1+ST.area/100),W=26;G.FX.push({k:'gcross',x,y,t:0,d:1.1,L});G.flash=.18;G.flashC='#fff6c8';tone('sine',660,.5,.06,1320);
+ G.B.push({x,y,t:.18,f:()=>{if(!G||G.end)return;G.shake=Math.max(G.shake,6);noise(.25,.2,1200);tone('sine',1320,.4,.05,880);part(x,y-20,26,'#fff6c8',240,1);
+  for(const e of G.E){if(e.dead)continue;const dx=e.x-x,dy=e.y-y,on=(Math.abs(dx)<W+e.r&&Math.abs(dy)<L)||(Math.abs(dy)<W+e.r&&Math.abs(dx)<L),near=Math.hypot(dx,dy)<70+e.r;if(!on&&!near)continue;const a=Math.atan2(dy,dx);damage(e,A2*(on?3.4:2.2),{kx:Math.cos(a)*420,ky:Math.sin(a)*420,launch:!e.d.boss,src:'tech'})}}})}
+function drawGCross(f,p){const{x:X,y:Y,L}=f,W=22;g.save();g.globalCompositeOperation='lighter';
+ const grow=Math.min(1,p/.18),fade=p<.6?1:1-(p-.6)/.4,l=L*grow;
+ const quad=(x1,y1,x2,y2,w,c)=>{const a=pj(x1,y1),b=pj(x2,y2),nx=-(y2-y1),ny=x2-x1,n=Math.hypot(nx,ny)||1,ox=nx/n*w,oy=ny/n*w,a1=pj(x1+ox,y1+oy),a2=pj(x1-ox,y1-oy),b1=pj(x2+ox,y2+oy),b2=pj(x2-ox,y2-oy);g.fillStyle=c;g.beginPath();g.moveTo(a1[0],a1[1]);g.lineTo(b1[0],b1[1]);g.lineTo(b2[0],b2[1]);g.lineTo(a2[0],a2[1]);g.closePath();g.fill()};
+ /* 地面の十字 */
+ quad(X,Y-l,X,Y+l,W*1.6,`rgba(255,200,90,${.16*fade})`);quad(X-l,Y,X+l,Y,W*1.6,`rgba(255,200,90,${.16*fade})`);
+ quad(X,Y-l,X,Y+l,W*.7,`rgba(255,220,130,${.35*fade})`);quad(X-l,Y,X+l,Y,W*.7,`rgba(255,220,130,${.35*fade})`);
+ quad(X,Y-l,X,Y+l,W*.18,`rgba(255,250,220,${.7*fade})`);quad(X-l,Y,X+l,Y,W*.18,`rgba(255,250,220,${.7*fade})`);
+ /* 立ちのぼる十字架 */
+ const[cx,cy,k]=pj(X,Y),rise=Math.min(1,p/.3),h=150*k*rise,bw=7*k,arm=34*k,top=cy-60*k-h,a=fade*.55;
+ const gl=g.createLinearGradient(0,top,0,cy);gl.addColorStop(0,`rgba(255,250,220,${a})`);gl.addColorStop(1,`rgba(255,210,110,0)`);g.fillStyle=gl;g.fillRect(cx-bw/2,top,bw,h);
+ g.fillStyle=`rgba(255,250,225,${a})`;g.fillRect(cx-arm,top+h*.26-bw/2,arm*2,bw);
+ const rg=g.createRadialGradient(cx,top+h*.26,0,cx,top+h*.26,70*k);rg.addColorStop(0,`rgba(255,230,160,${.35*a})`);rg.addColorStop(1,'rgba(255,220,120,0)');g.fillStyle=rg;g.beginPath();g.arc(cx,top+h*.26,70*k,0,TAU);g.fill();
+ g.restore()}
+/* 聖なる壁：まわりに光の壁を張る。ふれた敵を押しかえして焼き、敵の弾を消す */
+function holyWall(A2,lv){const P=G.P,r=78*(1+ST.area/100),D=3+lv*.3;G.FX.push({k:'hwall',x:P.x,y:P.y,t:0,d:D,r,fol:1});tone('sine',520,.4,.05,1040);part(P.x,P.y-10,16,'#bfe6ff',150,1);
+ for(let i=0;i<Math.round(D/.25);i++)G.B.push({x:0,y:0,t:i*.25,f:()=>{if(!G||G.end)return;const P=G.P;
+  for(const e of G.E){if(e.dead)continue;const dx=e.x-P.x,dy=e.y-P.y,d=Math.hypot(dx,dy)||1;if(d<r+e.r&&d>r-26-e.r){damage(e,A2*.45,{kx:dx/d*260,ky:dy/d*260,src:'tech'});part(P.x+dx/d*r,P.y+dy/d*r,3,'#dff3ff',80)}else if(d<=r-26-e.r&&!e.d.boss){e.x=P.x+dx/d*(r+e.r);e.y=P.y+dy/d*(r+e.r)}}
+  if(G.EB)for(const b of G.EB){if(Math.hypot(b.x-P.x,b.y-P.y)<r+6){b.dead=1;part(b.x,b.y,3,'#dff3ff',60)}}}})}
+function drawHWall(f,p){const P=G.P,X=P.x,Y=P.y,r=f.r,[cx,cy,k]=pj(X,Y),h=58*k,a=(p<.08?p/.08:p>.85?(1-p)/.15:1)*(.85+Math.sin(rt*14)*.15);g.save();g.globalCompositeOperation='lighter';
+ const N=40;for(let i=0;i<N;i++){const t0=i/N*TAU,t1=(i+1)/N*TAU,[x0,y0]=pj(X+Math.cos(t0)*r,Y+Math.sin(t0)*r),[x1,y1]=pj(X+Math.cos(t1)*r,Y+Math.sin(t1)*r),front=Math.sin((t0+t1)/2)>0,al=a*(front?.5:.28);
+  const gr=g.createLinearGradient(0,y0-h,0,y0);gr.addColorStop(0,'rgba(160,220,255,0)');gr.addColorStop(1,`rgba(190,235,255,${al})`);g.fillStyle=gr;g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.lineTo(x1,y1-h);g.lineTo(x0,y0-h);g.closePath();g.fill()}
+ g.strokeStyle=`rgba(220,245,255,${.8*a})`;g.lineWidth=2.5*k;g.beginPath();for(let i=0;i<=N;i++){const t=i/N*TAU,[x,y]=pj(X+Math.cos(t)*r,Y+Math.sin(t)*r);i?g.lineTo(x,y):g.moveTo(x,y)}g.stroke();
+ for(let i=0;i<10;i++){const t=i/10*TAU+rt*.8,[x,y]=pj(X+Math.cos(t)*r,Y+Math.sin(t)*r),yy=y-((rt*60+i*13)%h);g.fillStyle=`rgba(230,248,255,${.7*a})`;g.fillRect(x-1.2*k,yy,2.4*k,6*k)}
+ g.restore()}
 /* ===== 拠点の使いやすさ：装備・鍛冶・カード・仲間 ===== */
 const SLN=s=>SLOTS.find(q=>q[0]===s)[1];
 const STK=[['atk','攻撃',''],['hp','HP',''],['crit','会心','%'],['area','範囲','%'],['spd','速さ','%'],['def','守り','%'],['luck','幸運','%']];

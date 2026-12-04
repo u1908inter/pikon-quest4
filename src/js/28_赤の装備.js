@@ -46,3 +46,32 @@ function drawArrowS(f,p){const[x,y,k]=pj(f.x,f.y),fall=.14/f.d,ang=-1.38;g.save(
  if(p>=fall){g.fillStyle='rgba(0,0,0,.25)';g.beginPath();g.ellipse(2*s,1*s,4*s,1.5*s,0,0,TAU);g.fill()}g.restore()}
 /* 撃ち上げ：弓から空へ矢の束が飛んでいく */
 function drawArrowV(f,p){const[x,y,k]=pj(f.x,f.y);g.save();g.globalCompositeOperation='source-over';g.globalAlpha=1-p;g.strokeStyle='#5a3a1e';g.lineWidth=1.8*k;for(let i=-2;i<=2;i++){const ox=x+i*5*k,oy=y-30*k-p*220*k;g.beginPath();g.moveTo(ox,oy);g.lineTo(ox+i*2*k,oy-16*k);g.stroke()}g.restore()}
+
+/* グランドクロス：足もとに光の十字架を刻み、空に十字架が立ちのぼる */
+function grandCross(x,y,A2){const L=170*(1+ST.area/100),W=26;G.FX.push({k:'gcross',x,y,t:0,d:1.1,L});G.flash=.18;G.flashC='#fff6c8';tone('sine',660,.5,.06,1320);
+ G.B.push({x,y,t:.18,f:()=>{if(!G||G.end)return;G.shake=Math.max(G.shake,6);noise(.25,.2,1200);tone('sine',1320,.4,.05,880);part(x,y-20,26,'#fff6c8',240,1);
+  for(const e of G.E){if(e.dead)continue;const dx=e.x-x,dy=e.y-y,on=(Math.abs(dx)<W+e.r&&Math.abs(dy)<L)||(Math.abs(dy)<W+e.r&&Math.abs(dx)<L),near=Math.hypot(dx,dy)<70+e.r;if(!on&&!near)continue;const a=Math.atan2(dy,dx);damage(e,A2*(on?3.4:2.2),{kx:Math.cos(a)*420,ky:Math.sin(a)*420,launch:!e.d.boss,src:'tech'})}}})}
+function drawGCross(f,p){const{x:X,y:Y,L}=f,W=22;g.save();g.globalCompositeOperation='lighter';
+ const grow=Math.min(1,p/.18),fade=p<.6?1:1-(p-.6)/.4,l=L*grow;
+ const quad=(x1,y1,x2,y2,w,c)=>{const a=pj(x1,y1),b=pj(x2,y2),nx=-(y2-y1),ny=x2-x1,n=Math.hypot(nx,ny)||1,ox=nx/n*w,oy=ny/n*w,a1=pj(x1+ox,y1+oy),a2=pj(x1-ox,y1-oy),b1=pj(x2+ox,y2+oy),b2=pj(x2-ox,y2-oy);g.fillStyle=c;g.beginPath();g.moveTo(a1[0],a1[1]);g.lineTo(b1[0],b1[1]);g.lineTo(b2[0],b2[1]);g.lineTo(a2[0],a2[1]);g.closePath();g.fill()};
+ /* 地面の十字 */
+ quad(X,Y-l,X,Y+l,W*1.6,`rgba(255,200,90,${.16*fade})`);quad(X-l,Y,X+l,Y,W*1.6,`rgba(255,200,90,${.16*fade})`);
+ quad(X,Y-l,X,Y+l,W*.7,`rgba(255,220,130,${.35*fade})`);quad(X-l,Y,X+l,Y,W*.7,`rgba(255,220,130,${.35*fade})`);
+ quad(X,Y-l,X,Y+l,W*.18,`rgba(255,250,220,${.7*fade})`);quad(X-l,Y,X+l,Y,W*.18,`rgba(255,250,220,${.7*fade})`);
+ /* 立ちのぼる十字架 */
+ const[cx,cy,k]=pj(X,Y),rise=Math.min(1,p/.3),h=150*k*rise,bw=7*k,arm=34*k,top=cy-60*k-h,a=fade*.55;
+ const gl=g.createLinearGradient(0,top,0,cy);gl.addColorStop(0,`rgba(255,250,220,${a})`);gl.addColorStop(1,`rgba(255,210,110,0)`);g.fillStyle=gl;g.fillRect(cx-bw/2,top,bw,h);
+ g.fillStyle=`rgba(255,250,225,${a})`;g.fillRect(cx-arm,top+h*.26-bw/2,arm*2,bw);
+ const rg=g.createRadialGradient(cx,top+h*.26,0,cx,top+h*.26,70*k);rg.addColorStop(0,`rgba(255,230,160,${.35*a})`);rg.addColorStop(1,'rgba(255,220,120,0)');g.fillStyle=rg;g.beginPath();g.arc(cx,top+h*.26,70*k,0,TAU);g.fill();
+ g.restore()}
+/* 聖なる壁：まわりに光の壁を張る。ふれた敵を押しかえして焼き、敵の弾を消す */
+function holyWall(A2,lv){const P=G.P,r=78*(1+ST.area/100),D=3+lv*.3;G.FX.push({k:'hwall',x:P.x,y:P.y,t:0,d:D,r,fol:1});tone('sine',520,.4,.05,1040);part(P.x,P.y-10,16,'#bfe6ff',150,1);
+ for(let i=0;i<Math.round(D/.25);i++)G.B.push({x:0,y:0,t:i*.25,f:()=>{if(!G||G.end)return;const P=G.P;
+  for(const e of G.E){if(e.dead)continue;const dx=e.x-P.x,dy=e.y-P.y,d=Math.hypot(dx,dy)||1;if(d<r+e.r&&d>r-26-e.r){damage(e,A2*.45,{kx:dx/d*260,ky:dy/d*260,src:'tech'});part(P.x+dx/d*r,P.y+dy/d*r,3,'#dff3ff',80)}else if(d<=r-26-e.r&&!e.d.boss){e.x=P.x+dx/d*(r+e.r);e.y=P.y+dy/d*(r+e.r)}}
+  if(G.EB)for(const b of G.EB){if(Math.hypot(b.x-P.x,b.y-P.y)<r+6){b.dead=1;part(b.x,b.y,3,'#dff3ff',60)}}}})}
+function drawHWall(f,p){const P=G.P,X=P.x,Y=P.y,r=f.r,[cx,cy,k]=pj(X,Y),h=58*k,a=(p<.08?p/.08:p>.85?(1-p)/.15:1)*(.85+Math.sin(rt*14)*.15);g.save();g.globalCompositeOperation='lighter';
+ const N=40;for(let i=0;i<N;i++){const t0=i/N*TAU,t1=(i+1)/N*TAU,[x0,y0]=pj(X+Math.cos(t0)*r,Y+Math.sin(t0)*r),[x1,y1]=pj(X+Math.cos(t1)*r,Y+Math.sin(t1)*r),front=Math.sin((t0+t1)/2)>0,al=a*(front?.5:.28);
+  const gr=g.createLinearGradient(0,y0-h,0,y0);gr.addColorStop(0,'rgba(160,220,255,0)');gr.addColorStop(1,`rgba(190,235,255,${al})`);g.fillStyle=gr;g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.lineTo(x1,y1-h);g.lineTo(x0,y0-h);g.closePath();g.fill()}
+ g.strokeStyle=`rgba(220,245,255,${.8*a})`;g.lineWidth=2.5*k;g.beginPath();for(let i=0;i<=N;i++){const t=i/N*TAU,[x,y]=pj(X+Math.cos(t)*r,Y+Math.sin(t)*r);i?g.lineTo(x,y):g.moveTo(x,y)}g.stroke();
+ for(let i=0;i<10;i++){const t=i/10*TAU+rt*.8,[x,y]=pj(X+Math.cos(t)*r,Y+Math.sin(t)*r),yy=y-((rt*60+i*13)%h);g.fillStyle=`rgba(230,248,255,${.7*a})`;g.fillRect(x-1.2*k,yy,2.4*k,6*k)}
+ g.restore()}

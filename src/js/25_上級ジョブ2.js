@@ -45,7 +45,7 @@ function techJob4(k,lv,mult){const P=G.P,fa=P.face,cx=Math.cos(fa),cy=Math.sin(f
  case'holycross':[[0,0],[1,0],[2,0],[1,-1],[1,1]].forEach(([a,b],i)=>{const d=40+a*36;pillar(P.x+cx*d-cy*b*36,P.y+cy*d+cx*b*36,A2*1.8*pm,.15+i*.06)});return 1
  case'aegis':buff('aegisT',6+lv,'女神の盾：すべて防ぐ','#ffe9a8');return 1
  case'holyblade':G.SH.push({k:'pierce',wave:1,x:P.x,y:P.y,vx:cx*520,vy:cy*520,dmg:A2*3,bn:0,maxbn:0,life:.9,hit:new Set()});G.FX.push({k:'pillar',x:P.x,y:P.y,t:0,d:.3});tone('sine',880,.3,.06,1760);return 1
- case'grandcross':shock(P.x,P.y,110,A2*2.2*pm,500,true);[0,1,2,3].forEach(i=>{const a=i/4*TAU+Math.PI/4;pillar(P.x+Math.cos(a)*80,P.y+Math.sin(a)*80,A2*1.5*pm,.25)});heal(P.max*.1);G.flash=.2;G.flashC='#fff6c8';return 1
+ case'grandcross':grandCross(P.x,P.y,A2*pm);heal(P.max*.1);return 1
  case'inori':heal(P.max*(.25+.05*lv));P.regT=G.t+6;txt(P.x,P.y-70,'祈り','#7dffa0',13,1);G.FX.push({k:'pillar',x:P.x,y:P.y,t:0,d:.6});return 1
  case'tatebash':{const x=P.x+cx*30,y=P.y+cy*30;shock(x,y,44,A2*1.6,380,false,2);G.FX.push({k:'impact',x,y,t:0,d:.2,big:true});noise(.15,.15,1200);return 1}
  case'jump':dragoonJump(mult,false);return 1
