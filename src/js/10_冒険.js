@@ -29,7 +29,7 @@ function swing(step,just){const P=G.P,[ix,iy]=inputVec(),M=job().mel||{r:[48,60]
  for(const e of G.E){if(e.dead)continue;const dx=e.x-P.x,dy=e.y-P.y,d=Math.hypot(dx,dy);if(d>rng+e.r)continue;let a=Math.atan2(dy,dx)-P.face;a=Math.atan2(Math.sin(a),Math.cos(a));if(Math.abs(a)>arc/2&&d>e.r+8)continue;
   const launch=step===2||just,kn=(launch?(just?580:420):140)*(sb('kensei')>=2?1.3:1)*M.kn*(hasP('tekken')?1.4:1)*(1+wtr('knock')/100),an=Math.atan2(dy,dx),pl=wtr('pull')&&!launch&&!e.d.boss;damage(e,dmg,{kx:Math.cos(an)*(pl?-Math.min(260,d*4):kn),ky:Math.sin(an)*(pl?-Math.min(260,d*4):kn),launch});const pv=wtr('poison');if(pv&&!e.dead)e.ps={t:3,k:.5,d:dmg*pv/100/2};hit++}
  stepTrait(step);
- const wt=job().wt;G.FX.push({k:wt==='whip'?'whip':'slash',x:P.x,y:P.y,a:P.face,r:rng,arc,t:0,d:wt==='whip'?.3:.16,just,step,wt,dir:step===1?-1:1});if(wt==='whip')G.B.push({x:0,y:0,t:.09,f:()=>{if(!G)return;const ta=P.face-(step===1?-1:1)*arc*.16,tx=P.x+Math.cos(ta)*rng*.95,ty=P.y+Math.sin(ta)*rng*.95;G.FX.push({k:'crack',x:tx,y:ty,t:0,d:.22,just});part(tx,ty-14,just?10:5,just?'#ffd34e':'#fff',just?200:120,1);noise(.035,just?.16:.1,6000)}});if(ctr){G.stop=Math.max(G.stop,.12);G.shake=Math.max(G.shake,7)}
+ const wt=job().wt;if(wt==='fist'){P.ps=(P.ps||0)+1;G.FX.push({k:'punch',x:P.x,y:P.y,a:P.face,r:rng,t:0,d:step===2?.24:.16,big:step===2,side:P.ps%2?1:-1,just});if(hit)G.B.push({x:0,y:0,t:.04,f:()=>{if(G){const hx=P.x+Math.cos(P.face)*rng*.8,hy=P.y+Math.sin(P.face)*rng*.8;G.FX.push({k:'impact',x:hx,y:hy,t:0,d:.2,big:step===2||just})}}})}else G.FX.push({k:wt==='whip'?'whip':'slash',x:P.x,y:P.y,a:P.face,r:rng,arc,t:0,d:wt==='whip'?.3:.16,just,step,wt,dir:step===1?-1:1});if(wt==='whip')G.B.push({x:0,y:0,t:.09,f:()=>{if(!G)return;const ta=P.face-(step===1?-1:1)*arc*.16,tx=P.x+Math.cos(ta)*rng*.95,ty=P.y+Math.sin(ta)*rng*.95;G.FX.push({k:'crack',x:tx,y:ty,t:0,d:.22,just});part(tx,ty-14,just?10:5,just?'#ffd34e':'#fff',just?200:120,1);noise(.035,just?.16:.1,6000)}});if(ctr){G.stop=Math.max(G.stop,.12);G.shake=Math.max(G.shake,7)}
  P.kx=Math.cos(P.face)*90;P.ky=Math.sin(P.face)*90;
  if(hit){G.stop=Math.max(G.stop,just?.09:step===2?.06:.035);G.shake=Math.max(G.shake,just?6:step===2?4:1.5)}}
 function damage(e,amt,o){if(e.dead&&!e.fly)return;if(e.dead){return}
@@ -47,7 +47,7 @@ function blast(x,y){G.FX.push({k:'boom',x,y,t:0,d:.4,r:70});part(x,y,26,'#ff9a3c
 function strike(x,y,dmg,r){G.FX.push({k:'strike',x,y,t:0,d:.25});part(x,y,16,'#7fe0ff',200,1);SE.thunder();G.shake=Math.max(G.shake,3);
  for(const e of G.E){if(e.dead)continue;if(Math.hypot(e.x-x,e.y-y)<r+e.r)damage(e,dmg,{src:'thunder',kx:0,ky:0})}}
 
-function dodgePress(){const P=G.P;if(G.end||P.dcd>0||P.dash>0)return;let[ix,iy]=inputVec();if(!ix&&!iy){ix=Math.cos(P.face);iy=Math.sin(P.face)}const l=Math.hypot(ix,iy);P.dx=ix/l;P.dy=iy/l;P.dash=.18;P.inv=.32;P.dcd=.5*(hasP('karuwaza')?.65:1);P.thrust=0;SE.dodge();
+function dodgePress(){const P=G.P;if(G.end||P.dcd>0||P.dash>0)return;P.chg=0;P.chgF=0;let[ix,iy]=inputVec();if(!ix&&!iy){ix=Math.cos(P.face);iy=Math.sin(P.face)}const l=Math.hypot(ix,iy);P.dx=ix/l;P.dy=iy/l;P.dash=.18;P.inv=.32;P.dcd=.5*(hasP('karuwaza')?.65:1);P.thrust=0;SE.dodge();
  let j=false;for(const t of G.tele){if(!t.dead&&t.dmg&&t.t>t.d-(hasP('mikiri')?.55:.35)&&inTele(t,P.x,P.y))j=true}
  for(const e of G.E)if(!e.dead&&e.st==='charge'&&Math.hypot(e.x-P.x,e.y-P.y)<(hasP('mikiri')?115:80))j=true;
  if(j){S.st.jd=(S.st.jd||0)+1;jdodgeHook();G.slow=.75;SE.jdodge();txt(P.x,P.y-56,'ジャスト回避！','#7fe0ff',16,.9);G.flash=.18;G.flashC='#7fe0ff';P.inv=.7;G.jc++;justEvent()}
