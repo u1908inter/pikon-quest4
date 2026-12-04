@@ -217,6 +217,7 @@ button.acell{text-align:left;font:inherit;font-size:11px;cursor:pointer;display:
 .res.win .rgrid div,.res.win .fi{background:#fffdf7;border:2px solid var(--ink)}.res.win .fi{border-left:5px solid var(--rc)}
 @keyframes rIn{from{opacity:0;letter-spacing:.5em;filter:blur(6px)}to{opacity:1}}
 @keyframes rUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.dbgt{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}.dbgt button{font:inherit;font-size:12px;border:2px solid var(--ink);background:var(--card);color:var(--ink);padding:6px 8px}.dbgt small{font-size:9px;color:#d9002a;margin-left:3px}
 </style></head><body>
 <div id="wrap">
 <canvas id="cv"></canvas>
@@ -351,6 +352,8 @@ JUST とジャスト回避のあとは「ひらめき」やすい。技は U・I
 <p class="note" style="margin:0 0 6px">ステージを選ぶ（デバッグ）</p>
 <div class="lay" id="dbg"></div>
 <div class="row2"><button id="dcard">カードを3枚もらう</button><button id="dbcard">ボスカードを1枚もらう</button><button id="dlg">伝説の装備をもらう</button><button id="dgin">次の出撃で銀スライム</button><button id="d10">第10層まで行けるようにする</button><button id="dend">エンディング済みにする（深淵）</button><button id="dally">仲間を1体もらう</button><button id="dunl">ジョブを全部開放する</button></div>
+<p class="note" style="margin:10px 0 6px">全ジョブの技を見る（デバッグ。覚えていない技も見られる）</p>
+<div id="dbgTech"></div>
 <div class="row2"><button id="gift">ユニーク＋雷神3点をもらう</button><button id="trash">ふつうの装備を全部捨てる</button><button id="reset">データを消す</button></div>
 <p class="note">装備の効果は、外して出撃したときと付けて出撃したときで比べてみてください。</p>
 </section>
@@ -548,7 +551,7 @@ function techJob(k,lv,mult,n){if(techJob2(k,lv,mult,n)||advTech(k,lv,mult)||tech
  if(k==='meteor'){const r=88*(1+.2*(lv-1))*(1+ST.area/100);G.FX.push({k:'ring',x:tx,y:ty,t:0,d:.45,r});G.B.push({x:tx,y:ty,t:.45,f:()=>{for(let i=0;i<3;i++)G.FX.push({k:'strike',x:tx+R(-14,14),y:ty+R(-8,8),t:0,d:.3});part(tx,ty,18,'#7fe0ff',220,1);SE.thunder();magicBoom(tx,ty,r,ST.atk*3.2*mult,'#7fe0ff');G.shake=Math.max(G.shake,10);G.stop=Math.max(G.stop,.08)}});tone('sawtooth',900,.3,.04,2400)}
  else if(k==='frost'){const r=112*(1+.18*(lv-1))*(1+ST.area/100);G.FX.push({k:'spin',x:P.x,y:P.y-12,r,t:0,d:.4,lv});part(P.x,P.y-12,24+lv*8,'#bfefff',240,1);
   for(const e of G.E){if(e.dead)continue;if(Math.hypot(e.x-P.x,e.y-P.y)>r+e.r)continue;e.sl=1.8+lv*.6;damage(e,ST.atk*1.4*mult,{src:'chain',kx:0,ky:0});part(e.x,e.y-e.r,5,'#bfefff',80,1)}tone('sine',1400,.4,.06,500);G.stop=Math.max(G.stop,.06)}
- else if(k==='rain'){const N=12+lv*4,r=72*(1+ST.area/100);for(let i=0;i<N;i++){const a=R(0,TAU),d=Math.sqrt(Math.random())*r,x=tx+Math.cos(a)*d,y=ty+Math.sin(a)*d;G.B.push({x,y,t:.1+i*.05,f:()=>{G.FX.push({k:'bolt',x1:x+6,y1:y-90,x2:x,y2:y,t:0,d:.12});part(x,y,4,'#ffe9b0',90);for(const e of G.E){if(e.dead)continue;if(Math.hypot(e.x-x,e.y-y)<22+e.r)damage(e,ST.atk*1.15*mult,{kx:R(-80,80),ky:R(-80,80),src:'atk'})}if(once('rain',40))noise(.05,.06,3000)}})}}
+ else if(k==='rain'){const N=12+lv*4,r=72*(1+ST.area/100);G.FX.push({k:'arrowV',x:G.P.x,y:G.P.y,t:0,d:.3});for(let i=0;i<N;i++){const a=R(0,TAU),d=Math.sqrt(Math.random())*r,x=tx+Math.cos(a)*d,y=ty+Math.sin(a)*d;G.B.push({x,y,t:.1+i*.05,f:()=>{G.FX.push({k:'arrowS',x,y,t:0,d:.75});part(x,y,3,'#e8d2a0',70);if(once('ar',30))tone('square',1400,.04,.025,700);for(const e of G.E){if(e.dead)continue;if(Math.hypot(e.x-x,e.y-y)<22+e.r)damage(e,ST.atk*1.15*mult,{kx:R(-80,80),ky:R(-80,80),src:'atk'})}if(once('rain',40))noise(.05,.06,3000)}})}}
  else if(k==='pierce'){const sp=720;G.SH.push({k:'pierce',x:P.x,y:P.y,vx:Math.cos(P.face)*sp,vy:Math.sin(P.face)*sp,dmg:ST.atk*3*mult,bn:0,maxbn:4+lv,life:2.2,hit:new Set()});tone('square',700,.25,.06,1800);G.shake=Math.max(G.shake,3)}}
 
 function xpCatch(){let n=0;for(const k in S.jobs)if(k!==S.job&&S.jobs[k].lv>=MASTER)n++;return 1+Math.min(2,n*.25)}
@@ -898,7 +901,7 @@ function draw(rdt){rt+=rdt;rdtH=rdt;g.setTransform(SC,0,0,SC,0,0);g.imageSmoothi
  g.save();g.globalCompositeOperation='lighter';
  for(const f of G.FX){f.t+=rdt*(G.slow>0?.4:1);const p=f.t/f.d;if(p>1){f.dead=1;continue}
   if(f.k==='pillar'){const[x,y,k]=pj(f.x,f.y),w=(14*(1-p)+4)*k,h=150;g.save();g.globalCompositeOperation='lighter';const gr=g.createLinearGradient(0,y-h,0,y);gr.addColorStop(0,'rgba(255,246,200,0)');gr.addColorStop(.7,`rgba(255,240,170,${.7*(1-p)})`);gr.addColorStop(1,`rgba(255,255,240,${1-p})`);g.fillStyle=gr;g.fillRect(x-w,y-h,w*2,h);g.fillStyle=`rgba(255,250,210,${.5*(1-p)})`;g.beginPath();g.ellipse(x,y,w*2.2,w*.8,0,0,TAU);g.fill();g.restore();continue}
-  if(f.k==='summon'){drawSummon(f,p);continue}if(f.k==='meteo'){drawMeteo(f,p);continue}
+  if(f.k==='summon'){drawSummon(f,p);continue}if(f.k==='meteo'){drawMeteo(f,p);continue}if(f.k==='arrowS'){drawArrowS(f,p);continue}if(f.k==='arrowV'){drawArrowV(f,p);continue}
   if(f.k==='punch'){const ex=p<.4?1-Math.pow(1-p/.4,3):1-(p-.4)/.6,sd=f.side*7,ca=Math.cos(f.a),sa=Math.sin(f.a),ox=-sa*sd,oy=ca*sd,d=f.r*.85*ex,PL=PAL[job().pal]||PAL.heroF;
    const W=(a,b,h)=>{const[x,y,k]=pj(a,b);return[x,y-h*k,k]},sh=W(f.x+ox+ca*4,f.y+oy+sa*4,17),wr=W(f.x+ox*(1-ex*.6)+ca*(4+d),f.y+oy*(1-ex*.6)+sa*(4+d),15),k=wr[2],bend=(1-ex)*7*f.side+2*f.side,el=[(sh[0]+wr[0])/2-Math.sin(Math.atan2(wr[1]-sh[1],wr[0]-sh[0]))*bend*k,(sh[1]+wr[1])/2+Math.cos(Math.atan2(wr[1]-sh[1],wr[0]-sh[0]))*bend*k],an=Math.atan2(wr[1]-el[1],wr[0]-el[0]),sc=(f.big?1.4:1.15)*(1+ex*.15)*k;
    g.save();g.globalCompositeOperation='source-over';g.lineCap='round';g.lineJoin='round';
@@ -1613,7 +1616,7 @@ for(const k in TDESC)if(TECH[k])TECH[k].d=TDESC[k];
 /* ---------- 技の見本（拠点から、かかしを相手に技を見る） ---------- */
 ET.dummy={s:'slime',p:'dummyP',hp:1e9,sp:0,dmg:0,r:12,sc:3,ai:'still',kb:.5,sq:1};ENN.dummy='かかし';PAL.dummyP={g:'#c8b88a',d:'#8a7a50',e:'#3a2a1a',w:'#fff'};
 let PV=null;
-function startPreview(k){const keep={n:S.tech[k]?S.tech[k].n:0,teq:(S.teq[S.job]||[]).slice()};start(1);bgmLow();G.sp='preview';G.ns=1;G.rooms=0;G.need=1e9;G.crack=null;G.banner=null;G.AL=[];
+function startPreview(k){const j0=S.job,oj=k!=='__chg'&&JK.find(j=>JOBS[j].techs.includes(k));if(oj&&oj!==S.job)S.job=oj;const keep={n:S.tech[k]?S.tech[k].n:0,teq:(S.teq[S.job]||[]).slice(),job:j0};start(1);bgmLow();G.sp='preview';G.ns=1;G.rooms=0;G.need=1e9;G.crack=null;G.banner=null;G.AL=[];
  for(let i=0;i<5;i++){const e=spawn('dummy',LW/2+(i-2)*30,A.y1-150-(i%2)*26);e.hx=e.x;e.hy=e.y}
  PV={k,keep,t:1.2};$('#pad').hidden=true;$('#pvBox').hidden=false;$('#pvName').textContent=k==='__chg'?'ため攻撃：'+CHG[S.job]:TECH[k].n;$('#pvDesc').textContent=k==='__chg'?'攻撃ボタンを長押しして、離すと出る。1秒ためると最大':(TECH[k].d||'')+'　（待ち時間 '+TECH[k].cd+'秒）'}
 function previewUpd(dt){if(!PV||!G||G.sp!=='preview')return;const P=G.P;P.hp=P.max;
@@ -1621,7 +1624,7 @@ function previewUpd(dt){if(!PV||!G||G.sp!=='preview')return;const P=G.P;P.hp=P.m
  PV.t-=dt;if(PV.t>0)return;PV.t=3;P.x=LW/2;P.y=A.y1-90;P.face=-Math.PI/2;P.dash=0;P.jump=null;P.jz=0;P.cd=[0,0];
  if(PV.k==='__chg'){P.sw=-9;chargeFire(1);return}
  const had=!!S.tech[PV.k];if(!had)S.tech[PV.k]={n:PV.keep.n};S.teq[S.job]=[PV.k,PV.keep.teq[1]];useTech(0);S.tech[PV.k].n=PV.keep.n;if(!had)delete S.tech[PV.k];S.teq[S.job]=PV.keep.teq.slice()}
-function endPreview(){if(!PV)return;S.teq[S.job]=PV.keep.teq.slice();PV=null;G=null;$('#pvBox').hidden=true;$('#pad').hidden=true;fit();camp()}
+function endPreview(){if(!PV)return;S.teq[S.job]=PV.keep.teq.slice();S.job=PV.keep.job;calc();PV=null;G=null;$('#pvBox').hidden=true;$('#pad').hidden=true;fit();camp()}
 
 /* ---------- はじめての人への説明 ---------- */
 const TUT=[
@@ -1678,6 +1681,19 @@ function drawMeteo(f,p){const[x,y,k]=pj(f.x,f.y),s=f.s*k,q=1-p,mx=x+150*k*q,my=y
  g.globalCompositeOperation='lighter';const tx=mx+60*k,ty=my-130*k,gr=g.createLinearGradient(tx,ty,mx,my);gr.addColorStop(0,'rgba(200,40,10,0)');gr.addColorStop(1,'rgba(255,110,30,.75)');g.strokeStyle=gr;g.lineWidth=16*s;g.lineCap='round';g.beginPath();g.moveTo(tx,ty);g.lineTo(mx,my);g.stroke();g.lineWidth=5*s;g.strokeStyle='rgba(255,200,120,.55)';g.beginPath();g.moveTo(mx+25*k,my-55*k);g.lineTo(mx,my);g.stroke();
  const gl=g.createRadialGradient(mx,my,0,mx,my,20*s);gl.addColorStop(0,'rgba(255,140,50,.8)');gl.addColorStop(1,'rgba(255,60,10,0)');g.fillStyle=gl;g.beginPath();g.arc(mx,my,24*s,0,TAU);g.fill();g.globalCompositeOperation='source-over';g.globalAlpha=1;
  g.fillStyle='#3a241c';g.beginPath();g.moveTo(mx-12*s,my-3*s);g.lineTo(mx-5*s,my-11*s);g.lineTo(mx+7*s,my-10*s);g.lineTo(mx+12*s,my);g.lineTo(mx+5*s,my+10*s);g.lineTo(mx-8*s,my+9*s);g.closePath();g.fill();g.fillStyle='#ff7a2a';g.beginPath();g.arc(mx-3*s,my+3*s,5*s,0,TAU);g.fill();g.fillStyle='#ffd27a';g.beginPath();g.arc(mx-4*s,my+4*s,2.2*s,0,TAU);g.fill();g.restore()}
+
+/* 矢の雨：空から矢が降ってきて、地面に刺さる */
+function drawArrowS(f,p){const[x,y,k]=pj(f.x,f.y),fall=.14/f.d,ang=-1.38;g.save();g.globalCompositeOperation='source-over';g.translate(x,y);
+ if(p<fall){const q=p/fall,L=110*k*(1-q);g.translate(Math.cos(ang)*L*.25,-L);g.globalAlpha=.25;g.strokeStyle='#fff';g.lineWidth=1.5;g.beginPath();g.moveTo(0,0);g.lineTo(L*.08,-40*k);g.stroke();g.globalAlpha=1}
+ else{g.globalAlpha=p>.75?1-(p-.75)/.25:1;if(p<fall+.08){g.strokeStyle='rgba(255,240,200,.7)';g.lineWidth=1.5;g.beginPath();g.ellipse(0,0,7*k,2.5*k,0,0,TAU);g.stroke()}}
+ const s=k*1.6,sh=p<fall?0:5*s;g.rotate(.18);
+ g.strokeStyle='#5a3a1e';g.lineWidth=2.2*s;g.beginPath();g.moveTo(0,-sh);g.lineTo(0,-22*s);g.stroke();
+ g.fillStyle='#e8ecf2';g.beginPath();g.moveTo(-2.6*s,-sh-0.5*s);g.lineTo(2.6*s,-sh-0.5*s);g.lineTo(0,-sh+5*s);g.closePath();if(p<fall)g.fill();
+ g.fillStyle='#e8352b';g.beginPath();g.moveTo(0,-17*s);g.lineTo(-3.6*s,-23*s);g.lineTo(-3.6*s,-19*s);g.closePath();g.fill();g.beginPath();g.moveTo(0,-17*s);g.lineTo(3.6*s,-23*s);g.lineTo(3.6*s,-19*s);g.closePath();g.fill();
+ g.fillStyle='#fff';g.beginPath();g.moveTo(0,-20*s);g.lineTo(-3*s,-25*s);g.lineTo(3*s,-25*s);g.closePath();g.fill();
+ if(p>=fall){g.fillStyle='rgba(0,0,0,.25)';g.beginPath();g.ellipse(2*s,1*s,4*s,1.5*s,0,0,TAU);g.fill()}g.restore()}
+/* 撃ち上げ：弓から空へ矢の束が飛んでいく */
+function drawArrowV(f,p){const[x,y,k]=pj(f.x,f.y);g.save();g.globalCompositeOperation='source-over';g.globalAlpha=1-p;g.strokeStyle='#5a3a1e';g.lineWidth=1.8*k;for(let i=-2;i<=2;i++){const ox=x+i*5*k,oy=y-30*k-p*220*k;g.beginPath();g.moveTo(ox,oy);g.lineTo(ox+i*2*k,oy-16*k);g.stroke()}g.restore()}
 /* ===== 拠点の使いやすさ：装備・鍛冶・カード・仲間 ===== */
 const SLN=s=>SLOTS.find(q=>q[0]===s)[1];
 const STK=[['atk','攻撃',''],['hp','HP',''],['crit','会心','%'],['area','範囲','%'],['spd','速さ','%'],['def','守り','%'],['luck','幸運','%']];
@@ -1813,6 +1829,11 @@ const allyFull=()=>false;
 
 /* 技の見本ではBGMを止めず、小さく流す */
 function bgmLow(){if(S.bgmOff)return;bgm('camp');if(BGM.el)BGM.el.volume=.14}
+
+/* デバッグ：全ジョブの技を見本で見る */
+let dbgJ='';
+function campDbgTech(){const o=$('#dbgTech');if(!o)return;o.innerHTML=`<div class="lay">${JK.map(j=>`<button class="${dbgJ===j?'sel':''}" data-dbgj="${j}" style="padding:0 8px;font-size:12px">${JOBS[j].n}</button>`).join('')}</div>`+(dbgJ?`<div class="dbgt">${[...JOBS[dbgJ].techs.filter((k,i,a)=>a.indexOf(k)===i),'__chg'].map(k=>k==='__chg'?`<button data-dbgv="__chg:${dbgJ}">ため攻撃</button>`:`<button data-dbgv="${k}">${TECH[k].n}${S.tech[k]?'':'<small>未</small>'}</button>`).join('')}</div>`:'')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-dbgj],[data-dbgv]');if(!b)return;e.stopPropagation();if(b.dataset.dbgj){dbgJ=dbgJ===b.dataset.dbgj?'':b.dataset.dbgj;campDbgTech();return}const v=b.dataset.dbgv;au();if(v.startsWith('__chg:')){const j0=S.job;S.job=v.slice(6);calc();startPreview('__chg');PV.keep.job=j0}else startPreview(v)},true);
 /* ---------- 拠点 ---------- */
 function jobCv(k){const f=frame('hero3',JOBS[k].pal,3,.5),c=document.createElement('canvas');c.width=f.c.width;c.height=f.c.height;c.getContext('2d').drawImage(f.c,0,0);return c}
 function jobSel(){const o=$('#jobsel');o.hidden=false;$('#camp').hidden=true;
@@ -1826,7 +1847,7 @@ function camp(){bgm('camp');if(S.job){collCheck();if(!S.tut)setTimeout(showTut,3
  $('#stats').innerHTML=`<span><b>${job().n}</b>Lv${jst().lv}　${THEMES[thOf2(selL)].n}へ</span><span>攻撃 <b>${ST.atk}</b></span><span>HP <b>${ST.hp}</b></span><span>会心 <b>${ST.crit}%</b></span><span>範囲 <b>+${ST.area}%</b></span><span>速さ <b>+${ST.spd}%</b></span>`;$('#stats2').innerHTML=`<span><b>${job().n}</b>Lv${jst().lv}</span><span>攻撃 <b>${ST.atk}</b></span><span>HP <b>${ST.hp}</b></span><span>会心 <b>${ST.crit}%</b></span><span>範囲 <b>+${ST.area}%</b></span><span>速さ <b>+${ST.spd}%</b></span>`;
  const mx=Math.min(MAXL,S.clr+1);selL=Math.min(selL,mx);$('#lay').innerHTML=Array.from({length:mx},(_,i)=>`<button class="${i+1===selL?'sel':''}" data-l="${i+1}">${i+1}</button>`).join('');
  $('#best').textContent='第'+selL+'層：'+(STORY[selL]?STORY[selL][0]:THEMES[thOf2(selL)].n)+'　'+(S.best[selL]?'自己ベスト '+fmt(S.best[selL]):'まだ突破していない');if(dbgSt)$('#best').textContent+='（ステージは'+THEMES[dbgSt].n+'に固定中）';if(setTheme(dbgSt||thOf(selL)))fit();
- $('#dbg').innerHTML=[['','自動'],...STG.map(k=>[k,THEMES[k].n])].map(([k,n])=>`<button class="${k===dbgSt?'sel':''}" data-st="${k}" style="padding:0 10px">${n}</button>`).join('');
+ $('#dbg').innerHTML=[['','自動'],...STG.map(k=>[k,THEMES[k].n])].map(([k,n])=>`<button class="${k===dbgSt?'sel':''}" data-st="${k}" style="padding:0 10px">${n}</button>`).join('');campDbgTech();
  campEq();
  $('#set').innerHTML=[JSETOF[S.job],'raijin'].map(sk=>{const st=SET[sk],n=ST.set[sk]||0,mx=sk==='raijin'?3:6;return`<p class="sn" style="color:${n?'var(--ink)':'#9a94a0'}">${st.n}セット（${n}/${mx}）${st.job?'　'+JOBS[st.job].n+'専用':''}</p>`+st.b.map(([k,t])=>`<p class="${n>=k?'on':''}">${k}つ：${t}</p>`).join('')}).join('<hr style="border:0;border-top:1px solid var(--line);margin:8px 0">');
  const pl=pas(),lv=jst().lv;$('#pas').innerHTML=PASS[S.job].map(([k,n,d,need])=>{const lock=lv<need,on=pl.includes(k);return`<button class="pa${on?' on':''}${lock?' lock':''}" data-pa="${k}"><span class="ck">${on?'✓':''}</span><span><span class="nm">${lock?'？？？':n}</span><span class="ds" style="display:block;font-size:12px;color:var(--dim)">${lock?'Lv'+need+'で開放':esc(d)}</span></span></button>`}).join('')+`<p class="note">付けているパッシブ ${pl.length}/${pslot()}</p>`;

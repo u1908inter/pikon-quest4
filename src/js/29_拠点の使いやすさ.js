@@ -133,3 +133,8 @@ const allyFull=()=>false;
 
 /* 技の見本ではBGMを止めず、小さく流す */
 function bgmLow(){if(S.bgmOff)return;bgm('camp');if(BGM.el)BGM.el.volume=.14}
+
+/* デバッグ：全ジョブの技を見本で見る */
+let dbgJ='';
+function campDbgTech(){const o=$('#dbgTech');if(!o)return;o.innerHTML=`<div class="lay">${JK.map(j=>`<button class="${dbgJ===j?'sel':''}" data-dbgj="${j}" style="padding:0 8px;font-size:12px">${JOBS[j].n}</button>`).join('')}</div>`+(dbgJ?`<div class="dbgt">${[...JOBS[dbgJ].techs.filter((k,i,a)=>a.indexOf(k)===i),'__chg'].map(k=>k==='__chg'?`<button data-dbgv="__chg:${dbgJ}">ため攻撃</button>`:`<button data-dbgv="${k}">${TECH[k].n}${S.tech[k]?'':'<small>未</small>'}</button>`).join('')}</div>`:'')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-dbgj],[data-dbgv]');if(!b)return;e.stopPropagation();if(b.dataset.dbgj){dbgJ=dbgJ===b.dataset.dbgj?'':b.dataset.dbgj;campDbgTech();return}const v=b.dataset.dbgv;au();if(v.startsWith('__chg:')){const j0=S.job;S.job=v.slice(6);calc();startPreview('__chg');PV.keep.job=j0}else startPreview(v)},true);

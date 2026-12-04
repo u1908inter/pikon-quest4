@@ -33,3 +33,16 @@ function drawMeteo(f,p){const[x,y,k]=pj(f.x,f.y),s=f.s*k,q=1-p,mx=x+150*k*q,my=y
  g.globalCompositeOperation='lighter';const tx=mx+60*k,ty=my-130*k,gr=g.createLinearGradient(tx,ty,mx,my);gr.addColorStop(0,'rgba(200,40,10,0)');gr.addColorStop(1,'rgba(255,110,30,.75)');g.strokeStyle=gr;g.lineWidth=16*s;g.lineCap='round';g.beginPath();g.moveTo(tx,ty);g.lineTo(mx,my);g.stroke();g.lineWidth=5*s;g.strokeStyle='rgba(255,200,120,.55)';g.beginPath();g.moveTo(mx+25*k,my-55*k);g.lineTo(mx,my);g.stroke();
  const gl=g.createRadialGradient(mx,my,0,mx,my,20*s);gl.addColorStop(0,'rgba(255,140,50,.8)');gl.addColorStop(1,'rgba(255,60,10,0)');g.fillStyle=gl;g.beginPath();g.arc(mx,my,24*s,0,TAU);g.fill();g.globalCompositeOperation='source-over';g.globalAlpha=1;
  g.fillStyle='#3a241c';g.beginPath();g.moveTo(mx-12*s,my-3*s);g.lineTo(mx-5*s,my-11*s);g.lineTo(mx+7*s,my-10*s);g.lineTo(mx+12*s,my);g.lineTo(mx+5*s,my+10*s);g.lineTo(mx-8*s,my+9*s);g.closePath();g.fill();g.fillStyle='#ff7a2a';g.beginPath();g.arc(mx-3*s,my+3*s,5*s,0,TAU);g.fill();g.fillStyle='#ffd27a';g.beginPath();g.arc(mx-4*s,my+4*s,2.2*s,0,TAU);g.fill();g.restore()}
+
+/* 矢の雨：空から矢が降ってきて、地面に刺さる */
+function drawArrowS(f,p){const[x,y,k]=pj(f.x,f.y),fall=.14/f.d,ang=-1.38;g.save();g.globalCompositeOperation='source-over';g.translate(x,y);
+ if(p<fall){const q=p/fall,L=110*k*(1-q);g.translate(Math.cos(ang)*L*.25,-L);g.globalAlpha=.25;g.strokeStyle='#fff';g.lineWidth=1.5;g.beginPath();g.moveTo(0,0);g.lineTo(L*.08,-40*k);g.stroke();g.globalAlpha=1}
+ else{g.globalAlpha=p>.75?1-(p-.75)/.25:1;if(p<fall+.08){g.strokeStyle='rgba(255,240,200,.7)';g.lineWidth=1.5;g.beginPath();g.ellipse(0,0,7*k,2.5*k,0,0,TAU);g.stroke()}}
+ const s=k*1.6,sh=p<fall?0:5*s;g.rotate(.18);
+ g.strokeStyle='#5a3a1e';g.lineWidth=2.2*s;g.beginPath();g.moveTo(0,-sh);g.lineTo(0,-22*s);g.stroke();
+ g.fillStyle='#e8ecf2';g.beginPath();g.moveTo(-2.6*s,-sh-0.5*s);g.lineTo(2.6*s,-sh-0.5*s);g.lineTo(0,-sh+5*s);g.closePath();if(p<fall)g.fill();
+ g.fillStyle='#e8352b';g.beginPath();g.moveTo(0,-17*s);g.lineTo(-3.6*s,-23*s);g.lineTo(-3.6*s,-19*s);g.closePath();g.fill();g.beginPath();g.moveTo(0,-17*s);g.lineTo(3.6*s,-23*s);g.lineTo(3.6*s,-19*s);g.closePath();g.fill();
+ g.fillStyle='#fff';g.beginPath();g.moveTo(0,-20*s);g.lineTo(-3*s,-25*s);g.lineTo(3*s,-25*s);g.closePath();g.fill();
+ if(p>=fall){g.fillStyle='rgba(0,0,0,.25)';g.beginPath();g.ellipse(2*s,1*s,4*s,1.5*s,0,0,TAU);g.fill()}g.restore()}
+/* 撃ち上げ：弓から空へ矢の束が飛んでいく */
+function drawArrowV(f,p){const[x,y,k]=pj(f.x,f.y);g.save();g.globalCompositeOperation='source-over';g.globalAlpha=1-p;g.strokeStyle='#5a3a1e';g.lineWidth=1.8*k;for(let i=-2;i<=2;i++){const ox=x+i*5*k,oy=y-30*k-p*220*k;g.beginPath();g.moveTo(ox,oy);g.lineTo(ox+i*2*k,oy-16*k);g.stroke()}g.restore()}

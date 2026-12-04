@@ -217,6 +217,7 @@ button.acell{text-align:left;font:inherit;font-size:11px;cursor:pointer;display:
 .res.win .rgrid div,.res.win .fi{background:#fffdf7;border:2px solid var(--ink)}.res.win .fi{border-left:5px solid var(--rc)}
 @keyframes rIn{from{opacity:0;letter-spacing:.5em;filter:blur(6px)}to{opacity:1}}
 @keyframes rUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.dbgt{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}.dbgt button{font:inherit;font-size:12px;border:2px solid var(--ink);background:var(--card);color:var(--ink);padding:6px 8px}.dbgt small{font-size:9px;color:#d9002a;margin-left:3px}
 </style></head><body>
 <div id="wrap">
 <canvas id="cv"></canvas>
@@ -351,6 +352,8 @@ JUST とジャスト回避のあとは「ひらめき」やすい。技は U・I
 <p class="note" style="margin:0 0 6px">ステージを選ぶ（デバッグ）</p>
 <div class="lay" id="dbg"></div>
 <div class="row2"><button id="dcard">カードを3枚もらう</button><button id="dbcard">ボスカードを1枚もらう</button><button id="dlg">伝説の装備をもらう</button><button id="dgin">次の出撃で銀スライム</button><button id="d10">第10層まで行けるようにする</button><button id="dend">エンディング済みにする（深淵）</button><button id="dally">仲間を1体もらう</button><button id="dunl">ジョブを全部開放する</button></div>
+<p class="note" style="margin:10px 0 6px">全ジョブの技を見る（デバッグ。覚えていない技も見られる）</p>
+<div id="dbgTech"></div>
 <div class="row2"><button id="gift">ユニーク＋雷神3点をもらう</button><button id="trash">ふつうの装備を全部捨てる</button><button id="reset">データを消す</button></div>
 <p class="note">装備の効果は、外して出撃したときと付けて出撃したときで比べてみてください。</p>
 </section>

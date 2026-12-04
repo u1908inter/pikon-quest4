@@ -16,7 +16,7 @@ for(const k in TDESC)if(TECH[k])TECH[k].d=TDESC[k];
 /* ---------- 技の見本（拠点から、かかしを相手に技を見る） ---------- */
 ET.dummy={s:'slime',p:'dummyP',hp:1e9,sp:0,dmg:0,r:12,sc:3,ai:'still',kb:.5,sq:1};ENN.dummy='かかし';PAL.dummyP={g:'#c8b88a',d:'#8a7a50',e:'#3a2a1a',w:'#fff'};
 let PV=null;
-function startPreview(k){const keep={n:S.tech[k]?S.tech[k].n:0,teq:(S.teq[S.job]||[]).slice()};start(1);bgmLow();G.sp='preview';G.ns=1;G.rooms=0;G.need=1e9;G.crack=null;G.banner=null;G.AL=[];
+function startPreview(k){const j0=S.job,oj=k!=='__chg'&&JK.find(j=>JOBS[j].techs.includes(k));if(oj&&oj!==S.job)S.job=oj;const keep={n:S.tech[k]?S.tech[k].n:0,teq:(S.teq[S.job]||[]).slice(),job:j0};start(1);bgmLow();G.sp='preview';G.ns=1;G.rooms=0;G.need=1e9;G.crack=null;G.banner=null;G.AL=[];
  for(let i=0;i<5;i++){const e=spawn('dummy',LW/2+(i-2)*30,A.y1-150-(i%2)*26);e.hx=e.x;e.hy=e.y}
  PV={k,keep,t:1.2};$('#pad').hidden=true;$('#pvBox').hidden=false;$('#pvName').textContent=k==='__chg'?'ため攻撃：'+CHG[S.job]:TECH[k].n;$('#pvDesc').textContent=k==='__chg'?'攻撃ボタンを長押しして、離すと出る。1秒ためると最大':(TECH[k].d||'')+'　（待ち時間 '+TECH[k].cd+'秒）'}
 function previewUpd(dt){if(!PV||!G||G.sp!=='preview')return;const P=G.P;P.hp=P.max;
@@ -24,7 +24,7 @@ function previewUpd(dt){if(!PV||!G||G.sp!=='preview')return;const P=G.P;P.hp=P.m
  PV.t-=dt;if(PV.t>0)return;PV.t=3;P.x=LW/2;P.y=A.y1-90;P.face=-Math.PI/2;P.dash=0;P.jump=null;P.jz=0;P.cd=[0,0];
  if(PV.k==='__chg'){P.sw=-9;chargeFire(1);return}
  const had=!!S.tech[PV.k];if(!had)S.tech[PV.k]={n:PV.keep.n};S.teq[S.job]=[PV.k,PV.keep.teq[1]];useTech(0);S.tech[PV.k].n=PV.keep.n;if(!had)delete S.tech[PV.k];S.teq[S.job]=PV.keep.teq.slice()}
-function endPreview(){if(!PV)return;S.teq[S.job]=PV.keep.teq.slice();PV=null;G=null;$('#pvBox').hidden=true;$('#pad').hidden=true;fit();camp()}
+function endPreview(){if(!PV)return;S.teq[S.job]=PV.keep.teq.slice();S.job=PV.keep.job;calc();PV=null;G=null;$('#pvBox').hidden=true;$('#pad').hidden=true;fit();camp()}
 
 /* ---------- はじめての人への説明 ---------- */
 const TUT=[
