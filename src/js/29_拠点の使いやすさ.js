@@ -90,28 +90,33 @@ function showCard(k,boss){const o=$('#cview'),W=118,H=164,cv=document.createElem
 document.addEventListener('click',e=>{if(e.target.closest('#cview')){$('#cview').hidden=true}});
 function campAlbum(){$('#album').innerHTML=Object.keys(CARD).map(k=>S.album[k]?`<button class="acell" data-cview="${k}"><b>${cardName(k)}</b>${cardDesc(k)}<br><span class="cnt">所持 ${S.cards[k]||0}</span></button>`:`<div class="acell unk"><b>？？？</b>未発見</div>`).join('')+Object.keys(BCARD).map(k=>S.album[k]?`<button class="acell boss" data-cview="${k}" data-cb="1"><b>${cardName(k)}</b>${BCARD[k].d}</button>`:`<div class="acell boss unk"><b>？？？</b>ボスカード</div>`).join('')}
 
-/* ---------- 仲間 ---------- */
-const ALLYMAX=30;let alSel=0,alArm=0,alBulkArm=0;
-const alStr=a=>a.lv*100+(a.lv>=a.cap?a.cap:0);
-function dupList(){const keep={};for(const a of S.allies){const c=keep[a.t];if(!c||S.party.includes(a.id)&&!S.party.includes(c.id)||(S.party.includes(a.id)===S.party.includes(c.id)&&alStr(a)>alStr(c)))keep[a.t]=a}return S.allies.filter(a=>keep[a.t]!==a&&!S.party.includes(a.id)&&!a.fav)}
-const relGain=a=>ET[a.t].boss?5:ET[a.t].metal?3:1;
-function release(a){S.mat.soul+=relGain(a);const tot=Math.round(a.lv*a.lv*3);const P=S.party.map(id=>S.allies.find(q=>q.id===id)).filter(q=>q&&q.id!==a.id);
- for(const q of P){q.xp+=Math.round(tot/Math.max(1,P.length));while(q.lv<q.cap&&q.xp>=xpNeed(q.lv)){q.xp-=xpNeed(q.lv);q.lv++}if(q.lv>=q.cap)q.xp=0}
- S.allies=S.allies.filter(q=>q.id!==a.id);S.party=S.party.filter(id=>id!==a.id)}
-function campAllies(){const L=S.allies.slice().sort((a,b)=>S.party.includes(b.id)-S.party.includes(a.id)||(b.fav?1:0)-(a.fav?1:0)||b.lv-a.lv);
- $('#allyCnt').innerHTML=`仲間 <b>${S.allies.length}</b> / ${ALLYMAX}${S.allies.length>=ALLYMAX?'　<span class="lack">いっぱい。これ以上は仲間にならない</span>':''}`;
- const dl=dupList();$('#alBulk').innerHTML=dl.length?`<button class="go2${alBulkArm?' warn':''}" data-albulk="1">${alBulkArm?'もう一度押すと '+dl.length+' 体と別れる':'同じ魔物は一番強い1体だけ残して、ほかの '+dl.length+' 体と別れる'}</button><p class="note">連れている仲間と、☆をつけた仲間は残る。別れると魂のかけらがもらえる。</p>`:'<p class="note">同じ魔物の重なりはない。</p>';
- $('#allies').innerHTML=L.length?L.map(a=>{const on=S.party.includes(a.id),sel=alSel===a.id;return`<button class="jobc alc${on?' sel':''}" data-alsel="${a.id}"><span class="pv" data-spr="${a.t}"></span><span style="flex:1"><span class="jn">${a.fav?'☆':''}${allyN(a.t)}<span class="jw">Lv${a.lv}</span></span><span class="jd">${a.lv>=a.cap?'成長の限界 Lv'+a.cap:'成長の限界 ？？？'}　${on?'連れていく':'待機'}${a.sk&&ASK[a.sk]?'　技：'+ASK[a.sk][0]:''}</span><span class="xpb"><i style="width:${a.lv>=a.cap?100:Math.round(a.xp/xpNeed(a.lv)*100)}%"></i></span></span></button>`+
-  (sel?`<div class="acts"><button class="go2" data-alp="${a.id}">${on?'待機にする':S.party.length<PMAX()?'連れていく':'連れていく（いっぱい）'}</button><div class="row2"><button data-alfav="${a.id}">${a.fav?'☆を外す':'☆をつける（まとめて別れない）'}</button><button class="${alArm===a.id?'warn':''}" data-alrel="${a.id}">${alArm===a.id?'もう一度押すと別れる':'別れる（魂のかけら+'+relGain(a)+'）'}</button></div>${S.party.length&&!on?'<p class="note">別れると、育った分の経験が連れている仲間に分けられる。</p>':''}</div>`:'')}).join(''):'<p class="note">まだ仲間がいない。</p>';
- $('#allies').querySelectorAll('[data-spr]').forEach(el=>{const d=ET[el.dataset.spr],f=frame(d.s,d.p,3,.5),c=document.createElement('canvas');c.width=f.c.width;c.height=f.c.height;c.getContext('2d').drawImage(f.c,0,0);el.replaceWith(c)})}
+/* ---------- 仲間：手元と牧場 ---------- */
+/* 仲間とは別れない。手元に置ききれない仲間は牧場でのんびり暮らし、出撃のたびに素材を集めてきてくれる */
+let alSel=0,alBulkArm=0,ranchOpen=0;
+const alStr=a=>a.lv*100+(a.lv>=a.cap?a.cap:0),inRanch=a=>!!a.ranch,handL=()=>S.allies.filter(a=>!a.ranch),ranchL=()=>S.allies.filter(a=>a.ranch);
+function dupList(){const H=handL(),keep={};for(const a of H){const c=keep[a.t];if(!c||S.party.includes(a.id)&&!S.party.includes(c.id)||(S.party.includes(a.id)===S.party.includes(c.id)&&alStr(a)>alStr(c)))keep[a.t]=a}return H.filter(a=>keep[a.t]!==a&&!S.party.includes(a.id)&&!a.fav)}
+function toRanch(a){a.ranch=1;S.party=S.party.filter(id=>id!==a.id)}
+function ranchGift(){if(!G||G.sp==='preview')return'';const n=ranchL().length;if(!n)return'';const m={iron:Math.ceil(n/3),gem:Math.floor(n/6),soul:Math.floor(n/12)};const t=Object.keys(m).filter(k=>m[k]).map(k=>{S.mat[k]+=m[k];return MATN[k]+'+'+m[k]}).join('・');return'牧場のなかまが '+t+' を集めてきてくれた'}
+function sprCv(t){const d=ET[t],f=frame(d.s,d.p,3,.5),c=document.createElement('canvas');c.width=f.c.width;c.height=f.c.height;c.getContext('2d').drawImage(f.c,0,0);return c}
+function campAllies(){const H=handL().sort((a,b)=>S.party.includes(b.id)-S.party.includes(a.id)||(b.fav?1:0)-(a.fav?1:0)||b.lv-a.lv),R=ranchL().sort((a,b)=>b.lv-a.lv);
+ $('#allyCnt').innerHTML=`手元 <b>${H.length}</b> 体　牧場 <b>${R.length}</b> 体`;
+ const dl=dupList();$('#alBulk').innerHTML=dl.length?`<button class="go2${alBulkArm?' warn':''}" data-albulk="1">${alBulkArm?'もう一度押すと '+dl.length+' 体が牧場へ':'同じ魔物は一番強い1体を手元に残して、ほかの '+dl.length+' 体を牧場へ'}</button><p class="note">連れている仲間と、☆をつけた仲間は手元に残る。</p>`:'';
+ $('#allies').innerHTML=H.length?H.map(a=>{const on=S.party.includes(a.id),sel=alSel===a.id;return`<button class="jobc alc${on?' sel':''}" data-alsel="${a.id}"><span class="pv" data-spr="${a.t}"></span><span style="flex:1"><span class="jn">${a.fav?'☆':''}${allyN(a.t)}<span class="jw">Lv${a.lv}</span></span><span class="jd">${a.lv>=a.cap?'成長の限界 Lv'+a.cap:'成長の限界 ？？？'}　${on?'連れていく':'待機'}${a.sk&&ASK[a.sk]?'　技：'+ASK[a.sk][0]:''}</span><span class="xpb"><i style="width:${a.lv>=a.cap?100:Math.round(a.xp/xpNeed(a.lv)*100)}%"></i></span></span></button>`+
+  (sel?`<div class="acts"><button class="go2" data-alp="${a.id}">${on?'待機にする':S.party.length<PMAX()?'連れていく':'連れていく（いっぱい）'}</button><div class="row2"><button data-alfav="${a.id}">${a.fav?'☆を外す':'☆をつける（牧場へまとめて送らない）'}</button><button data-alr="${a.id}">牧場でのんびりさせる</button></div></div>`:'')}).join(''):'<p class="note">手元に仲間がいない。</p>';
+ $('#allies').querySelectorAll('[data-spr]').forEach(el=>el.replaceWith(sprCv(el.dataset.spr)));
+ $('#ranch').innerHTML=`<button class="ranchH" data-ranch="1"><span>🌿 牧場（${R.length}体）</span><small>${ranchOpen?'▲ とじる':'▼ ひらく'}</small></button><p class="note">牧場の仲間はのんびり暮らしながら、出撃のたびに素材を集めてきてくれる（3体ごとに鉄くず+1、6体ごとに魔石+1、12体ごとに魂のかけら+1）。いつでも手元に呼び戻せる。</p>`+
+  (ranchOpen?(R.length?`<div class="ranchL">${R.map(a=>`<button class="rc${alSel===a.id?' sel':''}" data-alsel="${a.id}"><span class="pv" data-spr="${a.t}"></span><b>${allyN(a.t)}</b><small>Lv${a.lv}</small></button>`).join('')}</div>`+(R.some(a=>a.id===alSel)?`<button class="go2" data-alback="${alSel}">${allyN(R.find(a=>a.id===alSel).t)} を手元に呼び戻す</button>`:''):'<p class="note">まだだれもいない。</p>'):'');
+ $('#ranch').querySelectorAll('[data-spr]').forEach(el=>el.replaceWith(sprCv(el.dataset.spr)))}
 function allyClick(b){const d=b.dataset;
- if(d.alsel){const id=+d.alsel;alSel=alSel===id?0:id;alArm=0;SE.pick();return 1}
+ if(d.ranch){ranchOpen=ranchOpen?0:1;return 1}
+ if(d.alsel){const id=+d.alsel;alSel=alSel===id?0:id;SE.pick();return 1}
  if(d.alp){const id=+d.alp,i=S.party.indexOf(id);if(i>=0)S.party.splice(i,1);else if(S.party.length<PMAX())S.party.push(id);else{SE.hurt();toast('連れていけるのは'+PMAX()+'体まで。先にだれかを待機にしよう');return 1}SE.pick();save();return 1}
  if(d.alfav){const a=S.allies.find(q=>q.id===+d.alfav);if(a){a.fav=a.fav?0:1;save();SE.pick()}return 1}
- if(d.alrel){const a=S.allies.find(q=>q.id===+d.alrel);if(!a)return 1;if(alArm!==a.id){alArm=a.id;return 1}release(a);alSel=0;alArm=0;SE.pick();toast(allyN(a.t)+' と別れた（魂のかけら+'+relGain(a)+'）');save();return 1}
- if(d.albulk){const L=dupList();if(!alBulkArm){alBulkArm=1;return 1}let g2=0;for(const a of L){g2+=relGain(a);release(a)}alBulkArm=0;save();toast(L.length+'体と別れた（魂のかけら+'+g2+'）');return 1}
+ if(d.alr){const a=S.allies.find(q=>q.id===+d.alr);if(a){toRanch(a);alSel=0;save();SE.pick();toast(allyN(a.t)+' は牧場でのんびり暮らすことになった')}return 1}
+ if(d.alback){const a=S.allies.find(q=>q.id===+d.alback);if(a){a.ranch=0;alSel=0;save();SE.lv();toast(allyN(a.t)+' が手元にもどってきた')}return 1}
+ if(d.albulk){const L=dupList();if(!alBulkArm){alBulkArm=1;return 1}for(const a of L)toRanch(a);alBulkArm=0;save();toast(L.length+'体が牧場へ向かった');return 1}
  return 0}
-const allyFull=()=>S.allies.length>=ALLYMAX;
+const allyFull=()=>false;
 
 /* 技の見本ではBGMを止めず、小さく流す */
 function bgmLow(){if(S.bgmOff)return;bgm('camp');if(BGM.el)BGM.el.volume=.14}
