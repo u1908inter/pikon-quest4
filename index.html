@@ -408,7 +408,7 @@ const JOBS={
  kari:{c:'#0f9a5a',n:'狩人',w:'弓',wt:'bow',atk:'bow',d:'遠くから矢を射る。矢は壁で跳ね返る。3発目とJUSTは3本同時に射って吹っ飛ばす',pal:'heroH',hp:95,techs:['rain','pierce'],wn:['短弓','長弓','合成弓']},
  bu:{c:'#e8590c',n:'武闘家',w:'拳',wt:'fist',atk:'melee',d:'速い連打で戦う。ジャスト回避のすぐあとの一撃は「反撃」になり、必ずJUSTで吹っ飛ばす',pal:'heroF',hp:105,techs:['hyaku','kikou'],wn:['革の手甲','鉄の手甲','竜の手甲'],mel:{r:[38,48],arc:[1.6,2.1],dm:[.62,1.15],kn:1.1},win:{min:.07,a:.19,b:.29,end:.44},spd:15,unl:()=>(S.st.jd||0)>=50,hint:'ジャスト回避を極めた者のもとに、拳の師が訪れるという'},
  mamono:{c:'#c2255c',n:'魔物使い',w:'鞭',wt:'whip',atk:'melee',d:'長い鞭で離れて叩く。連れていける仲間が3体になり、仲間がぐんと強くなる',pal:'heroT',hp:100,techs:['gorei','nawa'],wn:['革の鞭','鎖の鞭','竜の鞭'],mel:{r:[72,84],arc:[1.2,1.6],dm:[.88,1.4],kn:.9},unl:()=>S.allies.length>0,hint:'魔物と心を通わせた者は、新しい道を歩めるらしい'},
- tozoku:{c:'#0b7285',n:'盗賊',w:'短剣',wt:'dagger',atk:'melee',d:'すばやい短剣で急所を狙う。会心が出やすく、技「ぬすむ」で敵からアイテムを奪う',pal:'heroR',hp:92,techs:['nusumu','kagenui'],wn:['ナイフ','ダガー','アサシンダガー'],mel:{r:[40,50],arc:[1.7,2.1],dm:[.75,1.3],kn:1},win:{min:.09,a:.24,b:.35,end:.52},spd:10,crit:10,unl:()=>(S.secret||0)>0,hint:'壁の向こうの宝を見つけた者に、盗賊ギルドが声をかけるそうだ'},
+ tozoku:{c:'#0b7285',n:'盗賊',w:'短剣',wt:'dagger',atk:'melee',d:'すばやい短剣で急所を狙う。会心が出やすく、技「ぬすむ」で敵からアイテムを奪う',pal:'heroR',hp:106,techs:['nusumu','kagenui'],wn:['ナイフ','ダガー','アサシンダガー'],mel:{r:[40,50],arc:[1.7,2.1],dm:[.75,1.3],kn:1},win:{min:.09,a:.24,b:.35,end:.52},spd:10,crit:10,unl:()=>(S.secret||0)>0,hint:'壁の向こうの宝を見つけた者に、盗賊ギルドが声をかけるそうだ'},
  soryo:{c:'#b8860b',n:'僧侶',w:'槌',wt:'mace',atk:'melee',d:'重い槌で大きく吹っ飛ばす。自分と仲間を癒し、光の柱で敵を打つ',pal:'heroP',hp:120,techs:['iyashi','seichu'],wn:['木槌','鉄の槌','聖なる槌'],mel:{r:[50,60],arc:[2.0,2.6],dm:[1.15,1.95],kn:1.25},win:{min:.2,a:.42,b:.56,end:.8},unl:()=>(S.st.p5||0)>0,hint:'第5層まで一度も倒れずに進んだ者に、光の加護が宿るという'}};
 const JBASE=['kenshi','mahou','kari'],jobOpen=k=>JBASE.includes(k)||(S.unl||[]).includes(k);
 const JK=Object.keys(JOBS),MASTER=20;
@@ -428,7 +428,7 @@ function aimFace(range){const P=G.P,[ix,iy]=inputVec(),n=nearest(P.x,P.y,range);
 function shoot(step,just){const P=G.P,J=job();aimFace(300);P.sw=G.t;P.just=just;
  if(just){SE.just();G.jc++;txt(P.x,P.y-56,'JUST!','#ffd34e',18,.7);part(P.x,P.y-16,14,'#ffd34e',160,1);justEvent()}
  const big=step===2||just,m=(just?1.8:1)*(G.t<(P.yoinT||0)?1.4:1),sx=P.x+Math.cos(P.face)*12,sy=P.y+Math.sin(P.face)*12;
- if(J.atk==='magic'){const sp=340,no=wtr('multi')?2:1;for(let oi=0;oi<no;oi++){const fa=P.face+(no>1?(oi-.5)*.22:0);G.SH.push({k:'orb',x:sx,y:sy,vx:Math.cos(fa)*sp,vy:Math.sin(fa)*sp,dmg:ST.atk*(big?.95:.55)*m*(sb('taiken')>=6?5:1)*(S.job==='mahou'?.6:S.job==='summon'?1.5:1),boom:(big?(just?56:40):sb('taiken')>=6?36:0)*(S.job==='mahou'?.8:S.job==='summon'?1.2:1),life:1.1,hit:new Set(),just})}tone('sine',big?520:760,.14,.06,big?260:1200);part(sx,sy-14,6,'#c08aff',80,1)}
+ if(J.atk==='magic'){const sp=340,no=wtr('multi')?2:1;for(let oi=0;oi<no;oi++){const fa=P.face+(no>1?(oi-.5)*.22:0);G.SH.push({k:'orb',x:sx,y:sy,vx:Math.cos(fa)*sp,vy:Math.sin(fa)*sp,dmg:ST.atk*(big?.95:.55)*m*(sb('taiken')>=6?5:1)*(S.job==='mahou'?.6:S.job==='summon'?1.8:1),boom:(big?(just?56:40):sb('taiken')>=6?36:0)*(S.job==='mahou'?.8:S.job==='summon'?1.2:1),life:1.1,hit:new Set(),just,nl:S.job==='mahou'})}tone('sine',big?520:760,.14,.06,big?260:1200);part(sx,sy-14,6,'#c08aff',80,1)}
  else{const n=big?(sb('kaze')>=6?5:3):1;for(let i=0;i<n;i++){const a=P.face+(i-(n-1)/2)*.17,sp=560;G.SH.push({k:'arrow',x:sx,y:sy,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,dmg:ST.atk*(big?.48:.55)*m*(sb('kaze')>=6?5:1),launch:big,bn:0,maxbn:(just?2:1)+(hasP('chodan')?1:0)+(sb('kaze')>=2?1:0)+(wtr('bnc')?1:0),pc:wtr('pierce')?1:0,life:1.4,hit:new Set(),just})}noise(.07,.08,2500);tone('triangle',big?380:520,.08,.05,200)}
  P.kx=-Math.cos(P.face)*40;P.ky=-Math.sin(P.face)*40}
 function magicBoom(x,y,r,dmg,col,sub,nl){r*=(sb('taiken')>=2?1.3:1)*(1+wtr('blastr')/100);if(!sub&&hasP('yoha'))G.B.push({x,y,t:.25,f:()=>magicBoom(x+R(-12,12),y+R(-12,12),r*.55,dmg*.45,col,1)});if(!sub&&sb('taiken')>=4)for(let i=1;i<=3;i++)G.B.push({x,y,t:i*.4,f:()=>{G.FX.push({k:'shock',x,y,t:0,d:.35,r:r*.6});part(x,y,6,'#ff7a3a',60,1);for(const e of G.E){if(e.dead)continue;if(Math.hypot(e.x-x,e.y-y)<r*.6+e.r)damage(e,ST.atk*.45,{src:'chain'})}}});G.FX.push({k:'boom',x,y,t:0,d:.35,r});part(x,y,18,col||'#c08aff',220,1);SE.boom();G.shake=Math.max(G.shake,5);G.stop=Math.max(G.stop,.04);
@@ -436,9 +436,9 @@ function magicBoom(x,y,r,dmg,col,sub,nl){r*=(sb('taiken')>=2?1.3:1)*(1+wtr('blas
 function updShots(dt){for(const e of G.E)if(e.sl>0)e.sl-=dt;
  for(const s of G.SH){s.life-=dt;s.x+=s.vx*dt;s.y+=s.vy*dt;if(s.k==='orb'&&Math.random()<.7)G.PT.push({x:s.x,y:s.y,vx:R(-20,20),vy:R(-20,20),t:0,d:.3,c:s.just?'#ffd34e':'#c08aff',s:3,gl:1,h:14,vh:0,ghost:1});
   let w=0;if(s.x<A.x0){s.x=A.x0;s.vx=Math.abs(s.vx);w=1}if(s.x>A.x1){s.x=A.x1;s.vx=-Math.abs(s.vx);w=1}if(s.y<A.y0){s.y=A.y0;s.vy=Math.abs(s.vy);w=1}if(s.y>A.y1){s.y=A.y1;s.vy=-Math.abs(s.vy);w=1}
-  if(w){if(s.k==='orb'){if(s.boom)magicBoom(s.x,s.y,s.boom,s.dmg);else part(s.x,s.y,6,'#c08aff',90,1);s.dead=1;continue}if(s.bn>=s.maxbn){s.dead=1;continue}s.bn++;s.dmg*=1.08;s.hit.clear();if(sb('kaze')>=4&&s.k==='arrow'){const n=nearest(s.x,s.y,220);if(n){const sp=Math.hypot(s.vx,s.vy),a=Math.atan2(n.y-s.y,n.x-s.x);s.vx=Math.cos(a)*sp;s.vy=Math.sin(a)*sp}}part(s.x,s.y,5,'#ffe9b0',100,1);SE.bounce()}
+  if(w){if(s.k==='orb'){if(s.boom)magicBoom(s.x,s.y,s.boom,s.dmg,0,0,s.nl&&!s.just);else part(s.x,s.y,6,'#c08aff',90,1);s.dead=1;continue}if(s.bn>=s.maxbn){s.dead=1;continue}s.bn++;s.dmg*=1.08;s.hit.clear();if(sb('kaze')>=4&&s.k==='arrow'){const n=nearest(s.x,s.y,220);if(n){const sp=Math.hypot(s.vx,s.vy),a=Math.atan2(n.y-s.y,n.x-s.x);s.vx=Math.cos(a)*sp;s.vy=Math.sin(a)*sp}}part(s.x,s.y,5,'#ffe9b0',100,1);SE.bounce()}
   for(const e of G.E){if(e.dead||s.hit.has(e))continue;if(Math.hypot(e.x-s.x,e.y-s.y)>e.r+(s.wave?14:6))continue;s.hit.add(e);const a=Math.atan2(s.vy,s.vx);if(s.nui)e.sl=Math.max(e.sl||0,2.5);
-   if(s.k==='orb'){if(s.boom)magicBoom(s.x,s.y,s.boom,s.dmg);else damage(e,s.dmg,{kx:Math.cos(a)*120,ky:Math.sin(a)*120});s.dead=1;break}
+   if(s.k==='orb'){if(s.boom)magicBoom(s.x,s.y,s.boom,s.dmg,0,0,s.nl&&!s.just);else damage(e,s.dmg,{kx:Math.cos(a)*(s.nl?30:120),ky:Math.sin(a)*(s.nl?30:120)});s.dead=1;break}
    const kn=s.k==='pierce'?560:s.launch?440:110;damage(e,s.dmg,{kx:Math.cos(a)*kn,ky:Math.sin(a)*kn,launch:s.k==='pierce'||s.launch,src:'atk'});G.stop=Math.max(G.stop,s.launch||s.k==='pierce'?.04:.015);if(s.k!=='pierce'){if(s.pc>0){s.pc--;continue}s.dead=1;break}}
   if(s.life<=0)s.dead=1}
  G.SH=G.SH.filter(s=>!s.dead)}
@@ -956,7 +956,7 @@ function drawCardShow(rdt){const c=G.cardShow;c.t+=rdt;const t=c.t,cx=LW/2,cy=LH
 const RUMOR=['盾を持つ魔物は、JUSTか壁への一撃でないとなかなか崩せないらしい','魔物の放つ弾は、剣や拳でタイミングよく弾き返せるそうだ','第8層より深くでは、金色に輝く伝説の装備が眠っているらしい','銀色に光るスライムを見たら、逃がしてはならない。とても硬いが、会心なら…','キングスライムのカードを持つ者は、ひと振りで二度斬るらしい…','森の主のカードは、赤い印の一撃を寄せつけないという','砂の大蠍のカードを持つと、時の流れがゆるやかに見えるとか','氷狼のカードを持つ者が吹き飛ばした魔物は、凍りついて砕けるそうだ','魔将ガルドンのカード…爆炎をまとい、自らも焼くという','倒した魔物が、まれに起き上がって仲間になりたがるらしい','4つの穴があいた装備を見た者がいるらしい','ジャスト回避を極めた者のもとに、拳ひとつで戦う師匠が現れるという'];
 
 /* ---------- 仲間 ---------- */
-const allyHp=a=>Math.round((Math.max(40,ET[a.t].hp)*.6+30+a.lv*9)*(S.job==='mamono'?1.4:1)),allyAtk=a=>(ST.atk*.35+a.lv*1.3)*(G&&G.t<(G.P.alT||0)?2:1)*(ET[a.t].metal?1.5:1)*(S.job==='mamono'?1.6:1)*(hasP('kizuna')?1.4:1)*(sb('juuou')>=6?5:1),PMAX=()=>S.job==='mamono'?3:2;
+const allyHp=a=>Math.round((Math.max(40,ET[a.t].hp)*.6+30+a.lv*9)*1.6*(S.job==='mamono'?1.4:1)),allyAtk=a=>(ST.atk*.5+a.lv*1.5)*(G&&G.t<(G.P.alT||0)?2:1)*(ET[a.t].metal?1.5:1)*(S.job==='mamono'?1.6:1)*(hasP('kizuna')?1.4:1)*(sb('juuou')>=6?5:1),PMAX=()=>S.job==='mamono'?3:2;
 function rollCap(){const r=Math.random();return r<.7?RI(10,20):r<.95?RI(21,40):RI(41,99)}
 function scoutRoll(e){if(e.d.boss||G.end||!ENN[e.type])return;const p=e.d.metal?.2:(e.d.elite?1/30:1/80)*G.scoutBoost*(hasP('yobikake')?2:1)*(G.nawaT>G.t?8:1);if(Math.random()>=p)return;
  const a={t:e.type,lv:1,xp:0,cap:e.d.metal?RI(60,99):rollCap(),id:S.uid++};S.allies.push(a);let joined=false;if(S.party.length<PMAX()){S.party.push(a.id);joined=true;const o={a,x:e.x,y:e.y,hp:allyHp(a),max:allyHp(a),cd:0,wd:0,inv:1};G.AL.push(o)}
@@ -1439,8 +1439,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('#res [data-sp]')
 /* ---------- 上級ジョブの残り（聖騎士・召喚士・竜騎士） ---------- */
 Object.assign(JOBS,{
  paladin:{c:'#c9a227',n:'聖騎士',w:'剣と盾',wt:'sword',atk:'melee',adv:1,d:'盾で敵の攻撃を受け止めて反撃する。光の範囲技で守りながら戦う',pal:'heroPL',hp:130,techs:['holycross','aegis','holyblade','grandcross','inori','tatebash'],wn:['騎士の剣','聖銀の剣','聖剣'],unl:()=>mastered('kenshi')&&mastered('soryo'),hint:'剣と祈りをきわめた者は、光の盾を授かるという'},
- summon:{c:'#e64980',n:'召喚士',w:'杖',wt:'staff',atk:'magic',adv:1,d:'幻獣を呼び出して、画面中の敵をまとめて打ちのめす。技はすべて幻獣。幻獣の加護で4秒ごとに1回ダメージを防ぐ',pal:'heroSM',hp:118,techs:['s_fire','s_ice','s_thun','s_earth','s_gem','s_dragon'],wn:['召喚の杖','幻獣の杖','竜王の杖'],unl:()=>mastered('mamono')&&mastered('mahou'),hint:'魔物と心を通わせ、魔法をきわめた者は、幻の獣を呼べるという'},
- dragoon:{c:'#1c7ed6',n:'竜騎士',w:'槍',wt:'spear',atk:'melee',adv:1,d:'長い槍で突く。高く飛び上がって、落ちる勢いで敵を打ち砕く',pal:'heroDG',hp:112,techs:['jump','highjump','rasen','yarinage','ryunoiki','ryukon'],wn:['ショートスピア','ドラゴンスピア','竜王の槍'],mel:{r:[64,76],arc:[.75,.95],dm:[.95,1.6],kn:1.15},unl:()=>mastered('kari')&&mastered('bu'),hint:'空を射る目と、地を打つ拳。両方を持つ者は竜とともに飛ぶという'}});
+ summon:{c:'#e64980',n:'召喚士',w:'杖',wt:'staff',atk:'magic',adv:1,d:'幻獣を呼び出して、画面中の敵をまとめて打ちのめす。技はすべて幻獣。幻獣の加護で3秒ごとに1回ダメージを防ぐ',pal:'heroSM',hp:132,techs:['s_fire','s_ice','s_thun','s_earth','s_gem','s_dragon'],wn:['召喚の杖','幻獣の杖','竜王の杖'],unl:()=>mastered('mamono')&&mastered('mahou'),hint:'魔物と心を通わせ、魔法をきわめた者は、幻の獣を呼べるという'},
+ dragoon:{c:'#1c7ed6',n:'竜騎士',w:'槍',wt:'spear',atk:'melee',adv:1,d:'長い槍で突く。高く飛び上がって、落ちる勢いで敵を打ち砕く',pal:'heroDG',hp:125,techs:['jump','highjump','rasen','yarinage','ryunoiki','ryukon'],wn:['ショートスピア','ドラゴンスピア','竜王の槍'],mel:{r:[64,76],arc:[.75,.95],dm:[.95,1.6],kn:1.15},unl:()=>mastered('kari')&&mastered('bu'),hint:'空を射る目と、地を打つ拳。両方を持つ者は竜とともに飛ぶという'}});
 JK.splice(JK.indexOf('mono'),0,'paladin','summon','dragoon');
 Object.assign(PASS,{
  paladin:[['tate','盾の心得','盾で防ぐ確率+15%',2],['tekkai','鉄壁','受けるダメージ-15%',4],['shinko','信仰','回復量+50%',6],['seigeki','聖撃','JUSTの一撃で光の柱が落ちる',9],['mikiri','見切り','ジャスト回避の受付が長くなる',12],['shippu','疾風','移動速度+12%',15]],
@@ -1463,7 +1463,7 @@ function paladinBlock(){const P=G.P;if(S.job!=='paladin')return false;const p=G.
  if(sb('seiki')>=4){const n=nearest(P.x,P.y,180);if(n)pillar(n.x,n.y,ST.atk*1.8*m,.15)}return true}
 /* 召喚士：幻獣 */
 const SUMV={s_fire:['demon','imp','#ff7a3c'],s_ice:['ghost','icebat','#9fd8ff'],s_thun:['skull','skull','#ffe066'],s_earth:['golem','golem','#c9a06a'],s_gem:['slime','slimeS','#7fe0ff'],s_dragon:['demon','maou','#c070ff']};
-function summonOnce(k,mult,rep){const P=G.P,m=mult*1.6*(hasP('shoukan')?1.4:1)*(sb('genju')>=6?5:1)*(rep?.6:1),A2=ST.atk*m,alive=G.E.filter(e=>!e.dead);
+function summonOnce(k,mult,rep){const P=G.P,m=mult*2.1*(hasP('shoukan')?1.4:1)*(sb('genju')>=6?5:1)*(rep?.6:1),A2=ST.atk*m,alive=G.E.filter(e=>!e.dead);
  if(k==='s_fire')alive.slice(0,6).forEach((e,i)=>G.B.push({x:0,y:0,t:.3+i*.08,f:()=>{if(G&&!G.end)magicBoom(e.x,e.y,50,A2*2.2,'#ff7a3c',0)}}));
  if(k==='s_ice')G.B.push({x:0,y:0,t:.4,f:()=>{if(!G||G.end)return;for(const e of G.E){if(e.dead)continue;if(!e.d.boss)e.sl=Math.max(e.sl||0,3);damage(e,A2*1.2,{kx:0,ky:0,src:'tech'});part(e.x,e.y-e.r,6,'#bfefff',100,1)}G.flash=.2;G.flashC='#bfefff'}});
  if(k==='s_thun')alive.slice(0,10).forEach((e,i)=>G.B.push({x:e.x,y:e.y,t:.3+i*.06,f:()=>{if(G&&!G.end&&!e.dead)strike(e.x,e.y,A2*1.8,36)}}));
@@ -1497,7 +1497,7 @@ function advCharge2(c,m,full){const P=G.P;
  if(S.job==='paladin'){const r=(60+34*c)*(1+ST.area/100);G.FX.push({k:'spin',x:P.x,y:P.y-12,r,t:0,d:.38,lv:full?3:2});for(const e of G.E){if(e.dead)continue;const dx=e.x-P.x,dy=e.y-P.y,d=Math.hypot(dx,dy);if(d>r+e.r)continue;const a=Math.atan2(dy,dx);damage(e,ST.atk*2.1*m,{kx:Math.cos(a)*540,ky:Math.sin(a)*540,launch:true,src:'chg'})}if(full)for(let i=0;i<6;i++){const a=i/6*TAU;pillar(P.x+Math.cos(a)*r*.8,P.y+Math.sin(a)*r*.8,ST.atk*1.2,.2)}tone('sawtooth',260,.3,.07,900);return 1}
  if(S.job==='dragoon'){dragoonJump(m*.9,full);return 1}
  return 0}
-function updAdv2(dt){const P=G.P;updJump(dt);if(S.job==='summon'&&!G.end){P.sgT=(P.sgT||0)+dt;if(P.sgT>=4){P.sgT=0;if(!(P.bar>0&&G.t<(P.barT||0))){P.bar=1;P.barT=G.t+4.5}}}if(G.t<(P.regT||0)&&!G.end){P.rg2=(P.rg2||0)+P.max*.03*dt;if(P.rg2>=1){const a=Math.floor(P.rg2);P.rg2-=a;P.hp=Math.min(P.max,P.hp+a)}}}
+function updAdv2(dt){const P=G.P;updJump(dt);if(S.job==='summon'&&!G.end){P.sgT=(P.sgT||0)+dt;if(P.sgT>=3){P.sgT=0;if(!(P.bar>0&&G.t<(P.barT||0))){P.bar=1;P.barT=G.t+3.5}}}if(G.t<(P.regT||0)&&!G.end){P.rg2=(P.rg2||0)+P.max*.03*dt;if(P.rg2>=1){const a=Math.floor(P.rg2);P.rg2-=a;P.hp=Math.min(P.max,P.hp+a)}}}
 /* ---------- 部屋を進む（小ボス → 中ボス → 大ボス → エリアボス） ---------- */
 const ROOMN=['','小ボスの部屋','中ボスの部屋','大ボスの部屋','番人の間'];
 const roomNeed=(L,r)=>r<4?44+7*L:0;
@@ -1510,7 +1510,7 @@ function roomBoss(){const r=G.room,se=stE();let e;
 function roomClear(){const P=G.P;G.boss=null;G.bossT=0;G.rk=0;for(const e of G.E)if(!e.dead){e.dead=1;e.gone=1;part(e.x,e.y-e.r,8,'#ccc',100)}G.tele=[];G.EB=[];G.HZ=[];
  for(const o of G.D)if(!o.it.heart)G.kept.push(o.it);G.D=[];P.hp=Math.min(P.max,P.hp+Math.round(P.max*.15));
  SE.clear();G.banner={a:'部屋突破！',b:'奥へ進む… 次は'+ROOMN[G.room+1],t:0,d:2.2,c:'#ffd34e'};G.fade={t:0,d:2.2,sw:0}}
-function roomFade(dt){const f=G.fade;f.t+=dt;if(!f.sw&&f.t>=f.d*.55){f.sw=1;const P=G.P;G.room++;G.need=roomNeed(G.L,G.room);P.x=LW/2;P.y=A.y1-30;P.kx=P.ky=0;P.jump=null;P.jz=0;makePillars();G.CH=[];G.crack=Math.random()<(hasP('takara')?.75:.4)?makeCrack():null;G.spawnT=1.2;G.eliteT=25;for(const o of G.AL){o.x=P.x+R(-24,24);o.y=P.y+12}}
+function roomFade(dt){const f=G.fade;f.t+=dt;if(!f.sw&&f.t>=f.d*.55){f.sw=1;const P=G.P;G.room++;G.need=roomNeed(G.L,G.room);P.x=LW/2;P.y=A.y1-30;P.kx=P.ky=0;P.jump=null;P.jz=0;makePillars();G.CH=[];G.crack=Math.random()<(hasP('takara')?.75:.4)?makeCrack():null;G.spawnT=1.2;G.eliteT=25;for(const o of G.AL){o.x=P.x+R(-24,24);o.y=P.y+12;if(o.down){o.down=0;o.dt=0;o.hp=Math.round(o.max*.5)}}}
  if(f.t>=f.d)G.fade=null}
 function drawFade(){if(!G||!G.fade)return;const f=G.fade,q=f.t/f.d,a=q<.4?0:q<.55?(q-.4)/.15:q<.75?1:1-(q-.75)/.25;if(a<=0)return;g.save();g.globalAlpha=Math.min(1,a);g.fillStyle='#0d0a14';g.fillRect(0,0,LW,LH);g.globalAlpha=Math.min(1,a);g.font='800 22px "M PLUS Rounded 1c",sans-serif';g.textAlign='center';g.fillStyle='#f2ede4';g.fillText(ROOMN[Math.min(4,G.room+(f.sw?0:1))],LW/2,LH*.42);g.font='700 12px "M PLUS Rounded 1c",sans-serif';g.fillStyle='#b9b2a6';g.fillText((STORY[G.L]?STORY[G.L][0]:TH.n)+'　'+Math.min(4,G.room+(f.sw?0:1))+' / 4',LW/2,LH*.42+24);g.restore()}
 /* ---------- 拠点 ---------- */
