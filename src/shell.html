@@ -172,6 +172,12 @@ button.acell{text-align:left;font:inherit;font-size:11px;cursor:pointer;display:
 .cvin{perspective:600px}.cvin canvas{width:236px;height:328px;image-rendering:pixelated;animation:cvf .55s ease-out;filter:drop-shadow(0 0 24px rgba(180,200,255,.55))}.cvin.boss canvas{filter:drop-shadow(0 0 28px rgba(255,200,80,.75))}
 @keyframes cvf{from{transform:rotateY(90deg) scale(.6)}to{transform:none}}
 .cvt{font-size:18px;font-weight:800;margin:14px 0 4px}.cvd{font-size:12px;margin:2px 0;line-height:1.6}.cvc{font-size:11px;opacity:.6;margin-top:14px}
+.eqb{flex:none;align-self:stretch;width:64px;margin:6px 6px 6px 0;border:2px solid var(--ink);background:var(--ac);color:#fff;font:800 14px/1.25 "M PLUS Rounded 1c",sans-serif;box-shadow:3px 3px 0 var(--ink);cursor:pointer}.eqb:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.eqx{flex:none;width:64px;font-size:10px;color:#9a94a0;text-align:center;line-height:1.3;margin-right:6px}
+.upb{display:inline-block;background:#0f8a4c;color:#fff;font-size:10px;padding:0 4px;margin-right:4px;font-weight:700;vertical-align:2px}
+.it .more{display:block;font-size:11px;color:var(--ac);margin-top:3px}
+.recb{width:100%;min-height:50px;margin:0 0 6px;border:2px solid var(--ink);background:#0f8a4c;color:#fff;font:800 15px "M PLUS Rounded 1c",sans-serif;box-shadow:4px 4px 0 var(--ink);cursor:pointer}.recb:disabled{background:var(--card);color:#9a94a0;box-shadow:none}.recb:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+#recBox{margin-bottom:12px}
 </style></head><body>
 <div id="wrap">
 <canvas id="cv"></canvas>
@@ -242,13 +248,14 @@ JUST とジャスト回避のあとは「ひらめき」やすい。技は U・I
 <div class="stats" id="stats2"></div>
 </div>
 <h2>装備</h2>
+<div id="recBox"></div>
 <div id="eq"></div>
 <div class="card set" id="set"></div>
 <h2>持ち物</h2>
 <p class="note" id="eqNew" style="color:var(--ac);font-weight:700"></p>
 <div class="lay fil" id="eqFil"></div>
 <div class="lay srt" id="eqSrt"></div>
-<p class="note" style="margin:-4px 0 8px">装備をタップすると、くわしく見て「装備する・ロック・分解」ができる。上の装備欄をタップすると、その部位だけにしぼれる。</p>
+<p class="note" style="margin:-4px 0 8px">右の「装備する」ですぐ付け替えられる。装備の名前のところをタップすると、ロックや分解ができる。上の装備欄をタップすると、その部位だけにしぼれる。</p>
 <div id="inv"></div>
 </section>
 <section data-t="smith" hidden>

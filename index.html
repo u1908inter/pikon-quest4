@@ -172,6 +172,12 @@ button.acell{text-align:left;font:inherit;font-size:11px;cursor:pointer;display:
 .cvin{perspective:600px}.cvin canvas{width:236px;height:328px;image-rendering:pixelated;animation:cvf .55s ease-out;filter:drop-shadow(0 0 24px rgba(180,200,255,.55))}.cvin.boss canvas{filter:drop-shadow(0 0 28px rgba(255,200,80,.75))}
 @keyframes cvf{from{transform:rotateY(90deg) scale(.6)}to{transform:none}}
 .cvt{font-size:18px;font-weight:800;margin:14px 0 4px}.cvd{font-size:12px;margin:2px 0;line-height:1.6}.cvc{font-size:11px;opacity:.6;margin-top:14px}
+.eqb{flex:none;align-self:stretch;width:64px;margin:6px 6px 6px 0;border:2px solid var(--ink);background:var(--ac);color:#fff;font:800 14px/1.25 "M PLUS Rounded 1c",sans-serif;box-shadow:3px 3px 0 var(--ink);cursor:pointer}.eqb:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.eqx{flex:none;width:64px;font-size:10px;color:#9a94a0;text-align:center;line-height:1.3;margin-right:6px}
+.upb{display:inline-block;background:#0f8a4c;color:#fff;font-size:10px;padding:0 4px;margin-right:4px;font-weight:700;vertical-align:2px}
+.it .more{display:block;font-size:11px;color:var(--ac);margin-top:3px}
+.recb{width:100%;min-height:50px;margin:0 0 6px;border:2px solid var(--ink);background:#0f8a4c;color:#fff;font:800 15px "M PLUS Rounded 1c",sans-serif;box-shadow:4px 4px 0 var(--ink);cursor:pointer}.recb:disabled{background:var(--card);color:#9a94a0;box-shadow:none}.recb:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+#recBox{margin-bottom:12px}
 </style></head><body>
 <div id="wrap">
 <canvas id="cv"></canvas>
@@ -242,13 +248,14 @@ JUST とジャスト回避のあとは「ひらめき」やすい。技は U・I
 <div class="stats" id="stats2"></div>
 </div>
 <h2>装備</h2>
+<div id="recBox"></div>
 <div id="eq"></div>
 <div class="card set" id="set"></div>
 <h2>持ち物</h2>
 <p class="note" id="eqNew" style="color:var(--ac);font-weight:700"></p>
 <div class="lay fil" id="eqFil"></div>
 <div class="lay srt" id="eqSrt"></div>
-<p class="note" style="margin:-4px 0 8px">装備をタップすると、くわしく見て「装備する・ロック・分解」ができる。上の装備欄をタップすると、その部位だけにしぼれる。</p>
+<p class="note" style="margin:-4px 0 8px">右の「装備する」ですぐ付け替えられる。装備の名前のところをタップすると、ロックや分解ができる。上の装備欄をタップすると、その部位だけにしぼれる。</p>
 <div id="inv"></div>
 </section>
 <section data-t="smith" hidden>
@@ -1635,14 +1642,14 @@ function drawMeteo(f,p){const[x,y,k]=pj(f.x,f.y),s=f.s*k,q=1-p,mx=x+150*k*q,my=y
 const SLN=s=>SLOTS.find(q=>q[0]===s)[1];
 const STK=[['atk','攻撃',''],['hp','HP',''],['crit','会心','%'],['area','範囲','%'],['spd','速さ','%'],['def','守り','%'],['luck','幸運','%']];
 const canWear=it=>!(it.slot==='weapon'&&job().wt!=='any'&&wtOf(it)!==job().wt&&wtOf(it)!=='any');
-function iScore(it){if(!it)return 0;return (it.atk||0)*2+(it.hp||0)*.5+(it.crit||0)*1.5+(it.area||0)*.6+(it.spd||0)*.8+(it.def||0)*1.2+(it.luck||0)*.3+(it.lg?25:0)+(it.fx?12:0)+(it.tr?8:0)+(it.set?10:0)+it.rar*3+(it.cards||[]).length*6}
+function iScore(it){if(!it)return 0;return (it.atk||0)*2+(it.hp||0)*.5+(it.crit||0)*1.5+(it.area||0)*.6+(it.spd||0)*.8+(it.def||0)*1.2+(it.luck||0)*.3+(it.lg?25:0)+(it.fx?12:0)+(it.tr?8:0)+(it.set&&(!SET[it.set].job||SET[it.set].job===S.job)?10:0)+it.rar*3+(it.cards||[]).length*6}
 /* 付けている装備とくらべた差 */
 function diffHtml(it){const cur=find(S.eq[it.slot]);if(cur&&cur.u===it.u)return'';const p=[];for(const[k,n,u]of STK){const d=(it[k]||0)-(cur?cur[k]||0:0);if(d)p.push(`<i class="${d>0?'up':'dn'}">${n}${d>0?'+':''}${d}${u}</i>`)}return p.length?`<span class="df">いまの装備より　${p.join(' ')}</span>`:`<span class="df">いまの装備と数値は同じ</span>`}
 const salvTxt=it=>{const m={iron:0,gem:0,soul:0},b=S.mat;S.mat=m;salvage(it);S.mat=b;return Object.keys(m).filter(k=>m[k]).map(k=>MATN[k]+'+'+m[k]).join('・')};
 
 /* ---------- 装備 ---------- */
 let eqF='all',eqSort='rar',eqSel=0,eqShow=30,eqArm=0;
-function campEq(){if(S.seenU===undefined)S.seenU=S.uid;
+function campEq(){if(S.seenU===undefined)S.seenU=S.uid;campRec();
  $('#eq').innerHTML=SLOTS.map(([s,n])=>{const it=find(S.eq[s]);return`<div class="it eqrow${eqF===s?' on':''}"><button class="eqm" data-eqf="${s}"><span class="sl">${n}</span><span><span class="nm" style="color:${it?RCL[it.rar]:'#9a94a0'}">${it?esc(it.n):'なし'}</span><span class="ds">${it?esc(desc(it)):'タップで、付けられる装備を見る'}</span></span></button>${it?`<button class="tagb" data-un="${s}">外す</button>`:''}</div>`}).join('');
  const eqd=new Set(Object.values(S.eq)),all=S.inv.filter(i=>!eqd.has(i.u)),cnt=s=>all.filter(i=>s==='all'||i.slot===s).length;
  $('#eqFil').innerHTML=[['all','全部'],...SLOTS].map(([s,n])=>`<button class="${eqF===s?'sel':''}" data-eqf2="${s}">${n}<small>${cnt(s)}</small></button>`).join('');
@@ -1651,16 +1658,25 @@ function campEq(){if(S.seenU===undefined)S.seenU=S.uid;
  L.sort(eqSort==='new'?(a,b)=>b.u-a.u:eqSort==='pow'?(a,b)=>iScore(b)-iScore(a)||b.u-a.u:(a,b)=>b.rar-a.rar||iScore(b)-iScore(a));
  const nNew=all.filter(i=>i.u>sv).length;$('#eqNew').textContent=nNew?`新しく手に入れた装備が ${nNew} 個ある（NEW）`:'';
  $('#inv').innerHTML=L.length?L.slice(0,eqShow).map(i=>{const cur=find(S.eq[i.slot]),ok=canWear(i),better=ok&&iScore(i)>iScore(cur),sel=eqSel===i.u;
-  return`<button class="it${i.lock?' lockd':''}${sel?' open':''}" data-isel="${i.u}"><span class="sl">${SLN(i.slot)}</span><span style="flex:1;min-width:0"><span class="nm" style="color:${RCL[i.rar]}">${i.u>sv?'<b class="new">NEW</b>':''}${esc(i.n)}</span><span class="ds">${esc(desc(i))}</span>${diffHtml(i)}</span><span class="tag${better?' up':''}">${!ok?'このジョブは不可':better?'↑ 強い':'くわしく'}</span></button>`+
-  (sel?`<div class="acts"><button class="go2" data-ieq="${i.u}"${ok?'':' disabled'}>${ok?'装備する':'このジョブでは付けられない'}</button><div class="row2"><button data-ilk="${i.u}">${i.lock?'ロックを外す':'ロックする（分解されなくなる）'}</button><button class="${eqArm===i.u?'warn':''}" data-isv="${i.u}"${i.lock?' disabled':''}>${i.lock?'ロック中は分解できない':eqArm===i.u?'もう一度押すと分解する':'分解する（'+salvTxt(i)+'）'}</button></div></div>`:'')}).join('')+(L.length>eqShow?`<button class="go2 ghost" data-more="1">もっと見る（あと${L.length-eqShow}個）</button>`:''):`<p class="note">${eqF==='all'?'まだ何も持っていない':'この部位の装備を持っていない'}</p>`}
-function eqClick(b){const d=b.dataset;
+  return`<div class="it eqrow${i.lock?' lockd':''}${sel?' open':''}"><button class="eqm" data-isel="${i.u}"><span class="sl">${SLN(i.slot)}</span><span style="flex:1;min-width:0"><span class="nm" style="color:${RCL[i.rar]}">${i.u>sv?'<b class="new">NEW</b>':''}${better?'<b class="upb">↑ 強い</b>':''}${esc(i.n)}</span><span class="ds">${esc(desc(i))}</span>${diffHtml(i)}<span class="more">${sel?'▲ とじる':'▼ ロック・分解'}</span></span></button>${ok?`<button class="eqb" data-ieq="${i.u}">装備<br>する</button>`:'<span class="eqx">この<br>ジョブは<br>不可</span>'}</div>`+
+  (sel?`<div class="acts"><div class="row2" style="margin-top:0"><button data-ilk="${i.u}">${i.lock?'ロックを外す':'ロックする（分解されなくなる）'}</button><button class="${eqArm===i.u?'warn':''}" data-isv="${i.u}"${i.lock?' disabled':''}>${i.lock?'ロック中は分解できない':eqArm===i.u?'もう一度押すと分解する':'分解する（'+salvTxt(i)+'）'}</button></div></div>`:'')}).join('')+(L.length>eqShow?`<button class="go2 ghost" data-more="1">もっと見る（あと${L.length-eqShow}個）</button>`:''):`<p class="note">${eqF==='all'?'まだ何も持っていない':'この部位の装備を持っていない'}</p>`}
+function eqClick(b){const d=b.dataset;if(recClick(b))return 1;
  if(d.eqf||d.eqf2){const s=d.eqf||d.eqf2;eqF=d.eqf&&eqF===s?'all':s;eqSel=0;eqShow=30;eqArm=0;if(d.eqf)setTimeout(()=>{const t=$('#eqFil');if(t)t.scrollIntoView({behavior:'smooth',block:'start'})},30);return 1}
  if(d.eqs){eqSort=d.eqs;eqShow=30;return 1}
  if(d.more){eqShow+=30;return 1}
  if(d.isel){const u=+d.isel;eqSel=eqSel===u?0:u;eqArm=0;SE.pick();return 1}
- if(d.ieq){const it=find(+d.ieq);if(it&&canWear(it)){S.eq[it.slot]=it.u;eqSel=0;save();SE.pick();toast(it.n+' を装備した')}return 1}
+ if(d.ieq){const it=find(+d.ieq);if(it&&canWear(it)){recUndo=null;S.eq[it.slot]=it.u;eqSel=0;save();SE.pick();toast(it.n+' を装備した')}return 1}
  if(d.ilk){const it=find(+d.ilk);if(it){it.lock=it.lock?0:1;save();SE.pick()}return 1}
  if(d.isv){const it=find(+d.isv);if(!it||it.lock)return 1;if(eqArm!==it.u){eqArm=it.u;return 1}const t=salvTxt(it);salvage(it);removeItem(it.u);eqSel=0;eqArm=0;noise(.15,.15,2500);save();toast('分解した（'+t+'）');return 1}
+ return 0}
+
+/* おすすめ装備：部位ごとに、いまのジョブで付けられるいちばん強い装備を選ぶ */
+let recUndo=null;
+function recPlan(){const plan={};for(const[s]of SLOTS){const cur=find(S.eq[s]);let best=cur,bs=iScore(cur);for(const it of S.inv)if(it.slot===s&&canWear(it)&&iScore(it)>bs){best=it;bs=iScore(it)}if(best&&(!cur||best.u!==cur.u))plan[s]=best}return plan}
+function campRec(){const pl=recPlan(),n=Object.keys(pl).length;$('#recBox').innerHTML=`<button class="recb" data-rec="1"${n?'':' disabled'}>${n?'おすすめ装備にする（'+n+'か所が変わる）':'いまの装備がおすすめのとおり'}</button>${n?`<p class="note">${Object.keys(pl).map(s=>SLN(s)+'：'+esc(pl[s].n)).join('　')}</p>`:''}${recUndo?'<button class="go2 ghost" data-recundo="1">元の装備に戻す</button>':''}`}
+function recClick(b){const d=b.dataset;
+ if(d.rec){const pl=recPlan();if(!Object.keys(pl).length)return 1;recUndo=Object.assign({},S.eq);for(const s in pl)S.eq[s]=pl[s].u;save();SE.lv();toast('おすすめ装備にした');return 1}
+ if(d.recundo){if(recUndo){S.eq=Object.assign({},recUndo);recUndo=null;save();SE.pick();toast('元の装備に戻した')}return 1}
  return 0}
 
 /* ---------- 鍛冶 ---------- */
