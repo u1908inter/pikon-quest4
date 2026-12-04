@@ -6,17 +6,18 @@ const ET={
  skull:{s:'skull',p:'skull',hp:36,sp:44,dmg:8,r:11,sc:3,ai:'chase'},ghost:{s:'ghost',p:'ghost',hp:28,sp:58,dmg:7,r:11,sc:3,ai:'fly',shoot:1,bc:'#a070ff'},golemS:{s:'golem',p:'golemS',hp:180,sp:24,dmg:20,r:18,sc:4.5,elite:1,kb:.55,ai:'slam'},golem:{s:'golem',p:'golem',hp:1100,sp:24,dmg:24,r:28,sc:7,boss:1,kb:.12,n:'岩窟の巨人'},
  cactus:{s:'cactus',p:'cactus',hp:40,sp:34,dmg:9,r:11,sc:3,ai:'chase',shoot:1,bc:'#9be15d'},scorpion:{s:'scorpion',p:'scorpion',hp:46,sp:56,dmg:10,r:12,sc:3,ai:'charge',side:1},giant:{s:'golem',p:'giant',hp:200,sp:22,dmg:22,r:18,sc:4.5,elite:1,kb:.55,ai:'slam'},scorpionB:{s:'scorpion',p:'scorpionB',hp:1100,sp:34,dmg:24,r:28,sc:7,boss:1,kb:.12,side:1,n:'砂の大蠍'},
  snowman:{s:'snowman',p:'snowman',hp:44,sp:36,dmg:9,r:12,sc:3,ai:'chase'},icebat:{s:'bat',p:'icebat',hp:26,sp:70,dmg:8,r:10,sc:2.6,ai:'fly',shoot:1,bc:'#7fe0ff'},yeti:{s:'golem',p:'yeti',hp:220,sp:24,dmg:22,r:18,sc:4.5,elite:1,kb:.55,ai:'slam'},fenrir:{s:'wolf',p:'fenrir',hp:1150,sp:40,dmg:26,r:28,sc:7,boss:1,kb:.12,side:1,n:'氷狼フェンリル'},
- imp:{s:'demon',p:'imp',hp:40,sp:52,dmg:10,r:11,sc:3,ai:'chase',shoot:1,bc:'#ff6a3c'},darkskull:{s:'skull',p:'darkskull',hp:46,sp:46,dmg:11,r:11,sc:3,ai:'chase'},maknight:{s:'skull',p:'maknight',hp:240,sp:26,dmg:24,r:18,sc:4.5,elite:1,kb:.55,ai:'slam'},gin:{s:'slime',p:'slimeS',hp:8,sp:130,dmg:0,r:10,sc:2.8,ai:'flee',metal:1,sq:1,kb:.6},boss:{s:'demon',p:'demon',hp:1200,sp:28,dmg:26,r:28,sc:7,boss:1,kb:.12,n:'魔将ガルドン'}};
+ imp:{s:'demon',p:'imp',hp:40,sp:52,dmg:10,r:11,sc:3,ai:'chase',shoot:1,bc:'#ff6a3c'},darkskull:{s:'skull',p:'darkskull',hp:46,sp:46,dmg:11,r:11,sc:3,ai:'chase'},maknight:{s:'skull',p:'maknight',hp:240,sp:26,dmg:24,r:18,sc:4.5,elite:1,kb:.55,ai:'slam'},gin:{s:'slime',p:'slimeS',hp:8,sp:130,dmg:0,r:10,sc:2.8,ai:'flee',metal:1,sq:1,kb:.6},boss:{s:'demon',p:'demon',hp:1200,sp:28,dmg:26,r:28,sc:7,boss:1,kb:.12,n:'魔将ガルドン'},
+ maou:{s:'demon',p:'maou',hp:2400,sp:32,dmg:30,r:32,sc:8.5,boss:1,kb:.08,n:'深淵の魔王',maou:1}};
 const STE={grass:{m:['slime','slime','bat'],f:'wolf',e:'eSlime',b:'kingS'},forest:{m:['mush','mush','bat'],f:'wolf',e:'trent',b:'lord'},cave:{m:['skull','skull','ghost'],f:'',e:'golemS',b:'golem'},desert:{m:['cactus'],f:'scorpion',e:'giant',b:'scorpionB'},snow:{m:['snowman','snowman','icebat'],f:'wolf',e:'yeti',b:'fenrir'},hell:{m:['imp','darkskull'],f:'',e:'maknight',b:'boss'}};
 const stE=()=>STE[THK_]||STE.grass;
 let G=null;
-function start(L){bgm(null);calc();$('#camp').hidden=true;$('#jobsel').hidden=true;$('#res').hidden=true;setTheme(dbgSt||thOf(L));$('#pad').hidden=false;stick=null;stickUI();fit();
+function start(L,ab){bgm(null);calc();$('#camp').hidden=true;$('#jobsel').hidden=true;$('#res').hidden=true;$('#ending').hidden=true;setTheme(dbgSt||(ab?abyssTheme(ab):thOf2(L)));$('#pad').hidden=false;stick=null;stickUI();fit();
  G={L,t:0,kills:0,need:40+L*5,boss:null,end:0,P:{x:LW/2,y:(A.y0+A.y1)/2,hp:ST.hp,max:ST.hp,face:-Math.PI/2,sw:-9,step:0,just:0,dash:0,dx:0,dy:0,thrust:0,hitT:new Set(),inv:0,dcd:0,cd:[0,0],kx:0,ky:0},
   E:[],D:[],SH:[],AL:[],FX:[],cardShow:null,cardBoost:1,scoutBoost:1,PT:[],TX:[],B:[],tele:[],combo:0,ct:0,maxc:0,jc:0,found:[],spawnT:1,eliteT:25,bossT:0,slow:0,stop:0,shake:0,flash:0,flashC:'#fff',banner:null,pity:0,CH:[],HZ:[],EB:[],crack:Math.random()<(hasP('takara')?.75:.4)?makeCrack():null,dm:Math.pow(1.15,L-1),hm:Math.pow(1.3,L-1)};
- startAllies();techBtns();SE.lv();G.banner={a:TH.n,b:'輪が金色に光った瞬間に攻撃すると JUST',t:0,d:2.6,c:'#ffd34e'}}
+ if(ab)abyssSetup(ab);startAllies();techBtns();SE.lv();G.banner=ab?{a:'深淵 '+ab+'層',b:'3分以内に番人を倒せ',t:0,d:2.6,c:'#c070ff'}:{a:(STORY[L]||[TH.n])[0],b:STORY[L]?STORY[L][1]:TH.n,t:0,d:3,c:'#ffd34e'}}
 function techBtns(){tk().forEach((k,i)=>{const b=$(TBTN[i]);b.hidden=!S.tech[k];b.firstChild.nodeValue=TECH[k].s})}
 function spawn(type,x,y){const d=ET[type];if(x===undefined){const s=RI(0,3);x=s===0?A.x0+14:s===1?A.x1-14:R(A.x0+20,A.x1-20);y=s===2?A.y0+14:s===3?A.y1-14:R(A.y0+20,A.y1-20)}
- const hp=d.hp*G.hm;const e={type,d,x,y,vx:0,vy:0,hp,max:hp,r:d.r,at:R(1.5,3.5),st:'',hf:0,ib:0,fly:0,rot:0,trail:[],bn:0,dead:0,sp:R(.85,1.15)};G.E.push(e);applyAff(e);if(d.boss){G.boss=e;SE.boss();G.banner={a:d.n,b:TH.n+'の番人があらわれた',t:0,d:2,c:'#ff6b6b'}}return e}
+ const hp=d.hp*G.hm;const e={type,d,x,y,vx:0,vy:0,hp,max:hp,r:d.r,at:R(1.5,3.5),st:'',hf:0,ib:0,fly:0,rot:0,trail:[],bn:0,dead:0,sp:R(.85,1.15)};G.E.push(e);applyAff(e);if(d.boss){G.boss=e;SE.boss();G.banner={a:d.n,b:d.maou?'すべての元凶が姿をあらわした':TH.n+'の番人があらわれた',t:0,d:2,c:'#ff6b6b'}}return e}
 function txt(x,y,s,c,z,d){G.TX.push({x,y,s,c,z:z||12,t:0,d:d||.8})}
 function part(x,y,n,c,sp,gl){for(let i=0;i<n;i++){const a=R(0,TAU),v=R(.3,1)*(sp||120);G.PT.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-30,t:0,d:R(.3,.7),c,s:R(1.5,3.5),gl})}}
 
@@ -74,5 +75,5 @@ function roll(e){const L=G.L;if(e.mini)return;legendRoll(e);if(e.d.metal){drop(e
  const r=Math.random()*(hasP('gouyoku')?.45:1)/(1+(ST.luck||0)/100);if(r<.015)drop(e,gen(1,L));else if(r<.05)drop(e,gen(0,L));else if(r<.08)drop(e,{heart:1,rar:0})}
 function drop(e,it){G.D.push({x:e.x,y:e.y,vx:R(-50,50),vy:R(-40,40),z:0,vz:R(150,210),it,t:0});const r=it.rar;
  if(r>=1&&!it.heart)SE.drop(r);if(r>=3){G.stop=Math.max(G.stop,.18);G.flash=.25;G.flashC=RC[r]}if(r===5){G.slow=1.6;G.stop=Math.max(G.stop,.4);G.flash=.4;G.flashC='#ffd23a';SE.pikon();G.banner={a:'伝説の装備！',b:it.n+' が落ちた',t:0,d:2.6,c:'#f5b800'}}if(r===4){G.slow=1.2;G.banner={a:'！！',b:'とんでもない物が落ちた',t:0,d:1.6,c:'#ff4a4a'}}}
-function clearStage(){G.end={k:'clear',t:0};SE.clear();G.banner={a:'撃破！',b:TH.n+' 第'+G.L+'層 突破',t:0,d:9,c:'#ffd34e'};G.slow=1.2;for(const e of G.E)if(!e.dead){e.dead=1;e.gone=1;part(e.x,e.y-e.r,8,'#ccc',100)}G.tele=[]}
+function clearStage(){G.end={k:'clear',t:0};SE.clear();G.banner={a:'撃破！',b:G.ab?'深淵 '+G.ab+'層 突破':TH.n+' 第'+G.L+'層 突破',t:0,d:9,c:'#ffd34e'};G.slow=1.2;for(const e of G.E)if(!e.dead){e.dead=1;e.gone=1;part(e.x,e.y-e.r,8,'#ccc',100)}G.tele=[]}
 

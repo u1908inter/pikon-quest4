@@ -2,7 +2,7 @@
 function legend(it){it.rar=5;it.lg=1;it.n='伝説の'+it.n;for(const k of['atk','hp','crit','area','spd','def','luck'])if(it[k])it[k]=Math.round(it[k]*1.8);it.cs=Math.max(it.cs||0,2);
  if(it.slot==='weapon'){if(!it.tr)rollTrait(it,1);else{const t=(WTR[it.wt]||[]).find(q=>q[0]===it.tr[0]);if(t&&t[4])it.tr[1]=t[4]}}
  else if(!SFX.some(a=>it.n.endsWith(a[1]))){const a=SFX[RI(0,SFX.length-1)];it[a[0]]=(it[a[0]]||0)+a[3];it.n+=a[1]}return it}
-function legendRoll(e){if(G.L<8)return;const p=(e.d.boss?.05:e.d.elite?.008:e.d.metal?.05:.0006)*(1+(ST.luck||0)/100);if(Math.random()<p)drop(e,legend(gen(1,G.L)))}
+function legendRoll(e){if(!S.ending||(G.L<8&&!G.ab))return;const p=(e.d.boss?.05:e.d.elite?.008:e.d.metal?.05:.0006)*(1+(ST.luck||0)/100);if(Math.random()<p)drop(e,legend(gen(1,G.L)))}
 /* ---------- はぐれ銀スライム（超低確率の仲間） ---------- */
 function ginRoll(){if(G.boss||G.end||G.E.some(e=>e.d.metal)||(Math.random()>=1/150&&!window.GIN))return;window.GIN=0;const e=spawn('gin');e.life=10;G.banner={a:'！？',b:'はぐれ銀スライムがあらわれた！',t:0,d:1.8,c:'#9aa8b8'};tone('square',1600,.08,.05,2400);tone('square',2000,.1,.05,0,.08)}
 function ginMove(e,dt){const P=G.P,dx=e.x-P.x,dy=e.y-P.y,d=Math.hypot(dx,dy)||1;e.life-=dt;

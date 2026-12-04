@@ -99,6 +99,11 @@ h2::before{content:'';flex:none;width:14px;height:14px;background:var(--ac);tran
 .hub{position:absolute;left:50%;top:0;transform:translateX(-50%);background:var(--ink);color:var(--paper);font-weight:800;padding:6px 18px;z-index:1;transform:translateX(-50%) skewX(-8deg)}.tnote{position:absolute;top:-4px;left:0;right:0;margin:0;display:none}
 .bulk .go2{width:100%;margin:8px 0 4px;height:44px;background:var(--ink);color:var(--paper);border:2px solid var(--ink);font:800 14px "M PLUS Rounded 1c",sans-serif}.bulk .go2.warn{background:#e8352b}.bulk .go2:disabled{opacity:.4}
 .it.lockd .nm::before{content:'🔒';margin-right:2px}
+.abrow{display:flex;align-items:center;gap:6px;justify-content:center}.abrow b{font-family:'Dela Gothic One',sans-serif;font-weight:400;font-size:34px;min-width:70px;text-align:center}.abrow button{padding:0 10px}.abgo{background:#3a1a5a!important;color:#fff!important}
+.pgw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.pgb{height:auto;display:flex;flex-direction:column;align-items:center;padding:8px 2px;border:2px solid var(--ink);background:var(--paper);box-shadow:3px 3px 0 var(--ink);font:inherit;color:var(--ink)}.pgb b{font-size:16px}.pgb span{font-family:'Dela Gothic One',sans-serif;font-size:20px;color:var(--ac)}.pgb small{font-size:9.5px}.pgb:disabled{opacity:.55;box-shadow:none}
+.story{max-width:320px;margin:10px auto;font-size:13px;line-height:1.6;border-left:4px solid var(--ac);padding:4px 10px;text-align:left}
+#ending[hidden]{display:none}#ending{position:fixed;inset:0;background:#0d0a14;color:#f2ede4;z-index:60;overflow:hidden;display:flex;flex-direction:column;align-items:center}#ending .crawl{flex:1;width:100%;text-align:center;animation:crawl 38s linear forwards;padding-top:100vh}#ending .crawl p{margin:0;font-size:16px;line-height:2.1}#ending .crawl p.big{font-family:'Dela Gothic One',sans-serif;font-size:26px;color:#ffd34e}
+@keyframes crawl{to{transform:translateY(-100%)}}#endClose{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);width:200px}
 details{margin-top:10px}summary{cursor:pointer;min-height:32px;font-size:14px}
 .res{text-align:center;padding-top:40px}
 .res .big{font-family:'M PLUS Rounded 1c',sans-serif;font-weight:800;letter-spacing:.04em;font-size:58px;margin:0;color:var(--ink);text-shadow:5px 5px 0 var(--ac)}
@@ -157,6 +162,15 @@ hr{border:0;border-top:2px dashed var(--ink)!important}
 <div class="lay" id="lay"></div>
 <p class="note" id="best"></p>
 <button class="go" id="go">出撃</button>
+<div id="abyssBox" hidden>
+<h2>深淵</h2>
+<div class="card abx"><div class="abrow"><button data-ab="-10">−10</button><button data-ab="-1">−</button><b id="abLv">1</b><button data-ab="1">＋</button><button data-ab="10">＋10</button></div><p class="note" id="abInfo"></p><p class="note">3分以内に番人を倒すと先の層がひらく。速いほど多くひらく（2分以内で2層、1分半以内で3層）。</p></div>
+<button class="go abgo" id="abGo">深淵へ</button>
+<h2>深淵の力</h2>
+<div class="card sph"><span>使えるポイント</span><b id="pgN">0</b></div>
+<p class="note" style="margin:-4px 0 8px">深淵を突破するともらえる。上限はなく、ずっと伸び続ける。</p>
+<div id="pg" class="pgw"></div>
+</div>
 <details><summary>あそびかた</summary>
 <p class="note">移動：画面下の操作エリアの左側をドラッグ（キーボードは WASD か 矢印）<br>
 攻撃：攻撃ボタン（J か スペース）。3回目で敵を吹っ飛ばす。<br>
@@ -218,11 +232,12 @@ JUST とジャスト回避のあとは「ひらめき」やすい。技は U・I
 </section>
 <section data-t="etc" hidden>
 <h2>設定</h2>
+<div class="row2"><button id="endAgain">エンディングをもう一度見る</button></div>
 <div class="row2"><button id="bgmT">BGM：オン</button></div>
 <h2>試作用</h2>
 <p class="note" style="margin:0 0 6px">ステージを選ぶ（デバッグ）</p>
 <div class="lay" id="dbg"></div>
-<div class="row2"><button id="dcard">カードを3枚もらう</button><button id="dbcard">ボスカードを1枚もらう</button><button id="dlg">伝説の装備をもらう</button><button id="dgin">次の出撃で銀スライム</button><button id="dally">仲間を1体もらう</button><button id="dunl">ジョブを全部開放する</button></div>
+<div class="row2"><button id="dcard">カードを3枚もらう</button><button id="dbcard">ボスカードを1枚もらう</button><button id="dlg">伝説の装備をもらう</button><button id="dgin">次の出撃で銀スライム</button><button id="d10">第10層まで行けるようにする</button><button id="dend">エンディング済みにする（深淵）</button><button id="dally">仲間を1体もらう</button><button id="dunl">ジョブを全部開放する</button></div>
 <div class="row2"><button id="gift">ユニーク＋雷神3点をもらう</button><button id="trash">ふつうの装備を全部捨てる</button><button id="reset">データを消す</button></div>
 <p class="note">装備の効果は、外して出撃したときと付けて出撃したときで比べてみてください。</p>
 </section>
@@ -234,4 +249,5 @@ JUST とジャスト回避のあとは「ひらめき」やすい。技は U・I
 /*@@JS@@*/
 </script>
 <div id="toast"></div>
+<div id="ending" hidden><div class="crawl"></div><button class="go" id="endClose">拠点へ</button></div>
 </body></html>

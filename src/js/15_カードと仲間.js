@@ -1,5 +1,5 @@
 /* ---------- カード ---------- */
-const ENN={gin:'はぐれ銀スライム',slime:'スライム',bat:'コウモリ',wolf:'オオカミ',eSlime:'大スライム',mush:'キノコ',trent:'トレント',skull:'ガイコツ',ghost:'ゴースト',golemS:'ゴーレム',cactus:'サボテン',scorpion:'サソリ',giant:'砂の巨人',snowman:'雪だるま',icebat:'氷コウモリ',yeti:'イエティ',imp:'インプ',darkskull:'黒ガイコツ',maknight:'魔騎士'};
+const ENN={maou:'深淵の魔王',gin:'はぐれ銀スライム',slime:'スライム',bat:'コウモリ',wolf:'オオカミ',eSlime:'大スライム',mush:'キノコ',trent:'トレント',skull:'ガイコツ',ghost:'ゴースト',golemS:'ゴーレム',cactus:'サボテン',scorpion:'サソリ',giant:'砂の巨人',snowman:'雪だるま',icebat:'氷コウモリ',yeti:'イエティ',imp:'インプ',darkskull:'黒ガイコツ',maknight:'魔騎士'};
 /* ふつうのカード：敵ごとに1枚。効果は控えめで、たし算の枠に入る */
 const CARD={slime:{hp:15},bat:{spd:5},wolf:{crit:3},eSlime:{hp:40},mush:{atk:2},trent:{hp:30},skull:{atk:3},ghost:{area:8},golemS:{def:5},cactus:{crit:4},scorpion:{atk:3},giant:{atk:6},snowman:{hp:20},icebat:{spd:6},yeti:{hp:45},imp:{atk:4},darkskull:{crit:5},maknight:{atk:8}};
 /* ボスカード：ルールを変える効果と、大きな代償 */

@@ -119,8 +119,8 @@ function hud(rdt){const P=G.P,ac=job().c,ink='#15131a',paper='#f2ede4';g.setTran
  otext('HP',18,9,'700 9px "M PLUS Rounded 1c",sans-serif',paper,3);
  g.textAlign='right';otext(Math.ceil(P.hp)+'',150,28,'15px '+DF,paper,4);g.textAlign='left';otext('/ '+P.max,40,9,'700 9px "M PLUS Rounded 1c",sans-serif',paper,3);
  // ステージと時間
- plate(10,38,112,18,6,ink,2);g.font='700 11px "M PLUS Rounded 1c",sans-serif';g.fillStyle=paper;g.fillText(TH.n+'　第'+G.L+'層',20,51);
- plate(126,38,50,18,6,paper,2);g.fillStyle=ink;g.textAlign='center';g.fillText(fmt(G.t),154,51);g.textAlign='left';
+ plate(10,38,112,18,6,ink,2);g.font='700 11px "M PLUS Rounded 1c",sans-serif';g.fillStyle=paper;g.fillText(G.ab?'深淵　'+G.ab+'層':TH.n+'　第'+G.L+'層',20,51);
+ plate(126,38,50,18,6,paper,2);g.fillStyle=ink;g.textAlign='center';if(G.ab){const rem=AB_T-G.t;g.fillStyle=rem<30?'#e8352b':ink;g.fillText(rem>0?fmt(rem):'時間切れ',154,51)}else g.fillText(fmt(G.t),154,51);g.textAlign='left';
  // ボス
  if(!G.boss){const p=Math.min(1,G.kills/G.need),n=10,on=Math.floor(p*n);g.textAlign='right';otext('BOSS',LW-12,9,'700 9px "M PLUS Rounded 1c",sans-serif',paper,3);g.textAlign='left';
   for(let i=0;i<n;i++){const x=LW-14-(n-i)*12;para(x+2,14+2,9,16,4);g.fillStyle=ink;g.fill();para(x,14,9,16,4);g.fillStyle=i<on?ac:paper;g.fill();g.lineWidth=1.5;g.strokeStyle=ink;g.stroke()}

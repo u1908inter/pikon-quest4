@@ -4,7 +4,7 @@ function update(dt){const P=G.P;G.t+=dt;
   // 出現
   if(!G.boss){G.spawnT-=dt;if(G.spawnT<=0){const n=RI(3,5)+Math.floor(G.t/40);const s=RI(0,3);for(let i=0;i<n;i++){const se=stE(),type=G.t>12&&se.f&&Math.random()<.3?se.f:se.m[RI(0,se.m.length-1)];const e=spawn(type);if(i>0){const f=G.E[G.E.length-2];e.x=Math.min(A.x1-14,Math.max(A.x0+14,f.x+R(-30,30)));e.y=Math.min(A.y1-14,Math.max(A.y0+14,f.y+R(-30,30)))}}G.spawnT=Math.max(1.6,4-G.t/50);ginRoll()}
    G.eliteT-=dt;if(G.eliteT<=0){const el=spawn(stE().e);G.eliteT=30;txt(LW/2,A.y0+30,'エリートが現れた'+(el.aff?'（'+el.aff.map(a=>AFF[a].n).join('・')+'）':''),'#ff9a3c',14,1.6)}
-   if(G.kills>=G.need){G.bossT+=dt;if(G.bossT>1.2)spawn(stE().b,LW/2,A.y0+50)}}
+   midBoss();if(G.kills>=G.need){G.bossT+=dt;if(G.bossT>1.2)spawn(G.ab?abyssBossType():G.L===MAXL?'maou':stE().b,LW/2,A.y0+50)}}
   else{G.spawnT-=dt;if(G.spawnT<=0){G.spawnT=9}}
  }
  // 主人公
@@ -54,7 +54,7 @@ function update(dt){const P=G.P;G.t+=dt;
  // コンボ
  G.ct-=dt;if(G.ct<=0)G.combo=0;
  if(G.end){G.end.t+=dt;if(G.end.t>(G.end.k==='clear'?3.2:2.2))finish()}}
-function bossAct(e){const P=G.P,k=RI(0,3);e.at=2.3-Math.min(.8,G.L*.08);
+function bossAct(e){const P=G.P,k=RI(0,3);e.at=2.3-Math.min(.8,G.L*.08);if(e.d.maou&&Math.random()<.35){for(let i=0;i<8;i++){const a=i/8*TAU+R(0,.4);G.tele.push({k:'c',x:e.x+Math.cos(a)*95,y:e.y+Math.sin(a)*95,r:42,t:0,d:1.1,dmg:24})}txt(e.x,e.y-100,'闇の輪','#c070ff',13);return}
  if(k===0)G.tele.push({k:'c',x:P.x,y:P.y,r:72,t:0,d:1,dmg:24});
  else if(k===1)for(let i=0;i<3;i++){const a=i*TAU/3+R(0,1);G.tele.push({k:'c',x:P.x+Math.cos(a)*60,y:P.y+Math.sin(a)*60,r:50,t:0,d:1.15,dmg:20})}
  else if(k===2){for(let i=0;i<5;i++)spawn(stE().m[0],e.x+R(-60,60),e.y+R(20,60));txt(e.x,e.y-90,'しもべを呼んだ','#ff9a3c',12)}
@@ -62,10 +62,10 @@ function bossAct(e){const P=G.P,k=RI(0,3);e.at=2.3-Math.min(.8,G.L*.08);
 function wallHit(e){const sp=Math.hypot(e.vx,e.vy);crackHit(e,sp);if(sp<110)return;if(bcOn('frost')&&e.sl>0&&!e.dead&&!e.d.boss){part(e.x,e.y-e.r,18,'#bfefff',200,1);txt(e.x,e.y-30,'粉砕！','#bfefff',14);damage(e,e.hp+1,{src:'shatter'})}if(bcOn('garudon')){blast(e.x,e.y-e.r);if(Math.hypot(G.P.x-e.x,G.P.y-e.y)<70)hurt(4)}e.bn++;SE.bounce();G.shake=Math.max(G.shake,4);part(e.x,e.y-e.r,8,'#ffe9b0',150,1);G.FX.push({k:'ring',x:e.x,y:e.y-e.r,t:0,d:.25,r:26});
  if(!e.dead)damage(e,ST.atk*(.8+e.bn*.3)*(sb('kensei')>=2?1.5:1)*(1+wtr('wallx')/100),{src:'wall'});if(sb('kensei')>=4){G.FX.push({k:'ring',x:e.x,y:e.y,t:0,d:.3,r:50});for(const o of G.E){if(o===e||o.dead||o.fly)continue;const dx=o.x-e.x,dy=o.y-e.y,dd=Math.hypot(dx,dy);if(dd<50+o.r){const a=Math.atan2(dy,dx);damage(o,ST.atk*1.2,{kx:Math.cos(a)*380,ky:Math.sin(a)*380,launch:true,src:'shock'})}}}else{G.combo++;G.ct=2.6}
  if(ST.fx.blast)blast(e.x,e.y-e.r);if(ST.rj>=3)chain(e)}
-function finish(){const k=G.end.k,L=G.L,t=G.t;let asv=0;if(k==='clear')for(const o of G.D)if(!o.it.heart){if(S.autoSv&&o.it.rar===0&&!o.it.tr){salvage(o.it);asv++;continue}S.inv.push(o.it);G.found.push(o.it)}if(k==='clear'){S.clr=Math.max(S.clr,L);if(!S.best[L]||t<S.best[L])S.best[L]=t;selL=Math.min(30,L+1)}
- if(k==='clear'){S.st.streak++;if(L>=5&&S.st.streak>=5)S.st.p5=1}else S.st.streak=0;checkUnlock();const nu=G.newJ||[];
+function finish(){const k=G.end.k,L=G.L,t=G.t;let asv=0;if(k==='clear')for(const o of G.D)if(!o.it.heart){if(S.autoSv&&o.it.rar===0&&!o.it.tr){salvage(o.it);asv++;continue}S.inv.push(o.it);G.found.push(o.it)}if(k==='clear'){S.clr=Math.max(S.clr,L);if(!S.best[L]||t<S.best[L])S.best[L]=t;selL=Math.min(MAXL,L+1)}
+ const abr=abyssResult(k);const endNow=k==='clear'&&!G.ab&&L===MAXL&&!S.ending;if(endNow)S.ending=1;if(k==='clear'){S.st.streak++;if(L>=5&&S.st.streak>=5)S.st.p5=1}else S.st.streak=0;checkUnlock();const nu=G.newJ||[];
  save();const f=G.found.filter(i=>i.rar>=1).sort((a,b)=>b.rar-a.rar);
- $('#res').innerHTML=`<p class="big">${k==='clear'?'撃破！':'力尽きた…'}</p><p class="sub">${TH.n} 第${L}層</p><table><tr><td>時間</td><td>${fmt(t)}</td></tr><tr><td>最大コンボ</td><td>${G.maxc}</td></tr><tr><td>JUST とジャスト回避</td><td>${G.jc}回</td></tr><tr><td>拾った装備</td><td>${G.found.length}個${asv?'（自動分解 '+asv+'）':''}</td></tr></table>${nu.map(j=>`<p class="unl" style="--jc:${JOBS[j].c}">新しいジョブ「${JOBS[j].n}」が開放された！</p>`).join('')}<div class="found">${f.map(i=>`<div class="it"><span><span class="nm" style="color:${RCL[i.rar]}">${esc(i.n)}</span><span class="ds">${esc(desc(i))}</span></span></div>`).join('')}</div><button class="go" id="back" style="max-width:340px;margin:16px auto 0">拠点にもどる</button>`;
+ $('#res').innerHTML=`<p class="big">${k==='clear'?'撃破！':'力尽きた…'}</p><p class="sub">${TH.n} 第${L}層</p><table><tr><td>時間</td><td>${fmt(t)}</td></tr><tr><td>最大コンボ</td><td>${G.maxc}</td></tr><tr><td>JUST とジャスト回避</td><td>${G.jc}回</td></tr><tr><td>拾った装備</td><td>${G.found.length}個${asv?'（自動分解 '+asv+'）':''}</td></tr>${abr}</table>${k==='clear'&&!G.ab&&STORY[L]?`<p class="story">${STORY[L][2]}</p>`:''}${endNow?'<button class="go" id="toEnd">エンディングへ</button>':''}${nu.map(j=>`<p class="unl" style="--jc:${JOBS[j].c}">新しいジョブ「${JOBS[j].n}」が開放された！</p>`).join('')}<div class="found">${f.map(i=>`<div class="it"><span><span class="nm" style="color:${RCL[i.rar]}">${esc(i.n)}</span><span class="ds">${esc(desc(i))}</span></span></div>`).join('')}</div><button class="go" id="back" style="max-width:340px;margin:16px auto 0">拠点にもどる</button>`;
  G=null;stick=null;$('#pad').hidden=true;fit();$('#res').hidden=false;$('#back').onclick=()=>{$('#res').hidden=true;camp()}}
 const fmt=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
