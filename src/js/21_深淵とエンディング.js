@@ -1,3 +1,4 @@
+const HM0=1.6,DM0=1.25,hmOf=L=>HM0*Math.pow(1.3,Math.min(L,7)-1)*Math.pow(1.16,Math.max(0,L-7)),dmOf=L=>DM0*Math.pow(1.15,Math.min(L,7)-1)*Math.pow(1.05,Math.max(0,L-7));
 /* ---------- 物語（第10層の魔王でエンディング） ---------- */
 const MAXL=10;
 const STORY={
@@ -18,7 +19,7 @@ function showEnding(){const o=$('#ending');o.hidden=false;o.querySelector('.craw
 let abSel=1;const AB_T=180;
 const BOSSES=['kingS','lord','golem','scorpionB','fenrir','boss','maou'];
 function startAbyss(lv){selL=MAXL;start(MAXL,lv)}
-function abyssSetup(lv){G.ab=lv;G.hm=Math.pow(1.3,MAXL-1)*Math.pow(1.17,lv);G.dm=Math.pow(1.15,MAXL-1)*Math.pow(1.08,lv);G.need=70+lv*2;G.midDone=0;G.cardBoost*=3}
+function abyssSetup(lv){G.ab=lv;G.hm=hmOf(MAXL)*Math.pow(1.14,lv);G.dm=dmOf(MAXL)*Math.pow(1.06,lv);G.need=70+lv*2;G.midDone=0;G.cardBoost*=3}
 function abyssTheme(lv){return STG[(lv*7+RI(0,5))%STG.length]}
 function abyssBossType(){return BOSSES[RI(0,BOSSES.length-1)]}
 function midBoss(){if(!G.ab||G.midDone||G.boss||G.kills<G.need/2)return;G.midDone=1;const t=BOSSES[RI(0,BOSSES.length-2)],e=spawn(t,LW/2,A.y0+50);G.boss=null;e.midb=1;e.max=e.hp=Math.round(e.max*.35);G.banner={a:'かつての番人',b:e.d.n+' がよみがえった',t:0,d:2,c:'#ff6b6b'}}

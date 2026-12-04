@@ -44,7 +44,7 @@ function update(dt){const P=G.P;G.t+=dt;
   // 押し合い
   for(const o of G.E){if(o===e||o.dead||o.fly)continue;const ox=e.x-o.x,oy=e.y-o.y,od=Math.hypot(ox,oy);const m=e.r+o.r-6;if(od<m&&od>0){const push=(m-od)*.5;e.x+=ox/od*push*(o.d.boss?1:.5);e.y+=oy/od*push*(o.d.boss?1:.5)}}
   e.x=Math.min(A.x1-e.r,Math.max(A.x0+e.r,e.x));e.y=Math.min(A.y1-4,Math.max(A.y0+e.r,e.y));
-  if(d<e.r+9&&e.d.dmg)hurt(e.d.dmg*(e.st==='charge'?1.5:1))}
+  if(d<e.r+9&&e.d.dmg)hurt(e.d.dmg*(e.st==='charge'?1.5:.8)*(e.d.boss?.5:1))}
  G.E=G.E.filter(e=>!e.gone);
  // ドロップ
  for(const o of G.D){o.t+=dt;o.vz-=520*dt;o.z+=o.vz*dt;if(o.z<0){o.z=0;o.vz=-o.vz*.35;o.vx*=.6;o.vy*=.6}o.x+=o.vx*dt;o.y+=o.vy*dt;o.x=Math.min(A.x1-8,Math.max(A.x0+8,o.x));o.y=Math.min(A.y1-6,Math.max(A.y0+8,o.y));

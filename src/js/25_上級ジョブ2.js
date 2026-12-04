@@ -25,7 +25,7 @@ function paladinBlock(){const P=G.P;if(S.job!=='paladin')return false;const p=G.
  if(sb('seiki')>=4){const n=nearest(P.x,P.y,180);if(n)pillar(n.x,n.y,ST.atk*1.8*m,.15)}return true}
 /* 召喚士：幻獣 */
 const SUMV={s_fire:['demon','imp','#ff7a3c'],s_ice:['ghost','icebat','#9fd8ff'],s_thun:['skull','skull','#ffe066'],s_earth:['golem','golem','#c9a06a'],s_gem:['slime','slimeS','#7fe0ff'],s_dragon:['demon','maou','#c070ff']};
-function summonOnce(k,mult,rep){const P=G.P,m=mult*(hasP('shoukan')?1.4:1)*(sb('genju')>=6?5:1)*(rep?.6:1),A2=ST.atk*m,alive=G.E.filter(e=>!e.dead);
+function summonOnce(k,mult,rep){const P=G.P,m=mult*1.3*(hasP('shoukan')?1.4:1)*(sb('genju')>=6?5:1)*(rep?.6:1),A2=ST.atk*m,alive=G.E.filter(e=>!e.dead);
  if(k==='s_fire')alive.slice(0,6).forEach((e,i)=>G.B.push({x:0,y:0,t:.3+i*.08,f:()=>{if(G&&!G.end)magicBoom(e.x,e.y,50,A2*2.2,'#ff7a3c',0)}}));
  if(k==='s_ice')G.B.push({x:0,y:0,t:.4,f:()=>{if(!G||G.end)return;for(const e of G.E){if(e.dead)continue;if(!e.d.boss)e.sl=Math.max(e.sl||0,3);damage(e,A2*1.2,{kx:0,ky:0,src:'tech'});part(e.x,e.y-e.r,6,'#bfefff',100,1)}G.flash=.2;G.flashC='#bfefff'}});
  if(k==='s_thun')alive.slice(0,10).forEach((e,i)=>G.B.push({x:e.x,y:e.y,t:.3+i*.06,f:()=>{if(G&&!G.end&&!e.dead)strike(e.x,e.y,A2*1.8,36)}}));

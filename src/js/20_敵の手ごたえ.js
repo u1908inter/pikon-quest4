@@ -1,6 +1,6 @@
 /* ---------- エリートの能力（深い層ほど増える） ---------- */
 const AFF={shield:{n:'盾',c:'#6fb4ff'},split:{n:'分裂',c:'#9be15d'},fast:{n:'俊足',c:'#ffe066'},fire:{n:'炎',c:'#ff7a3c'},bomb:{n:'自爆',c:'#ff4a4a'}};
-function affCount(d){const L=G.L;if(d.boss)return L>=10?2:L>=6?1:0;if(d.elite)return L>=10?3:L>=6?2:L>=3?1:0;return L>=8&&Math.random()<.06?1:0}
+function affCount(d){const L=G.L,ab=G.ab||0;if(d.boss)return ab?(ab>=10?2:1):L>=8?1:0;if(d.elite)return ab?(ab>=10?3:2):L>=7?2:L>=3?1:0;return (ab||L>=8)&&Math.random()<(ab?.08:.05)?1:0}
 function applyAff(e){if(e.d.metal||e.mini)return;const n=affCount(e.d);if(!n)return;let pool=Object.keys(AFF);if(e.d.boss)pool=pool.filter(k=>k!=='split'&&k!=='bomb');e.aff=[];
  for(let i=0;i<n&&pool.length;i++){const k=pool.splice(RI(0,pool.length-1),1)[0];e.aff.push(k)}
  e.max=e.hp=Math.round(e.hp*(1+.2*e.aff.length));if(e.aff.includes('fast'))e.sp*=1.6;if(e.aff.includes('shield'))e.sh=e.shm=Math.round(e.max*.4);e.ft=0}

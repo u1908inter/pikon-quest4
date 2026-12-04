@@ -23,6 +23,8 @@ window.simRun=function(o){simSetup(o);BOT.skill=o.skill===undefined?.7:o.skill;s
   // 予兆を避ける
   let danger=null;for(const t of G.tele)if(!t.dead&&t.dmg&&inTele(t,P.x,P.y)){danger=t;break}
   let vx=0,vy=0;
+  // 囲まれたら回避で抜ける（人の立ち回りのまね）
+  if(!danger){let n=0,cx=0,cy=0;for(const e of G.E){if(e.dead||e.fly)continue;if(Math.hypot(e.x-P.x,e.y-P.y)<e.r+26){n++;cx+=e.x;cy+=e.y}}if(n>=3&&P.dcd<=0&&Math.random()<BOT.skill*.25){const a=Math.atan2(P.y-cy/n,P.x-cx/n);BOT.v=[Math.cos(a),Math.sin(a)];dodgePress()}}
   if(danger){const rem=danger.d-danger.t;if(rem<.25&&P.dcd<=0&&Math.random()<BOT.skill*0.9+.05){const a=Math.atan2(P.y-danger.y,P.x-danger.x);BOT.v=[Math.cos(a),Math.sin(a)];dodgePress()}else{const a=Math.atan2(P.y-danger.y,P.x-danger.x);vx=Math.cos(a);vy=Math.sin(a)}}
   else if(tg){const dx=tg.x-P.x,dy=tg.y-P.y,d=Math.hypot(dx,dy),want=mel?(J.mel?J.mel.r[0]:48)*.6+tg.r:150;if(d>want+6){vx=dx/d;vy=dy/d}else if(!mel&&d<want-40){vx=-dx/d;vy=-dy/d}
    // 攻撃（JUSTはスキルに応じて）
@@ -42,3 +44,4 @@ window.simCampaign=function(job,skill,maxRuns){let lv=1,xp=0,clr=0,gearL=1,runs=
  return{clr,runs,lv,min:Math.round(T/60),log}}
 window.simMaster=function(job,L,skill){let lv=1,xp=0,runs=0,T=0,deaths=0;while(lv<20&&runs<300){const r=simRun({job,lv,xp,L,gearL:L,skill,techs:lv>=4?undefined:[]});runs++;T+=r.t;lv=r.lv;xp=r.xp;if(r.k!=='clear')deaths++}return{runs,min:Math.round(T/60),deaths,avgRun:Math.round(T/runs)}}
 window.simAbyss=function(job,lvs){const out={};for(const a of lvs){out[a]=simMany({job,lv:20,L:10,gearL:10,legend:1,set:0,tn:120,tree:1,ab:a,ending:1,pg:a*2,maxT:240},6)}return out}
+window.simSrc=function(o,n){const h0=hurt,c={contact:0,tele:0,bullet:0,fire:0,other:0};hurt=function(d){const P=G.P,before=P.hp;h0(d);if(P.hp<before){const st=new Error().stack;let k='other';if(st.includes('updEB'))k='bullet';else if(st.includes('updHZ'))k='fire';else if(G.tele.some(t=>t.t>=t.d&&t.dmg&&inTele(t,P.x,P.y)))k='tele';else if(st.includes('update'))k='contact';c[k]+=before-P.hp}};const r=simMany(o,n);hurt=h0;return{r,c}}

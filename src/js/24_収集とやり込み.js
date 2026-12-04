@@ -30,7 +30,7 @@ function startSp(kind){const L=Math.max(1,Math.min(MAXL,S.clr));start(L);G.sp=ki
  if(kind==='map'){S.maps--;G.hm*=1.6;G.dm*=1.3;G.need=Math.round(G.need*.6);for(let i=0;i<3;i++)G.CH.push({x:A.x0+40+i*((A.x1-A.x0-80)/2),y:A.y1-40,t:0});G.banner={a:'宝の地図',b:'番人をたおして、宝を手に入れろ',t:0,d:2.4,c:'#f5b800'}}
  if(kind==='secret'){G.need=1e9;G.ns=1;G.secretT=90;setTheme('grass');G.banner={a:'ひみつの階層',b:'ピコーンだらけの楽しい場所',t:0,d:2.4,c:'#ffd34e'}}
  if(kind==='gold'){G.need=1e9;G.ns=1;G.goldT=40;setTheme('desert');G.banner={a:'黄金の間',b:'40秒のあいだ、黄金の魔物をたおせ',t:0,d:2.4,c:'#f5b800'}}
- if(kind==='daily'){const d=dailyInfo();setTheme(d.th);G.hm=Math.pow(1.3,d.L-1)*1.5;G.dm=Math.pow(1.15,d.L-1);G.need=50;G.daily=d;G.banner={a:'今日の深淵',b:d.date+'　'+d.mod.n,t:0,d:2.6,c:'#c070ff'}}
+ if(kind==='daily'){const d=dailyInfo();setTheme(d.th);G.hm=hmOf(d.L)*1.5;G.dm=dmOf(d.L);G.need=50;G.daily=d;G.banner={a:'今日の深淵',b:d.date+'　'+d.mod.n,t:0,d:2.6,c:'#c070ff'}}
  save()}
 function mapBossLoot(e){if(G.sp!=='map'||!e.d.boss)return;const it=S.ending&&Math.random()<.35?legend(gen(1,G.L)):Math.random()<.5?mk(BOOKU[RI(0,BOOKU.length-1)]):mkSet(JSETOF[S.job],G.L+2);drop(e,it);drop(e,gen(1,G.L+2))}
 /* ひみつの階層：ピコーンの剣と伝説の装備を両方付けていると入口が見える */
