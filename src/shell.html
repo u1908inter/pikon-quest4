@@ -180,6 +180,8 @@ button.acell{text-align:left;font:inherit;font-size:11px;cursor:pointer;display:
 #recBox{margin-bottom:12px}
 .ranchH{width:100%;display:flex;justify-content:space-between;align-items:center;background:none;border:0;font:800 15px "M PLUS Rounded 1c",sans-serif;color:var(--ink);padding:0;cursor:pointer}.ranchH small{font-size:12px;color:var(--ac)}
 .ranchL{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}.rc{display:flex;flex-direction:column;align-items:center;background:#eaf3df;border:2px solid var(--ink);padding:4px 2px;font:inherit;color:var(--ink);cursor:pointer}.rc canvas{width:44px;height:auto;image-rendering:pixelated}.rc b{font-size:10px;font-weight:700}.rc small{font-size:10px;color:var(--ink2)}.rc.sel{background:var(--ac);color:#fff}.rc.sel small{color:#fff}
+#fuseBan{position:fixed;inset:0;z-index:61;background:rgba(4,2,10,.86);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;padding:24px}#fuseBan[hidden]{display:none}.fb1{font:900 30px "M PLUS Rounded 1c",sans-serif;color:#ffd34e;margin:0 0 10px;animation:cvf .5s ease-out}.fb2{font-size:15px;line-height:1.7;margin:0}
+.go2.fuse{background:#8a3cc8;border-color:#8a3cc8}
 </style></head><body>
 <div id="wrap">
 <canvas id="cv"></canvas>
@@ -301,7 +303,7 @@ JUST とジャスト回避のあとは「ひらめき」やすい。技は U・I
 <p class="note">倒した魔物が、まれに起き上がって仲間になる。ボスもごくまれに仲間になる。仲間は戦うほど育つが、どこまで育つかは魔物しだい。</p>
 <p class="note" id="allyCnt" style="font-size:14px;color:var(--ink)"></p>
 <div id="alBulk"></div>
-<p class="note" style="margin:6px 0 8px">仲間をタップすると、連れていく・☆・牧場へ送るをえらべる。</p>
+<p class="note" style="margin:6px 0 8px">仲間をタップすると、連れていく・☆・牧場へ送る・合体をえらべる。</p>
 <div id="allies"></div>
 <div id="ranch" class="card" style="margin-top:14px"></div>
 </section>
@@ -325,6 +327,7 @@ JUST とジャスト回避のあとは「ひらめき」やすい。技は U・I
 /*@@JS@@*/
 </script>
 <div id="cview" hidden></div>
+<div id="fuseBan" hidden></div>
 <div id="toast"></div>
 <div id="ending" hidden><div class="crawl"></div><button class="go" id="endClose">拠点へ</button></div>
 <div id="pvBox" hidden><b id="pvName"></b><span id="pvDesc"></span><button id="pvBack">拠点にもどる</button></div>

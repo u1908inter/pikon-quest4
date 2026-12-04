@@ -180,6 +180,8 @@ button.acell{text-align:left;font:inherit;font-size:11px;cursor:pointer;display:
 #recBox{margin-bottom:12px}
 .ranchH{width:100%;display:flex;justify-content:space-between;align-items:center;background:none;border:0;font:800 15px "M PLUS Rounded 1c",sans-serif;color:var(--ink);padding:0;cursor:pointer}.ranchH small{font-size:12px;color:var(--ac)}
 .ranchL{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}.rc{display:flex;flex-direction:column;align-items:center;background:#eaf3df;border:2px solid var(--ink);padding:4px 2px;font:inherit;color:var(--ink);cursor:pointer}.rc canvas{width:44px;height:auto;image-rendering:pixelated}.rc b{font-size:10px;font-weight:700}.rc small{font-size:10px;color:var(--ink2)}.rc.sel{background:var(--ac);color:#fff}.rc.sel small{color:#fff}
+#fuseBan{position:fixed;inset:0;z-index:61;background:rgba(4,2,10,.86);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;padding:24px}#fuseBan[hidden]{display:none}.fb1{font:900 30px "M PLUS Rounded 1c",sans-serif;color:#ffd34e;margin:0 0 10px;animation:cvf .5s ease-out}.fb2{font-size:15px;line-height:1.7;margin:0}
+.go2.fuse{background:#8a3cc8;border-color:#8a3cc8}
 </style></head><body>
 <div id="wrap">
 <canvas id="cv"></canvas>
@@ -301,7 +303,7 @@ JUST とジャスト回避のあとは「ひらめき」やすい。技は U・I
 <p class="note">倒した魔物が、まれに起き上がって仲間になる。ボスもごくまれに仲間になる。仲間は戦うほど育つが、どこまで育つかは魔物しだい。</p>
 <p class="note" id="allyCnt" style="font-size:14px;color:var(--ink)"></p>
 <div id="alBulk"></div>
-<p class="note" style="margin:6px 0 8px">仲間をタップすると、連れていく・☆・牧場へ送るをえらべる。</p>
+<p class="note" style="margin:6px 0 8px">仲間をタップすると、連れていく・☆・牧場へ送る・合体をえらべる。</p>
 <div id="allies"></div>
 <div id="ranch" class="card" style="margin-top:14px"></div>
 </section>
@@ -1019,7 +1021,7 @@ const RUMOR=['盾を持つ魔物は、JUSTか壁への一撃でないとなか�
 
 /* ---------- 仲間 ---------- */
 const hasKan=()=>typeof ST!=='undefined'&&ST&&ST.fx&&ST.fx.kanmuri,allyN=t=>ENN[t]||ET[t].n,isBossA=a=>!!ET[a.t].boss;
-const allyHp=a=>Math.round((Math.max(40,isBossA(a)?220:ET[a.t].hp)*.6+30+a.lv*9)*1.6*(S.job==='mamono'?1.4:1)),allyAtk=a=>(ST.atk*.5+a.lv*1.5)*(G&&G.t<(G.P.alT||0)?2:1)*(ET[a.t].metal?1.5:1)*(isBossA(a)?1.6:1)*(S.job==='mamono'?1.6:1)*(hasP('kizuna')?1.4:1)*(sb('juuou')>=6?5:1)*(hasKan()?1.5:1),PMAX=()=>(S.job==='mamono'?3:2)+(hasKan()?1:0);
+const allyHp=a=>Math.round((Math.max(40,isBossA(a)?220:ET[a.t].hp)*.6+30+a.lv*9)*1.6*(S.job==='mamono'?1.4:1)*(1+.03*(a.plus||0))),allyAtk=a=>(ST.atk*.5+a.lv*1.5)*(G&&G.t<(G.P.alT||0)?2:1)*(ET[a.t].metal?1.5:1)*(isBossA(a)?1.6:1)*(S.job==='mamono'?1.6:1)*(hasP('kizuna')?1.4:1)*(sb('juuou')>=6?5:1)*(hasKan()?1.5:1)*(1+.03*(a.plus||0)),PMAX=()=>(S.job==='mamono'?3:2)+(hasKan()?1:0);
 function rollCap(){const r=Math.random();return r<.7?RI(10,20):r<.95?RI(21,40):RI(41,99)}
 function scoutRoll(e){if(G.end||G.sp==='preview'||!allyN(e.type)||(allyFull()&&!e.d.boss))return;const p=e.d.metal?.2:(e.d.boss?(e.d.maou?1/120:1/40):e.d.elite?1/30:1/80)*G.scoutBoost*(hasP('yobikake')?2:1)*(G.nawaT>G.t?8:1);if(Math.random()>=p)return;
  const a={t:e.type,lv:1,xp:0,cap:e.d.metal?RI(60,99):e.d.boss?RI(40,99):rollCap(),id:S.uid++};S.allies.push(a);let joined=false;if(S.party.length<PMAX()){S.party.push(a.id);joined=true;const o={a,x:e.x,y:e.y,hp:allyHp(a),max:allyHp(a),cd:0,wd:0,inv:1};G.AL.push(o)}
@@ -1733,22 +1735,34 @@ function showCard(k,boss){const o=$('#cview'),W=118,H=164,cv=document.createElem
 document.addEventListener('click',e=>{if(e.target.closest('#cview')){$('#cview').hidden=true}});
 function campAlbum(){$('#album').innerHTML=Object.keys(CARD).map(k=>S.album[k]?`<button class="acell" data-cview="${k}"><b>${cardName(k)}</b>${cardDesc(k)}<br><span class="cnt">所持 ${S.cards[k]||0}</span></button>`:`<div class="acell unk"><b>？？？</b>未発見</div>`).join('')+Object.keys(BCARD).map(k=>S.album[k]?`<button class="acell boss" data-cview="${k}" data-cb="1"><b>${cardName(k)}</b>${BCARD[k].d}</button>`:`<div class="acell boss unk"><b>？？？</b>ボスカード</div>`).join('')}
 
+/* ---------- 仲間の合体 ---------- */
+/* 同じ魔物どうしで合体すると＋が1つ増え（攻撃・HP+3%）、成長の上限も+3。まれに合体事故で一つ上の格に化ける */
+const FUSE_ACC=1/40;
+const FUSE_UP=(()=>{const m={},ks=Object.keys(ET);let g=[],el=null;for(const k of ks){const d=ET[k];if(d.metal||k==='dummy'||k==='maou')continue;if(d.boss){for(const q of g)m[q]=el||k;if(el)m[el]=k;g=[];el=null}else if(d.elite)el=k;else g.push(k)}return m})();
+const anm=a=>allyN(a.t)+(a.plus?'+'+a.plus:'');
+function fuseMats(a){return S.allies.filter(q=>q.t===a.t&&q.id!==a.id&&!S.party.includes(q.id)&&!q.fav).sort((x,y)=>alStr(x)-alStr(y))}
+function fuse(a,m){a.plus=(a.plus||0)+1+(m.plus||0);a.cap=Math.min(99,a.cap+3);if(m.lv>a.lv){a.lv=m.lv;a.xp=0}if(a.lv>=a.cap)a.xp=0;if(m.sk&&!a.sk)a.sk=m.sk;S.allies=S.allies.filter(q=>q.id!==m.id);S.party=S.party.filter(id=>id!==m.id);
+ const up=FUSE_UP[a.t];if(up&&Math.random()<FUSE_ACC*(hasP('kizuna')?1.5:1)){const old=allyN(a.t);a.t=up;a.cap=Math.max(a.cap,ET[up].boss?40:25);return old}return''}
+function fuseShow(a,acc){if(acc){SE.pikon();G0banner('合体事故！',acc+' が '+allyN(a.t)+' に化けた！')}else{SE.lv();toast(anm(a)+' になった（攻撃・HP+3%、成長の上限+3）')}}
+function G0banner(a,b){const o=$('#fuseBan');o.innerHTML=`<p class="fb1">${a}</p><p class="fb2">${b}</p><p class="cvc">タップでとじる</p>`;o.hidden=false}
+document.addEventListener('click',e=>{if(e.target.closest('#fuseBan'))$('#fuseBan').hidden=true});
+function fuseKeepers(){const by={};for(const a of S.allies){(by[a.t]=by[a.t]||[]).push(a)}const out=[];for(const t in by){const L=by[t];if(L.length<2)continue;const keep=L.slice().sort((x,y)=>(S.party.includes(y.id)-S.party.includes(x.id))||((y.fav?1:0)-(x.fav?1:0))||alStr(y)-alStr(x)||(y.plus||0)-(x.plus||0))[0];const mats=fuseMats(keep);if(mats.length)out.push([keep,mats])}return out}
+
 /* ---------- 仲間：手元と牧場 ---------- */
 /* 仲間とは別れない。手元に置ききれない仲間は牧場でのんびり暮らし、出撃のたびに素材を集めてきてくれる */
 let alSel=0,alBulkArm=0,ranchOpen=0;
 const alStr=a=>a.lv*100+(a.lv>=a.cap?a.cap:0),inRanch=a=>!!a.ranch,handL=()=>S.allies.filter(a=>!a.ranch),ranchL=()=>S.allies.filter(a=>a.ranch);
-function dupList(){const H=handL(),keep={};for(const a of H){const c=keep[a.t];if(!c||S.party.includes(a.id)&&!S.party.includes(c.id)||(S.party.includes(a.id)===S.party.includes(c.id)&&alStr(a)>alStr(c)))keep[a.t]=a}return H.filter(a=>keep[a.t]!==a&&!S.party.includes(a.id)&&!a.fav)}
 function toRanch(a){a.ranch=1;S.party=S.party.filter(id=>id!==a.id)}
 function ranchGift(){if(!G||G.sp==='preview')return'';const n=ranchL().length;if(!n)return'';const m={iron:Math.ceil(n/3),gem:Math.floor(n/6),soul:Math.floor(n/12)};const t=Object.keys(m).filter(k=>m[k]).map(k=>{S.mat[k]+=m[k];return MATN[k]+'+'+m[k]}).join('・');return'牧場のなかまが '+t+' を集めてきてくれた'}
 function sprCv(t){const d=ET[t],f=frame(d.s,d.p,3,.5),c=document.createElement('canvas');c.width=f.c.width;c.height=f.c.height;c.getContext('2d').drawImage(f.c,0,0);return c}
 function campAllies(){const H=handL().sort((a,b)=>S.party.includes(b.id)-S.party.includes(a.id)||(b.fav?1:0)-(a.fav?1:0)||b.lv-a.lv),R=ranchL().sort((a,b)=>b.lv-a.lv);
  $('#allyCnt').innerHTML=`手元 <b>${H.length}</b> 体　牧場 <b>${R.length}</b> 体`;
- const dl=dupList();$('#alBulk').innerHTML=dl.length?`<button class="go2${alBulkArm?' warn':''}" data-albulk="1">${alBulkArm?'もう一度押すと '+dl.length+' 体が牧場へ':'同じ魔物は一番強い1体を手元に残して、ほかの '+dl.length+' 体を牧場へ'}</button><p class="note">連れている仲間と、☆をつけた仲間は手元に残る。</p>`:'';
- $('#allies').innerHTML=H.length?H.map(a=>{const on=S.party.includes(a.id),sel=alSel===a.id;return`<button class="jobc alc${on?' sel':''}" data-alsel="${a.id}"><span class="pv" data-spr="${a.t}"></span><span style="flex:1"><span class="jn">${a.fav?'☆':''}${allyN(a.t)}<span class="jw">Lv${a.lv}</span></span><span class="jd">${a.lv>=a.cap?'成長の限界 Lv'+a.cap:'成長の限界 ？？？'}　${on?'連れていく':'待機'}${a.sk&&ASK[a.sk]?'　技：'+ASK[a.sk][0]:''}</span><span class="xpb"><i style="width:${a.lv>=a.cap?100:Math.round(a.xp/xpNeed(a.lv)*100)}%"></i></span></span></button>`+
-  (sel?`<div class="acts"><button class="go2" data-alp="${a.id}">${on?'待機にする':S.party.length<PMAX()?'連れていく':'連れていく（いっぱい）'}</button><div class="row2"><button data-alfav="${a.id}">${a.fav?'☆を外す':'☆をつける（牧場へまとめて送らない）'}</button><button data-alr="${a.id}">牧場でのんびりさせる</button></div></div>`:'')}).join(''):'<p class="note">手元に仲間がいない。</p>';
+ const fk=fuseKeepers(),fn=fk.reduce((s,x)=>s+x[1].length,0);$('#alBulk').innerHTML=fn?`<button class="go2${alBulkArm?' warn':''}" data-albulk="1">${alBulkArm?'もう一度押すと '+fn+' 回合体する':'まとめて合体（同じ魔物を一番強い1体に合体、'+fn+'回）'}</button><p class="note">牧場の仲間も素材になる。連れている仲間と☆をつけた仲間は素材にしない。合体すると＋が増え（攻撃・HP+3%）、成長の上限も+3。まれに合体事故で、一つ上の格の魔物に化ける。</p>`:'';
+ $('#allies').innerHTML=H.length?H.map(a=>{const on=S.party.includes(a.id),sel=alSel===a.id;return`<button class="jobc alc${on?' sel':''}" data-alsel="${a.id}"><span class="pv" data-spr="${a.t}"></span><span style="flex:1"><span class="jn">${a.fav?'☆':''}${anm(a)}<span class="jw">Lv${a.lv}</span></span><span class="jd">${a.lv>=a.cap?'成長の限界 Lv'+a.cap:'成長の限界 ？？？'}　${on?'連れていく':'待機'}${a.sk&&ASK[a.sk]?'　技：'+ASK[a.sk][0]:''}</span><span class="xpb"><i style="width:${a.lv>=a.cap?100:Math.round(a.xp/xpNeed(a.lv)*100)}%"></i></span></span></button>`+
+  (sel?`<div class="acts"><button class="go2" data-alp="${a.id}">${on?'待機にする':S.party.length<PMAX()?'連れていく':'連れていく（いっぱい）'}</button><div class="row2"><button data-alfav="${a.id}">${a.fav?'☆を外す':'☆をつける（合体の素材にしない）'}</button><button data-alr="${a.id}">牧場でのんびりさせる</button></div>${(()=>{const ms=fuseMats(a);return ms.length?`<button class="go2 fuse" data-alfuse="${a.id}">合体する（素材：${anm(ms[0])} Lv${ms[0].lv}${ms.length>1?'　ほか'+(ms.length-1)+'体いる':''}）</button>`:`<p class="note">同じ魔物の仲間がもう1体いると、合体できる。</p>`})()}</div>`:'')}).join(''):'<p class="note">手元に仲間がいない。</p>';
  $('#allies').querySelectorAll('[data-spr]').forEach(el=>el.replaceWith(sprCv(el.dataset.spr)));
  $('#ranch').innerHTML=`<button class="ranchH" data-ranch="1"><span>🌿 牧場（${R.length}体）</span><small>${ranchOpen?'▲ とじる':'▼ ひらく'}</small></button><p class="note">牧場の仲間はのんびり暮らしながら、出撃のたびに素材を集めてきてくれる（3体ごとに鉄くず+1、6体ごとに魔石+1、12体ごとに魂のかけら+1）。いつでも手元に呼び戻せる。</p>`+
-  (ranchOpen?(R.length?`<div class="ranchL">${R.map(a=>`<button class="rc${alSel===a.id?' sel':''}" data-alsel="${a.id}"><span class="pv" data-spr="${a.t}"></span><b>${allyN(a.t)}</b><small>Lv${a.lv}</small></button>`).join('')}</div>`+(R.some(a=>a.id===alSel)?`<button class="go2" data-alback="${alSel}">${allyN(R.find(a=>a.id===alSel).t)} を手元に呼び戻す</button>`:''):'<p class="note">まだだれもいない。</p>'):'');
+  (ranchOpen?(R.length?`<div class="ranchL">${R.map(a=>`<button class="rc${alSel===a.id?' sel':''}" data-alsel="${a.id}"><span class="pv" data-spr="${a.t}"></span><b>${anm(a)}</b><small>Lv${a.lv}</small></button>`).join('')}</div>`+(R.some(a=>a.id===alSel)?`<button class="go2" data-alback="${alSel}">${anm(R.find(a=>a.id===alSel))} を手元に呼び戻す</button>`:''):'<p class="note">まだだれもいない。</p>'):'');
  $('#ranch').querySelectorAll('[data-spr]').forEach(el=>el.replaceWith(sprCv(el.dataset.spr)))}
 function allyClick(b){const d=b.dataset;
  if(d.ranch){ranchOpen=ranchOpen?0:1;return 1}
@@ -1757,7 +1771,8 @@ function allyClick(b){const d=b.dataset;
  if(d.alfav){const a=S.allies.find(q=>q.id===+d.alfav);if(a){a.fav=a.fav?0:1;save();SE.pick()}return 1}
  if(d.alr){const a=S.allies.find(q=>q.id===+d.alr);if(a){toRanch(a);alSel=0;save();SE.pick();toast(allyN(a.t)+' は牧場でのんびり暮らすことになった')}return 1}
  if(d.alback){const a=S.allies.find(q=>q.id===+d.alback);if(a){a.ranch=0;alSel=0;save();SE.lv();toast(allyN(a.t)+' が手元にもどってきた')}return 1}
- if(d.albulk){const L=dupList();if(!alBulkArm){alBulkArm=1;return 1}for(const a of L)toRanch(a);alBulkArm=0;save();toast(L.length+'体が牧場へ向かった');return 1}
+ if(d.alfuse){const a=S.allies.find(q=>q.id===+d.alfuse);if(!a)return 1;const m=fuseMats(a)[0];if(!m)return 1;const acc=fuse(a,m);save();fuseShow(a,acc);return 1}
+ if(d.albulk){if(!alBulkArm){alBulkArm=1;return 1}alBulkArm=0;let n=0,accs=[];for(let guard=0;guard<500;guard++){const fk=fuseKeepers();if(!fk.length)break;const[a,ms]=fk[0];const acc=fuse(a,ms[0]);n++;if(acc)accs.push(acc+' → '+allyN(a.t))}save();if(accs.length){SE.pikon();G0banner('合体事故！',accs.join('<br>')+'<br>（ほかに合わせて '+n+' 回合体した）')}else{SE.lv();toast(n+' 回合体した')}return 1}
  return 0}
 const allyFull=()=>false;
 
@@ -1802,6 +1817,7 @@ load();fit();new ResizeObserver(()=>fit()).observe(cv);camp();requestAnimationFr
 }
 </script>
 <div id="cview" hidden></div>
+<div id="fuseBan" hidden></div>
 <div id="toast"></div>
 <div id="ending" hidden><div class="crawl"></div><button class="go" id="endClose">拠点へ</button></div>
 <div id="pvBox" hidden><b id="pvName"></b><span id="pvDesc"></span><button id="pvBack">拠点にもどる</button></div>

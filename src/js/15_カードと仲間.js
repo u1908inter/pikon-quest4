@@ -30,7 +30,7 @@ const RUMOR=['盾を持つ魔物は、JUSTか壁への一撃でないとなか�
 
 /* ---------- 仲間 ---------- */
 const hasKan=()=>typeof ST!=='undefined'&&ST&&ST.fx&&ST.fx.kanmuri,allyN=t=>ENN[t]||ET[t].n,isBossA=a=>!!ET[a.t].boss;
-const allyHp=a=>Math.round((Math.max(40,isBossA(a)?220:ET[a.t].hp)*.6+30+a.lv*9)*1.6*(S.job==='mamono'?1.4:1)),allyAtk=a=>(ST.atk*.5+a.lv*1.5)*(G&&G.t<(G.P.alT||0)?2:1)*(ET[a.t].metal?1.5:1)*(isBossA(a)?1.6:1)*(S.job==='mamono'?1.6:1)*(hasP('kizuna')?1.4:1)*(sb('juuou')>=6?5:1)*(hasKan()?1.5:1),PMAX=()=>(S.job==='mamono'?3:2)+(hasKan()?1:0);
+const allyHp=a=>Math.round((Math.max(40,isBossA(a)?220:ET[a.t].hp)*.6+30+a.lv*9)*1.6*(S.job==='mamono'?1.4:1)*(1+.03*(a.plus||0))),allyAtk=a=>(ST.atk*.5+a.lv*1.5)*(G&&G.t<(G.P.alT||0)?2:1)*(ET[a.t].metal?1.5:1)*(isBossA(a)?1.6:1)*(S.job==='mamono'?1.6:1)*(hasP('kizuna')?1.4:1)*(sb('juuou')>=6?5:1)*(hasKan()?1.5:1)*(1+.03*(a.plus||0)),PMAX=()=>(S.job==='mamono'?3:2)+(hasKan()?1:0);
 function rollCap(){const r=Math.random();return r<.7?RI(10,20):r<.95?RI(21,40):RI(41,99)}
 function scoutRoll(e){if(G.end||G.sp==='preview'||!allyN(e.type)||(allyFull()&&!e.d.boss))return;const p=e.d.metal?.2:(e.d.boss?(e.d.maou?1/120:1/40):e.d.elite?1/30:1/80)*G.scoutBoost*(hasP('yobikake')?2:1)*(G.nawaT>G.t?8:1);if(Math.random()>=p)return;
  const a={t:e.type,lv:1,xp:0,cap:e.d.metal?RI(60,99):e.d.boss?RI(40,99):rollCap(),id:S.uid++};S.allies.push(a);let joined=false;if(S.party.length<PMAX()){S.party.push(a.id);joined=true;const o={a,x:e.x,y:e.y,hp:allyHp(a),max:allyHp(a),cd:0,wd:0,inv:1};G.AL.push(o)}
