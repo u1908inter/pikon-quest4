@@ -90,6 +90,12 @@ h2::before{content:'';flex:none;width:14px;height:14px;background:var(--ac);tran
 #craft button,#craftC button,#smMode button{padding:0 12px}.lay button:disabled{opacity:.4;box-shadow:none}
 #toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--ink);color:var(--paper);padding:10px 18px;font-size:14px;border:2px solid var(--ac);opacity:0;pointer-events:none;z-index:50;transition:opacity .2s,transform .2s;max-width:90%}
 #toast.on{animation:toast 2s ease forwards}@keyframes toast{0%{opacity:0;transform:translate(-50%,20px)}10%,80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,0)}}
+.sph{display:flex;align-items:center;gap:10px}.sph span{font-size:12px;color:var(--ink2)}.sph b{font-family:'Dela Gothic One',sans-serif;font-weight:400;font-size:30px;flex:1}.sph button{padding:0 12px}
+#tree{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.br h3{font-size:12px;margin:0 0 6px;padding:4px 6px;background:var(--ink);color:var(--paper);transform:skewX(-8deg)}.br h3 small{font-weight:500;font-size:9px;opacity:.7}
+.tn{display:flex;flex-direction:column;align-items:flex-start;text-align:left;width:100%;min-height:0;height:auto;padding:6px;margin:0 0 5px;border:2px solid var(--ink);background:var(--paper);box-shadow:2px 2px 0 var(--ink);font:inherit;color:var(--ink)}
+.tn.on{background:var(--ac);color:#fff}.tn.lk{opacity:.45;box-shadow:none}.tnn{font-weight:800;font-size:12px}.tnp{font-size:10px;letter-spacing:1px;color:var(--ac)}.tn.on .tnp{color:#fff}.tnd{font-size:10px;line-height:1.35;margin-top:2px}.tnd i{font-style:normal;color:#c0392b}
+.bulk .go2{width:100%;margin:8px 0 4px;height:44px;background:var(--ink);color:var(--paper);border:2px solid var(--ink);font:800 14px "M PLUS Rounded 1c",sans-serif}.bulk .go2.warn{background:#e8352b}.bulk .go2:disabled{opacity:.4}
+.it.lockd .nm::before{content:'🔒';margin-right:2px}
 details{margin-top:10px}summary{cursor:pointer;min-height:32px;font-size:14px}
 .res{text-align:center;padding-top:40px}
 .res .big{font-family:'M PLUS Rounded 1c',sans-serif;font-weight:800;letter-spacing:.04em;font-size:58px;margin:0;color:var(--ink);text-shadow:5px 5px 0 var(--ac)}
@@ -163,6 +169,10 @@ JUST とジャスト回避のあとは「ひらめき」やすい。技は U・I
 <div id="pas"></div>
 <h2>覚えた技</h2>
 <div id="tech" class="card"></div>
+<h2>スキルツリー</h2>
+<div class="card sph"><span>使えるスキルポイント</span><b id="spN">0</b><button id="trReset">振り直す</button></div>
+<p class="note" style="margin:-4px 0 8px">ジョブのレベルが1上がるごとに1ポイント。マスターすると3ポイントもらえる。振り直しは何度でもできる。</p>
+<div id="tree"></div>
 </section>
 <section data-t="eq" hidden>
 <div class="card">
@@ -172,6 +182,7 @@ JUST とジャスト回避のあとは「ひらめき」やすい。技は U・I
 <div id="eq"></div>
 <div class="card set" id="set"></div>
 <h2>持ち物</h2>
+<div class="card bulk"><div class="lay" id="bulkR"></div><button id="bulkGo" class="go2"></button><p class="note">付けている装備・ロックした装備・カードを挿した装備・ユニークは分解しない。</p><div class="row2"><button id="lockM"></button><button id="autoSv"></button></div></div>
 <div id="inv"></div>
 </section>
 <section data-t="smith" hidden>

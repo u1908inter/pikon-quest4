@@ -6,8 +6,8 @@ function heal(n,quiet){const P=G.P;if(bcOn('guard'))return;const a=Math.max(1,Ma
  if(!quiet&&sb('seija')>=4){G.FX.push({k:'ring',x:P.x,y:P.y,t:0,d:.35,r:80});part(P.x,P.y-12,14,'#fff6c8',180,1);for(const e of G.E){if(e.dead)continue;const dx=e.x-P.x,dy=e.y-P.y,d=Math.hypot(dx,dy);if(d<80+e.r){const an=Math.atan2(dy,dx);damage(e,ST.atk*1.4,{kx:Math.cos(an)*420,ky:Math.sin(an)*420,launch:true,src:'chain'})}}}}
 function pillar(x,y,dmg,delay){G.FX.push({k:'ring',x,y,t:0,d:delay||.3,r:30});G.B.push({x,y,t:delay||.3,f:()=>{if(!G)return;G.FX.push({k:'pillar',x,y,t:0,d:.45});part(x,y,12,'#fff6c8',160,1);tone('sine',1320,.18,.05,660);G.shake=Math.max(G.shake,3);
  for(const e of G.E){if(e.dead)continue;if(Math.hypot(e.x-x,e.y-y)<34+e.r)damage(e,dmg,{kx:R(-120,120),ky:R(-120,120),launch:!e.d.boss,src:'chain'})}}})}
-function justHook(){const P=G.P;if(hasP('kiai'))heal(4);if(hasP('seigeki')){const n=nearest(P.x,P.y,200);pillar(n?n.x:P.x+Math.cos(P.face)*60,n?n.y:P.y+Math.sin(P.face)*60,ST.atk*1.5*(sb('seija')>=6?5:1),.15)}}
-function jdodgeHook(){const P=G.P;if(S.job==='bu'){P.ctr=G.t+(sb('bushin')>=2?2.4:1.2);txt(P.x,P.y-74,'反撃のチャンス','#ff9a3c',11,.9)}if(ST.fx.shadow)P.shadowT=G.t+2;
+function justHook(){const P=G.P;if(hasP('kiai'))heal(4);if(wtr('kiaix'))heal(wtr('kiaix'));if(hasP('seigeki')||wtr('holy')){const n=nearest(P.x,P.y,200);pillar(n?n.x:P.x+Math.cos(P.face)*60,n?n.y:P.y+Math.sin(P.face)*60,ST.atk*1.5*(sb('seija')>=6?5:1),.15)}}
+function jdodgeHook(){const P=G.P;if(S.job==='bu'){P.ctr=G.t+(sb('bushin')>=2?2.4:1.2)*(1+wtr('ctrx')/100);txt(P.x,P.y-74,'反撃のチャンス','#ff9a3c',11,.9)}if(ST.fx.shadow)P.shadowT=G.t+2;
  if(sb('bushin')>=4){G.FX.push({k:'ring',x:P.x,y:P.y,t:0,d:.3,r:70});for(const e of G.E){if(e.dead||e.fly)continue;const dx=e.x-P.x,dy=e.y-P.y,d=Math.hypot(dx,dy);if(d<70+e.r){const an=Math.atan2(dy,dx);damage(e,ST.atk*1.2,{kx:Math.cos(an)*460,ky:Math.sin(an)*460,launch:!e.d.boss,src:'shock'})}}}
  checkUnlock()}
 function stealFrom(e){const p=(e.d.boss?.6:.35)*(sb('kaitou')>=2?2:1);if(e.stolen||Math.random()>=p){txt(e.x,e.y-36,e.stolen?'もう何もない':'しっぱい','#9a94a0',10,.8);return}e.stolen=1;
@@ -34,7 +34,7 @@ function techJob2(k,lv,mult,n){const P=G.P;
  return 0}
 /* ---------- 鞭を振り回す（攻撃ボタン押しっぱなし） ---------- */
 function updDangle(dt){const P=G.P,J=job(),on=J.wt==='whip'&&heldAtk()&&!G.end&&P.dash<=0&&G.t-P.sw>.3;if(!on){P.dang=0;return}
- const[ix,iy]=inputVec(),aim=!!(ix||iy),N=12,L0=J.mel.r[0]*(1+ST.area/100)*.92;
+ const[ix,iy]=inputVec(),aim=!!(ix||iy),N=12,L0=J.mel.r[0]*(1+ST.area/100)*(1+wtr('long')/100)*.92;
  if(!P.dang){P.dang=1;P.wL=18;P.wr=[];for(let i=0;i<=N;i++)P.wr.push({x:P.x,y:P.y,h:14,px:P.x,py:P.y})}
  P.wL+=((aim?L0:22)-P.wL)*Math.min(1,dt*9);const bx=P.x+Math.cos(P.face)*5,by=P.y+Math.sin(P.face)*5,seg=P.wL/N;
  const r0=P.wr[0];r0.x=bx;r0.y=by;
@@ -45,7 +45,7 @@ function updDangle(dt){const P=G.P,J=job(),on=J.wt==='whip'&&heldAtk()&&!G.end&&
   pt.h=aim?14+Math.sin(q*Math.PI)*4-q*5:14*(1-q*.9)}
  for(let i=N-4;i<=N;i++){const pt=P.wr[i],v=Math.hypot(pt.x-pt.px,pt.y-pt.py)/Math.max(dt,1e-3);if(v<160)continue;
   for(const e of G.E){if(e.dead||(e.wh||0)>G.t)continue;if(Math.hypot(e.x-pt.x,e.y-pt.y)>e.r+7)continue;e.wh=G.t+.22;const sp=Math.min(1,v/700),a=Math.atan2(pt.y-pt.py,pt.x-pt.px);
-   damage(e,ST.atk*(.3+sp*.55),{kx:Math.cos(a)*(60+sp*240),ky:Math.sin(a)*(60+sp*240),src:'whip'});part(pt.x,pt.y-pt.h,4,sp>.5?'#ffd34e':'#fff',100,1);noise(.025,.06,5000)}}}
+   damage(e,ST.atk*(.3+sp*.55)*(1+wtr('spin')/100),{kx:Math.cos(a)*(60+sp*240),ky:Math.sin(a)*(60+sp*240),src:'whip'});part(pt.x,pt.y-pt.h,4,sp>.5?'#ffd34e':'#fff',100,1);noise(.025,.06,5000)}}}
 function drawDangle(){const P=G.P;if(!P.dang||!P.wr)return;const pts=P.wr.map(q=>{const[x,y,k]=pj(q.x,q.y);return[x,y-q.h*k]});g.save();g.globalCompositeOperation='source-over';g.lineCap='round';g.lineJoin='round';
  for(const[w,c]of[[6,'rgba(21,19,26,.75)'],[3.6,'#7a4a2a'],[1.2,'rgba(255,240,210,.7)']]){g.lineWidth=w;g.strokeStyle=c;g.beginPath();pts.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.stroke()}
  const t=pts[pts.length-1];g.fillStyle='#5a3010';g.beginPath();g.arc(t[0],t[1],2.6,0,TAU);g.fill();g.restore()}
