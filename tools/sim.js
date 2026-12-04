@@ -15,7 +15,7 @@ window.simSetup=function(o){S=JSON.parse(JSON.stringify(DEF));S.job=o.job;S.unl=
  if(o.pg)S.pg={atk:o.pg,hp:o.pg};
  if(o.tree){const t=S.jobs[o.job].tr;const k=ts[0];Object.assign(t,{[k+'.pow']:3,[k+'.big']:1,[k+'.tcrit']:1,'b.hp':5,'b.crit':5})}
  calc()}
-window.simRun=function(o){simSetup(o);BOT.skill=o.skill===undefined?.7:o.skill;start(o.L,o.ab);if(o.ab===undefined){}const P=G.P,J=job(),mel=J.atk==='melee',dt=1/30;let next=0,dmgIn=0,hp0=P.hp,minHp=P.hp,bossT0=0,maxT=o.maxT||400;
+window.simRun=function(o){simSetup(o);BOT.skill=o.skill===undefined?.7:o.skill;start(o.L,o.ab);if(o.ab===undefined){}const P=G.P,J=job(),mel=J.atk==='melee',dt=1/30;let next=0,dmgIn=0,hp0=P.hp,minHp=P.hp,bossT0=0,maxT=o.maxT||900;
  const _hurt=hurt;
  while(!G.end&&G.t<maxT){
   // 敵の選択

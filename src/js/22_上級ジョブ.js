@@ -1,7 +1,7 @@
 /* ---------- 上級ジョブ（2つのジョブのマスターで開放） ---------- */
 const mastered=k=>(S.jobs[k]&&S.jobs[k].lv>=MASTER);
 Object.assign(JOBS,{
- mken:{c:'#5b3cc4',n:'魔法剣士',w:'剣',wt:'sword',atk:'melee',adv:1,d:'剣に属性をまとわせて戦う。魔法剣の間は、斬った敵に炎の爆発や雷の連鎖が起きる',pal:'heroMK',hp:116,mel:{r:[50,62],arc:[1.9,2.4],dm:[1.12,1.8],kn:1},techs:['mfire','mthun'],wn:['魔法の剣','ルーンソード','アポカリプス'],unl:()=>mastered('kenshi')&&mastered('mahou'),hint:'剣と魔法をきわめた者だけが、ふたつを重ねられるという'},
+ mken:{c:'#5b3cc4',n:'魔法剣士',w:'剣',wt:'sword',atk:'melee',adv:1,d:'剣に属性をまとわせて戦う。魔法剣の間は、斬った敵に炎の爆発や雷の連鎖が起きる',pal:'heroMK',hp:136,mel:{r:[52,64],arc:[1.9,2.4],dm:[1.4,2.25],kn:1},techs:['mfire','mthun'],wn:['魔法の剣','ルーンソード','アポカリプス'],unl:()=>mastered('kenshi')&&mastered('mahou'),hint:'剣と魔法をきわめた者だけが、ふたつを重ねられるという'},
  ninja:{c:'#2b2d42',n:'忍者',w:'短剣2本',wt:'dagger',atk:'melee',adv:1,d:'二刀流で1回の攻撃が2回当たる。分身の術で、自分の影も一緒に斬りかかる',pal:'heroNJ',hp:95,techs:['bunshin','shuri'],wn:['くない','忍者刀','村正'],mel:{r:[40,50],arc:[1.8,2.2],dm:[.7,1.2],kn:1},win:{min:.08,a:.22,b:.33,end:.5},spd:18,crit:8,unl:()=>mastered('tozoku')&&mastered('bu'),hint:'影のように動き、拳のように速い。そんな者が東の国にいたらしい'}});
 JK.push('mken','ninja');
 Object.assign(PASS,{
@@ -15,7 +15,7 @@ Object.assign(TECH,{mfire:{n:'魔法剣・炎',s:'炎剣',cd:9},mthun:{n:'魔法
 Object.assign(PAL,{heroMK:{h:'#2a1a50',s:'#ffd2a8',e:'#222',b:'#5b3cc4',w:'#c9b8ff',l:'#2a2050',c:'#3a2690'},heroNJ:{h:'#111',s:'#ffd2a8',e:'#222',b:'#2b2d42',w:'#8d99ae',l:'#1a1b26',c:'#ef233c'}});
 CHG.mken='魔法回転斬り';CHG.ninja='影走り';
 // 斬った敵ごとの追加効果（魔法剣）
-function meleeOnHit(e,dmg,just){const P=G.P;techHitExtra(e,dmg);if(S.job==='mken'&&(!P.ench||G.t>P.ench.t)){if(!e.dead)G.B.push({x:0,y:0,t:.04,f:()=>{if(G&&!G.end)magicBoom(e.x,e.y,26,ST.atk*.4,'#c9b8ff',1,1)}});return}if(!P.ench||G.t>P.ench.t)return;const m=(hasP('tsuima')?1.6:1)*(sb('madoken')>=6?5:1),both=sb('madoken')>=4;
+function meleeOnHit(e,dmg,just){const P=G.P;techHitExtra(e,dmg);if(S.job==='mken'&&(!P.ench||G.t>P.ench.t)){if(!e.dead)G.B.push({x:0,y:0,t:.04,f:()=>{if(G&&!G.end)magicBoom(e.x,e.y,30,ST.atk*.8,'#c9b8ff',1,1)}});return}if(!P.ench||G.t>P.ench.t)return;const m=1.3*(hasP('tsuima')?1.6:1)*(sb('madoken')>=6?5:1),both=sb('madoken')>=4;
  if(P.ench.k==='fire'||both)G.B.push({x:0,y:0,t:.05,f:()=>{if(G&&!G.end)magicBoom(e.x,e.y,36,ST.atk*.9*m,'#ff7a3c',1,1)}});
  if(P.ench.k==='thun'||both){let src=e;const hit=new Set([e]);for(let i=0;i<3;i++){let n=null,bd=105;for(const o of G.E){if(o.dead||hit.has(o))continue;const d=Math.hypot(o.x-src.x,o.y-src.y);if(d<bd){bd=d;n=o}}if(!n)break;hit.add(n);G.FX.push({k:'bolt',x1:src.x,y1:src.y-src.r,x2:n.x,y2:n.y-n.r,t:0,d:.18});damage(n,ST.atk*.9*m,{kx:0,ky:0,src:'thunder'});src=n}}}
 // 近接の当たり判定（忍者の2撃目と分身で使う）

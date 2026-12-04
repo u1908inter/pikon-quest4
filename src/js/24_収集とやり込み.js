@@ -26,7 +26,7 @@ function allySkill(o,dt){const a=o.a;if(!a.sk)return;o.skT=(o.skT===undefined?4:
 /* ===== 15 やり込み ===== */
 /* 宝の地図：ボスがまれに落とす。強いボスと宝が待つ特別なステージ */
 function mapRoll(e){if(!e.d.boss||e.midb||G.sp)return;if(Math.random()<(G.ab?.15:.08)){S.maps=(S.maps||0)+1;txt(e.x,e.y-60,'宝の地図を手に入れた！','#ffd34e',14,1.6);SE.drop(3)}}
-function startSp(kind){const L=Math.max(1,Math.min(MAXL,S.clr));start(L);G.sp=kind;
+function startSp(kind){const L=Math.max(1,Math.min(MAXL,S.clr));start(L);G.sp=kind;G.rooms=0;G.need=60+L*8;
  if(kind==='map'){S.maps--;G.hm*=1.6;G.dm*=1.3;G.need=Math.round(G.need*.6);for(let i=0;i<3;i++)G.CH.push({x:A.x0+40+i*((A.x1-A.x0-80)/2),y:A.y1-40,t:0});G.banner={a:'宝の地図',b:'番人をたおして、宝を手に入れろ',t:0,d:2.4,c:'#f5b800'}}
  if(kind==='secret'){G.need=1e9;G.ns=1;G.secretT=90;setTheme('grass');G.banner={a:'ひみつの階層',b:'ピコーンだらけの楽しい場所',t:0,d:2.4,c:'#ffd34e'}}
  if(kind==='gold'){G.need=1e9;G.ns=1;G.goldT=40;setTheme('desert');G.banner={a:'黄金の間',b:'40秒のあいだ、黄金の魔物をたおせ',t:0,d:2.4,c:'#f5b800'}}

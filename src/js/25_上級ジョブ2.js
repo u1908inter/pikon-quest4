@@ -1,7 +1,7 @@
 /* ---------- 上級ジョブの残り（聖騎士・召喚士・竜騎士） ---------- */
 Object.assign(JOBS,{
  paladin:{c:'#c9a227',n:'聖騎士',w:'剣と盾',wt:'sword',atk:'melee',adv:1,d:'盾で敵の攻撃を受け止めて反撃する。光の範囲技で守りながら戦う',pal:'heroPL',hp:130,techs:['holycross','aegis','holyblade','grandcross','inori','tatebash'],wn:['騎士の剣','聖銀の剣','聖剣'],unl:()=>mastered('kenshi')&&mastered('soryo'),hint:'剣と祈りをきわめた者は、光の盾を授かるという'},
- summon:{c:'#e64980',n:'召喚士',w:'杖',wt:'staff',atk:'magic',adv:1,d:'幻獣を呼び出して、画面中の敵をまとめて打ちのめす。技はすべて幻獣',pal:'heroSM',hp:95,techs:['s_fire','s_ice','s_thun','s_earth','s_gem','s_dragon'],wn:['召喚の杖','幻獣の杖','竜王の杖'],unl:()=>mastered('mamono')&&mastered('mahou'),hint:'魔物と心を通わせ、魔法をきわめた者は、幻の獣を呼べるという'},
+ summon:{c:'#e64980',n:'召喚士',w:'杖',wt:'staff',atk:'magic',adv:1,d:'幻獣を呼び出して、画面中の敵をまとめて打ちのめす。技はすべて幻獣。幻獣の加護で4秒ごとに1回ダメージを防ぐ',pal:'heroSM',hp:118,techs:['s_fire','s_ice','s_thun','s_earth','s_gem','s_dragon'],wn:['召喚の杖','幻獣の杖','竜王の杖'],unl:()=>mastered('mamono')&&mastered('mahou'),hint:'魔物と心を通わせ、魔法をきわめた者は、幻の獣を呼べるという'},
  dragoon:{c:'#1c7ed6',n:'竜騎士',w:'槍',wt:'spear',atk:'melee',adv:1,d:'長い槍で突く。高く飛び上がって、落ちる勢いで敵を打ち砕く',pal:'heroDG',hp:112,techs:['jump','highjump','rasen','yarinage','ryunoiki','ryukon'],wn:['ショートスピア','ドラゴンスピア','竜王の槍'],mel:{r:[64,76],arc:[.75,.95],dm:[.95,1.6],kn:1.15},unl:()=>mastered('kari')&&mastered('bu'),hint:'空を射る目と、地を打つ拳。両方を持つ者は竜とともに飛ぶという'}});
 JK.splice(JK.indexOf('mono'),0,'paladin','summon','dragoon');
 Object.assign(PASS,{
@@ -14,7 +14,7 @@ Object.assign(SET,{
  ryuki:{n:'竜騎',job:'dragoon',b:[[2,'ジャンプの着地範囲+40%'],[4,'着地のあと3秒間、攻撃+50%'],[6,'ジャンプのダメージ×5']]}});
 Object.assign(JSETOF,{paladin:'seiki',summon:'genju',dragoon:'ryuki'});
 Object.assign(TECH,{holycross:{n:'聖十字',s:'聖十',cd:6},aegis:{n:'女神の盾',s:'女神',cd:14},holyblade:{n:'聖剣',s:'聖剣',cd:5},grandcross:{n:'グランドクロス',s:'十字',cd:10},inori:{n:'祈り',s:'祈り',cd:12},tatebash:{n:'盾打ち',s:'盾打',cd:5},
- s_fire:{n:'炎の魔人',s:'魔人',cd:9,sm:1},s_ice:{n:'氷の女王',s:'女王',cd:10,sm:1},s_thun:{n:'雷の老人',s:'老人',cd:9,sm:1},s_earth:{n:'大地の巨人',s:'巨人',cd:11,sm:1},s_gem:{n:'宝石獣',s:'宝石',cd:14,sm:1},s_dragon:{n:'竜王',s:'竜王',cd:28,sm:1},
+ s_fire:{n:'炎の魔人',s:'魔人',cd:7,sm:1},s_ice:{n:'氷の女王',s:'女王',cd:8,sm:1},s_thun:{n:'雷の老人',s:'老人',cd:7,sm:1},s_earth:{n:'大地の巨人',s:'巨人',cd:9,sm:1},s_gem:{n:'宝石獣',s:'宝石',cd:14,sm:1},s_dragon:{n:'竜王',s:'竜王',cd:22,sm:1},
  jump:{n:'ジャンプ',s:'跳躍',cd:4},highjump:{n:'ハイジャンプ',s:'高跳',cd:8},rasen:{n:'螺旋突き',s:'螺旋',cd:5},yarinage:{n:'槍投げ',s:'槍投',cd:4},ryunoiki:{n:'竜の息',s:'竜息',cd:7},ryukon:{n:'竜の魂',s:'竜魂',cd:14}});
 Object.assign(PAL,{heroPL:{h:'#e0c070',s:'#ffd2a8',e:'#222',b:'#e8e4da',w:'#c9a227',l:'#6a6050',c:'#8a7a40'},heroSM:{h:'#3a1a4a',s:'#ffd2a8',e:'#222',b:'#e64980',w:'#ffd8e8',l:'#3a2040',c:'#a61e4d'},heroDG:{h:'#1a2a4a',s:'#ffd2a8',e:'#222',b:'#1c7ed6',w:'#a5d8ff',l:'#1a2540',c:'#0b4f9c'}});
 CHG.paladin='聖光斬';CHG.summon='召喚の大魔弾';CHG.dragoon='竜の跳躍';
@@ -25,7 +25,7 @@ function paladinBlock(){const P=G.P;if(S.job!=='paladin')return false;const p=G.
  if(sb('seiki')>=4){const n=nearest(P.x,P.y,180);if(n)pillar(n.x,n.y,ST.atk*1.8*m,.15)}return true}
 /* 召喚士：幻獣 */
 const SUMV={s_fire:['demon','imp','#ff7a3c'],s_ice:['ghost','icebat','#9fd8ff'],s_thun:['skull','skull','#ffe066'],s_earth:['golem','golem','#c9a06a'],s_gem:['slime','slimeS','#7fe0ff'],s_dragon:['demon','maou','#c070ff']};
-function summonOnce(k,mult,rep){const P=G.P,m=mult*1.3*(hasP('shoukan')?1.4:1)*(sb('genju')>=6?5:1)*(rep?.6:1),A2=ST.atk*m,alive=G.E.filter(e=>!e.dead);
+function summonOnce(k,mult,rep){const P=G.P,m=mult*1.6*(hasP('shoukan')?1.4:1)*(sb('genju')>=6?5:1)*(rep?.6:1),A2=ST.atk*m,alive=G.E.filter(e=>!e.dead);
  if(k==='s_fire')alive.slice(0,6).forEach((e,i)=>G.B.push({x:0,y:0,t:.3+i*.08,f:()=>{if(G&&!G.end)magicBoom(e.x,e.y,50,A2*2.2,'#ff7a3c',0)}}));
  if(k==='s_ice')G.B.push({x:0,y:0,t:.4,f:()=>{if(!G||G.end)return;for(const e of G.E){if(e.dead)continue;if(!e.d.boss)e.sl=Math.max(e.sl||0,3);damage(e,A2*1.2,{kx:0,ky:0,src:'tech'});part(e.x,e.y-e.r,6,'#bfefff',100,1)}G.flash=.2;G.flashC='#bfefff'}});
  if(k==='s_thun')alive.slice(0,10).forEach((e,i)=>G.B.push({x:e.x,y:e.y,t:.3+i*.06,f:()=>{if(G&&!G.end&&!e.dead)strike(e.x,e.y,A2*1.8,36)}}));
@@ -59,4 +59,4 @@ function advCharge2(c,m,full){const P=G.P;
  if(S.job==='paladin'){const r=(60+34*c)*(1+ST.area/100);G.FX.push({k:'spin',x:P.x,y:P.y-12,r,t:0,d:.38,lv:full?3:2});for(const e of G.E){if(e.dead)continue;const dx=e.x-P.x,dy=e.y-P.y,d=Math.hypot(dx,dy);if(d>r+e.r)continue;const a=Math.atan2(dy,dx);damage(e,ST.atk*2.1*m,{kx:Math.cos(a)*540,ky:Math.sin(a)*540,launch:true,src:'chg'})}if(full)for(let i=0;i<6;i++){const a=i/6*TAU;pillar(P.x+Math.cos(a)*r*.8,P.y+Math.sin(a)*r*.8,ST.atk*1.2,.2)}tone('sawtooth',260,.3,.07,900);return 1}
  if(S.job==='dragoon'){dragoonJump(m*.9,full);return 1}
  return 0}
-function updAdv2(dt){const P=G.P;updJump(dt);if(G.t<(P.regT||0)&&!G.end){P.rg2=(P.rg2||0)+P.max*.03*dt;if(P.rg2>=1){const a=Math.floor(P.rg2);P.rg2-=a;P.hp=Math.min(P.max,P.hp+a)}}}
+function updAdv2(dt){const P=G.P;updJump(dt);if(S.job==='summon'&&!G.end){P.sgT=(P.sgT||0)+dt;if(P.sgT>=4){P.sgT=0;if(!(P.bar>0&&G.t<(P.barT||0))){P.bar=1;P.barT=G.t+4.5}}}if(G.t<(P.regT||0)&&!G.end){P.rg2=(P.rg2||0)+P.max*.03*dt;if(P.rg2>=1){const a=Math.floor(P.rg2);P.rg2-=a;P.hp=Math.min(P.max,P.hp+a)}}}
