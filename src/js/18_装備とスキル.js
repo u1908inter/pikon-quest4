@@ -38,8 +38,8 @@ function bulkClick(b){const d=b.dataset;if(d.bulk!==undefined){bulkR=+d.bulk;bul
 // 技ごとの枝（威力・短縮・派生・極意）と、ジョブの基礎の枝
 const TN={pow:{n:'威力',d:'技のダメージ+15%',max:3},cd:{n:'短縮',d:'待ち時間-10%',max:3},
  dbl:{n:'派生：二連',d:'0.4秒後にもう一度、威力60%で出る',max:1,par:'cd',pmax:3},big:{n:'派生：一撃',d:'威力+80%、待ち時間+30%',max:1,par:'pow',pmax:3},
- tri:{n:'極意：三連',d:'0.8秒後にさらにもう一度、威力40%で出る',max:1,par:'dbl',ex:'junk'},junk:{n:'極意：循環',d:'この技で倒すと、もう一方の技の待ち時間-1秒',max:1,par:'dbl',ex:'tri'},
- tcrit:{n:'極意：必殺',d:'この技は必ず会心になる',max:1,par:'big',ex:'yoin'},yoin:{n:'極意：余韻',d:'使ったあと3秒間、通常攻撃のダメージ+40%',max:1,par:'big',ex:'tcrit'}};
+ tri:{n:'極意：三連',d:'0.8秒後にもう一度（威力40%）',max:1,par:'dbl',ex:'junk'},junk:{n:'極意：循環',d:'この技で倒すと、もう一方の待ち時間-1秒',max:1,par:'dbl',ex:'tri'},
+ tcrit:{n:'極意：必殺',d:'この技は必ず会心',max:1,par:'big',ex:'yoin'},yoin:{n:'極意：余韻',d:'使ったあと3秒、通常攻撃+40%',max:1,par:'big',ex:'tcrit'}};
 const TB={hp:{n:'体力',d:'最大HP+6%',max:5},just:{n:'技量',d:'JUSTの受付+6%',max:3},crit:{n:'集中',d:'会心+2%',max:5},pk:{n:'ひらめき',d:'技を覚えていないとき、ひらめく確率+25%',max:2}};
 const TORD=['pow','cd','dbl','big','tri','junk','tcrit','yoin'],BORD=['hp','just','crit','pk'];
 function jtree(k){k=k||S.job;if(!k)return{};const j=S.jobs[k]||(S.jobs[k]={lv:1,xp:0});j.tr=j.tr||{};return j.tr}
@@ -53,11 +53,11 @@ function campTree(){const J=job(),sp=spTotal()-spUsed();$('#spN').textContent=sp
  $('#trTabs').innerHTML=tabs.map((t,i)=>{const pts=t==='b'?BORD.reduce((a,q)=>a+trb(q),0):branchPts(t);return`<button class="${trTab===i?'sel':''}" data-trt="${i}">${t==='b'?'基礎':TECH[t].n}<small>${pts}</small></button>`}).join('');
  const t=tabs[trTab],nodeB=(q,D,cur,x,y)=>{const why=canBuy(t,q);return`<button class="tn${cur?' on':''}${why&&!cur?' lk':''}" style="left:${x}%;top:${y}px" data-tn="${t}|${q}"><span class="tnn">${D.n.replace(/^(派生|極意)：/,'')}</span><span class="tnp">${'●'.repeat(cur)}${'○'.repeat(D.max-cur)}</span><span class="tnd">${D.d}</span>${why&&why!=='最大'&&why!=='ポイント不足'&&!cur?'<i>'+why+'</i>':''}</button>`};
  const L=(x1,y1,x2,y2,on)=>`<path d="M${x1} ${y1} L${x1} ${(y1+y2)/2} L${x2} ${(y1+y2)/2} L${x2} ${y2}" class="${on===2?'on':on?'av':''}"/>`;let h,svg,nodes;
- if(t!=='b'){const dl=trk(t,'dbl'),bg=trk(t,'big');h=550;
+ if(t!=='b'){const dl=trk(t,'dbl'),bg=trk(t,'big');h=440;
   const cB=(q,x,y)=>nodeB(q,TN[q],trk(t,q),x,y).replace('class="tn','class="tn ch');
-  nodes=`<div class="hub">${TECH[t].n}</div>`+nodeB('pow',TN.pow,trk(t,'pow'),27,50)+nodeB('big',TN.big,bg,27,180)+cB('tcrit',29,310)+cB('yoin',29,430)+nodeB('cd',TN.cd,trk(t,'cd'),73,50)+nodeB('dbl',TN.dbl,dl,73,180)+cB('tri',75,310)+cB('junk',75,430);
+  nodes=`<div class="hub">${TECH[t].n}</div>`+nodeB('pow',TN.pow,trk(t,'pow'),27,50)+nodeB('big',TN.big,bg,27,180)+cB('tcrit',12.75,310)+cB('yoin',37.25,310)+nodeB('cd',TN.cd,trk(t,'cd'),73,50)+nodeB('dbl',TN.dbl,dl,73,180)+cB('tri',62.75,310)+cB('junk',87.25,310);
   const st=q=>trk(t,q)?2:canBuy(t,q)===''||canBuy(t,q)==='ポイント不足'?1:0,V=(x,y1,y2,s)=>`<path d="M${x} ${y1} L${x} ${y2}" class="${s===2?'on':s?'av':''}"/>`,ch=(px,cx,cy,q)=>{const s=st(q);return`<path d="M${px} 280 L${px} ${cy} L${cx} ${cy}" class="${s===2?'on':s?'av':''}"/>`};
-  svg=[L(50,30,27,50,st('pow')),L(50,30,73,50,st('cd')),V(27,150,180,st('big')),V(73,150,180,st('dbl')),ch(9,10,355,'tcrit'),ch(9,10,480,'yoin'),ch(55,56,355,'tri'),ch(55,56,480,'junk')].sort((p,q)=>(p.includes('"on"')?2:p.includes('"av"')?1:0)-(q.includes('"on"')?2:q.includes('"av"')?1:0)).join('');
+  svg=[L(50,30,27,50,st('pow')),L(50,30,73,50,st('cd')),V(27,150,180,st('big')),V(73,150,180,st('dbl')),L(27,280,12.75,310,st('tcrit')),L(27,280,37.25,310,st('yoin')),L(73,280,62.75,310,st('tri')),L(73,280,87.25,310,st('junk'))].sort((p,q)=>(p.includes('"on"')?2:p.includes('"av"')?1:0)-(q.includes('"on"')?2:q.includes('"av"')?1:0)).join('');
   if(!S.tech[t])nodes=`<p class="note tnote">この技はまだ覚えていない。ポイントは先に振っておける。</p>`+nodes}
  else{h=330;nodes=`<div class="hub">基礎</div>`+nodeB('hp',TB.hp,trb('hp'),27,70)+nodeB('just',TB.just,trb('just'),73,70)+nodeB('crit',TB.crit,trb('crit'),27,210)+nodeB('pk',TB.pk,trb('pk'),73,210);
   svg=L(50,38,27,70,trb('hp')?2:1)+L(50,38,73,70,trb('just')?2:1)+`<path d="M50 38 L50 190 L27 190 L27 210" class="${trb('crit')?'on':'av'}"/><path d="M50 190 L73 190 L73 210" class="${trb('pk')?'on':'av'}"/>`}
