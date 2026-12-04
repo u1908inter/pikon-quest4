@@ -25,7 +25,7 @@ const bulkList=()=>{const eqd=new Set(Object.values(S.eq));return S.inv.filter(i
 function bulkGain(L){const m={iron:0,gem:0,soul:0},b=S.mat;S.mat=m;L.forEach(salvage);S.mat=b;return m}
 function campBulk(){const L=bulkList(),m=bulkGain(L);$('#bulkR').innerHTML=[['ふつうだけ',0],['青まで',1],['セットまで',2]].map(([n,r])=>`<button class="${bulkR===r?'sel':''}" data-bulk="${r}">${n}</button>`).join('');
  $('#bulkGo').textContent=bulkArm?`本当に${L.length}個を分解する`:`${L.length}個を分解（${Object.keys(m).filter(k=>m[k]).map(k=>MATN[k]+'+'+m[k]).join('・')||'素材なし'}）`;$('#bulkGo').disabled=!L.length;$('#bulkGo').classList.toggle('warn',!!bulkArm);
- $('#autoSv').textContent='持ち帰ったふつうの装備を自動で分解：'+(S.autoSv?'する':'しない');$('#lockM').textContent=eqMode==='lock'?'ロックを終える':'ロックする装備を選ぶ'}
+ $('#autoSv').textContent='持ち帰ったふつうの装備を自動で分解：'+(S.autoSv?'する':'しない')}
 let eqMode='equip';
 function bulkClick(b){const d=b.dataset;if(d.bulk!==undefined){bulkR=+d.bulk;bulkArm=0;return 1}
  if(b.id==='bulkGo'){if(!bulkArm){bulkArm=1;return 1}const L=bulkList();L.forEach(i=>{salvage(i);removeItem(i.u)});bulkArm=0;save();toast(L.length+'個を分解した');noise(.2,.15,2000);return 1}

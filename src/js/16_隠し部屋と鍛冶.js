@@ -25,24 +25,5 @@ function reroll(it){if(!it.af)return false;const old=AFX.find(a=>a[0]===it.af);i
 const EXTN={blast:'爆裂の力（吹っ飛んだ敵が壁で大爆発）',pikon:'ピコーンの力（ひらめく確率2倍）',shadow:'盗賊王の力（ジャスト回避のあと2秒間すべて会心）'};
 let smMode='re',smHq=0;
 const SMM={re:['付け直し','魔石3で、名前の前の効果（鋭い・広い・強い・速い）を引き直す'],sv:['分解','装備をこわして素材にする。付けている装備は分解できない'],ex:['力の抽出','ユニーク装備をこわして、その力だけを取り出す。取り出した力は1つだけ身にまとえる']};
-function campSmith(){const m=S.mat;$('#mat').innerHTML=Object.keys(MATN).map(k=>`<span>${MATN[k]} <b>${m[k]}</b></span>`).join('');
- const c=smHq?CRAFT.hq:CRAFT.n,ok=canPay(c);$('#craftC').innerHTML=`<button class="${smHq?'':'sel'}" data-hq="0">ふつう</button><button class="${smHq?'sel':''}" data-hq="1">上質</button><span class="note" style="align-self:center">${Object.keys(c).map(k=>MATN[k]+c[k]).join('・')}${smHq?'　効果最大・◇2つ以上':''}</span>`;
- $('#craft').innerHTML=SLOTS.map(([s,n])=>`<button data-craft="${s}"${ok?'':' disabled'}>${n}</button>`).join('');
- $('#smMode').innerHTML=Object.keys(SMM).map(k=>`<button class="${smMode===k?'sel':''}" data-sm="${k}">${SMM[k][0]}</button>`).join('');$('#smNote').textContent=SMM[smMode][1];
- const eqd=new Set(Object.values(S.eq));let L=S.inv.slice();if(smMode==='re')L=L.filter(i=>i.af);if(smMode==='sv')L=L.filter(i=>!eqd.has(i.u));if(smMode==='ex')L=L.filter(i=>i.fx&&!S.ext.includes(i.fx));L.sort((a,b)=>eqd.has(b.u)-eqd.has(a.u)||b.rar-a.rar||b.u-a.u);L=L.slice(0,40);
- const tag=i=>smMode==='re'?(eqd.has(i.u)?'装備中・':'')+'引き直す':smMode==='sv'?'分解':'抽出';
- $('#smList').innerHTML=L.length?L.map(i=>`<button class="it" data-sm-u="${i.u}"><span class="sl">${SLOTS.find(s=>s[0]===i.slot)[1]}</span><span><span class="nm" style="color:${RCL[i.rar]}">${esc(i.n)}</span><span class="ds">${esc(desc(i))}</span></span><span class="tag">${tag(i)}</span></button>`).join(''):`<p class="note">${smMode==='ex'?'力を取り出せるユニーク装備を持っていない。':'対象の装備がない。'}</p>`;
- $('#ext').innerHTML=S.ext.length?S.ext.map(k=>`<button class="pa${S.extOn===k?' on':''}" data-ext="${k}"><span class="ck">${S.extOn===k?'✓':''}</span><span><span class="nm">${EXTN[k]}</span></span></button>`).join(''):'<p class="note">まだ力を取り出していない。</p>'}
-function smithClick(b){const d=b.dataset;
- if(d.hq!==undefined){smHq=+d.hq;return 1}
- if(d.sm){smMode=d.sm;return 1}
- if(d.craft){const c=smHq?CRAFT.hq:CRAFT.n;if(!canPay(c))return 1;pay(c);const it=craftItem(d.craft,smHq);S.inv.push(it);SE.drop(1);toast(it.n+' を作った');save();return 1}
- if(d.ext){S.extOn=S.extOn===d.ext?'':d.ext;SE.pick();save();return 1}
- if(d.smU){const it=find(+d.smU);if(!it)return 1;
-  if(smMode==='re'){if(S.mat.gem<3){toast('魔石が足りない');return 1}S.mat.gem-=3;reroll(it);SE.pick();toast(it.n+' になった')}
-  else if(smMode==='sv'){salvage(it);removeItem(it.u);noise(.15,.15,2500)}
-  else if(smMode==='ex'){S.ext.push(it.fx);if(!S.extOn)S.extOn=it.fx;removeItem(it.u);SE.pikon();toast('力を取り出した')}
-  save();return 1}
- return 0}
 function salvageAll(){const eqd=new Set(Object.values(S.eq));let n=0;for(const i of S.inv.slice())if(i.rar===0&&!eqd.has(i.u)&&!(i.cards||[]).length){salvage(i);removeItem(i.u);n++}save();toast(n?n+'個を分解した':'分解できるふつうの装備がない')}
 function toast(t){const o=$('#toast');o.textContent=t;o.classList.remove('on');void o.offsetWidth;o.classList.add('on')}

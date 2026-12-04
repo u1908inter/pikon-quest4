@@ -150,6 +150,28 @@ details{margin-top:10px}summary{cursor:pointer;min-height:32px;font-size:14px}
 .cins .row2 button{flex:0 1 auto}
 hr{border:0;border-top:2px dashed var(--ink)!important}
 .booku.red span.on{color:#d9002a;border-color:#d9002a;border-style:solid;font-weight:700}
+
+.eqrow{padding:0}.eqrow .eqm{flex:1;min-width:0;display:flex;align-items:center;gap:10px;background:none;border:0;text-align:left;font:inherit;color:inherit;padding:9px 10px 9px 0;min-height:52px}.eqrow .eqm .sl{margin:-9px 0}.eqrow.on{outline:3px solid var(--ac);outline-offset:-1px}
+.tagb{flex:none;margin-right:8px;font:inherit;font-size:12px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);padding:6px 10px}
+.fil button{min-width:44px;font-size:13px;height:auto;padding:4px 6px;line-height:1.2}.fil button small{display:block;font-size:10px;opacity:.7}.srt button{font-size:13px;padding:0 10px;height:38px}
+.df{display:block;font-size:11px;color:var(--ink2);margin-top:2px}.df i{font-style:normal;margin-right:5px}.df .up{color:#0f8a4c;font-weight:700}.df .dn{color:#d9002a}
+.it .tag.up{background:#0f8a4c;color:#fff;border-color:#0f8a4c}
+.new{display:inline-block;background:#e8352b;color:#fff;font-size:10px;padding:0 4px;margin-right:4px;font-weight:700;vertical-align:2px}
+.it.open{border-color:var(--ac);margin-bottom:0}
+.acts{border:2px solid var(--ac);border-top:0;background:var(--paper2);padding:8px 10px 10px;margin-bottom:10px}.acts p{margin:2px 0 6px;font-size:13px}
+.acts .row2 button{flex:1;min-height:40px;font:inherit;font-size:13px;border:2px solid var(--ink);background:var(--card);color:var(--ink)}.acts .row2 button:disabled{opacity:.45}
+.acts button.warn,.go2.warn{background:#e8352b;color:#fff;border-color:#e8352b}
+.go2{width:100%;margin:6px 0 4px;min-height:44px;background:var(--ink);color:var(--paper);border:2px solid var(--ink);font:800 14px "M PLUS Rounded 1c",sans-serif}
+.jobc.alc.sel::after{content:'連れていく'}
+.go2.ghost{background:var(--card);color:var(--ink)}.go2:disabled{opacity:.4}
+.lack{color:#d9002a}.step{font-size:13px;font-weight:700;margin:6px 0}
+.mat span small{display:block;font-size:10px;color:var(--ink2);font-weight:400}
+.cchips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.cchips button{font:inherit;font-size:12px;border:2px solid var(--ink);background:var(--card);color:var(--ink);padding:6px 8px;text-align:left}.cchips button.sel{background:var(--ac);color:#fff}.cchips small{display:block;font-size:10px;opacity:.8}
+button.acell{text-align:left;font:inherit;font-size:11px;cursor:pointer;display:block;width:100%}
+#cview{position:fixed;inset:0;z-index:60;background:rgba(4,2,10,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;padding:20px}#cview[hidden]{display:none}
+.cvin{perspective:600px}.cvin canvas{width:236px;height:328px;image-rendering:pixelated;animation:cvf .55s ease-out;filter:drop-shadow(0 0 24px rgba(180,200,255,.55))}.cvin.boss canvas{filter:drop-shadow(0 0 28px rgba(255,200,80,.75))}
+@keyframes cvf{from{transform:rotateY(90deg) scale(.6)}to{transform:none}}
+.cvt{font-size:18px;font-weight:800;margin:14px 0 4px}.cvd{font-size:12px;margin:2px 0;line-height:1.6}.cvc{font-size:11px;opacity:.6;margin-top:14px}
 </style></head><body>
 <div id="wrap">
 <canvas id="cv"></canvas>
@@ -215,7 +237,7 @@ JUST とジャスト回避のあとは「ひらめき」やすい。技は U・I
 <div id="tree"></div>
 </section>
 <section data-t="eq" hidden>
-<p class="tabnote">拾った装備を付ける・外す。色はめずらしさ（白＜青＜緑のセット＜橙のユニーク＜赤＜金の伝説）。いらない装備はまとめて分解できる。</p>
+<p class="tabnote">拾った装備を付ける・外す。色はめずらしさ（白＜青＜緑のセット＜橙のユニーク＜赤＜金の伝説）。いらない装備のまとめて分解は「鍛冶」タブで。</p>
 <div class="card">
 <div class="stats" id="stats2"></div>
 </div>
@@ -223,20 +245,28 @@ JUST とジャスト回避のあとは「ひらめき」やすい。技は U・I
 <div id="eq"></div>
 <div class="card set" id="set"></div>
 <h2>持ち物</h2>
-<div class="card bulk"><div class="lay" id="bulkR"></div><button id="bulkGo" class="go2"></button><p class="note">付けている装備・ロックした装備・カードを挿した装備・ユニークは分解しない。</p><div class="row2"><button id="lockM"></button><button id="autoSv"></button></div></div>
+<p class="note" id="eqNew" style="color:var(--ac);font-weight:700"></p>
+<div class="lay fil" id="eqFil"></div>
+<div class="lay srt" id="eqSrt"></div>
+<p class="note" style="margin:-4px 0 8px">装備をタップすると、くわしく見て「装備する・ロック・分解」ができる。上の装備欄をタップすると、その部位だけにしぼれる。</p>
 <div id="inv"></div>
 </section>
 <section data-t="smith" hidden>
-<p class="tabnote">素材（装備を分解すると手に入る）で装備を作る・効果を付け直す。ユニーク装備の力を取り出して身にまとうこともできる。行商人もここ。</p>
+<p class="tabnote">いらない装備を分解して素材にし、素材で装備を作ったり効果を付け直したりする場所。行商人もここ。</p>
 <div class="card"><div class="mat" id="mat"></div></div>
 <h2>作る</h2>
+<div class="card">
 <div class="lay" id="craftC"></div>
-<div class="lay" id="craft"></div>
+<p class="note" id="craftN" style="margin:0 0 10px"></p>
+<p class="step">作る部位をえらぶ</p>
+<div class="lay" id="craft" style="margin:0"></div>
+</div>
 <h2>手を加える</h2>
 <div class="lay" id="smMode"></div>
 <p class="note" id="smNote" style="margin:-2px 0 10px"></p>
+<div class="card bulk" id="bulkBox"><p class="step">まとめて分解</p><div class="lay" id="bulkR"></div><button id="bulkGo" class="go2"></button><p class="note">付けている装備・ロックした装備・カードを挿した装備・ユニークは分解しない。</p><div class="row2"><button id="autoSv"></button></div></div>
+<p class="step" style="margin-top:10px">1つずつ：装備をえらぶ</p>
 <div id="smList"></div>
-<div class="row2"><button id="svAll">ふつうの装備をまとめて分解</button></div>
 <h2>行商人</h2>
 <p class="note">品ぞろえは出撃するたびに変わる。素材で買える。</p>
 <div id="shop"></div>
@@ -248,17 +278,21 @@ JUST とジャスト回避のあとは「ひらめき」やすい。技は U・I
 <h2>ボスカード（1枚だけ付けられる）</h2>
 <div id="bcard"></div>
 <h2>カードを挿す</h2>
-<p class="note">装備の◇にカードを挿すと効果が加わる。挿したカードは外せない。</p>
+<p class="note">カード→装備の順にえらび、最後に確認してから挿す。挿したカードは外せない。</p>
 <div id="cins"></div>
 <h2>装備図鑑</h2>
 <div id="book" class="card"></div>
 <h2>カード帖</h2>
+<p class="note" style="margin:-4px 0 8px">手に入れたカードをタップすると、絵を見られる。</p>
 <div id="album" class="album"></div>
 </section>
 <section data-t="ally" hidden>
 <p class="tabnote">倒した魔物がまれに仲間になる。連れていくと一緒に戦い、戦うほど育つ。</p>
 <h2 id="allyH">仲間（2体まで連れていける）</h2>
 <p class="note">倒した魔物が、まれに起き上がって仲間になる。ボスもごくまれに仲間になる。仲間は戦うほど育つが、どこまで育つかは魔物しだい。</p>
+<p class="note" id="allyCnt" style="font-size:14px;color:var(--ink)"></p>
+<div id="alBulk"></div>
+<p class="note" style="margin:6px 0 8px">仲間をタップすると、連れていく・☆・別れるをえらべる。</p>
 <div id="allies"></div>
 </section>
 <section data-t="etc" hidden>
@@ -280,6 +314,7 @@ JUST とジャスト回避のあとは「ひらめき」やすい。技は U・I
 <script>
 /*@@JS@@*/
 </script>
+<div id="cview" hidden></div>
 <div id="toast"></div>
 <div id="ending" hidden><div class="crawl"></div><button class="go" id="endClose">拠点へ</button></div>
 <div id="pvBox" hidden><b id="pvName"></b><span id="pvDesc"></span><button id="pvBack">拠点にもどる</button></div>

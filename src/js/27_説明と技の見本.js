@@ -16,7 +16,7 @@ for(const k in TDESC)if(TECH[k])TECH[k].d=TDESC[k];
 /* ---------- 技の見本（拠点から、かかしを相手に技を見る） ---------- */
 ET.dummy={s:'slime',p:'dummyP',hp:1e9,sp:0,dmg:0,r:12,sc:3,ai:'still',kb:.5,sq:1};ENN.dummy='かかし';PAL.dummyP={g:'#c8b88a',d:'#8a7a50',e:'#3a2a1a',w:'#fff'};
 let PV=null;
-function startPreview(k){const keep={n:S.tech[k]?S.tech[k].n:0,teq:(S.teq[S.job]||[]).slice()};start(1);G.sp='preview';G.ns=1;G.rooms=0;G.need=1e9;G.crack=null;G.banner=null;G.AL=[];
+function startPreview(k){const keep={n:S.tech[k]?S.tech[k].n:0,teq:(S.teq[S.job]||[]).slice()};start(1);bgmLow();G.sp='preview';G.ns=1;G.rooms=0;G.need=1e9;G.crack=null;G.banner=null;G.AL=[];
  for(let i=0;i<5;i++){const e=spawn('dummy',LW/2+(i-2)*30,A.y1-150-(i%2)*26);e.hx=e.x;e.hy=e.y}
  PV={k,keep,t:1.2};$('#pad').hidden=true;$('#pvBox').hidden=false;$('#pvName').textContent=k==='__chg'?'ため攻撃：'+CHG[S.job]:TECH[k].n;$('#pvDesc').textContent=k==='__chg'?'攻撃ボタンを長押しして、離すと出る。1秒ためると最大':(TECH[k].d||'')+'　（待ち時間 '+TECH[k].cd+'秒）'}
 function previewUpd(dt){if(!PV||!G||G.sp!=='preview')return;const P=G.P;P.hp=P.max;
