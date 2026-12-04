@@ -3,7 +3,7 @@ function update(dt){const P=G.P;G.t+=dt;
  if(!G.end){
   // 出現
   if(!G.boss){G.spawnT-=dt;if(G.spawnT<=0){const n=RI(3,5)+Math.floor(G.t/40);const s=RI(0,3);for(let i=0;i<n;i++){const se=stE(),type=G.t>12&&se.f&&Math.random()<.3?se.f:se.m[RI(0,se.m.length-1)];const e=spawn(type);if(i>0){const f=G.E[G.E.length-2];e.x=Math.min(A.x1-14,Math.max(A.x0+14,f.x+R(-30,30)));e.y=Math.min(A.y1-14,Math.max(A.y0+14,f.y+R(-30,30)))}}G.spawnT=Math.max(1.6,4-G.t/50);ginRoll()}
-   G.eliteT-=dt;if(G.eliteT<=0){spawn(stE().e);G.eliteT=30;txt(LW/2,A.y0+30,'エリートが現れた','#ff9a3c',14,1.4)}
+   G.eliteT-=dt;if(G.eliteT<=0){const el=spawn(stE().e);G.eliteT=30;txt(LW/2,A.y0+30,'エリートが現れた'+(el.aff?'（'+el.aff.map(a=>AFF[a].n).join('・')+'）':''),'#ff9a3c',14,1.6)}
    if(G.kills>=G.need){G.bossT+=dt;if(G.bossT>1.2)spawn(stE().b,LW/2,A.y0+50)}}
   else{G.spawnT-=dt;if(G.spawnT<=0){G.spawnT=9}}
  }
@@ -15,9 +15,9 @@ function update(dt){const P=G.P;G.t+=dt;
  if(hasP('saisei')&&!G.end&&P.hp<P.max){P.rg=(P.rg||0)+P.max*.01*dt;if(P.rg>=1){const a=Math.floor(P.rg);P.rg-=a;P.hp=Math.min(P.max,P.hp+a)}}P.kx*=Math.pow(.001,dt);P.ky*=Math.pow(.001,dt);
  P.x=Math.min(A.x1-10,Math.max(A.x0+10,P.x));P.y=Math.min(A.y1-6,Math.max(A.y0+12,P.y));
  // 雷（回避の跡）
- for(const b of G.B){b.t-=dt;if(b.t<=0&&!b.done){b.done=1;if(b.f)b.f();else strike(b.x,b.y,ST.atk*1.6,58)}}G.B=G.B.filter(b=>!b.done);updShots(dt);updAllies(dt);updSecret(dt);updDangle(dt);updCharge(dt);updTraits(dt);
+ for(const b of G.B){b.t-=dt;if(b.t<=0&&!b.done){b.done=1;if(b.f)b.f();else strike(b.x,b.y,ST.atk*1.6,58)}}G.B=G.B.filter(b=>!b.done);updShots(dt);updAllies(dt);updSecret(dt);updDangle(dt);updCharge(dt);updTraits(dt);updHZ(dt);updEB(dt);
  // 予兆
- for(const t of G.tele){if(t.dead)continue;t.t+=dt;if(t.t>=t.d){t.dead=1;if(t.dmg){G.FX.push({k:'shock',x:t.x,y:t.y,r:t.r,t:0,d:.35});SE.slam();G.shake=Math.max(G.shake,t.r>90?9:5);part(t.x,t.y,14,'#ff8a6a',200);if(inTele(t,P.x,P.y)&&!bcOn('guard'))hurt(t.dmg)}}}
+ for(const t of G.tele){if(t.dead)continue;t.t+=dt;if(t.t>=t.d){t.dead=1;if(t.boom)bombBoom(t);if(t.dmg){G.FX.push({k:'shock',x:t.x,y:t.y,r:t.r,t:0,d:.35});SE.slam();G.shake=Math.max(G.shake,t.r>90?9:5);part(t.x,t.y,14,'#ff8a6a',200);if(inTele(t,P.x,P.y)&&!bcOn('guard'))hurt(t.dmg)}}}
  G.tele=G.tele.filter(t=>!t.dead);
  // 敵
  for(const e of G.E){e.hf-=dt;e.ib-=dt;
@@ -31,12 +31,14 @@ function update(dt){const P=G.P;G.t+=dt;
   e.x+=e.vx*dt;e.y+=e.vy*dt;const fr=Math.pow(.003,dt);e.vx*=fr;e.vy*=fr;
   const dx=P.x-e.x,dy=P.y-e.y,d=Math.hypot(dx,dy)||1;
   if(G.end){continue}
-  e.at-=dt;
+  e.at-=dt;affUpd(e,dt);
   if(e.st==='charge'){e.x+=Math.cos(e.ca)*400*dt;e.y+=Math.sin(e.ca)*400*dt;e.ct-=dt;if(e.ct<=0){e.st='';e.at=R(2.5,4)}}
+  else if(e.st==='aim2'){if(!e.tele||e.tele.dead){e.st='';fireEB(e)}}
   else if(e.st==='aim'||e.st==='slam'){if(!e.tele||e.tele.dead){if(e.st==='aim'){e.st='charge';e.ct=.45}else{e.st='';e.at=R(2.2,3.4)}}}
   else if(e.d.ai==='flee'){ginMove(e,dt);continue}
   else{let sp=e.d.sp*e.sp*(e.sl>0?.35:1);e.x+=dx/d*sp*dt;e.y+=dy/d*sp*dt;e.wd=(e.wd||0)+sp*dt/(e.d.side?22:e.d.boss?60:34);if(e.d.ai==='fly'){e.x+=Math.cos(G.t*3.2+e.sp*20)*44*dt;e.y+=Math.sin(G.t*2.6+e.sp*13)*30*dt}
    if((e.d.ai==='charge'||(e.d.boss&&e.d.side&&Math.random()<.4))&&e.at<=0&&d<230){e.st='aim';e.ca=Math.atan2(dy,dx);e.tele={k:'l',x:e.x,y:e.y,a:e.ca,len:190,w:26,t:0,d:.7,dmg:0};G.tele.push(e.tele)}
+   if(e.d.shoot&&e.at<=0&&d<240&&d>50&&G.L>=2){e.at=R(2.6,4)-Math.min(1,G.L*.05);enemyShoot(e)}
    if(e.d.ai==='slam'&&e.at<=0&&d<150){e.st='slam';e.tele={k:'c',x:e.x,y:e.y,r:76,t:0,d:1,dmg:20};G.tele.push(e.tele)}
    if(e.d.boss&&e.at<=0&&e.st===''){bossAct(e)}}
   // 押し合い
