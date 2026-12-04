@@ -91,9 +91,12 @@ h2::before{content:'';flex:none;width:14px;height:14px;background:var(--ac);tran
 #toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--ink);color:var(--paper);padding:10px 18px;font-size:14px;border:2px solid var(--ac);opacity:0;pointer-events:none;z-index:50;transition:opacity .2s,transform .2s;max-width:90%}
 #toast.on{animation:toast 2s ease forwards}@keyframes toast{0%{opacity:0;transform:translate(-50%,20px)}10%,80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,0)}}
 .sph{display:flex;align-items:center;gap:10px}.sph span{font-size:12px;color:var(--ink2)}.sph b{font-family:'Dela Gothic One',sans-serif;font-weight:400;font-size:30px;flex:1}.sph button{padding:0 12px}
-#tree{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.br h3{font-size:12px;margin:0 0 6px;padding:4px 6px;background:var(--ink);color:var(--paper);transform:skewX(-8deg)}.br h3 small{font-weight:500;font-size:9px;opacity:.7}
-.tn{display:flex;flex-direction:column;align-items:flex-start;text-align:left;width:100%;min-height:0;height:auto;padding:6px;margin:0 0 5px;border:2px solid var(--ink);background:var(--paper);box-shadow:2px 2px 0 var(--ink);font:inherit;color:var(--ink)}
-.tn.on{background:var(--ac);color:#fff}.tn.lk{opacity:.45;box-shadow:none}.tnn{font-weight:800;font-size:12px}.tnp{font-size:10px;letter-spacing:1px;color:var(--ac)}.tn.on .tnp{color:#fff}.tnd{font-size:10px;line-height:1.35;margin-top:2px}.tnd i{font-style:normal;color:#c0392b}
+#tree{position:relative;margin-top:6px}#tree svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}#tree path{fill:none;stroke:#b9b2a6;stroke-width:3;stroke-dasharray:5 4;vector-effect:non-scaling-stroke}#tree path.av{stroke:var(--ink);stroke-width:2.5;stroke-dasharray:none}#tree path.on{stroke:var(--ac);stroke-width:4;stroke-dasharray:none}
+.trtabs button{display:flex;align-items:center;gap:6px}.trtabs .sel small{background:#fff;color:var(--ac)}.trtabs small{font-family:'Dela Gothic One',sans-serif;font-size:11px;background:var(--ac);color:#fff;padding:0 6px;border-radius:8px}
+.tn{position:absolute;transform:translateX(-50%);width:44%;height:100px;display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:7px 8px;border:2px solid var(--ink);background:var(--paper);box-shadow:3px 3px 0 var(--ink);font:inherit;color:var(--ink);overflow:hidden;z-index:1}
+.tn.on{background:var(--ac);color:#fff}.tn.lk{background:#e6e0d4;color:#8d867a;box-shadow:none;border-style:dashed}.tnn{font-weight:800;font-size:14px}.tnp{font-size:11px;letter-spacing:2px;color:var(--ac)}.tn.on .tnp{color:#fff}.tnd{font-size:10.5px;line-height:1.35;margin-top:3px}.tn i{font-style:normal;font-size:10px;color:#c0392b;margin-top:auto}
+.gate{position:absolute;left:50%;transform:translate(-50%,-50%);font-size:10.5px;font-weight:800;background:var(--paper);border:2px dashed #b9b2a6;padding:2px 10px;white-space:nowrap;z-index:1;color:#8d867a}.gate.on{border:2px solid var(--ac);color:var(--ac)}
+.hub{position:absolute;left:50%;top:0;transform:translateX(-50%);background:var(--ink);color:var(--paper);font-weight:800;padding:6px 18px;z-index:1;transform:translateX(-50%) skewX(-8deg)}.tnote{position:absolute;top:-4px;left:0;right:0;margin:0;display:none}
 .bulk .go2{width:100%;margin:8px 0 4px;height:44px;background:var(--ink);color:var(--paper);border:2px solid var(--ink);font:800 14px "M PLUS Rounded 1c",sans-serif}.bulk .go2.warn{background:#e8352b}.bulk .go2:disabled{opacity:.4}
 .it.lockd .nm::before{content:'🔒';margin-right:2px}
 details{margin-top:10px}summary{cursor:pointer;min-height:32px;font-size:14px}
@@ -172,6 +175,7 @@ JUST とジャスト回避のあとは「ひらめき」やすい。技は U・I
 <h2>スキルツリー</h2>
 <div class="card sph"><span>使えるスキルポイント</span><b id="spN">0</b><button id="trReset">振り直す</button></div>
 <p class="note" style="margin:-4px 0 8px">ジョブのレベルが1上がるごとに1ポイント。マスターすると3ポイントもらえる。振り直しは何度でもできる。</p>
+<div class="lay trtabs" id="trTabs"></div>
 <div id="tree"></div>
 </section>
 <section data-t="eq" hidden>
