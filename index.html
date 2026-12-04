@@ -108,7 +108,7 @@ h2::before{content:'';flex:none;width:14px;height:14px;background:var(--ac);tran
 .tl{display:flex;flex-direction:column;align-items:flex-start;width:100%;height:auto;text-align:left;margin:0 0 4px;padding:6px 8px;border:2px solid var(--ink);background:var(--paper);font:inherit;color:var(--ink);position:relative}.tl.on{border-color:var(--ac);box-shadow:3px 3px 0 var(--ac)}.tl b{font-size:13px}.tl span{font-size:11px;color:var(--dim)}.tl em{font-style:normal;color:#b8860b;font-weight:800}.tl i{position:absolute;right:8px;top:6px;font-style:normal;font-size:11px;background:var(--ac);color:#fff;padding:0 6px}p.tl.dim{border-style:dashed;color:#9a94a0;font-size:12px}
 .spb{display:flex;flex-direction:column;align-items:flex-start;width:100%;height:auto;margin:0 0 6px;padding:8px 12px;border:2px solid var(--ink);background:var(--paper);box-shadow:3px 3px 0 var(--ink);font:inherit;color:var(--ink);text-align:left}.spb b{font-size:15px}.spb small{font-size:11px;color:var(--dim)}.spb.secret{background:#fff3bf}
 .go.gold{background:#f5b800!important;color:#15131a!important;margin-top:8px}.share{width:100%;max-width:320px;height:54px;font:12px "M PLUS Rounded 1c",sans-serif;margin:4px auto;display:block}
-.bookn{display:grid;grid-template-columns:repeat(3,1fr);font-size:12px;gap:4px}.bookn b{font-family:'Dela Gothic One',sans-serif;font-weight:400;font-size:16px;display:block}.booku{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0}.booku span{font-size:11px;padding:2px 8px;border:1px dashed #9a94a0;color:#9a94a0}.booku span.on{border:1px solid #d35f00;color:#d35f00}
+.bookn{display:grid;grid-template-columns:repeat(4,1fr);font-size:12px;gap:4px}.bookn b{font-family:'Dela Gothic One',sans-serif;font-weight:400;font-size:16px;display:block}.booku{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0}.booku span{font-size:11px;padding:2px 8px;border:1px dashed #9a94a0;color:#9a94a0}.booku span.on{border:1px solid #d35f00;color:#d35f00}
 h3.sub{font-size:13px;margin:10px 0 4px}.coll{margin:2px 0;font-size:12px;display:flex;gap:6px;color:#9a94a0}.coll span{margin-left:auto}.coll.on{color:var(--ink)}.coll.on b{color:var(--ac)}
 .tabnote{font-size:12px;line-height:1.6;margin:0 0 10px;padding:6px 10px;border-left:4px solid var(--ac);background:rgba(255,255,255,.5)}
 .tutb{width:100%;margin:10px 0 0;height:40px}
@@ -149,6 +149,7 @@ details{margin-top:10px}summary{cursor:pointer;min-height:32px;font-size:14px}
 .cins{background:var(--card);border:2px solid var(--ink);padding:10px;margin-bottom:10px}
 .cins .row2 button{flex:0 1 auto}
 hr{border:0;border-top:2px dashed var(--ink)!important}
+.booku.red span.on{color:#d9002a;border-color:#d9002a;border-style:solid;font-weight:700}
 </style></head><body>
 <div id="wrap">
 <canvas id="cv"></canvas>
@@ -377,7 +378,7 @@ const SLOTS=[['weapon','武器'],['head','頭'],['body','体'],['hand','手'],['
 const RC=['#d6d0c2','#6fb4ff','#5be37a','#ff9a3c','#ff4a4a','#ffd23a'],RCL=['#6b665e','#2563eb','#0f8a4c','#d35f00','#d9002a','#a87a00'];
 const UNI={
  blast:{n:'爆裂のガントレット',slot:'hand',rar:3,atk:4,fx:'blast',d:'吹っ飛んだ敵が壁にぶつかると大爆発'},
- pikon:{n:'ピコーンの剣',slot:'weapon',rar:4,atk:28,fx:'pikon',wt:'any',d:'どのジョブでも使える。ひらめく確率が2倍'},
+ pikon:{n:'ピコーンの剣',slot:'weapon',rar:4,atk:28,fx:'pikon',wt:'any',d:'どのジョブでも使える。ひらめく確率が2倍。ひらめいた技と極めた技が増えるほど攻撃が上がる'},
  shadow:{n:'盗賊王の首飾り',slot:'amulet',rar:3,crit:8,fx:'shadow',d:'ボスから盗むことでしか手に入らない。ジャスト回避のあと2秒間、すべての攻撃が会心になる'},
  pq3a:{n:'思い出のお守り',slot:'amulet',rar:3,hp:30,crit:5,luck:20,d:'ピコーン・クエスト3を遊んでくれた記念'},
  pq3w:{n:'勇者の剣・改',slot:'weapon',rar:3,atk:24,wt:'any',fx:'pq3',d:'前作のエンディングを見た記念。どのジョブでも使える。JUSTのたびに星が飛ぶ'},
@@ -413,10 +414,10 @@ const PASS={
  soryo:[['shinko','信仰','回復量+50%',2],['tekkai','鉄壁','受けるダメージ-15%',4],['seigeki','聖撃','JUSTの一撃で光の柱が落ちる',6],['kago','加護','HPが満タンのとき、ダメージ+30%',9],['saisei','再生','毎秒HPが1%回復',12],['shoheki','魔法障壁','8秒ごとに1回、ダメージを防ぐ',15]],
  kari:[['sogeki','狙撃','遠くの敵へのダメージ+40%',2],['chodan','跳弾','矢が壁で跳ね返る回数+1',4],['karuwaza','軽業','回避の間隔-35%',6],['takanome','鷹の目','会心+10%',9],['kyusho','急所','会心のダメージが2倍から3倍に',12],['shippu','疾風','移動速度+12%',15]]};
 const pslot=()=>S.job==='mono'?5:4,PSLOT=4,pas=()=>(S.pas[S.job]=S.pas[S.job]||[]),hasP=k=>ST&&ST.pa.has(k),sb=k=>ST&&ST.set[k]||0;
-function calc(){const J=job(),jl=S.job?jst().lv:1,s={atk:6+Math.round((jl-1)*1.2),hp:J.hp+(jl-1)*4,crit:5+(J.crit||0),area:0,spd:J.spd||0,def:0,fx:{},set:{},pa:new Set(S.job?pas().concat(S.sup&&S.sup[S.job]||[]):[])};if(S.extOn)s.fx[S.extOn]=1;for(const [sl] of SLOTS){const it=find(S.eq[sl]);if(!it)continue;s.atk+=it.atk||0;s.hp+=it.hp||0;s.crit+=it.crit||0;s.area+=it.area||0;s.spd+=it.spd||0;s.def+=it.def||0;s.luck=(s.luck||0)+(it.luck||0);s.vamp=(s.vamp||0)+(it.vamp||0);s.lg=(s.lg||0)+(it.lg?1:0);if(it.fx)s.fx[it.fx]=1;if(it.set&&(!SET[it.set].job||SET[it.set].job===S.job))s.set[it.set]=(s.set[it.set]||0)+1}
+function calc(){pikonSync();const J=job(),jl=S.job?jst().lv:1,s={atk:6+Math.round((jl-1)*1.2),hp:J.hp+(jl-1)*4,crit:5+(J.crit||0),area:0,spd:J.spd||0,def:0,fx:{},set:{},pa:new Set(S.job?pas().concat(S.sup&&S.sup[S.job]||[]):[])};if(S.extOn)s.fx[S.extOn]=1;for(const [sl] of SLOTS){const it=find(S.eq[sl]);if(!it)continue;s.atk+=it.atk||0;s.hp+=it.hp||0;s.crit+=it.crit||0;s.area+=it.area||0;s.spd+=it.spd||0;s.def+=it.def||0;s.luck=(s.luck||0)+(it.luck||0);s.vamp=(s.vamp||0)+(it.vamp||0);s.lg=(s.lg||0)+(it.lg?1:0);if(it.fx)s.fx[it.fx]=1;if(it.set&&(!SET[it.set].job||SET[it.set].job===S.job))s.set[it.set]=(s.set[it.set]||0)+1}
  cardFx(s);if(s.pa.has('shippu'))s.spd+=12;if(s.pa.has('takanome'))s.crit+=10;if(s.pa.has('kaishin'))s.crit+=12;applyPG(s);applyColl(s);if(J.adv){s.atk=Math.round(s.atk*1.2);s.hp=Math.round(s.hp*1.15)}if(S.job){s.hp=Math.round(s.hp*(1+.06*trb('hp')));s.crit+=2*trb('crit')+wtr('critx')}if(s.pa.has('muchi'))s.area+=20;s.rj=s.set.raijin||0;return ST=s}
 /* パッシブと条件でダメージを増やす（すべてたし算でまとめる） */
-function dmgMul(e){const P=G.P;let m=1+.15*(ST.lg||0)+techBuffDmg();if(hasP('oiuchi')&&e.fly)m+=.4;if(hasP('fukutsu')&&P.hp<P.max*.3)m+=.4;if(hasP('shuchu')){const[ix,iy]=inputVec();if(!ix&&!iy)m+=.35}if(hasP('hyoketsu')&&e.sl>0)m+=.5;if(hasP('sogeki')&&Math.hypot(e.x-P.x,e.y-P.y)>150)m+=.4;if(hasP('ansatsu')&&e.hp>=e.max)m+=.6;if(hasP('kago')&&P.hp>=P.max)m+=.3;return m}
+function dmgMul(e){const P=G.P;let m=1+.15*(ST.lg||0)+techBuffDmg()+redDmg();if(hasP('oiuchi')&&e.fly)m+=.4;if(hasP('fukutsu')&&P.hp<P.max*.3)m+=.4;if(hasP('shuchu')){const[ix,iy]=inputVec();if(!ix&&!iy)m+=.35}if(hasP('hyoketsu')&&e.sl>0)m+=.5;if(hasP('sogeki')&&Math.hypot(e.x-P.x,e.y-P.y)>150)m+=.4;if(hasP('ansatsu')&&e.hp>=e.max)m+=.6;if(hasP('kago')&&P.hp>=P.max)m+=.3;return m}
 /* ---------- ジョブ ---------- */
 const JOBS={
  kenshi:{c:'#1f5fff',n:'剣士',w:'剣',wt:'sword',atk:'melee',d:'近接で斬る。3発目とJUSTで敵を吹っ飛ばし、壁で跳ね返らせる',pal:'hero',hp:130,mel:{r:[50,62],arc:[1.9,2.4],dm:[1.12,1.8],kn:1},techs:['senpu','ryusei'],wn:['銅の剣','鉄の剣','鋼の剣']},
@@ -647,7 +648,7 @@ const stE=()=>STE[THK_]||STE.grass;
 let G=null;
 function start(L,ab){bgm(null);calc();$('#camp').hidden=true;$('#jobsel').hidden=true;$('#res').hidden=true;$('#ending').hidden=true;setTheme(dbgSt||(ab?abyssTheme(ab):thOf2(L)));$('#pad').hidden=false;stick=null;stickUI();fit();
  G={L,t:0,kills:0,need:70+L*9,boss:null,end:0,P:{x:LW/2,y:(A.y0+A.y1)/2,hp:ST.hp,max:ST.hp,face:-Math.PI/2,sw:-9,step:0,just:0,dash:0,dx:0,dy:0,thrust:0,hitT:new Set(),inv:0,dcd:0,cd:[0,0],kx:0,ky:0},
-  E:[],D:[],SH:[],AL:[],FX:[],cardShow:null,cardBoost:1,scoutBoost:1,PT:[],TX:[],B:[],tele:[],combo:0,ct:0,maxc:0,jc:0,found:[],spawnT:1,eliteT:25,bossT:0,slow:0,stop:0,shake:0,flash:0,flashC:'#fff',banner:null,pity:0,CH:[],HZ:[],EB:[],crack:Math.random()<(hasP('takara')?.75:.4)?makeCrack():null,dm:dmOf(L),hm:hmOf(L)};
+  E:[],D:[],SH:[],AL:[],FX:[],cardShow:null,cardBoost:1,scoutBoost:1,PT:[],TX:[],B:[],tele:[],combo:0,ct:0,maxc:0,jc:0,found:[],spawnT:1,eliteT:25,bossT:0,slow:0,stop:0,shake:0,flash:0,flashC:'#fff',banner:null,pity:0,CH:[],HZ:[],EB:[],crack:Math.random()<crackP()?makeCrack():null,dm:dmOf(L),hm:hmOf(L)};
  if(ab)abyssSetup(ab);else{roomInit();if(L===MAXL){G.dm*=.8;G.hm*=.85}}startAllies();techBtns();SE.lv();G.banner=ab?{a:'深淵 '+ab+'層',b:'3分以内に番人を倒せ',t:0,d:2.6,c:'#c070ff'}:{a:(STORY[L]||[TH.n])[0],b:STORY[L]?STORY[L][1]:TH.n,t:0,d:3,c:'#ffd34e'}}
 function techBtns(){tk().forEach((k,i)=>{const b=$(TBTN[i]);b.hidden=!k||!S.tech[k];if(!k)return;b.firstChild.nodeValue=TECH[k].s})}
 function spawn(type,x,y){const d=ET[type];if(x===undefined){const s=RI(0,3);x=s===0?A.x0+14:s===1?A.x1-14:R(A.x0+20,A.x1-20);y=s===2?A.y0+14:s===3?A.y1-14:R(A.y0+20,A.y1-20)}
@@ -682,10 +683,10 @@ function blast(x,y){G.FX.push({k:'boom',x,y,t:0,d:.4,r:70});part(x,y,26,'#ff9a3c
 function strike(x,y,dmg,r){G.FX.push({k:'strike',x,y,t:0,d:.25});part(x,y,16,'#7fe0ff',200,1);SE.thunder();G.shake=Math.max(G.shake,3);
  for(const e of G.E){if(e.dead)continue;if(Math.hypot(e.x-x,e.y-y)<r+e.r)damage(e,dmg,{src:'thunder',kx:0,ky:0})}}
 
-function dodgePress(){const P=G.P;if(G.end)return;cmdPush('d');if(P.dcd>0||P.dash>0||P.jump)return;P.chg=0;P.chgF=0;let[ix,iy]=inputVec();if(!ix&&!iy){ix=Math.cos(P.face);iy=Math.sin(P.face)}const l=Math.hypot(ix,iy);P.dx=ix/l;P.dy=iy/l;P.dash=.18;P.inv=.32;P.dcd=.5*(hasP('karuwaza')?.65:1);P.thrust=0;SE.dodge();
+function dodgePress(){const P=G.P;if(G.end)return;cmdPush('d');if(P.dcd>0||P.dash>0||P.jump)return;P.chg=0;P.chgF=0;let[ix,iy]=inputVec();if(!ix&&!iy){ix=Math.cos(P.face);iy=Math.sin(P.face)}const l=Math.hypot(ix,iy);P.dx=ix/l;P.dy=iy/l;P.dash=.18;P.inv=.32;redDodge();P.dcd=.5*(hasP('karuwaza')?.65:1);P.thrust=0;SE.dodge();
  let j=false;for(const t of G.tele){if(!t.dead&&t.dmg&&t.t>t.d-(hasP('mikiri')?.55:.35)&&inTele(t,P.x,P.y))j=true}
  for(const e of G.E)if(!e.dead&&e.st==='charge'&&Math.hypot(e.x-P.x,e.y-P.y)<(hasP('mikiri')?115:80))j=true;
- if(j){S.st.jd=(S.st.jd||0)+1;jdodgeHook();G.slow=.75;SE.jdodge();txt(P.x,P.y-56,'ジャスト回避！','#7fe0ff',16,.9);G.flash=.18;G.flashC='#7fe0ff';P.inv=.7;G.jc++;justEvent()}
+ if(j){S.st.jd=(S.st.jd||0)+1;jdodgeHook();G.slow=.75;redJust();SE.jdodge();txt(P.x,P.y-56,'ジャスト回避！','#7fe0ff',16,.9);G.flash=.18;G.flashC='#7fe0ff';P.inv=.7;G.jc++;justEvent()}
  if(ST.rj>=2)G.B.push({x:P.x,y:P.y,t:.15})}
 function justEvent(){if(G.sp==='preview')return;const left=job().techs.filter(k=>!S.tech[k]);if(!left.length)return;G.pity++;const p=bcOn('time')||G.sp==='secret'?1:(S.job==='hirame'?3:1)*(hasP('hpk')?3:1)*.12*(ST.fx.pikon?2:1)*(1+.25*trb('pk'));if(Math.random()<p||G.pity>=6){G.pity=0;learn(S.job==='hirame'?left[RI(0,left.length-1)]:left[0])}}
 function learn(k){hint('tech');S.tech[k]={n:0};S.st.learnN=(S.st.learnN||0)+1;autoEquip(k);save();SE.pikon();G.stop=Math.max(G.stop,.45);G.flash=.3;G.flashC='#ffd34e';G.banner={a:'ピコーン！',b:TECH[k].n+' をひらめいた！',t:0,d:2.4,c:'#ffd34e',bulb:1};techBtns()}
@@ -700,10 +701,10 @@ function techFire(k,lv,mult,n){const P=G.P;
  else if(k!=='ryusei')techJob(k,lv,mult,nearest(P.x,P.y,300));
  else{P.dx=Math.cos(P.face);P.dy=Math.sin(P.face);P.dash=.22;P.inv=.3;P.thrust=mult;P.hitT=new Set();G.FX.push({k:'streak',x:P.x,y:P.y-14,a:P.face,t:0,d:.35,lv});tone('square',600,.2,.06,1600)}}
 function inTele(t,x,y){if(t.k==='c')return Math.hypot(x-t.x,y-t.y)<t.r;const dx=x-t.x,dy=y-t.y,c=Math.cos(t.a),s=Math.sin(t.a),u=dx*c+dy*s,v=-dx*s+dy*c;return u>0&&u<t.len&&Math.abs(v)<t.w/2}
-function hurt(dmg){const P=G.P;if(P.inv>0||G.end)return;if(P.bar>0&&G.t<(P.barT||0)){P.bar--;P.inv=.5;txt(P.x,P.y-50,'バリア！','#c08aff',13);tone('sine',1100,.15,.05,500);G.FX.push({k:'ring',x:P.x,y:P.y,t:0,d:.3,r:30});return}if(paladinBlock())return;if(hasP('shoheki')&&G.t-(P.shT===undefined?-99:P.shT)>=8){P.shT=G.t;P.inv=.5;txt(P.x,P.y-50,'障壁！','#c08aff',13);tone('sine',1200,.2,.06,600);return}dmg=Math.round(dmg*G.dm*(job().atk==='melee'?.65:1)*(G.t<(P.defT||0)?.5:1)*(hasP('tekkai')?.85:1)*(1-Math.min(50,ST.def)/100)*(bcOn('abyss')?3:1));P.hp-=dmg;G.hurtN=(G.hurtN||0)+1;P.inv=.7;SE.hurt();G.shake=Math.max(G.shake,6);G.flash=.12;G.flashC='#ff3040';txt(P.x,P.y-50,'-'+dmg,'#ff6b6b',14);G.combo=0;
+function hurt(dmg){const P=G.P;if(P.inv>0||G.end)return;if(P.bar>0&&G.t<(P.barT||0)){P.bar--;P.inv=.5;txt(P.x,P.y-50,'バリア！','#c08aff',13);tone('sine',1100,.15,.05,500);G.FX.push({k:'ring',x:P.x,y:P.y,t:0,d:.3,r:30});return}if(paladinBlock())return;if(hasP('shoheki')&&G.t-(P.shT===undefined?-99:P.shT)>=8){P.shT=G.t;P.inv=.5;txt(P.x,P.y-50,'障壁！','#c08aff',13);tone('sine',1200,.2,.06,600);return}dmg=Math.round(dmg*G.dm*(job().atk==='melee'?.65:1)*(G.t<(P.defT||0)?.5:1)*(hasP('tekkai')?.85:1)*(1-Math.min(50,ST.def)/100)*(bcOn('abyss')?3:1)*redHurtMul());P.hp-=dmg;G.hurtN=(G.hurtN||0)+1;P.inv=.7;SE.hurt();G.shake=Math.max(G.shake,6);G.flash=.12;G.flashC='#ff3040';txt(P.x,P.y-50,'-'+dmg,'#ff6b6b',14);G.combo=0;
  if(P.hp<=0){P.hp=0;G.end={k:'over',t:0};G.banner={a:'力尽きた…',b:'拾った装備は持ち帰れる',t:0,d:9,c:'#ff6b6b'}}}
 function rjPick(){const miss=SET.raijin.p.filter(k=>!S.inv.some(i=>i.k===k));const a=miss.length?miss:SET.raijin.p;return a[RI(0,a.length-1)]}
-function roll(e){const L=G.L;if(e.mini)return;mapRoll(e);mapBossLoot(e);goldLoot(e);legendRoll(e);if(e.d.metal){drop(e,gen(1,L));drop(e,gen(1,L));return}if(Math.random()<1/400)return drop(e,mk('pikon'));
+function roll(e){const L=G.L;if(e.mini)return;mapRoll(e);mapBossLoot(e);goldLoot(e);legendRoll(e);if(redRoll(e)&&!e.d.boss)return;if(e.d.metal){drop(e,gen(1,L));drop(e,gen(1,L));return}
  if(e.d.boss){if(!S.gotU||Math.random()<.08){drop(e,mk('blast'));S.gotU=1}if(Math.random()<.6)drop(e,mkSet(JSETOF[S.job],L));else if(Math.random()<.4)drop(e,mk(rjPick()));drop(e,gen(1,L));return}
  if(e.d.elite){if(Math.random()<.25)drop(e,mkSet(JSETOF[S.job],L));else if(Math.random()<.2)drop(e,mk(rjPick()));drop(e,gen(Math.random()<.5?1:0,L));return}
  const r=Math.random()*(hasP('gouyoku')?.45:1)/(1+(ST.luck||0)/100);if(r<.015)drop(e,gen(1,L));else if(r<.05)drop(e,gen(0,L));else if(r<.08)drop(e,{heart:1,rar:0})}
@@ -972,17 +973,17 @@ function drawCardShow(rdt){const c=G.cardShow;c.t+=rdt;const t=c.t,cx=LW/2,cy=LH
 const RUMOR=['盾を持つ魔物は、JUSTか壁への一撃でないとなかなか崩せないらしい','魔物の放つ弾は、剣や拳でタイミングよく弾き返せるそうだ','第8層より深くでは、金色に輝く伝説の装備が眠っているらしい','銀色に光るスライムを見たら、逃がしてはならない。とても硬いが、会心なら…','キングスライムのカードを持つ者は、ひと振りで二度斬るらしい…','森の主のカードは、赤い印の一撃を寄せつけないという','砂の大蠍のカードを持つと、時の流れがゆるやかに見えるとか','氷狼のカードを持つ者が吹き飛ばした魔物は、凍りついて砕けるそうだ','魔将ガルドンのカード…爆炎をまとい、自らも焼くという','倒した魔物が、まれに起き上がって仲間になりたがるらしい','4つの穴があいた装備を見た者がいるらしい','ジャスト回避を極めた者のもとに、拳ひとつで戦う師匠が現れるという'];
 
 /* ---------- 仲間 ---------- */
-const allyN=t=>ENN[t]||ET[t].n,isBossA=a=>!!ET[a.t].boss;
-const allyHp=a=>Math.round((Math.max(40,isBossA(a)?220:ET[a.t].hp)*.6+30+a.lv*9)*1.6*(S.job==='mamono'?1.4:1)),allyAtk=a=>(ST.atk*.5+a.lv*1.5)*(G&&G.t<(G.P.alT||0)?2:1)*(ET[a.t].metal?1.5:1)*(isBossA(a)?1.6:1)*(S.job==='mamono'?1.6:1)*(hasP('kizuna')?1.4:1)*(sb('juuou')>=6?5:1),PMAX=()=>S.job==='mamono'?3:2;
+const hasKan=()=>typeof ST!=='undefined'&&ST&&ST.fx&&ST.fx.kanmuri,allyN=t=>ENN[t]||ET[t].n,isBossA=a=>!!ET[a.t].boss;
+const allyHp=a=>Math.round((Math.max(40,isBossA(a)?220:ET[a.t].hp)*.6+30+a.lv*9)*1.6*(S.job==='mamono'?1.4:1)),allyAtk=a=>(ST.atk*.5+a.lv*1.5)*(G&&G.t<(G.P.alT||0)?2:1)*(ET[a.t].metal?1.5:1)*(isBossA(a)?1.6:1)*(S.job==='mamono'?1.6:1)*(hasP('kizuna')?1.4:1)*(sb('juuou')>=6?5:1)*(hasKan()?1.5:1),PMAX=()=>(S.job==='mamono'?3:2)+(hasKan()?1:0);
 function rollCap(){const r=Math.random();return r<.7?RI(10,20):r<.95?RI(21,40):RI(41,99)}
 function scoutRoll(e){if(G.end||G.sp==='preview'||!allyN(e.type))return;const p=e.d.metal?.2:(e.d.boss?(e.d.maou?1/120:1/40):e.d.elite?1/30:1/80)*G.scoutBoost*(hasP('yobikake')?2:1)*(G.nawaT>G.t?8:1);if(Math.random()>=p)return;
  const a={t:e.type,lv:1,xp:0,cap:e.d.metal?RI(60,99):e.d.boss?RI(40,99):rollCap(),id:S.uid++};S.allies.push(a);let joined=false;if(S.party.length<PMAX()){S.party.push(a.id);joined=true;const o={a,x:e.x,y:e.y,hp:allyHp(a),max:allyHp(a),cd:0,wd:0,inv:1};G.AL.push(o)}
  part(e.x,e.y-e.r,16,'#ff7ab8',120,1);SE.pikon();G.banner={a:e.d.boss?'ボスが仲間になった！':'仲間になった！',b:allyN(e.type)+'が起き上がって、仲間になりたそうにこちらを見ている',t:0,d:2.6,c:'#ff9ac0'};G.stop=Math.max(G.stop,.3);hint('ally');setTimeout(checkUnlock,2800);if(!joined)txt(e.x,e.y-40,'拠点で待っている','#ff9ac0',11,1.4);save()}
-function startAllies(){G.AL=[];for(const id of S.party.slice(0,PMAX())){const a=S.allies.find(q=>q.id===id);if(!a)continue;const h=allyHp(a);G.AL.push({a,x:G.P.x+[-22,22,0][G.AL.length],y:G.P.y+18+(G.AL.length>1?14:0),hp:h,max:h,cd:0,wd:0,inv:0})}}
+function startAllies(){G.AL=[];for(const id of S.party.slice(0,PMAX())){const a=S.allies.find(q=>q.id===id);if(!a)continue;const h=allyHp(a);G.AL.push({a,x:G.P.x+[-22,22,0,0][G.AL.length],y:G.P.y+18+(G.AL.length>1?14:0)+(G.AL.length>2?14:0),hp:h,max:h,cd:0,wd:0,inv:0})}}
 function allyXP(e){const add=e.d.metal?60:Math.max(1,Math.round(e.max/G.hm/14*(hasP('shiiku')?1.5:1)));for(const o of G.AL){if(o.down)continue;const a=o.a;if(a.lv>=a.cap)continue;a.xp+=add;while(a.lv<a.cap&&a.xp>=xpNeed(a.lv)){a.xp-=xpNeed(a.lv);a.lv++;allyLearn(a);const h=allyHp(a);o.max=h;o.hp=Math.min(h,o.hp+12);txt(o.x,o.y-30,allyN(a.t)+' Lv'+a.lv,'#ff9ac0',11,1.1);if(a.lv>=a.cap)txt(o.x,o.y-44,'成長の限界に達した','#ffd34e',10,1.4)}}}
 function updAllies(dt){const P=G.P;for(const o of G.AL){if(o.down){if(sb('juuou')>=2){o.dt=(o.dt||0)+dt;if(o.dt>=10){o.down=0;o.dt=0;o.hp=Math.round(o.max*.5);o.inv=1.5;txt(o.x,o.y-30,allyN(o.a.t)+'が起き上がった','#ff9ac0',11,1.2);part(o.x,o.y-10,10,'#ff9ac0',90,1)}}continue}o.cd-=dt;o.inv-=dt;allySkill(o,dt);const tgt=nearest(o.x,o.y,230);let tx,ty,sp=118;
   if(tgt&&!G.end){tx=tgt.x;ty=tgt.y;const d=Math.hypot(tx-o.x,ty-o.y);if(d<tgt.r+16){sp=0;if(o.cd<=0){o.cd=.75;const an=Math.atan2(ty-o.y,tx-o.x);const lj=sb('juuou')>=4&&!tgt.d.boss;damage(tgt,allyAtk(o.a),{kx:Math.cos(an)*(lj?420:160),ky:Math.sin(an)*(lj?420:160),launch:lj,src:'ally'});part((o.x+tx)/2,(o.y+ty)/2-10,4,'#ff9ac0',80)}}}
-  else{const i=G.AL.indexOf(o);tx=P.x+[-24,24,0][i];ty=P.y+20+(i>1?16:0);if(Math.hypot(tx-o.x,ty-o.y)<14)sp=0}
+  else{const i=G.AL.indexOf(o);tx=P.x+([-24,24,0,0][i]||0);ty=P.y+20+(i>1?16:0)+(i>2?16:0);if(Math.hypot(tx-o.x,ty-o.y)<14)sp=0}
   if(sp){const dx=tx-o.x,dy=ty-o.y,d=Math.hypot(dx,dy)||1;o.x+=dx/d*sp*dt;o.y+=dy/d*sp*dt;o.wd+=sp*dt/30;o.face=Math.atan2(dy,dx)}
   o.x=Math.min(A.x1-10,Math.max(A.x0+10,o.x));o.y=Math.min(A.y1-6,Math.max(A.y0+12,o.y));
   if(o.inv<=0&&!G.end)for(const e of G.E){if(e.dead||e.fly)continue;if(Math.hypot(e.x-o.x,e.y-o.y)<e.r+9){o.hp-=Math.round(e.d.dmg*G.dm*.6*(hasP('mamori')?.6:1));o.inv=.7;o.hf=.1;if(o.hp<=0){o.hp=0;o.down=1;txt(o.x,o.y-30,allyN(o.a.t)+'はたおれた','#aaa',11,1.4)}break}}}}
@@ -1384,19 +1385,20 @@ function techClick(b){const d=b.dataset;if(d.tprev){au();startPreview(d.tprev);r
 /* ===== 14 収集の仕上げ ===== */
 /* 装備図鑑：拾った装備の名前（ユニーク・セット・伝説）を記録 */
 function bookAdd(it){if(!it||it.heart)return;const key=it.k?'u:'+it.k:it.set?'s:'+it.n:it.lg?'l:'+it.slot:null;if(key&&!S.book[key]){S.book[key]=1;return 1}return 0}
-const BOOKU=['blast','pikon','shadow'],setPieces=()=>Object.keys(SET).reduce((a,k)=>a+(SET[k].job?6:3),0);
-function bookCount(){let u=0,s=0,l=0;for(const k in S.book){if(k[0]==='u')u++;else if(k[0]==='s')s++;else l++}return{u,s,l}}
+const BOOKU=['blast','shadow'],setPieces=()=>Object.keys(SET).reduce((a,k)=>a+(SET[k].job?6:3),0);
+function bookCount(){let u=0,s=0,l=0;let r=0;for(const k in S.book){if(k[0]==='u'){if(REDK.includes(k.slice(2)))r++;else u++}else if(k[0]==='s')s++;else l++}return{u,s,l,r}}
 /* 収集の報酬（条件を満たすと自動でもらえる。ずっと効く） */
 const COLL=[['c6','カードを6種類集める',()=>Object.keys(S.cards).length>=6,{atk:2},'攻撃+2%'],['c12','カードを12種類集める',()=>Object.keys(S.cards).length>=12,{hp:4},'HP+4%'],
  ['call','ふつうのカードを全種類集める',()=>Object.keys(CARD).every(k=>S.cards[k]),{atk:5},'攻撃+5%'],['b1','ボスカードを1枚手に入れる',()=>Object.keys(S.bcards).length>=1,{crit:2},'会心+2%'],
  ['ball','ボスカードを全種類集める',()=>Object.keys(BCARD).every(k=>S.bcards[k]),{atk:8},'攻撃+8%'],['s12','セット装備を12種類記録する',()=>bookCount().s>=12,{hp:4},'HP+4%'],
  ['s30','セット装備を30種類記録する',()=>bookCount().s>=30,{atk:4},'攻撃+4%'],['u3','ユニーク装備をすべて記録する',()=>BOOKU.every(k=>S.book['u:'+k]),{crit:3},'会心+3%'],
- ['l1','伝説の装備を手に入れる',()=>bookCount().l>=1,{luck:15},'幸運+15%'],['a5','5種類の魔物を仲間にする',()=>new Set(S.allies.map(a=>a.t)).size>=5,{hp:5},'HP+5%'],
+ ['r1','赤の装備を手に入れる',()=>bookCount().r>=1,{atk:5},'攻撃+5%'],['l1','伝説の装備を手に入れる',()=>bookCount().l>=1,{luck:15},'幸運+15%'],['a5','5種類の魔物を仲間にする',()=>new Set(S.allies.map(a=>a.t)).size>=5,{hp:5},'HP+5%'],
  ['j9','9つのジョブを開放する',()=>JK.filter(jobOpen).length>=9,{atk:3},'攻撃+3%']];
 function collCheck(){const got=[];for(const c of COLL)if(!S.rew[c[0]]&&c[2]()){S.rew[c[0]]=1;got.push(c)}if(got.length){save();setTimeout(()=>{SE.pikon();toast('収集の報酬：'+got.map(c=>c[4]).join('、'))},600)}}
 function applyColl(s){let a=0,h=0;for(const c of COLL)if(S.rew[c[0]]){const r=c[3];a+=r.atk||0;h+=r.hp||0;s.crit+=r.crit||0;s.luck=(s.luck||0)+(r.luck||0)}s.atk=Math.round(s.atk*(1+a/100));s.hp=Math.round(s.hp*(1+h/100))}
-function campBook(){const b=bookCount(),lst=Object.keys(S.book).filter(k=>k[0]!=='l');$('#book').innerHTML=`<div class="bookn"><span>ユニーク <b>${b.u}/${BOOKU.length}</b></span><span>セット <b>${b.s}/${setPieces()}</b></span><span>伝説 <b>${b.l}/7</b></span></div>`+
+function campBook(){const b=bookCount(),lst=Object.keys(S.book).filter(k=>k[0]!=='l');$('#book').innerHTML=`<div class="bookn"><span>ユニーク <b>${b.u}/${BOOKU.length}</b></span><span>セット <b>${b.s}/${setPieces()}</b></span><span>伝説 <b>${b.l}/7</b></span><span>赤 <b>${b.r}/${REDK.length}</b></span></div>`+
  `<div class="booku">${BOOKU.map(k=>`<span class="${S.book['u:'+k]?'on':''}">${S.book['u:'+k]?UNI[k].n:'？？？'}</span>`).join('')}</div>`+
+ `<div class="booku red">${REDK.map(k=>`<span class="${S.book['u:'+k]?'on':''}">${S.book['u:'+k]?UNI[k].n:'？？？'}</span>`).join('')}</div>`+
  `<h3 class="sub">収集の報酬</h3>`+COLL.map(c=>`<p class="coll${S.rew[c[0]]?' on':''}"><b>${S.rew[c[0]]?'✓':'・'}</b>${c[1]}<span>${c[4]}</span></p>`).join('')}
 /* 仲間が固有の技をひらめく（Lv5から、レベルが上がるたびに少しずつ） */
 const ASK={chase:['のしかかり','ぶつかって吹っ飛ばす'],fly:['急降下','上から突っこんで敵を止める'],charge:['突進','一直線に駆け抜ける'],slam:['地響き','まわりをまとめて吹っ飛ばす'],flee:['メタル斬り','硬い体で大ダメージ']};
@@ -1416,8 +1418,8 @@ function startSp(kind){const L=Math.max(1,Math.min(MAXL,S.clr));start(L);G.sp=ki
  if(kind==='daily'){const d=dailyInfo();setTheme(d.th);G.hm=hmOf(d.L)*1.5;G.dm=dmOf(d.L);G.need=50;G.daily=d;G.banner={a:'今日の深淵',b:d.date+'　'+d.mod.n,t:0,d:2.6,c:'#c070ff'}}
  save()}
 function mapBossLoot(e){if(G.sp!=='map'||!e.d.boss)return;const it=S.ending&&Math.random()<.35?legend(gen(1,G.L)):Math.random()<.5?mk(BOOKU[RI(0,BOOKU.length-1)]):mkSet(JSETOF[S.job],G.L+2);drop(e,it);drop(e,gen(1,G.L+2))}
-/* ひみつの階層：ピコーンの剣と伝説の装備を両方付けていると入口が見える */
-const secretOpen=()=>{const eqs=Object.values(S.eq).map(find).filter(Boolean);return eqs.some(i=>i.k==='pikon')&&eqs.some(i=>i.lg)};
+/* ひみつの階層：ピコーンの剣か、伝説の装備を2つ付けていると入口が見える */
+const secretOpen=()=>{const eqs=Object.values(S.eq).map(find).filter(Boolean);return eqs.some(i=>i.k==='pikon')||eqs.filter(i=>i.lg).length>=2};
 function secretUpd(dt){if(G.sp!=='secret'||G.end)return;G.secretT-=dt;if(G.secretT<=0){clearStage();return}if(G.E.filter(e=>!e.dead).length<10){const e=spawn('slime');e.pk=1;e.max=e.hp=Math.round(e.hp*.5)}}
 /* 黄金の間：1層を一度もダメージを受けずに突破すると入口がひらく（第5層から） */
 function goldUpd(dt){if(G.sp!=='gold'||G.end)return;G.goldT-=dt;if(G.goldT<=0){clearStage();return}if(G.E.filter(e=>!e.dead).length<6){const e=spawn('gin');e.gold=1;e.life=99;e.max=e.hp=3;e.sp=.6}}
@@ -1527,7 +1529,7 @@ function roomBoss(){const r=G.room,se=stE();let e;
 function roomClear(){const P=G.P;G.boss=null;G.bossT=0;G.rk=0;for(const e of G.E)if(!e.dead){e.dead=1;e.gone=1;part(e.x,e.y-e.r,8,'#ccc',100)}G.tele=[];G.EB=[];G.HZ=[];
  for(const o of G.D)if(!o.it.heart)G.kept.push(o.it);G.D=[];P.hp=Math.min(P.max,P.hp+Math.round(P.max*.15));
  hint('room');SE.clear();G.banner={a:'部屋突破！',b:'奥へ進む… 次は'+ROOMN[G.room+1],t:0,d:2.2,c:'#ffd34e'};G.fade={t:0,d:2.2,sw:0}}
-function roomFade(dt){const f=G.fade;f.t+=dt;if(!f.sw&&f.t>=f.d*.55){f.sw=1;const P=G.P;G.room++;G.need=roomNeed(G.L,G.room);P.x=LW/2;P.y=A.y1-30;P.kx=P.ky=0;P.jump=null;P.jz=0;makePillars();G.CH=[];G.crack=Math.random()<(hasP('takara')?.75:.4)?makeCrack():null;G.spawnT=1.2;G.eliteT=25;for(const o of G.AL){o.x=P.x+R(-24,24);o.y=P.y+12;if(o.down){o.down=0;o.dt=0;o.hp=Math.round(o.max*.5)}}}
+function roomFade(dt){const f=G.fade;f.t+=dt;if(!f.sw&&f.t>=f.d*.55){f.sw=1;const P=G.P;G.room++;G.need=roomNeed(G.L,G.room);P.x=LW/2;P.y=A.y1-30;P.kx=P.ky=0;P.jump=null;P.jz=0;makePillars();G.CH=[];G.crack=Math.random()<crackP()?makeCrack():null;G.spawnT=1.2;G.eliteT=25;for(const o of G.AL){o.x=P.x+R(-24,24);o.y=P.y+12;if(o.down){o.down=0;o.dt=0;o.hp=Math.round(o.max*.5)}}}
  if(f.t>=f.d)G.fade=null}
 function drawFade(){if(!G||!G.fade)return;const f=G.fade,q=f.t/f.d,a=q<.4?0:q<.55?(q-.4)/.15:q<.75?1:1-(q-.75)/.25;if(a<=0)return;g.save();g.globalAlpha=Math.min(1,a);g.fillStyle='#0d0a14';g.fillRect(0,0,LW,LH);g.globalAlpha=Math.min(1,a);g.font='800 22px "M PLUS Rounded 1c",sans-serif';g.textAlign='center';g.fillStyle='#f2ede4';g.fillText(ROOMN[Math.min(4,G.room+(f.sw?0:1))],LW/2,LH*.42);g.font='700 12px "M PLUS Rounded 1c",sans-serif';g.fillStyle='#b9b2a6';g.fillText((STORY[G.L]?STORY[G.L][0]:TH.n)+'　'+Math.min(4,G.room+(f.sw?0:1))+' / 4',LW/2,LH*.42+24);g.restore()}
 /* ---------- 技の説明 ---------- */
@@ -1578,6 +1580,32 @@ const HINTS={drop:'装備が落ちた！突破すると持ち帰れる。拠点�
 function hint(k){if(!S||S.hints[k]||!G||G.sp==='preview')return;S.hints[k]=1;G.hint={s:HINTS[k],t:0,d:5.5}}
 function drawHint(){if(!G||!G.hint)return;const h=G.hint;h.t+=1/60;if(h.t>h.d){G.hint=null;return}const a=Math.min(1,h.t*4,(h.d-h.t)*2),w=LW-24;g.save();g.globalAlpha=a;g.font='700 11px "M PLUS Rounded 1c",sans-serif';const lines=[];let cur='';for(const ch of h.s){if(g.measureText(cur+ch).width>w-36){lines.push(cur);cur=ch}else cur+=ch}lines.push(cur);const hh=14+lines.length*15,y=64;
  g.fillStyle='rgba(21,19,26,.88)';g.fillRect(12,y,w,hh);g.fillStyle='#ffd34e';g.fillRect(12,y,4,hh);g.font='800 13px "M PLUS Rounded 1c",sans-serif';g.fillText('💡',20,y+20);g.font='700 11px "M PLUS Rounded 1c",sans-serif';g.fillStyle='#f2ede4';lines.forEach((l,i)=>g.fillText(l,40,y+19+i*15));g.restore()}
+/* ===== 赤の装備：ほとんどの人が手に入らない、とんでもない物 ===== */
+/* どこで落ちるかは決まっている。確率はとても低い */
+Object.assign(UNI,{
+ kanmuri:{n:'スライム王の冠',slot:'head',rar:4,hp:40,fx:'kanmuri',d:'キングスライムがごくまれに落とす。連れていける仲間+1、仲間の攻撃+50%'},
+ kegawa:{n:'氷狼の毛皮',slot:'body',rar:4,hp:60,spd:15,fx:'kegawa',d:'氷狼フェンリルがごくまれに落とす。回避すると、まわりの敵が凍りつく'},
+ sunadokei:{n:'砂時計の小手',slot:'hand',rar:4,atk:8,fx:'sunadokei',d:'砂の大蠍がごくまれに落とす。ジャスト回避で時間がゆっくりになり、技の待ち時間がなくなる'},
+ ginkutsu:{n:'銀色の靴',slot:'feet',rar:4,spd:30,luck:50,d:'はぐれ銀スライムがごくまれに落とす。とても速く走れて、運がとても良くなる'},
+ maouyubi:{n:'魔王の指輪',slot:'ring',rar:4,atk:12,fx:'maouyubi',d:'深淵の魔王がごくまれに落とす。与えるダメージ+40%、受けるダメージ+30%'},
+ ougon:{n:'黄金の首飾り',slot:'amulet',rar:4,crit:10,luck:30,fx:'ougon',d:'黄金の間の黄金スライムがごくまれに落とす。どの部屋にも隠し部屋のひびが出る'}
+});
+const REDK=['pikon','kanmuri','kegawa','sunadokei','ginkutsu','maouyubi','ougon'];
+const RED_SRC={kingS:['kanmuri',1/250],fenrir:['kegawa',1/250],scorpionB:['sunadokei',1/250],maou:['maouyubi',1/200]};
+/* ピコーンの剣はどの敵からでも落ちる（1/12000） */
+function redRoll(e){if(G.sp==='preview')return 0;
+ if(Math.random()<1/12000){drop(e,mk('pikon'));return 1}
+ if(e.gold&&Math.random()<1/300){drop(e,mk('ougon'));return 1}
+ if(e.d.metal&&!e.gold&&Math.random()<1/40){drop(e,mk('ginkutsu'));return 1}
+ const s=RED_SRC[e.type];if(s&&Math.random()<s[1]){drop(e,mk(s[0]));return 1}return 0}
+/* 育つ剣：ひらめいた技と極めた技の数で攻撃が上がる */
+function pikonAtk(){let n=0,k=0;for(const t in S.tech){n++;if(S.tech[t].n>=KIWAMI)k++}return 20+Math.round(n*.5)+k}
+function pikonSync(){for(const it of S.inv)if(it.k==='pikon')it.atk=pikonAtk()}
+/* 効果 */
+function redDodge(){if(!ST.fx.kegawa)return;const P=G.P;for(const e of G.E){if(e.dead||Math.hypot(e.x-P.x,e.y-P.y)>110)continue;e.sl=Math.max(e.sl||0,1.6)}G.FX.push({k:'ring',x:P.x,y:P.y,t:0,d:.35,r:110});part(P.x,P.y-10,10,'#bfe6ff',120,1)}
+function redJust(){if(!ST.fx.sunadokei)return;const P=G.P;G.slow=Math.max(G.slow,1.4);if(P.cd)for(let i=0;i<P.cd.length;i++)P.cd[i]=0;txt(P.x,P.y-88,'時よ、ゆるやかに','#ffe08a',11,1)}
+const redHurtMul=()=>ST.fx.maouyubi?1.3:1,redDmg=()=>ST.fx.maouyubi?.4:0;
+const crackP=()=>ST.fx.ougon?1:hasP('takara')?.75:.4;
 /* ---------- 拠点 ---------- */
 function jobCv(k){const f=frame('hero3',JOBS[k].pal,3,.5),c=document.createElement('canvas');c.width=f.c.width;c.height=f.c.height;c.getContext('2d').drawImage(f.c,0,0);return c}
 function jobSel(){const o=$('#jobsel');o.hidden=false;$('#camp').hidden=true;

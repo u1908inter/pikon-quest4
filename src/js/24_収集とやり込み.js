@@ -1,19 +1,20 @@
 /* ===== 14 収集の仕上げ ===== */
 /* 装備図鑑：拾った装備の名前（ユニーク・セット・伝説）を記録 */
 function bookAdd(it){if(!it||it.heart)return;const key=it.k?'u:'+it.k:it.set?'s:'+it.n:it.lg?'l:'+it.slot:null;if(key&&!S.book[key]){S.book[key]=1;return 1}return 0}
-const BOOKU=['blast','pikon','shadow'],setPieces=()=>Object.keys(SET).reduce((a,k)=>a+(SET[k].job?6:3),0);
-function bookCount(){let u=0,s=0,l=0;for(const k in S.book){if(k[0]==='u')u++;else if(k[0]==='s')s++;else l++}return{u,s,l}}
+const BOOKU=['blast','shadow'],setPieces=()=>Object.keys(SET).reduce((a,k)=>a+(SET[k].job?6:3),0);
+function bookCount(){let u=0,s=0,l=0;let r=0;for(const k in S.book){if(k[0]==='u'){if(REDK.includes(k.slice(2)))r++;else u++}else if(k[0]==='s')s++;else l++}return{u,s,l,r}}
 /* 収集の報酬（条件を満たすと自動でもらえる。ずっと効く） */
 const COLL=[['c6','カードを6種類集める',()=>Object.keys(S.cards).length>=6,{atk:2},'攻撃+2%'],['c12','カードを12種類集める',()=>Object.keys(S.cards).length>=12,{hp:4},'HP+4%'],
  ['call','ふつうのカードを全種類集める',()=>Object.keys(CARD).every(k=>S.cards[k]),{atk:5},'攻撃+5%'],['b1','ボスカードを1枚手に入れる',()=>Object.keys(S.bcards).length>=1,{crit:2},'会心+2%'],
  ['ball','ボスカードを全種類集める',()=>Object.keys(BCARD).every(k=>S.bcards[k]),{atk:8},'攻撃+8%'],['s12','セット装備を12種類記録する',()=>bookCount().s>=12,{hp:4},'HP+4%'],
  ['s30','セット装備を30種類記録する',()=>bookCount().s>=30,{atk:4},'攻撃+4%'],['u3','ユニーク装備をすべて記録する',()=>BOOKU.every(k=>S.book['u:'+k]),{crit:3},'会心+3%'],
- ['l1','伝説の装備を手に入れる',()=>bookCount().l>=1,{luck:15},'幸運+15%'],['a5','5種類の魔物を仲間にする',()=>new Set(S.allies.map(a=>a.t)).size>=5,{hp:5},'HP+5%'],
+ ['r1','赤の装備を手に入れる',()=>bookCount().r>=1,{atk:5},'攻撃+5%'],['l1','伝説の装備を手に入れる',()=>bookCount().l>=1,{luck:15},'幸運+15%'],['a5','5種類の魔物を仲間にする',()=>new Set(S.allies.map(a=>a.t)).size>=5,{hp:5},'HP+5%'],
  ['j9','9つのジョブを開放する',()=>JK.filter(jobOpen).length>=9,{atk:3},'攻撃+3%']];
 function collCheck(){const got=[];for(const c of COLL)if(!S.rew[c[0]]&&c[2]()){S.rew[c[0]]=1;got.push(c)}if(got.length){save();setTimeout(()=>{SE.pikon();toast('収集の報酬：'+got.map(c=>c[4]).join('、'))},600)}}
 function applyColl(s){let a=0,h=0;for(const c of COLL)if(S.rew[c[0]]){const r=c[3];a+=r.atk||0;h+=r.hp||0;s.crit+=r.crit||0;s.luck=(s.luck||0)+(r.luck||0)}s.atk=Math.round(s.atk*(1+a/100));s.hp=Math.round(s.hp*(1+h/100))}
-function campBook(){const b=bookCount(),lst=Object.keys(S.book).filter(k=>k[0]!=='l');$('#book').innerHTML=`<div class="bookn"><span>ユニーク <b>${b.u}/${BOOKU.length}</b></span><span>セット <b>${b.s}/${setPieces()}</b></span><span>伝説 <b>${b.l}/7</b></span></div>`+
+function campBook(){const b=bookCount(),lst=Object.keys(S.book).filter(k=>k[0]!=='l');$('#book').innerHTML=`<div class="bookn"><span>ユニーク <b>${b.u}/${BOOKU.length}</b></span><span>セット <b>${b.s}/${setPieces()}</b></span><span>伝説 <b>${b.l}/7</b></span><span>赤 <b>${b.r}/${REDK.length}</b></span></div>`+
  `<div class="booku">${BOOKU.map(k=>`<span class="${S.book['u:'+k]?'on':''}">${S.book['u:'+k]?UNI[k].n:'？？？'}</span>`).join('')}</div>`+
+ `<div class="booku red">${REDK.map(k=>`<span class="${S.book['u:'+k]?'on':''}">${S.book['u:'+k]?UNI[k].n:'？？？'}</span>`).join('')}</div>`+
  `<h3 class="sub">収集の報酬</h3>`+COLL.map(c=>`<p class="coll${S.rew[c[0]]?' on':''}"><b>${S.rew[c[0]]?'✓':'・'}</b>${c[1]}<span>${c[4]}</span></p>`).join('')}
 /* 仲間が固有の技をひらめく（Lv5から、レベルが上がるたびに少しずつ） */
 const ASK={chase:['のしかかり','ぶつかって吹っ飛ばす'],fly:['急降下','上から突っこんで敵を止める'],charge:['突進','一直線に駆け抜ける'],slam:['地響き','まわりをまとめて吹っ飛ばす'],flee:['メタル斬り','硬い体で大ダメージ']};
@@ -33,8 +34,8 @@ function startSp(kind){const L=Math.max(1,Math.min(MAXL,S.clr));start(L);G.sp=ki
  if(kind==='daily'){const d=dailyInfo();setTheme(d.th);G.hm=hmOf(d.L)*1.5;G.dm=dmOf(d.L);G.need=50;G.daily=d;G.banner={a:'今日の深淵',b:d.date+'　'+d.mod.n,t:0,d:2.6,c:'#c070ff'}}
  save()}
 function mapBossLoot(e){if(G.sp!=='map'||!e.d.boss)return;const it=S.ending&&Math.random()<.35?legend(gen(1,G.L)):Math.random()<.5?mk(BOOKU[RI(0,BOOKU.length-1)]):mkSet(JSETOF[S.job],G.L+2);drop(e,it);drop(e,gen(1,G.L+2))}
-/* ひみつの階層：ピコーンの剣と伝説の装備を両方付けていると入口が見える */
-const secretOpen=()=>{const eqs=Object.values(S.eq).map(find).filter(Boolean);return eqs.some(i=>i.k==='pikon')&&eqs.some(i=>i.lg)};
+/* ひみつの階層：ピコーンの剣か、伝説の装備を2つ付けていると入口が見える */
+const secretOpen=()=>{const eqs=Object.values(S.eq).map(find).filter(Boolean);return eqs.some(i=>i.k==='pikon')||eqs.filter(i=>i.lg).length>=2};
 function secretUpd(dt){if(G.sp!=='secret'||G.end)return;G.secretT-=dt;if(G.secretT<=0){clearStage();return}if(G.E.filter(e=>!e.dead).length<10){const e=spawn('slime');e.pk=1;e.max=e.hp=Math.round(e.hp*.5)}}
 /* 黄金の間：1層を一度もダメージを受けずに突破すると入口がひらく（第5層から） */
 function goldUpd(dt){if(G.sp!=='gold'||G.end)return;G.goldT-=dt;if(G.goldT<=0){clearStage();return}if(G.E.filter(e=>!e.dead).length<6){const e=spawn('gin');e.gold=1;e.life=99;e.max=e.hp=3;e.sp=.6}}
