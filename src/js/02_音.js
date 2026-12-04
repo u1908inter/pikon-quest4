@@ -5,6 +5,8 @@ function tone(t,f,d,v,f2,dl){if(!AC)return;const s=AC.currentTime+(dl||0),o=AC.c
 function noise(d,v,f){if(!AC)return;const b=AC.createBuffer(1,Math.floor(AC.sampleRate*d),AC.sampleRate),a=b.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=(Math.random()*2-1)*(1-i/a.length);const s=AC.createBufferSource(),fl=AC.createBiquadFilter(),n=AC.createGain();s.buffer=b;fl.type='lowpass';fl.frequency.value=f;n.gain.value=v;s.connect(fl).connect(n).connect(M);s.start()}
 /* BGM（拠点の曲など。ファイルは bgm/ に置く） */
 const BGM={el:null,want:null,fade:null};
+/* ステージごとのBGM（ファイルがあるものだけ） */
+const STAGE_BGM={grass:'grass'};
 function bgm(name){BGM.want=name;const el=BGM.el;clearInterval(BGM.fade);
  if(!name||S.bgmOff){if(el&&!el.paused){BGM.fade=setInterval(()=>{el.volume=Math.max(0,el.volume-.05);if(el.volume<=0){el.pause();clearInterval(BGM.fade)}},40)}return}
  if(!el||el.dataset.n!==name){if(el)el.pause();BGM.el=new Audio('bgm/'+name+'.mp3');BGM.el.loop=true;BGM.el.dataset.n=name}

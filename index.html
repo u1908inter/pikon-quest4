@@ -430,6 +430,8 @@ function tone(t,f,d,v,f2,dl){if(!AC)return;const s=AC.currentTime+(dl||0),o=AC.c
 function noise(d,v,f){if(!AC)return;const b=AC.createBuffer(1,Math.floor(AC.sampleRate*d),AC.sampleRate),a=b.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=(Math.random()*2-1)*(1-i/a.length);const s=AC.createBufferSource(),fl=AC.createBiquadFilter(),n=AC.createGain();s.buffer=b;fl.type='lowpass';fl.frequency.value=f;n.gain.value=v;s.connect(fl).connect(n).connect(M);s.start()}
 /* BGM（拠点の曲など。ファイルは bgm/ に置く） */
 const BGM={el:null,want:null,fade:null};
+/* ステージごとのBGM（ファイルがあるものだけ） */
+const STAGE_BGM={grass:'grass'};
 function bgm(name){BGM.want=name;const el=BGM.el;clearInterval(BGM.fade);
  if(!name||S.bgmOff){if(el&&!el.paused){BGM.fade=setInterval(()=>{el.volume=Math.max(0,el.volume-.05);if(el.volume<=0){el.pause();clearInterval(BGM.fade)}},40)}return}
  if(!el||el.dataset.n!==name){if(el)el.pause();BGM.el=new Audio('bgm/'+name+'.mp3');BGM.el.loop=true;BGM.el.dataset.n=name}
@@ -730,7 +732,7 @@ const ET={
 const STE={grass:{m:['slime','slime','bat'],f:'wolf',e:'eSlime',b:'kingS'},forest:{m:['mush','mush','bat'],f:'wolf',e:'trent',b:'lord'},cave:{m:['skull','skull','ghost'],f:'',e:'golemS',b:'golem'},desert:{m:['cactus'],f:'scorpion',e:'giant',b:'scorpionB'},snow:{m:['snowman','snowman','icebat'],f:'wolf',e:'yeti',b:'fenrir'},hell:{m:['imp','darkskull'],f:'',e:'maknight',b:'boss'}};
 const stE=()=>STE[THK_]||STE.grass;
 let G=null;
-function start(L,ab){bgm(null);calc();$('#camp').hidden=true;$('#jobsel').hidden=true;$('#res').hidden=true;$('#ending').hidden=true;setTheme(dbgSt||(ab?abyssTheme(ab):thOf2(L)));$('#pad').hidden=false;stick=null;stickUI();fit();
+function start(L,ab){bgm(null);calc();$('#camp').hidden=true;$('#jobsel').hidden=true;$('#res').hidden=true;$('#ending').hidden=true;{const tk=dbgSt||(ab?abyssTheme(ab):thOf2(L));setTheme(tk);bgm(STAGE_BGM[tk]||null)}$('#pad').hidden=false;stick=null;stickUI();fit();
  G={L,t:0,kills:0,need:70+L*9,boss:null,end:0,P:{x:LW/2,y:(A.y0+A.y1)/2,hp:ST.hp,max:ST.hp,face:-Math.PI/2,sw:-9,step:0,just:0,dash:0,dx:0,dy:0,thrust:0,hitT:new Set(),inv:0,dcd:0,cd:[0,0],kx:0,ky:0},
   E:[],D:[],SH:[],AL:[],FX:[],cardShow:null,cardBoost:1,scoutBoost:1,PT:[],TX:[],B:[],tele:[],combo:0,ct:0,maxc:0,jc:0,found:[],spawnT:1,eliteT:25,bossT:0,slow:0,stop:0,shake:0,flash:0,flashC:'#fff',banner:null,pity:0,CH:[],HZ:[],EB:[],crack:Math.random()<crackP()?makeCrack():null,dm:dmOf(L),hm:hmOf(L)};
  if(ab)abyssSetup(ab);else{roomInit();if(L===MAXL){G.dm*=.8;G.hm*=.85}}startAllies();techBtns();SE.lv();G.banner=ab?{a:'深淵 '+ab+'層',b:'3分以内に番人を倒せ',t:0,d:2.6,c:'#c070ff'}:{a:(STORY[L]||[TH.n])[0],b:STORY[L]?STORY[L][1]:TH.n,t:0,d:3,c:'#ffd34e'}}
