@@ -43,10 +43,10 @@ html,body{margin:0;height:100%;background:#0b0812;color:var(--ink);font:500 15px
 .show .ttl small{display:block;font-family:'M PLUS Rounded 1c',sans-serif;font-size:11px;color:var(--ink2);letter-spacing:.1em}
 .show canvas{position:absolute;left:12px;bottom:8px;width:176px;height:200px;image-rendering:pixelated;z-index:2;filter:drop-shadow(6px 6px 0 rgba(21,19,26,.25))}
 .show .jn{position:absolute;right:14px;top:12px;writing-mode:vertical-rl;font-family:'Dela Gothic One',sans-serif;font-size:56px;line-height:1;letter-spacing:.04em;z-index:2;color:var(--ink);text-shadow:4px 4px 0 var(--paper)}
-.show .lv{position:absolute;right:84px;bottom:18px;z-index:3;text-align:right}
+.show .lv{position:absolute;right:84px;bottom:30px;z-index:3;text-align:right}
 .show .lv b{display:block;font-family:'Dela Gothic One',sans-serif;font-weight:400;font-size:58px;line-height:.9;color:var(--paper);-webkit-text-stroke:2px var(--ink);text-shadow:4px 4px 0 var(--ink)}
 .show .lv span{font-size:11px;letter-spacing:.2em;background:var(--paper);border:1.5px solid var(--ink);padding:0 5px}
-.show .xp{position:absolute;right:84px;bottom:8px;z-index:3;width:120px;height:5px;background:rgba(21,19,26,.15);z-index:2}.show .xp i{display:block;height:100%;background:var(--ink)}
+.show .xp{position:absolute;right:84px;bottom:20px;z-index:3;width:120px;height:5px;background:rgba(21,19,26,.15);z-index:2}.show .xp i{display:block;height:100%;background:var(--ink)}
 .tabs{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:12px 16px 10px;background:var(--paper);border-bottom:2px solid var(--ink)}
 .tabs::-webkit-scrollbar{display:none}
 .tabs button{flex:none;min-height:42px;padding:0 16px;border:2px solid var(--ink);background:var(--card);color:var(--ink);font:inherit;font-size:15px;transform:skewX(-12deg);box-shadow:3px 3px 0 var(--ink);transition:transform .12s}
@@ -228,11 +228,13 @@ button.acell{text-align:left;font:inherit;font-size:11px;cursor:pointer;display:
 #pauseOv{position:absolute;inset:0;z-index:40;background:rgba(10,8,16,.78);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;color:#fbf7ee;text-align:center}#pauseOv[hidden]{display:none}
 #pauseOv .pt{margin:0;font:800 12px 'M PLUS Rounded 1c',sans-serif;letter-spacing:.6em;padding-left:.6em;color:#ffd34e}#pauseOv .ps{margin:0 0 12px;font-family:'Dela Gothic One',sans-serif;font-size:40px;letter-spacing:.1em}
 #pauseOv .go{max-width:300px;width:100%;background:#ffd34e;color:#15131a;border-color:#ffd34e}#pauseOv .go2{max-width:300px;background:transparent;color:#fbf7ee;border-color:#fbf7ee}#pauseOv .go2.warn{background:#e8352b;border-color:#e8352b}#pauseOv .note{color:#c9c2d6;max-width:300px;margin:4px 0 0;font-size:12px}
+.show .xpn{position:absolute;right:84px;bottom:4px;z-index:3;font-size:11px;font-weight:700;color:var(--ink);background:rgba(251,247,238,.85);padding:0 5px;border-radius:3px}
+#pauseOv .pl{margin:0 0 10px;font-size:13px;color:#fbf7ee}#pauseOv .pl b{color:#ffd34e}
 </style></head><body>
 <div id="wrap">
 <canvas id="cv"></canvas>
 <button id="pauseB" hidden aria-label="ポーズ"><i></i><i></i></button>
-<div id="pauseOv" hidden><p class="pt">PAUSE</p><p class="ps">ポーズ中</p><button class="go" id="pzGo">つづける</button><button class="go2 ghost" id="pzQuit">あきらめて拠点にもどる</button><p class="note" id="pzNote">力尽きたときと同じ扱いになる。拾った装備は持ち帰れる。</p></div>
+<div id="pauseOv" hidden><p class="pt">PAUSE</p><p class="ps">ポーズ中</p><p class="pl" id="pzLv"></p><button class="go" id="pzGo">つづける</button><button class="go2 ghost" id="pzQuit">あきらめて拠点にもどる</button><p class="note" id="pzNote">力尽きたときと同じ扱いになる。拾った装備は持ち帰れる。</p></div>
 <div id="pad" hidden>
 <div id="zone"><div id="base"></div><div id="knob"></div><span class="hint">ここをドラッグして移動</span></div>
 <div id="ctl">
@@ -243,7 +245,7 @@ button.acell{text-align:left;font:inherit;font-size:11px;cursor:pointer;display:
 </div>
 </div>
 <div id="camp" class="ov">
-<header class="show"><div class="ttl">ピコーン・クエスト4<small>見下ろしハクスラ</small></div><canvas id="heroCv" width="176" height="200"></canvas><div class="jn" id="showJob"></div><div class="lv"><span>LEVEL</span><b id="showLv"></b></div><div class="xp"><i id="showXp"></i></div></header>
+<header class="show"><div class="ttl">ピコーン・クエスト4<small>見下ろしハクスラ</small></div><canvas id="heroCv" width="176" height="200"></canvas><div class="jn" id="showJob"></div><div class="lv"><span>LEVEL</span><b id="showLv"></b></div><div class="xp"><i id="showXp"></i></div><div class="xpn" id="showNext"></div></header>
 <nav class="tabs" id="tabs"><button data-tab="go" class="sel">出撃</button><button data-tab="job">ジョブ</button><button data-tab="eq">装備</button><button data-tab="smith">鍛冶</button><button data-tab="card">カード</button><button data-tab="ally">仲間</button><button data-tab="etc">その他</button></nav>
 <section data-t="go">
 <p class="tabnote">層を選んで出撃する。1つの層は4部屋で、4部屋目の番人を倒すと突破。</p>
@@ -1973,20 +1975,23 @@ function campTA(){const o=$('#taBox');if(!o)return;const ks=[...new Set([...Obje
 function placePause(){const b=$('#pauseB');if(!b)return;const k=cv.getBoundingClientRect().width/LW;Object.assign(b.style,{left:Math.round(192*k)+'px',top:Math.round(38*k)+'px',width:Math.round(30*k)+'px',height:Math.round(18*k)+'px'})}
 let pzShown=false;function pauseBtn(){const on=!!(G&&!G.end&&G.sp!=='preview'&&!G.fade);if(on!==pzShown){pzShown=on;$('#pauseB').hidden=!on;if(!on){$('#pauseOv').hidden=true}}}
 let pzArm=0;
-function setPause(v){if(!G||G.end||G.sp==='preview')return;G.pause=v;$('#pauseOv').hidden=!v;pzArm=0;$('#pzQuit').classList.remove('warn');$('#pzQuit').textContent='あきらめて拠点にもどる';if(BGM.el)BGM.el.volume=v?.15:.45;if(v){for(const k in keys)delete keys[k];stick=null}}
+function setPause(v){if(!G||G.end||G.sp==='preview')return;G.pause=v;if(v){const j=jst();$('#pzLv').innerHTML=`${job().n} <b>Lv${j.lv}</b>　${nextTxt(j)}`}$('#pauseOv').hidden=!v;pzArm=0;$('#pzQuit').classList.remove('warn');$('#pzQuit').textContent='あきらめて拠点にもどる';if(BGM.el)BGM.el.volume=v?.15:.45;if(v){for(const k in keys)delete keys[k];stick=null}}
 $('#pauseB').addEventListener('click',e=>{e.stopPropagation();au();SE.pick();setPause(true)});
 $('#pzGo').addEventListener('click',e=>{e.stopPropagation();SE.pick();setPause(false)});
 $('#pzQuit').addEventListener('click',e=>{e.stopPropagation();if(!pzArm){pzArm=1;e.currentTarget.classList.add('warn');e.currentTarget.textContent='もう一度押すと拠点にもどる';return}setPause(false);if(G&&!G.end){G.P.hp=0;G.end={k:'lose',t:0}}});
 addEventListener('keydown',e=>{if(!G||G.end||G.sp==='preview')return;if(e.code==='Escape'||e.code==='KeyP'){setPause(!G.pause);e.preventDefault()}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&G&&!G.end&&!G.pause&&G.sp!=='preview')setPause(true)});
+
+/* 次のレベルまで */
+function nextTxt(j){if(!j)return'';if(j.lv>=MAXLV)return'最大レベル';const n=xpNeed(j.lv);return'次のLvまで あと '+(n-j.xp).toLocaleString()+'（'+Math.floor(j.xp/n*100)+'%）'}
 /* ---------- 拠点 ---------- */
 function jobCv(k){const f=frame('hero3',JOBS[k].pal,3,.5),c=document.createElement('canvas');c.width=f.c.width;c.height=f.c.height;c.getContext('2d').drawImage(f.c,0,0);return c}
 function jobSel(){const o=$('#jobsel');o.hidden=false;$('#camp').hidden=true;
  o.innerHTML=`<div class="logo">ジョブをえらぶ</div><p class="sub">あとから拠点でいつでも替えられます。レベルはジョブごとに別々です。</p>`+JK.filter(jobOpen).map(k=>`<button class="jobc" data-pick="${k}" style="--jc:${JOBS[k].c}"><span class="pv"></span><span><span class="jn">${JOBS[k].n}<span class="jw">${JOBS[k].w}</span></span><span class="jd">${esc(JOBS[k].d)}</span></span></button>`).join('')+`<p class="note">遊んでいると、新しいジョブが少しずつ開放されます。</p>`;
  o.querySelectorAll('[data-pick]').forEach(b=>b.querySelector('.pv').replaceWith(jobCv(b.dataset.pick)))}
 $('#jobsel').addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(!b)return;au();setJob(b.dataset.pick);SE.pikon();$('#jobsel').hidden=true;camp()});
-function camp(){bgm('camp');if(S.job){collCheck();if(!S.tut)setTimeout(showTut,300)}if(S.job)pq3Gift();$('#bgmT').textContent='BGM：'+(S.bgmOff?'オフ':'オン');if(!S.job)return jobSel();$('#jobsel').hidden=true;calc();const jj=jst();$('#wrap').style.setProperty('--ac',job().c);$('#showJob').textContent=job().n;$('#showJob').style.fontSize=(job().n.length<=2?56:job().n.length<=3?48:40)+'px';$('#showLv').textContent=jj.lv;$('#showXp').style.width=(jj.lv>=MASTER?100:Math.round(jj.xp/xpNeed(jj.lv)*100))+'%';const c=$('#camp');c.hidden=false;
- $('#jobs').innerHTML=JK.map(k=>{if(!jobOpen(k))return`<div class="jobc lock" style="--jc:#9a94a0"><span class="pv" data-lk="${k}"></span><span style="flex:1"><span class="jn">？？？<span class="jw">${JOBS[k].w}</span></span><span class="jd">うわさ：${JOBS[k].hint}</span></span></div>`;const j=S.jobs[k],lv=j?j.lv:1,cur=k===S.job,xp=j?(lv>=MAXLV?1:j.xp/xpNeed(lv)):0;return`<button class="jobc${cur?' sel':''}" data-job="${k}" style="--jc:${JOBS[k].c}"><span class="pv"></span><span style="flex:1"><span class="jn">${JOBS[k].n}<span class="jw">${JOBS[k].w}　Lv${lv}${lv>=MASTER?'　マスター':''}</span></span><span class="jd">${cur?'いまのジョブ':'タップで替える'}</span><span class="xpb"><i style="width:${Math.round(xp*100)}%"></i></span></span></button>`}).join('')+`${14-JK.length<=0?'':`<p class="note" style="text-align:center;margin:8px 0">${JK.every(jobOpen)?'いま遊べるジョブはすべて開放済み。上級ジョブ・隠しジョブ（あと'+(14-JK.length)+'つ）はこれから追加予定':'？？？　まだ見ぬジョブがあと'+(14-JK.length)+'ある'}</p>`}`;
+function camp(){bgm('camp');if(S.job){collCheck();if(!S.tut)setTimeout(showTut,300)}if(S.job)pq3Gift();$('#bgmT').textContent='BGM：'+(S.bgmOff?'オフ':'オン');if(!S.job)return jobSel();$('#jobsel').hidden=true;calc();const jj=jst();$('#wrap').style.setProperty('--ac',job().c);$('#showJob').textContent=job().n;$('#showJob').style.fontSize=(job().n.length<=2?56:job().n.length<=3?48:40)+'px';$('#showLv').textContent=jj.lv;$('#showXp').style.width=(jj.lv>=MAXLV?100:Math.round(jj.xp/xpNeed(jj.lv)*100))+'%';$('#showNext').textContent=nextTxt(jj);const c=$('#camp');c.hidden=false;
+ $('#jobs').innerHTML=JK.map(k=>{if(!jobOpen(k))return`<div class="jobc lock" style="--jc:#9a94a0"><span class="pv" data-lk="${k}"></span><span style="flex:1"><span class="jn">？？？<span class="jw">${JOBS[k].w}</span></span><span class="jd">うわさ：${JOBS[k].hint}</span></span></div>`;const j=S.jobs[k],lv=j?j.lv:1,cur=k===S.job,xp=j?(lv>=MAXLV?1:j.xp/xpNeed(lv)):0;return`<button class="jobc${cur?' sel':''}" data-job="${k}" style="--jc:${JOBS[k].c}"><span class="pv"></span><span style="flex:1"><span class="jn">${JOBS[k].n}<span class="jw">${JOBS[k].w}　Lv${lv}${lv>=MASTER?'　マスター':''}</span></span><span class="jd">${cur?'いまのジョブ':'タップで替える'}${j&&lv<MAXLV?'　次のLvまであと '+(xpNeed(lv)-j.xp).toLocaleString():''}</span><span class="xpb"><i style="width:${Math.round(xp*100)}%"></i></span></span></button>`}).join('')+`${14-JK.length<=0?'':`<p class="note" style="text-align:center;margin:8px 0">${JK.every(jobOpen)?'いま遊べるジョブはすべて開放済み。上級ジョブ・隠しジョブ（あと'+(14-JK.length)+'つ）はこれから追加予定':'？？？　まだ見ぬジョブがあと'+(14-JK.length)+'ある'}</p>`}`;
  $('#jobs').querySelectorAll('[data-lk]').forEach(el=>el.replaceWith(Object.assign(jobCv(el.dataset.lk),{className:'pv'})));$('#allyH').textContent='仲間（'+PMAX()+'体まで連れていける）';
  $('#jobs').querySelectorAll('[data-job]').forEach(b=>b.querySelector('.pv').replaceWith(jobCv(b.dataset.job)));
  $('#stats').innerHTML=`<span><b>${job().n}</b>Lv${jst().lv}　${THEMES[thOf2(selL)].n}へ</span><span>攻撃 <b>${ST.atk}</b></span><span>HP <b>${ST.hp}</b></span><span>会心 <b>${ST.crit}%</b></span><span>範囲 <b>+${ST.area}%</b></span><span>速さ <b>+${ST.spd}%</b></span>`;$('#stats2').innerHTML=`<span><b>${job().n}</b>Lv${jst().lv}</span><span>攻撃 <b>${ST.atk}</b></span><span>HP <b>${ST.hp}</b></span><span>会心 <b>${ST.crit}%</b></span><span>範囲 <b>+${ST.area}%</b></span><span>速さ <b>+${ST.spd}%</b></span>`;
