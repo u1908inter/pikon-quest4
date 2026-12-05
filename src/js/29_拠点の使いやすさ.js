@@ -2,14 +2,14 @@
 const SLN=s=>SLOTS.find(q=>q[0]===s)[1];
 const STK=[['atk','攻撃',''],['hp','HP',''],['crit','会心','%'],['area','範囲','%'],['spd','速さ','%'],['def','守り','%'],['luck','幸運','%']];
 const canWear=it=>!(it.slot==='weapon'&&job().wt!=='any'&&wtOf(it)!==job().wt&&wtOf(it)!=='any');
-function iScore(it){if(!it)return 0;return (it.atk||0)*2+(it.hp||0)*.5+(it.crit||0)*1.5+(it.area||0)*.6+(it.spd||0)*.8+(it.def||0)*1.2+(it.luck||0)*.3+(it.lg?25:0)+(it.fx?12:0)+(it.tr?8:0)+(it.set&&(!SET[it.set].job||SET[it.set].job===S.job)?10:0)+it.rar*3+(it.cards||[]).length*6}
+function iScore(it){if(!it)return 0;return (it.atk||0)*2+(it.hp||0)*.5+(it.crit||0)*1.5+(it.area||0)*.6+(it.spd||0)*.8+(it.def||0)*1.2+(it.luck||0)*.3+(it.lg?25:0)+(it.fx?12:0)+(it.tr?8:0)+(it.set&&(!SET[it.set].job||SET[it.set].job===S.job)?10:0)+it.rar*3+(it.cards||[]).length*6+(it.tas||[]).reduce((s,a)=>s+(taPool().includes(a.k)?(a.t==='mod'?40:a.t==='dmg'?a.v*.3:a.v*.5):0),0)}
 /* 付けている装備とくらべた差 */
 function diffHtml(it){const cur=find(S.eq[it.slot]);if(cur&&cur.u===it.u)return'';const p=[];for(const[k,n,u]of STK){const d=(it[k]||0)-(cur?cur[k]||0:0);if(d)p.push(`<i class="${d>0?'up':'dn'}">${n}${d>0?'+':''}${d}${u}</i>`)}return p.length?`<span class="df">いまの装備より　${p.join(' ')}</span>`:`<span class="df">いまの装備と数値は同じ</span>`}
 const salvTxt=it=>{const m={iron:0,gem:0,soul:0},b=S.mat;S.mat=m;salvage(it);S.mat=b;return Object.keys(m).filter(k=>m[k]).map(k=>MATN[k]+'+'+m[k]).join('・')};
 
 /* ---------- 装備 ---------- */
 let eqF='all',eqSort='rar',eqSel=0,eqShow=30,eqArm=0;
-function campEq(){if(S.seenU===undefined)S.seenU=S.uid;campRec();
+function campEq(){if(S.seenU===undefined)S.seenU=S.uid;campRec();campTA();
  $('#eq').innerHTML=SLOTS.map(([s,n])=>{const it=find(S.eq[s]);return`<div class="it eqrow${eqF===s?' on':''}"><button class="eqm" data-eqf="${s}"><span class="sl">${n}</span><span><span class="nm" style="color:${it?RCL[it.rar]:'#9a94a0'}">${it?esc(it.n):'なし'}</span><span class="ds">${it?esc(desc(it)):'タップで、付けられる装備を見る'}</span></span></button>${it?`<button class="tagb" data-un="${s}">外す</button>`:''}</div>`}).join('');
  const eqd=new Set(Object.values(S.eq)),all=S.inv.filter(i=>!eqd.has(i.u)),cnt=s=>all.filter(i=>s==='all'||i.slot===s).length;
  $('#eqFil').innerHTML=[['all','全部'],...SLOTS].map(([s,n])=>`<button class="${eqF===s?'sel':''}" data-eqf2="${s}">${n}<small>${cnt(s)}</small></button>`).join('');
@@ -50,22 +50,27 @@ function campSmith(){const m=S.mat;
  $('#craft').innerHTML=SLOTS.map(([s,n])=>`<button data-craft="${s}"${ok?'':' disabled'}>${n}</button>`).join('');
  $('#smMode').innerHTML=Object.keys(SMM).map(k=>`<button class="${smMode===k?'sel':''}" data-sm="${k}">${SMM[k][0]}</button>`).join('');$('#smNote').textContent=SMM[smMode][1];
  $('#bulkBox').hidden=smMode!=='sv';
- const eqd=new Set(Object.values(S.eq));let L=S.inv.slice();if(smMode==='re')L=L.filter(i=>i.af);if(smMode==='sv')L=L.filter(i=>!eqd.has(i.u));if(smMode==='ex')L=L.filter(i=>i.fx&&!S.ext.includes(i.fx));L.sort((a,b)=>eqd.has(b.u)-eqd.has(a.u)||b.rar-a.rar||b.u-a.u);L=L.slice(0,60);
+ const eqd=new Set(Object.values(S.eq));let L=S.inv.slice();if(smMode==='re')L=L.filter(i=>i.af);if(smMode==='sv')L=L.filter(i=>!eqd.has(i.u));if(smMode==='ta')L=L.filter(i=>i.tas);if(smMode==='ex')L=L.filter(i=>(i.fx&&!S.ext.includes(i.fx))||(i.tas&&i.tas.some(a=>a.t==='mod'&&!(S.tmods||[]).includes(a.k))));L.sort((a,b)=>eqd.has(b.u)-eqd.has(a.u)||b.rar-a.rar||b.u-a.u);L=L.slice(0,60);
  const act=i=>{if(smMode==='re'){const a=AFX.find(q=>q[0]===i.af);return`<p class="note">いまの効果：<b>${a[1]}</b>（${STK.find(q=>q[0]===i.af)[1]}+${i.afv}）→ 鋭い・広い・強い・速い のどれかに引き直す。<br>魔石3を使う（持っている魔石 ${S.mat.gem}）</p><button class="go2" data-smgo="${i.u}"${S.mat.gem<3?' disabled':''}>${S.mat.gem<3?'魔石が足りない':'引き直す'}</button>`}
   if(smMode==='sv')return i.lock?`<p class="note">ロック中なので分解できない。装備タブでロックを外せる。</p>`:`<p class="note">もらえる素材：${salvTxt(i)}${(i.cards||[]).length?'<br><span class="lack">挿したカードも一緒になくなる</span>':''}</p><button class="go2${smArm===i.u?' warn':''}" data-smgo="${i.u}">${smArm===i.u?'もう一度押すと分解する':'分解する'}</button>`;
+  if(smMode==='ta'){const cur=i.tas[0].k,P=taPool().filter(k=>k!==cur);return`<p class="note">いまの効果：${i.tas.map(taDesc).join('　')}<br>付け直す先の技をえらぶ（魔石5を使う。持っている魔石 ${S.mat.gem}）</p><div class="dbgt">${P.map(k=>`<button data-smta="${i.u}:${k}"${S.mat.gem<5?' disabled':''}>→ ${TECH[k].n}</button>`).join('')}</div>`}
+  const md=i.tas&&i.tas.find(a=>a.t==='mod'&&!(S.tmods||[]).includes(a.k));if(md&&!(i.fx&&!S.ext.includes(i.fx)))return`<p class="note">取り出す形：${taDesc(md)}<br><span class="lack">装備そのものはなくなる</span></p><button class="go2${smArm===i.u?' warn':''}" data-smgo="${i.u}">${smArm===i.u?'もう一度押すと取り出す':'技の形を取り出す'}</button>`;
   return`<p class="note">取り出す力：${EXTN[i.fx]||i.fx}<br><span class="lack">装備そのものはなくなる</span></p><button class="go2${smArm===i.u?' warn':''}" data-smgo="${i.u}">${smArm===i.u?'もう一度押すと取り出す':'力を取り出す'}</button>`};
- $('#smList').innerHTML=L.length?L.map(i=>`<button class="it${smSel===i.u?' open':''}${i.lock?' lockd':''}" data-sm-u="${i.u}"><span class="sl">${SLN(i.slot)}</span><span style="flex:1;min-width:0"><span class="nm" style="color:${RCL[i.rar]}">${esc(i.n)}</span><span class="ds">${eqd.has(i.u)?'【装備中】':''}${esc(desc(i))}</span></span><span class="tag">${smSel===i.u?'とじる':'えらぶ'}</span></button>`+(smSel===i.u?`<div class="acts">${act(i)}</div>`:'')).join(''):`<p class="note">${smMode==='ex'?'力を取り出せるユニーク装備を持っていない。':smMode==='re'?'付け直せる装備がない（名前の前に 鋭い・広い・強い・速い が付いた青い装備が対象）。':'分解できる装備がない。'}</p>`;
+ $('#smList').innerHTML=L.length?L.map(i=>`<button class="it${smSel===i.u?' open':''}${i.lock?' lockd':''}" data-sm-u="${i.u}"><span class="sl">${SLN(i.slot)}</span><span style="flex:1;min-width:0"><span class="nm" style="color:${RCL[i.rar]}">${esc(i.n)}</span><span class="ds">${eqd.has(i.u)?'【装備中】':''}${esc(desc(i))}</span></span><span class="tag">${smSel===i.u?'とじる':'えらぶ'}</span></button>`+(smSel===i.u?`<div class="acts">${act(i)}</div>`:'')).join(''):`<p class="note">${smMode==='ex'?'力を取り出せるユニーク装備や、技の形がついた伝説の装備を持っていない。':smMode==='ta'?'◆技の効果がついた装備を持っていない。':smMode==='re'?'付け直せる装備がない（名前の前に 鋭い・広い・強い・速い が付いた青い装備が対象）。':'分解できる装備がない。'}</p>`;
+ const tm=S.tmods||[];$('#extT').innerHTML=tm.length?tm.map(k=>`<button class="pa${S.tmodOn===k?' on':''}" data-tmod="${k}"><span class="ck">${S.tmodOn===k?'✓':''}</span><span><span class="nm">◆${TECH[k]?TECH[k].n:k}</span><span class="ds">${modOf(k).d}</span></span></button>`).join(''):'<p class="note">まだ技の形を取り出していない。「力の抽出」で、技の形がついた伝説の装備から取り出せる。</p>';
  $('#ext').innerHTML=S.ext.length?S.ext.map(k=>`<button class="pa${S.extOn===k?' on':''}" data-ext="${k}"><span class="ck">${S.extOn===k?'✓':''}</span><span><span class="nm">${EXTN[k]||k}</span></span></button>`).join(''):'<p class="note">まだ力を取り出していない。「力の抽出」でユニーク装備から取り出せる。</p>'}
 function smithClick(b){const d=b.dataset;
  if(d.hq!==undefined){smHq=+d.hq;return 1}
  if(d.sm){smMode=d.sm;smSel=0;smArm=0;return 1}
  if(d.craft){const c=smHq?CRAFT.hq:CRAFT.n;if(!canPay(c))return 1;pay(c);const it=craftItem(d.craft,smHq);S.inv.push(it);SE.drop(1);toast(it.n+' を作った（持ち物に入れた）');save();return 1}
  if(d.ext){S.extOn=S.extOn===d.ext?'':d.ext;SE.pick();save();return 1}
+ if(d.tmod){S.tmodOn=S.tmodOn===d.tmod?'':d.tmod;calc();SE.pick();save();return 1}
+ if(d.smta){const[u,k]=d.smta.split(':'),it=find(+u);if(!it||S.mat.gem<5)return 1;S.mat.gem-=5;for(const a of it.tas){a.k=k;if(a.t==='dmg'&&TA_NODMG.has(k)){a.t='cd';a.v=Math.min(40,Math.round(a.v*.3))}}calc();SE.pikon();toast('◆'+TECH[k].n+' に付け直した');save();return 1}
  if(d.smU){const u=+d.smU;smSel=smSel===u?0:u;smArm=0;SE.pick();return 1}
  if(d.smgo){const it=find(+d.smgo);if(!it)return 1;
   if(smMode==='re'){if(S.mat.gem<3){toast('魔石が足りない');return 1}S.mat.gem-=3;reroll(it);SE.pick();toast(it.n+' になった')}
   else if(smMode==='sv'){if(it.lock)return 1;if(smArm!==it.u){smArm=it.u;return 1}const t=salvTxt(it);salvage(it);removeItem(it.u);smSel=0;smArm=0;noise(.15,.15,2500);toast('分解した（'+t+'）')}
-  else if(smMode==='ex'){if(smArm!==it.u){smArm=it.u;return 1}S.ext.push(it.fx);if(!S.extOn)S.extOn=it.fx;removeItem(it.u);smSel=0;smArm=0;SE.pikon();toast('力を取り出した')}
+  else if(smMode==='ex'){if(smArm!==it.u){smArm=it.u;return 1}const md=it.tas&&it.tas.find(a=>a.t==='mod'&&!(S.tmods||[]).includes(a.k));if(md&&!(it.fx&&!S.ext.includes(it.fx))){S.tmods=(S.tmods||[]).concat(md.k);if(!S.tmodOn)S.tmodOn=md.k;removeItem(it.u);calc();smSel=0;smArm=0;SE.pikon();toast('技の形を取り出した');save();return 1}S.ext.push(it.fx);if(!S.extOn)S.extOn=it.fx;removeItem(it.u);smSel=0;smArm=0;SE.pikon();toast('力を取り出した')}
   save();return 1}
  return 0}
 
