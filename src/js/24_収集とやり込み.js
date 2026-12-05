@@ -33,13 +33,13 @@ function startSp(kind){const L=Math.max(1,Math.min(MAXL,S.clr));start(L);G.sp=ki
  if(kind==='gold'){G.need=1e9;G.ns=1;G.goldT=40;setTheme('desert');G.banner={a:'黄金の間',b:'40秒のあいだ、黄金の魔物をたおせ',t:0,d:2.4,c:'#f5b800'}}
  if(kind==='daily'){const d=dailyInfo();setTheme(d.th);G.hm=hmOf(d.L)*1.5;G.dm=dmOf(d.L);G.need=50;G.daily=d;G.banner={a:'今日の深淵',b:d.date+'　'+d.mod.n,t:0,d:2.6,c:'#c070ff'}}
  save()}
-function mapBossLoot(e){if(G.sp!=='map'||!e.d.boss)return;const it=S.ending&&Math.random()<.35?legend(gen(1,G.L)):Math.random()<.5?mk(BOOKU[RI(0,BOOKU.length-1)]):mkSet(JSETOF[S.job],G.L+2);drop(e,it);drop(e,gen(1,G.L+2))}
+function mapBossLoot(e){if(G.sp!=='map'||!e.d.boss)return;const it=S.ending&&Math.random()<.35?legend(gen(1,G.L)):Math.random()<.5?mk(BOOKU[RI(0,BOOKU.length-1)]):mkSet(JSETOF[dropJob()],G.L+2);drop(e,it);drop(e,gen(1,G.L+2))}
 /* ひみつの階層：ピコーンの剣か、伝説の装備を2つ付けていると入口が見える */
 const secretOpen=()=>{const eqs=Object.values(S.eq).map(find).filter(Boolean);return eqs.some(i=>i.k==='pikon')||eqs.filter(i=>i.lg).length>=2};
 function secretUpd(dt){if(G.sp!=='secret'||G.end)return;G.secretT-=dt;if(G.secretT<=0){clearStage();return}if(G.E.filter(e=>!e.dead).length<10){const e=spawn('slime');e.pk=1;e.max=e.hp=Math.round(e.hp*.5)}}
 /* 黄金の間：1層を一度もダメージを受けずに突破すると入口がひらく（第5層から） */
 function goldUpd(dt){if(G.sp!=='gold'||G.end)return;G.goldT-=dt;if(G.goldT<=0){clearStage();return}if(G.E.filter(e=>!e.dead).length<6){const e=spawn('gin');e.gold=1;e.life=99;e.max=e.hp=3;e.sp=.6}}
-function goldLoot(e){if(G.sp!=='gold'||!e.gold)return;drop(e,gen(Math.random()<.6?1:0,G.L+2));if(Math.random()<.25)drop(e,mkSet(JSETOF[S.job],G.L+2));if(S.ending&&Math.random()<.04)drop(e,legend(gen(1,G.L+2)));S.mat.gem+=1}
+function goldLoot(e){if(G.sp!=='gold'||!e.gold)return;drop(e,gen(Math.random()<.6?1:0,G.L+2));if(Math.random()<.25)drop(e,mkSet(JSETOF[dropJob()],G.L+2));if(S.ending&&Math.random()<.04)drop(e,legend(gen(1,G.L+2)));S.mat.gem+=1}
 /* 今日の深淵：日付で決まる同じ条件。いちばん速いタイムを残し、コメント用の文を出す */
 const DMOD=[{n:'すべての敵が盾を持つ',k:'shield'},{n:'すべての敵が俊足',k:'fast'},{n:'すべての敵が炎の跡を残す',k:'fire'},{n:'すべての敵が自爆する',k:'bomb'},{n:'すべての敵が分裂する',k:'split'}];
 function dailyInfo(){const d=new Date(),ds=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');let h=0;for(const c of ds)h=(h*31+c.charCodeAt(0))%100003;return{date:ds,th:STG[h%STG.length],mod:DMOD[h%DMOD.length],L:4+h%5}}
@@ -48,7 +48,7 @@ function dailyResult(k){if(G.sp!=='daily')return'';const d=G.daily;let best=S.da
  const share=`今日の深淵 ${d.date}　${job().n}Lv${jst().lv}　${k==='clear'?fmt(G.t):'たおれた'}　#ピコーンクエスト4`;return`<tr><td>今日の深淵</td><td>${k==='clear'?fmt(G.t):'たおれた'}${best?'（今日の最速 '+fmt(best)+'）':''}</td></tr></table><p class="note">PLiCyのコメントにどうぞ</p><textarea class="share" readonly onclick="this.select()">${share}</textarea><table>`}
 /* 行商人と青箱：素材で買う。品ぞろえは出撃のたびに変わる */
 function shopRoll(){const s=[];s.push({k:'ao',n:'青箱（中身はひみつ）',c:{gem:3}});const j=JK[RI(0,JK.length-1)];if(JSETOF[j])s.push({k:'set',j,n:SET[JSETOF[j]].n+'セットの装備（'+JOBS[j].n+'）',c:{iron:12,gem:3}});const ck=Object.keys(CARD);s.push({k:'card',ck:ck[RI(0,ck.length-1)],c:{soul:3}});s[2].n=ENN[s[2].ck]+'のカード';if(S.ending)s.push({k:'lgbox',n:'金の青箱（伝説が出ることも）',c:{soul:8,gem:8}});S.shop={st:s}}
-function openAo(gold){const r=Math.random();let it;if(gold&&r<.15)it=legend(gen(1,Math.max(8,S.clr)));else if(r<.04)it=mk(BOOKU[RI(0,BOOKU.length-1)]);else if(r<.25)it=mkSet(JSETOF[S.job],S.clr);else it=gen(r<.7?1:0,Math.max(1,S.clr));S.inv.push(it);bookAdd(it);return it}
+function openAo(gold){const r=Math.random();let it;if(gold&&r<.15)it=legend(gen(1,Math.max(8,S.clr)));else if(r<.04)it=mk(BOOKU[RI(0,BOOKU.length-1)]);else if(r<.25)it=mkSet(JSETOF[dropJob()],S.clr);else it=gen(r<.7?1:0,Math.max(1,S.clr));S.inv.push(it);bookAdd(it);return it}
 function campShop(){if(!S.shop)shopRoll();$('#shop').innerHTML=S.shop.st.map((o,i)=>`<button class="it" data-buy="${i}"${o.sold||!canPay(o.c)?' disabled':''}><span class="sl">${o.sold?'売切':'品'}</span><span><span class="nm">${o.n}</span><span class="ds">${Object.keys(o.c).map(k=>MATN[k]+o.c[k]).join('・')}</span></span><span class="tag">買う</span></button>`).join('')}
 function shopClick(b){const i=b.dataset.buy;if(i===undefined)return 0;const o=S.shop.st[+i];if(!o||o.sold||!canPay(o.c))return 1;pay(o.c);o.sold=1;let msg;
  if(o.k==='ao'||o.k==='lgbox'){const it=openAo(o.k==='lgbox');msg='青箱をあけた：'+it.n}else if(o.k==='set'){const it=mkSet(JSETOF[o.j],Math.max(1,S.clr));S.inv.push(it);bookAdd(it);msg=it.n+' を買った'}else{S.cards[o.ck]=(S.cards[o.ck]||0)+1;S.album[o.ck]=(S.album[o.ck]||0)+1;msg=o.n+' を買った'}

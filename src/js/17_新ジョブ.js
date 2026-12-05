@@ -11,7 +11,7 @@ function jdodgeHook(){const P=G.P;if(sb('kagero')>=4)P.cloneT=Math.max(P.cloneT|
  if(sb('bushin')>=4){G.FX.push({k:'ring',x:P.x,y:P.y,t:0,d:.3,r:70});for(const e of G.E){if(e.dead||e.fly)continue;const dx=e.x-P.x,dy=e.y-P.y,d=Math.hypot(dx,dy);if(d<70+e.r){const an=Math.atan2(dy,dx);damage(e,ST.atk*1.2,{kx:Math.cos(an)*460,ky:Math.sin(an)*460,launch:!e.d.boss,src:'shock'})}}}
  checkUnlock()}
 function stealFrom(e){const p=(e.d.boss?.6:.35)*(sb('kaitou')>=2?2:1);if(e.stolen||Math.random()>=p){txt(e.x,e.y-36,e.stolen?'もう何もない':'しっぱい','#9a94a0',10,.8);return}e.stolen=1;
- let it;if(e.d.boss)it=Math.random()<.12?mk('shadow'):Math.random()<.5?mkSet(JSETOF[S.job],G.L):gen(1,G.L);else it=gen(Math.random()<.35?1:0,G.L);drop(e,it);txt(e.x,e.y-40,'ぬすんだ！','#7fe0ff',13,1);part(e.x,e.y-e.r,10,'#7fe0ff',140,1);SE.pick()}
+ let it;if(e.d.boss)it=Math.random()<.12?mk('shadow'):Math.random()<.5?mkSet(JSETOF[dropJob()],G.L):gen(1,G.L);else it=gen(Math.random()<.35?1:0,G.L);drop(e,it);txt(e.x,e.y-40,'ぬすんだ！','#7fe0ff',13,1);part(e.x,e.y-e.r,10,'#7fe0ff',140,1);SE.pick()}
 function techJob2(k,lv,mult,n){const P=G.P;
  if(k==='hyaku'){const N=10+lv*4,r=56*(1+ST.area/100);for(let i=0;i<=N;i++)G.B.push({x:0,y:0,t:i*.035,f:()=>{if(!G||G.end)return;const last=i===N;P.sw=G.t;
    const fx=P.x+Math.cos(P.face+R(-.5,.5))*R(14,r*.8),fy=P.y+Math.sin(P.face+R(-.5,.5))*R(14,r*.8);part(fx,fy-14,last?14:3,last?'#ffd34e':'#fff1d6',last?220:90,1);

@@ -8,14 +8,20 @@ function diffHtml(it){const cur=find(S.eq[it.slot]);if(cur&&cur.u===it.u)return'
 const salvTxt=it=>{const m={iron:0,gem:0,soul:0},b=S.mat;S.mat=m;salvage(it);S.mat=b;return Object.keys(m).filter(k=>m[k]).map(k=>MATN[k]+'+'+m[k]).join('・')};
 
 /* ---------- 装備 ---------- */
-let eqF='all',eqSort='rar',eqSel=0,eqShow=30,eqArm=0;
+let eqF='all',eqSort='rar',eqSel=0,eqShow=30,eqArm=0,eqJ='all';
+/* 装備がどのジョブ向けか（武器の種類・◆の技・セット） */
+const techOwner=k=>JK.find(j=>JOBS[j].techs&&JOBS[j].techs.includes(k));
+function itemJobs(it){const s=new Set();if(it.slot==='weapon'&&it.wt&&it.wt!=='any')for(const j of JK)if(JOBS[j].wt===it.wt&&j!=='mono'&&j!=='hirame')s.add(j);if(it.tas)for(const a of it.tas){const j=techOwner(a.k);if(j)s.add(j)}if(it.set&&SET[it.set].job)s.add(SET[it.set].job);return s}
+const forJob=(it,j)=>{const s=itemJobs(it);return j==='all'||(j==='any'?!s.size:s.has(j==='mine'?S.job:j))};
 function campEq(){if(S.seenU===undefined)S.seenU=S.uid;campRec();campTA();
  $('#eq').innerHTML=SLOTS.map(([s,n])=>{const it=find(S.eq[s]);return`<div class="it eqrow${eqF===s?' on':''}"><button class="eqm" data-eqf="${s}"><span class="sl">${n}</span><span><span class="nm" style="color:${it?RCL[it.rar]:'#9a94a0'}">${it?esc(it.n):'なし'}</span><span class="ds">${it?esc(desc(it)):'タップで、付けられる装備を見る'}</span></span></button>${it?`<button class="tagb" data-un="${s}">外す</button>`:''}</div>`}).join('');
  const eqd=new Set(Object.values(S.eq)),all=S.inv.filter(i=>!eqd.has(i.u)),cnt=s=>all.filter(i=>s==='all'||i.slot===s).length;
  $('#eqFil').innerHTML=[['all','全部'],...SLOTS].map(([s,n])=>`<button class="${eqF===s?'sel':''}" data-eqf2="${s}">${n}<small>${cnt(s)}</small></button>`).join('');
- $('#eqSrt').innerHTML=[['rar','めずらしい順'],['pow','強い順'],['new','新しい順']].map(([k,n])=>`<button class="${eqSort===k?'sel':''}" data-eqs="${k}">${n}</button>`).join('');
- let L=all.filter(i=>eqF==='all'||i.slot===eqF);const sv=S.seenU||0;
- L.sort(eqSort==='new'?(a,b)=>b.u-a.u:eqSort==='pow'?(a,b)=>iScore(b)-iScore(a)||b.u-a.u:(a,b)=>b.rar-a.rar||iScore(b)-iScore(a));
+ $('#eqSrt').innerHTML=[['rar','めずらしい順'],['pow','強い順'],['job','いまのジョブ向け順'],['new','新しい順']].map(([k,n])=>`<button class="${eqSort===k?'sel':''}" data-eqs="${k}">${n}</button>`).join('');
+ const jc=j=>all.filter(i=>(eqF==='all'||i.slot===eqF)&&forJob(i,j)).length;
+ $('#eqJob').innerHTML=[['all','全ジョブ'],['mine','いまのジョブ'],...JK.filter(j=>JOBS[j].techs&&JOBS[j].techs.length&&j!==S.job).map(j=>[j,JOBS[j].n]),['any','ジョブを問わない']].map(([k,n])=>{const c=jc(k);return c||k==='all'||k==='mine'?`<button class="${eqJ===k?'sel':''}" data-eqj="${k}">${n}<small>${c}</small></button>`:''}).join('');
+ let L=all.filter(i=>(eqF==='all'||i.slot===eqF)&&forJob(i,eqJ));const sv=S.seenU||0;
+ L.sort(eqSort==='job'?(a,b)=>(itemJobs(b).has(S.job)-itemJobs(a).has(S.job))||((b.tas?1:0)-(a.tas?1:0))||iScore(b)-iScore(a):eqSort==='new'?(a,b)=>b.u-a.u:eqSort==='pow'?(a,b)=>iScore(b)-iScore(a)||b.u-a.u:(a,b)=>b.rar-a.rar||iScore(b)-iScore(a));
  const nNew=all.filter(i=>i.u>sv).length;$('#eqNew').textContent=nNew?`新しく手に入れた装備が ${nNew} 個ある（NEW）`:'';
  $('#inv').innerHTML=L.length?L.slice(0,eqShow).map(i=>{const cur=find(S.eq[i.slot]),ok=canWear(i),better=ok&&iScore(i)>iScore(cur),sel=eqSel===i.u;
   return`<div class="it eqrow${i.lock?' lockd':''}${sel?' open':''}"><button class="eqm" data-isel="${i.u}"><span class="sl">${SLN(i.slot)}</span><span style="flex:1;min-width:0"><span class="nm" style="color:${RCL[i.rar]}">${i.u>sv?'<b class="new">NEW</b>':''}${better?'<b class="upb">↑ 強い</b>':''}${esc(i.n)}</span><span class="ds">${esc(desc(i))}</span>${diffHtml(i)}<span class="more">${sel?'▲ とじる':'▼ ロック・分解'}</span></span></button>${ok?`<button class="eqb" data-ieq="${i.u}">装備<br>する</button>`:'<span class="eqx">この<br>ジョブは<br>不可</span>'}</div>`+
@@ -23,6 +29,7 @@ function campEq(){if(S.seenU===undefined)S.seenU=S.uid;campRec();campTA();
 function eqClick(b){const d=b.dataset;if(recClick(b))return 1;
  if(d.eqf||d.eqf2){const s=d.eqf||d.eqf2;eqF=d.eqf&&eqF===s?'all':s;eqSel=0;eqShow=30;eqArm=0;if(d.eqf)setTimeout(()=>{const t=$('#eqFil');if(t)t.scrollIntoView({behavior:'smooth',block:'start'})},30);return 1}
  if(d.eqs){eqSort=d.eqs;eqShow=30;return 1}
+ if(d.eqj){eqJ=d.eqj;eqShow=30;eqSel=0;return 1}
  if(d.more){eqShow+=30;return 1}
  if(d.isel){const u=+d.isel;eqSel=eqSel===u?0:u;eqArm=0;SE.pick();return 1}
  if(d.ieq){const it=find(+d.ieq);if(it&&canWear(it)){recUndo=null;S.eq[it.slot]=it.u;eqSel=0;save();SE.pick();toast(it.n+' を装備した')}return 1}

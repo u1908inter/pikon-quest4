@@ -5,7 +5,7 @@ let TKC=null;           /* いま発動中の技（ダメージを技ごとに�
 /* ダメージを出さない技（威力の効果はつかず、待ち時間と「衝撃」の形だけ） */
 const TA_NODMG=new Set(['kiaitame','barrier','takame','moko','tenshin','gorei','kyoka','iyauta','kemuri','dokuha','tozokuri','iyashi','shukufuku','mfire','mthun','mice','rune','bunshin','kawari','shinobi','aegis','inori','s_gem','ryukon']);
 const TA_WAKE=5;
-function taPool(){const t=JOBS[S.job]&&JOBS[S.job].techs;if(t&&t.length)return[...new Set(t)];const l=Object.keys(S.tech).filter(k=>TECH[k]);return l.length?l:Object.keys(TECH)}
+function taPool(j){j=j||S.job;const t=JOBS[j]&&JOBS[j].techs;if(t&&t.length)return[...new Set(t)];const l=Object.keys(S.tech).filter(k=>TECH[k]);return l.length?l:Object.keys(TECH)}
 
 /* ---------- 形が変わる効果 ---------- */
 const TMODN={echo:'もう一度くり返して出る',burn:'当たった場所に炎が残り、敵を焼き続ける',frost:'当たった敵が凍りつき、しばらく動きが遅くなる',chain:'当たった敵から雷が2体に連鎖する',vamp:'当てるたびにHPを吸い取る',boom:'倒した敵が爆発し、まわりを巻きこむ',pull:'当たった敵を自分のそばへ引き寄せる',crit:'かならず会心になる',shock:'使うと、まわりに衝撃が走って敵を吹き飛ばす'};
@@ -16,10 +16,10 @@ function modOf(k){if(TMOD_FIX[k])return{m:TMOD_FIX[k][0],d:TMOD_FIX[k][1]};if(TA
  if(!m){let h=0;for(const c of k)h=(h*31+c.charCodeAt(0))>>>0;m=TMOD_CYC[h%TMOD_CYC.length]}return{m,d:TMODN[m]}}
 
 /* ---------- 装備につける ---------- */
-function rollTA(it,lg){const P=taPool(),k=P[RI(0,P.length-1)],nd=TA_NODMG.has(k);
- if(lg){it.tas=[{k,t:'mod'},nd?{k,t:'cd',v:RI(30,40)}:{k,t:'dmg',v:RI(100,150)}];return it}
- const t=nd||Math.random()<.35?'cd':'dmg';it.tas=[{k,t,v:t==='dmg'?RI(50,100):RI(15,30)}];return it}
-function taDesc(a){const n=(TECH[a.k]||{n:a.k}).n;return a.t==='dmg'?`◆${n}の威力+${a.v}%`:a.t==='cd'?`◆${n}の待ち時間-${a.v}%`:`◆${n}：${modOf(a.k).d}`}
+function rollTA(it,lg){const P=taPool(it.tj),k=P[RI(0,P.length-1)],nd=TA_NODMG.has(k);
+ if(lg){it.tas=[{k,t:'mod'},nd?{k,t:'cd',v:RV(30,40)}:{k,t:'dmg',v:RV(100,150)}];return it}
+ const t=nd||Math.random()<.35?'cd':'dmg';it.tas=[{k,t,v:t==='dmg'?RV(50,100):RV(15,30)}];return it}
+function taDesc(a){const n=(TECH[a.k]||{n:a.k}).n+(taPool().includes(a.k)||S.job==='mono'?'':'（'+(JOBS[JK.find(j=>JOBS[j].techs&&JOBS[j].techs.includes(a.k))]||{n:'?'}).n+'）');return a.t==='dmg'?`◆${n}の威力+${a.v}%`:a.t==='cd'?`◆${n}の待ち時間-${a.v}%`:`◆${n}：${modOf(a.k).d}`}
 /* 装備から技ごとの倍率をまとめる（calcのたびに） */
 function taCalc(){const m={},c={},md={};for(const[s]of SLOTS){const it=find(S.eq[s]);if(!it||!it.tas)continue;for(const a of it.tas){if(a.t==='dmg')m[a.k]=(m[a.k]||1)*(1+a.v/100);else if(a.t==='cd')c[a.k]=(c[a.k]||1)*(1-a.v/100);else md[a.k]=1}}
  if(S.tmodOn)md[S.tmodOn]=1;for(const k in c)c[k]=Math.max(.3,c[k]);ST.tam=m;ST.tac=c;ST.tmod=md}
