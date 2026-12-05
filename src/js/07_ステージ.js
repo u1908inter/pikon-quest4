@@ -66,16 +66,16 @@ function makeFloor(){WH=TH.back==='brick'?52:28;const c=document.createElement('
  if(E==='hedge')for(let xx=bl;xx<br;xx+=5){const r=3*(.8+Math.random()*.4);x.fillStyle=rgb(TH.wf,8);x.beginPath();x.arc(xx,wyB(xx)-WH,r,0,TAU);x.fill()}
  const OL=[],NO=24;for(let i=0;i<=NO;i++)OL.push(pj(A.x0+(A.x1-A.x0)*i/NO,A.y0));for(let i=1;i<=NO;i++)OL.push(pj(A.x1,A.y0+(A.y1-A.y0)*i/NO));for(let i=NO-1;i>=0;i--)OL.push(pj(A.x0+(A.x1-A.x0)*i/NO,A.y1));for(let i=NO-1;i>0;i--)OL.push(pj(A.x0,A.y0+(A.y1-A.y0)*i/NO));
  // 床
- poly(OL,TH.ground==='block'?(TH.lava?'#0c0509':'#100b1a'):rgb(TH.f[0]));
+ poly(OL,TH.ground==='block'?(TH.lava?'#2a0816':'#100b1a'):rgb(TH.f[0]));
  const T=24;
+ if(TH.ground==='block'&&TH.lava){/* すき間がうっすら光る */const gl=(x1,y1,x2,y2)=>{const p=pj(x1,y1),q=pj(x2,y2);for(const[w,c]of[[5,'rgba(255,40,90,.10)'],[2.2,'rgba(255,70,120,.30)']]){x.strokeStyle=c;x.lineWidth=w*p[2];x.beginPath();x.moveTo(p[0],p[1]);x.lineTo(q[0],q[1]);x.stroke()}};
+  for(let yy=A.y0;yy<=A.y1+.1;yy+=T)gl(A.x0,yy,A.x1,yy);for(let xx=A.x0;xx<=A.x1+.1;xx+=T)gl(xx,A.y0,xx,A.y1)}
  if(TH.ground==='block'){for(let yy=A.y0;yy<A.y1-.1;yy+=T)for(let xx=A.x0;xx<A.x1-.1;xx+=T){const y2=Math.min(A.y1,yy+T)-1.4,x2=Math.min(A.x1,xx+T)-1.4,x1=xx+1.4,y1=yy+1.4,o=(Math.round((xx-A.x0)/T)+Math.round((yy-A.y0)/T))%2,v=Math.random()*7,h=2.5+Math.random()*1.5;
    const a=pj(x1,y1),b=pj(x2,y1),cc=pj(x2,y2),d=pj(x1,y2),u=q=>[q[0],q[1]-h*q[2]];
    poly([d,cc,u(cc),u(d)],rgb(TH.f[o],v,.55));poly([u(a),u(b),u(cc),u(d)],rgb(TH.f[o],v));
    x.strokeStyle='rgba(255,255,255,.09)';x.lineWidth=.8;x.beginPath();x.moveTo(u(a)[0],u(a)[1]);x.lineTo(u(b)[0],u(b)[1]);x.stroke();
    if(Math.random()<.12){const p=pj(xx+R(5,17),yy+R(5,17));x.fillStyle='rgba(0,0,0,.28)';x.fillRect(p[0],p[1]-h*p[2],3*p[2],1.5*p[2])}}
-  if(TH.lava){/* 魔界：黒い石畳に、かすかに光るひびと魔法陣 */
-   for(let i=0;i<22;i++){let px=R(A.x0+20,A.x1-20),py=R(A.y0+20,A.y1-20);const pts=[[px,py]];for(let j=0;j<RI(3,6);j++){px+=R(-14,14);py+=R(-10,10);pts.push([px,py])}
-    for(const[w,c]of[[3,'rgba(150,20,60,.18)'],[1,'rgba(255,90,120,.45)']]){x.strokeStyle=c;x.lineWidth=w;x.lineJoin='round';x.beginPath();pts.forEach(([a,b],j)=>{const p=pj(a,b);j?x.lineTo(p[0],p[1]-3*p[2]):x.moveTo(p[0],p[1]-3*p[2])});x.stroke()}}
+  if(TH.lava){/* 魔界：うっすら光る格子の石畳と魔法陣 */
    const cx=(A.x0+A.x1)/2,cy=(A.y0+A.y1)/2,ring=(r,w,c)=>{x.strokeStyle=c;x.lineWidth=w;x.beginPath();for(let i=0;i<=48;i++){const a=i/48*TAU,p=pj(cx+Math.cos(a)*r,cy+Math.sin(a)*r*.9);i?x.lineTo(p[0],p[1]-3*p[2]):x.moveTo(p[0],p[1]-3*p[2])}x.stroke()};
    ring(120,2,'rgba(170,60,220,.22)');ring(104,1,'rgba(170,60,220,.18)');x.strokeStyle='rgba(170,60,220,.16)';x.lineWidth=1;x.beginPath();for(let i=0;i<=5;i++){const a=-Math.PI/2+i*2/5*TAU,p=pj(cx+Math.cos(a)*104,cy+Math.sin(a)*104*.9);i?x.lineTo(p[0],p[1]-3*p[2]):x.moveTo(p[0],p[1]-3*p[2])}x.stroke()}
   for(let i=0;i<7;i++){const w=5,al=.32*(1-i/7);poly([pj(A.x0+i*w,A.y0),pj(A.x0+i*w+w,A.y0),pj(A.x0+i*w+w,A.y1),pj(A.x0+i*w,A.y1)],`rgba(0,0,0,${al})`);poly([pj(A.x1-i*w-w,A.y0),pj(A.x1-i*w,A.y0),pj(A.x1-i*w,A.y1),pj(A.x1-i*w-w,A.y1)],`rgba(0,0,0,${al})`);poly([pj(A.x0,A.y0+i*w),pj(A.x1,A.y0+i*w),pj(A.x1,A.y0+i*w+w),pj(A.x0,A.y0+i*w+w)],`rgba(0,0,0,${al*.8})`)}}
