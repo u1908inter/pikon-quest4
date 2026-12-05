@@ -1,6 +1,6 @@
 /* ---------- 画面と床 ---------- */
 const KF=.62;let S0=104,SB=600;
-function fit(){const r=cv.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);cv.width=Math.max(1,Math.round(r.width*d));cv.height=Math.max(1,Math.round(r.height*d));SC=cv.width/LW;LH=cv.height/SC;S0=110;SB=LH-20-9*CURV;A={x0:16,y0:100,x1:LW-16,y1:100+(SB-S0)/.72};makePillars();makeFloor()}
+function fit(){const r=cv.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);cv.width=Math.max(1,Math.round(r.width*d));cv.height=Math.max(1,Math.round(r.height*d));SC=cv.width/LW;LH=cv.height/SC;S0=110;SB=LH-20-9*CURV;A={x0:16,y0:100,x1:LW-16,y1:100+(SB-S0)/.72};makePillars();makeFloor();placePause()}
 /* 奥行き：奥ほど小さく、手前ほど大きく見せる */
 const CURV=1.4;
 function pj(x,y){const t=(y-A.y0)/(A.y1-A.y0),k=KF+(1-KF)*t,n=(1+KF)/2,nx=(x-LW/2)/((A.x1-A.x0)/2),ny=t*2-1,dr=CURV*(nx*nx*14+ny*ny*(ny<0?18:9))*k;return[LW/2+(x-LW/2)*k*(1-.06*CURV*nx*nx),S0+(SB-S0)*(KF*t+(1-KF)*t*t/2)/n+dr,k,(SB-S0)*k/n/(A.y1-A.y0)]}
