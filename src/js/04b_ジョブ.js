@@ -8,12 +8,12 @@ const JOBS={
  tozoku:{c:'#0b7285',n:'盗賊',w:'短剣',wt:'dagger',atk:'melee',d:'すばやい短剣で急所を狙う。会心が出やすく、技「ぬすむ」で敵からアイテムを奪う',pal:'heroR',hp:106,techs:['nusumu','kagenui'],wn:['ナイフ','ダガー','アサシンダガー'],mel:{r:[40,50],arc:[1.7,2.1],dm:[.75,1.3],kn:1},win:{min:.09,a:.24,b:.35,end:.52},spd:10,crit:10,unl:()=>(S.secret||0)>0,hint:'壁の向こうの宝を見つけた者に、盗賊ギルドが声をかけるそうだ'},
  soryo:{c:'#b8860b',n:'僧侶',w:'槌',wt:'mace',atk:'melee',d:'重い槌で大きく吹っ飛ばす。自分と仲間を癒し、光の柱で敵を打つ',pal:'heroP',hp:120,techs:['iyashi','seichu'],wn:['木槌','鉄の槌','聖なる槌'],mel:{r:[50,60],arc:[2.0,2.6],dm:[1.15,1.95],kn:1.25},win:{min:.2,a:.42,b:.56,end:.8},unl:()=>(S.st.p5||0)>0,hint:'第5層まで一度も倒れずに進んだ者に、光の加護が宿るという'}};
 const JBASE=['kenshi','mahou','kari'],jobOpen=k=>JBASE.includes(k)||(S.unl||[]).includes(k);
-const JK=Object.keys(JOBS),MASTER=20,MAXLV=99;
+const JK=Object.keys(JOBS),MASTER=20,MAXLV=999;
 const job=()=>JOBS[S.job]||JOBS.kenshi;
 const JW=()=>{const J=job(),w=J.win?Object.assign({},J.win):J.atk==='melee'?{min:.12,a:.31,b:.43,end:.62}:{min:.45,a:.56,b:.68,end:.95};if(bcOn('time')){const h=w.b-w.a;w.a=Math.max(w.min+.01,w.a-h);w.b+=h;w.end+=h}const tj=trb('just');if(tj){const h=(w.b-w.a)*.06*tj;w.a=Math.max(w.min+.01,w.a-h/2);w.b+=h/2}const q=wtr('quick');if(q){const f=1-q/100;for(const k in w)w[k]*=f}return w};
 const tk=()=>tkEq();
 const jst=k=>(S.jobs[k||S.job]=S.jobs[k||S.job]||{lv:1,xp:0});
-const xpNeed=lv=>Math.round(60+lv*18+lv*lv*6);
+const xpNeed=lv=>lv<=99?Math.round(60+lv*18+lv*lv*6):60648+(lv-99)*120;
 function gainXP(e){if(!S.job||G.sp==='preview')return;const j=jst(),add=(e.pk?3:1)*(e.d.metal?Math.round(xpNeed(Math.min(j.lv,MAXLV-1))*1.3):Math.max(1,Math.round(e.max/G.hm/11*(e.d.boss?3:1)*(1+.08*(G.L-1)+(G.ab?.05*G.ab:0))*.32*xpCatch())));if(j.lv>=MAXLV){j.xp=0;return}j.xp+=add;let up=0;while(j.lv<MAXLV&&j.xp>=xpNeed(j.lv)){j.xp-=xpNeed(j.lv);j.lv++;up++}
  if(up){const old=ST.hp;calc();G.P.max=ST.hp;G.P.hp=Math.min(ST.hp,G.P.hp+(ST.hp-old)+10);SE.lv();txt(G.P.x,G.P.y-70,job().n+' Lv'+j.lv+(j.lv===MASTER?' マスター！':'！'),'#7fe0ff',14,1.4)}}
 const wtOf=it=>it.wt||(it.slot==='weapon'?'sword':'');
