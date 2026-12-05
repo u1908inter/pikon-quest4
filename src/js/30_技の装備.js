@@ -17,8 +17,8 @@ function modOf(k){if(TMOD_FIX[k])return{m:TMOD_FIX[k][0],d:TMOD_FIX[k][1]};if(TA
 
 /* ---------- 装備につける ---------- */
 function rollTA(it,lg){const P=taPool(it.tj),k=P[RI(0,P.length-1)],nd=TA_NODMG.has(k);
- if(lg){it.tas=[{k,t:'mod'},nd?{k,t:'cd',v:RV(30,40),lo:30,hi:40}:{k,t:'dmg',v:RV(100,150),lo:100,hi:150}];return it}
- const t=nd||Math.random()<.35?'cd':'dmg';it.tas=[t==='dmg'?{k,t,v:RV(50,100),lo:50,hi:100}:{k,t,v:RV(15,30),lo:15,hi:30}];return it}
+ if(lg){it.tas=[{k,t:'mod'},nd?{k,t:'cd',v:RV(30,40),lo:30,hi:40}:(()=>{const[lo,hi]=DSC(100,150,.015,.035);return{k,t:'dmg',v:RV(lo,hi),lo,hi}})()];return it}
+ const t=nd||Math.random()<.35?'cd':'dmg';it.tas=[t==='dmg'?(()=>{const[lo,hi]=DSC(50,100,.015,.035);return{k,t,v:RV(lo,hi),lo,hi}})():{k,t,v:RV(15,30),lo:15,hi:30}];return it}
 function taDesc(a){const n=(TECH[a.k]||{n:a.k}).n+(taPool().includes(a.k)||S.job==='mono'?'':'（'+(JOBS[JK.find(j=>JOBS[j].techs&&JOBS[j].techs.includes(a.k))]||{n:'?'}).n+'）');const r=S.showRg!==0&&a.lo!==undefined?`［${a.lo}〜${a.hi}］`:'';return a.t==='dmg'?`◆${n}の威力+${a.v}%${r}`:a.t==='cd'?`◆${n}の待ち時間-${a.v}%${r}`:`◆${n}：${modOf(a.k).d}`}
 /* 装備から技ごとの倍率をまとめる（calcのたびに） */
 function taCalc(){const m={},c={},md={};for(const[s]of SLOTS){const it=find(S.eq[s]);if(!it||!it.tas)continue;for(const a of it.tas){if(a.t==='dmg')m[a.k]=(m[a.k]||1)*(1+a.v/100);else if(a.t==='cd')c[a.k]=(c[a.k]||1)*(1-a.v/100);else md[a.k]=1}}

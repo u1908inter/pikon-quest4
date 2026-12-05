@@ -8,14 +8,14 @@ const WTR={
  whip:[['long','長鞭','鞭の長さ+%v%',15,40],['spin','旋鞭','振り回しのダメージ+%v%',40,100],['pull','絡め取り','当たった敵を手前に引き寄せる',0,0]],
  dagger:[['critx','急所突き','会心+%v%',5,12],['poison','毒刃','当てた敵が3秒間、毒で攻撃の%v%ずつ削られる',20,45],['throw','投げナイフ','3段目でナイフを3本投げる',0,0]],
  mace:[['knock','重撃','吹っ飛ばす力+%v%',20,50],['quake','地響き','3段目でまわりに衝撃波',0,0],['holy','祝福','JUSTの一撃で光の柱が落ちる',0,0]]};
-function rollTrait(it,maxv){const L=WTR[it.wt];if(!L)return;const t=L[RI(0,L.length-1)];it.tr=[t[0],t[3]?(maxv?RVM(t[3],t[4]):RV(t[3],t[4])):1];if(t[3])it.trg=maxv?[Math.round((t[3]+t[4])/2),t[4]]:[t[3],t[4]]}
+function rollTrait(it,maxv){const L=WTR[it.wt];if(!L)return;const t0=L[RI(0,L.length-1)],t=t0[3]?t0.slice(0,3).concat(SCP(t0[3],t0[4])):t0;it.tr=[t[0],t[3]?(maxv?RVM(t[3],t[4]):RV(t[3],t[4])):1];if(t[3])it.trg=maxv?[Math.round((t[3]+t[4])/2),t[4]]:[t[3],t[4]]}
 function wtr(k){const w=find(S.eq.weapon);return w&&w.tr&&w.tr[0]===k?w.tr[1]:0}
 function trDesc(it){const t=(WTR[it.wt]||[]).find(q=>q[0]===it.tr[0]);return t?'◆'+t[1]+'：'+t[2].replace('%v',it.tr[1])+(S.showRg!==0&&it.trg?`［${it.trg[0]}〜${it.trg[1]}］`:''):''}
 /* 防具の後ろにつく効果 */
 const SFX=[['def','の守り',3,8],['hp','の生命',10,25],['luck','の幸運',10,30],['vamp','の吸血',1,3],['spd','の疾風',4,10]];
 const ALTN={head:[['革の帽子','バンダナ','羽根の帽子'],['鉄の兜','狩人の頭巾','魔導の帽子'],['鋼の兜','竜の兜','星の冠']],body:[['布の服','旅人の服','皮のマント'],['革の鎧','鎖かたびら','魔導のローブ'],['鋼の鎧','竜の鱗鎧','星の衣']],hand:[['革の小手','布の手袋','皮の腕輪'],['鉄の小手','銀の腕輪','魔導の手袋'],['鋼の小手','竜の爪甲','星の腕輪']],feet:[['革の靴','わらじ','布の靴'],['鉄の靴','羽根の靴','魔導の靴'],['鋼の靴','竜の脚甲','星の靴']],ring:[['銅の指輪','石の指輪','貝の指輪'],['銀の指輪','月の指輪','炎の指輪'],['金の指輪','太陽の指輪','虹の指輪']],amulet:[['木の首飾り','骨の首飾り','貝の首飾り'],['銀の首飾り','月の首飾り','祈りの首飾り'],['金の首飾り','太陽の首飾り','虹の首飾り']]};
 function dressItem(it,rar){if(it.slot==='weapon'){if(rar>=1||Math.random()<.25)rollTrait(it)}else{if(ALTN[it.slot]&&!it.set){const t=Math.max(0,BASE[it.slot].indexOf(it.n.replace(/^(鋭い|広い|強い|速い)/,'')));const nm=ALTN[it.slot][t][RI(0,2)];it.n=it.n.replace(BASE[it.slot][t],nm)}
- if(rar>=1&&Math.random()<.45){const a=SFX[RI(0,SFX.length-1)];it[a[0]]=(it[a[0]]||0)+RV(a[2],a[3]);addRg(it,a[0],a[2],a[3]);it.n+=a[1]}}return it}
+ if(rar>=1&&Math.random()<.45){const a=SFX[RI(0,SFX.length-1)];const[lo,hi]=(a[0]==='hp'||a[0]==='vamp'?SCF:SCP)(a[2],a[3]);it[a[0]]=(it[a[0]]||0)+RV(lo,hi);addRg(it,a[0],lo,hi);it.n+=a[1]}}return it}
 /* 毒 */
 function updTraits(dt){for(const e of G.E){if(!e.ps||e.dead)continue;e.ps.t-=dt;e.ps.k-=dt;if(e.ps.k<=0){e.ps.k=.5;damage(e,e.ps.d,{src:'poison'});part(e.x,e.y-e.r,3,'#9be15d',50)}if(e.ps.t<=0)e.ps=null}}
 

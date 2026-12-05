@@ -4,7 +4,7 @@ window.BOT={v:[0,0],skill:.7};inputVec=function(){return BOT.v};
 for(const k in SE)SE[k]=function(){};tone=function(){};noise=function(){};bgm=function(){};
 window.SIM={xp:0,dmgIn:0};
 
-window.simSetup=function(o){S=JSON.parse(JSON.stringify(DEF));S.job=o.job;S.unl=JK.slice();S.clr=Math.max(0,(o.L||1)-1);S.ending=o.ending?1:0;
+window.simSetup=function(o){window.SIMDQ=o.gearAb||0;S=JSON.parse(JSON.stringify(DEF));S.job=o.job;S.unl=JK.slice();S.clr=Math.max(0,(o.L||1)-1);S.ending=o.ending?1:0;
  S.jobs[o.job]={lv:o.lv,xp:o.xp||0,tr:{}};
  // 技：ジョブの最初の2つ（＋指定）を覚えて付ける
  const ts=o.techs||(o.job==="mono"?["senpu","meteor"]:job().techs.slice(0,2));for(const k of ts)S.tech[k]={n:o.tn||10};S.teq[o.job]=ts.slice(0,2);
@@ -15,7 +15,8 @@ window.simSetup=function(o){S=JSON.parse(JSON.stringify(DEF));S.job=o.job;S.unl=
  if(o.pg)S.pg={atk:o.pg,hp:o.pg};
  // 仲間：そのステージの魔物から、プレイヤーと同じくらいのレベルで連れていく
  if(o.allies){const L2=o.L||1,th=STE[thOf2(L2)]||STE.grass,pool=th.m.concat([th.f||th.m[0],th.e]);for(let i=0;i<o.allies;i++){const a={t:pool[i%pool.length],lv:Math.max(1,Math.round(o.lv*(o.alLv||.9))),xp:0,cap:20,id:S.uid++};if(o.alSk)a.sk=ET[a.t].ai in ASK?ET[a.t].ai:'chase';S.allies.push(a);S.party.push(a.id)}}
- if(o.ta){let i=0;for(const[sl] of SLOTS){const it=find(S.eq[sl]);if(it&&i<o.ta){it.tas=[{k:ts[0],t:'dmg',v:75}];i++}}}if(o.tmod){S.tmods=[ts[0]];S.tmodOn=ts[0]}
+ if(o.ta){let i=0;for(const[sl] of SLOTS){const it=find(S.eq[sl]);if(it&&i<o.ta){it.tas=[{k:ts[0],t:'dmg',v:Math.round(75*(1+.025*(o.gearAb||0)))}];i++}}}if(o.tmod){S.tmods=[ts[0]];S.tmodOn=ts[0]}
+ window.SIMDQ=0;
  if(o.tree){const t=S.jobs[o.job].tr;const k=ts[0];Object.assign(t,{[k+'.pow']:3,[k+'.big']:1,[k+'.tcrit']:1,'b.hp':5,'b.crit':5})}
  calc()}
 window.simRun=function(o){simSetup(o);BOT.skill=o.skill===undefined?.7:o.skill;start(o.L,o.ab);if(o.ab===undefined){}const P=G.P,J=job(),mel=J.atk==='melee',dt=1/30;let next=0,dmgIn=0,hp0=P.hp,minHp=P.hp,bossT0=0,maxT=o.maxT||900;
