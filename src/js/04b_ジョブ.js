@@ -13,8 +13,10 @@ const job=()=>JOBS[S.job]||JOBS.kenshi;
 const JW=()=>{const J=job(),w=J.win?Object.assign({},J.win):J.atk==='melee'?{min:.12,a:.31,b:.43,end:.62}:{min:.45,a:.56,b:.68,end:.95};if(bcOn('time')){const h=w.b-w.a;w.a=Math.max(w.min+.01,w.a-h);w.b+=h;w.end+=h}const tj=trb('just');if(tj){const h=(w.b-w.a)*.06*tj;w.a=Math.max(w.min+.01,w.a-h/2);w.b+=h/2}const q=wtr('quick');if(q){const f=1-q/100;for(const k in w)w[k]*=f}return w};
 const tk=()=>tkEq();
 const jst=k=>(S.jobs[k||S.job]=S.jobs[k||S.job]||{lv:1,xp:0});
+/* 深淵の経験値：深さ1ごとに9.5%ずつ増える（深さ30で約15倍、45で約60倍） */
+const abXP=()=>G&&G.ab?Math.pow(1.095,G.ab):1;
 const xpNeed=lv=>lv<=99?Math.round(60+lv*18+lv*lv*6):60648+(lv-99)*120;
-function gainXP(e){if(!S.job||G.sp==='preview')return;const j=jst(),add=(e.pk?3:1)*(e.d.metal?Math.round(xpNeed(Math.min(j.lv,MAXLV-1))*1.3):Math.max(1,Math.round(e.max/G.hm/11*(e.d.boss?3:1)*(1+.08*(G.L-1)+(G.ab?.05*G.ab:0))*.32*xpCatch())));if(j.lv>=MAXLV){j.xp=0;return}j.xp+=add;let up=0;while(j.lv<MAXLV&&j.xp>=xpNeed(j.lv)){j.xp-=xpNeed(j.lv);j.lv++;up++}
+function gainXP(e){if(!S.job||G.sp==='preview')return;const j=jst(),add=(e.pk?3:1)*(e.d.metal?Math.round(xpNeed(Math.min(j.lv,MAXLV-1))*1.3):Math.max(1,Math.round(e.max/G.hm/11*(e.d.boss?3:1)*(1+.08*(G.L-1))*abXP()*.32*xpCatch())));if(j.lv>=MAXLV){j.xp=0;return}j.xp+=add;let up=0;while(j.lv<MAXLV&&j.xp>=xpNeed(j.lv)){j.xp-=xpNeed(j.lv);j.lv++;up++}
  if(up){const old=ST.hp;calc();G.P.max=ST.hp;G.P.hp=Math.min(ST.hp,G.P.hp+(ST.hp-old)+10);SE.lv();txt(G.P.x,G.P.y-70,job().n+' Lv'+j.lv+(j.lv===MASTER?' マスター！':'！'),'#7fe0ff',14,1.4)}}
 const wtOf=it=>it.wt||(it.slot==='weapon'?'sword':'');
 function starterWeapon(k){const J=JOBS[k];let w=S.inv.find(i=>i.slot==='weapon'&&wtOf(i)===J.wt);if(!w){w={slot:'weapon',rar:0,n:J.wn[0],atk:8,wt:J.wt,u:S.uid++};S.inv.push(w)}return w}

@@ -11,10 +11,11 @@ window.simSetup=function(o){S=JSON.parse(JSON.stringify(DEF));S.job=o.job;S.unl=
  // パッシブ：開放済みの先頭4つ
  S.pas[o.job]=(PASS[o.job]||[]).filter(p=>p[3]<=o.lv).slice(0,4).map(p=>p[0]);
  // 装備
- const L=o.gearL||o.L||1;for(const [sl] of SLOTS){let it;if(o.set&&sl!=='weapon'&&JSETOF[o.job]&&sl!=='ring'){it={slot:sl,rar:2,set:JSETOF[o.job],u:S.uid++,cs:1,n:'set'};baseSt(it,sl,Math.min(2,1+Math.floor(L/3)),L)}else{it=null;for(let t=0;t<40;t++){const g=gen(o.rar===undefined?1:o.rar,L);if(g.slot===sl){it=g;break}}if(!it){it={slot:sl,rar:0,u:S.uid++};baseSt(it,sl,Math.min(2,Math.floor(L/3)),L)}if(sl==='weapon'){it.wt=job().wt}}if(o.legend)legend(it);S.inv.push(it);S.eq[sl]=it.u}
+ const L=o.gearL||o.L||1;for(const [sl] of SLOTS){let it;if(o.set&&sl!=='weapon'&&JSETOF[o.job]&&sl!=='ring'){it={slot:sl,rar:2,set:JSETOF[o.job],u:S.uid++,cs:1,n:'set'};baseSt(it,sl,Math.min(2,1+Math.floor(L/3)),L)}else{it=null;for(let t=0;t<200;t++){const g=gen(o.rar===undefined?1:o.rar,L);if(g.slot===sl&&(sl!=='weapon'||canWear(g))){it=g;break}}if(!it){it={slot:sl,rar:0,u:S.uid++};baseSt(it,sl,Math.min(2,Math.floor(L/3)),L)}if(sl==='weapon'){it.wt=job().wt}}if(o.legend)legend(it);S.inv.push(it);S.eq[sl]=it.u}
  if(o.pg)S.pg={atk:o.pg,hp:o.pg};
  // 仲間：そのステージの魔物から、プレイヤーと同じくらいのレベルで連れていく
  if(o.allies){const L2=o.L||1,th=STE[thOf2(L2)]||STE.grass,pool=th.m.concat([th.f||th.m[0],th.e]);for(let i=0;i<o.allies;i++){const a={t:pool[i%pool.length],lv:Math.max(1,Math.round(o.lv*(o.alLv||.9))),xp:0,cap:20,id:S.uid++};if(o.alSk)a.sk=ET[a.t].ai in ASK?ET[a.t].ai:'chase';S.allies.push(a);S.party.push(a.id)}}
+ if(o.ta){let i=0;for(const[sl] of SLOTS){const it=find(S.eq[sl]);if(it&&i<o.ta){it.tas=[{k:ts[0],t:'dmg',v:75}];i++}}}if(o.tmod){S.tmods=[ts[0]];S.tmodOn=ts[0]}
  if(o.tree){const t=S.jobs[o.job].tr;const k=ts[0];Object.assign(t,{[k+'.pow']:3,[k+'.big']:1,[k+'.tcrit']:1,'b.hp':5,'b.crit':5})}
  calc()}
 window.simRun=function(o){simSetup(o);BOT.skill=o.skill===undefined?.7:o.skill;start(o.L,o.ab);if(o.ab===undefined){}const P=G.P,J=job(),mel=J.atk==='melee',dt=1/30;let next=0,dmgIn=0,hp0=P.hp,minHp=P.hp,bossT0=0,maxT=o.maxT||900;
@@ -49,3 +50,7 @@ window.simAbyss=function(job,lvs){const out={};for(const a of lvs){out[a]=simMan
 window.simSrc=function(o,n){const h0=hurt,c={contact:0,tele:0,bullet:0,fire:0,other:0};hurt=function(d){const P=G.P,before=P.hp;h0(d);if(P.hp<before){const st=new Error().stack;let k='other';if(st.includes('updEB'))k='bullet';else if(st.includes('updHZ'))k='fire';else if(G.tele.some(t=>t.t>=t.d&&t.dmg&&inTele(t,P.x,P.y)))k='tele';else if(st.includes('update'))k='contact';c[k]+=before-P.hp}};const r=simMany(o,n);hurt=h0;return{r,c}}
 window.simDmg=function(o,n){const d0=damage,c={};damage=function(e,a,op){const h=e.hp;d0(e,a,op);const k=(op&&op.src)||'melee';c[k]=(c[k]||0)+Math.max(0,h-Math.max(0,e.hp))};const r=simMany(o,n);damage=d0;const al=[];return{r,c}}
 window.simAlly=function(o){simSetup(o);start(o.L);const P=G.P;let down=0,tot=0;const dt=1/30;const h0=G;let t=0;while(!G.end&&G.t<120){BOT.v=[0,0];const tg=nearest(P.x,P.y,999);if(tg){const dx=tg.x-P.x,dy=tg.y-P.y,d=Math.hypot(dx,dy);P.face=Math.atan2(dy,dx);if(d>40)BOT.v=[dx/d,dy/d];if(G.t-P.sw>.5)atkPress()}update(dt);for(const a of G.AL){tot++;if(a.down)down++}}const r={downPct:Math.round(down/Math.max(1,tot)*100),t:G.t};G=null;return r}
+
+/* 経験値の稼ぎ：1回の出撃で得た経験値と時間 */
+window.cumXP=function(lv,xp){let s=0;for(let l=1;l<lv;l++)s+=xpNeed(l);return s+xp};
+window.simXP=function(o,n){let g=0,t=0,cl=0;for(let i=0;i<n;i++){const b=cumXP(o.lv,0);const r=simRun(Object.assign({},o,{xp:0}));g+=cumXP(r.lv,r.xp)-b;t+=r.t;if(r.k==='clear')cl++}return{xpPerMin:Math.round(g/t*60),clear:cl+'/'+n,avgT:Math.round(t/n)}};
