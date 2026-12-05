@@ -11,6 +11,6 @@ const heroK=j=>JSPR[j||S.job]?'hero3:'+(j||S.job):'hero3';
 function masterFx(){const P=G.P;G.banner={a:'ジョブマスター！',b:'★ '+job().n+' をマスターした ★',t:0,d:3,c:'#ffd34e'};G.flash=.25;G.flashC='#fff3b0';SE.pikon();setTimeout(()=>SE.lv&&SE.lv(),350);for(let i=0;i<3;i++)setTimeout(()=>{if(G&&!G.end){part(P.x,P.y-30,24,'#ffd34e',260,1);part(P.x,P.y-30,10,'#ffffff',200,1);G.FX.push({k:'ring',x:P.x,y:P.y,t:0,d:.5,r:90})}},i*220);txt(P.x,P.y-80,'MASTER！','#ffd34e',18,2)}
 
 
-/* ボスがいる間はボスの曲、いなくなったらステージの曲に戻す */
+/* 番人（4部屋目）や深淵のボスがいる間はボスの曲。3部屋目の大ボスはステージの曲のまま */
 var stTK=null,curBK=null;
-function bgmBoss(){if(!G||G.end||G.sp==='preview')return;if(G.bgmChk>0)return;G.bgmChk=.25;const hb=G.E.some(e=>!e.dead&&e.d.boss),want=hb?'boss':(STAGE_BGM[stTK]||null);if(want!==curBK){curBK=want;bgm(want);if(G.pause&&BGM.el)BGM.el.volume=.15}}
+function bgmBoss(){if(!G||G.end||G.sp==='preview')return;if(G.bgmChk>0)return;G.bgmChk=.25;const hb=G.E.some(e=>!e.dead&&e.d.boss&&!e.bigB),want=hb?'boss':(STAGE_BGM[stTK]||null);if(want!==curBK){curBK=want;bgm(want);if(G.pause&&BGM.el)BGM.el.volume=.15}}

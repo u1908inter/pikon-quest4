@@ -6,7 +6,7 @@ const roomKills=()=>G.rooms?G.rk:G.kills;
 function roomBoss(){const r=G.room,se=stE();let e;
  if(r===4){e=spawn(G.L===MAXL?'maou':se.b,LW/2,A.y0+50);return}
  if(r<3){e=spawn(se.e,LW/2,A.y0+50);e.max=e.hp=Math.round(e.max*(r===1?3:5));e.scm=r===1?1.3:1.5;e.r*=r===1?1.2:1.35;e.nm=(r===1?'小ボス・':'中ボス・')+ENN[se.e];e.rb=1;if(r===2&&!e.aff){e.aff=['shield'];e.sh=e.shm=Math.round(e.max*.4)}G.boss=e;SE.boss();G.banner={a:r===1?'小ボス':'中ボス',b:ENN[se.e]+'が立ちはだかる',t:0,d:1.8,c:'#ff9a3c'};return}
- const others=Object.keys(STE).filter(k=>STE[k]!==se).map(k=>STE[k].b),t=others[RI(0,others.length-1)];e=spawn(t,LW/2,A.y0+50);e.max=e.hp=Math.round(e.max*.55);e.nm='大ボス・'+e.d.n;G.banner={a:'大ボス',b:'よその地の番人 '+e.d.n+' があらわれた',t:0,d:2,c:'#ff6b6b'}}
+ const others=Object.keys(STE).filter(k=>STE[k]!==se).map(k=>STE[k].b),t=others[RI(0,others.length-1)];e=spawn(t,LW/2,A.y0+50);e.max=e.hp=Math.round(e.max*.55);e.bigB=1;e.nm='大ボス・'+e.d.n;G.banner={a:'大ボス',b:'よその地の番人 '+e.d.n+' があらわれた',t:0,d:2,c:'#ff6b6b'}}
 function roomClear(){const P=G.P;G.boss=null;G.bossT=0;G.rk=0;for(const e of G.E)if(!e.dead){e.dead=1;e.gone=1;part(e.x,e.y-e.r,8,'#ccc',100)}G.tele=[];G.EB=[];G.HZ=[];
  for(const o of G.D)if(!o.it.heart)G.kept.push(o.it);G.D=[];P.hp=Math.min(P.max,P.hp+Math.round(P.max*.15));
  hint('room');SE.clear();G.banner={a:'部屋突破！',b:'奥へ進む… 次は'+ROOMN[G.room+1],t:0,d:2.2,c:'#ffd34e'};G.fade={t:0,d:2.2,sw:0}}
