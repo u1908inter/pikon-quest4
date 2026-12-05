@@ -251,7 +251,7 @@ button.acell{text-align:left;font:inherit;font-size:11px;cursor:pointer;display:
 </div>
 <div id="camp" class="ov">
 <header class="show"><div class="ttl">ピコーン・クエスト4<small>見下ろしハクスラ</small></div><canvas id="heroCv" width="176" height="200"></canvas><div class="jn" id="showJob"></div><div class="lv"><em id="showMst" class="mstb" hidden>★ JOB MASTER</em><span>LEVEL</span><b id="showLv"></b></div><div class="xp"><i id="showXp"></i></div><div class="xpn" id="showNext"></div></header>
-<nav class="tabs" id="tabs"><button data-tab="go" class="sel">出撃</button><button data-tab="job">ジョブ</button><button data-tab="eq">装備</button><button data-tab="smith">鍛冶</button><button data-tab="card">カード</button><button data-tab="ally">仲間</button><button data-tab="etc">その他</button></nav>
+<nav class="tabs" id="tabs"><button data-tab="go" class="sel">出撃</button><button data-tab="job">ジョブ</button><button data-tab="skill">スキル</button><button data-tab="eq">装備</button><button data-tab="smith">鍛冶</button><button data-tab="card">カード</button><button data-tab="ally">仲間</button><button data-tab="etc">その他</button></nav>
 <section data-t="go">
 <p class="tabnote">層を選んで出撃する。1つの層は4部屋で、4部屋目の番人を倒すと突破。</p>
 <p class="rumor" id="rumor"></p>
@@ -286,9 +286,12 @@ JUST とジャスト回避のあとは「ひらめき」やすい。技は U・I
 技の見本：ジョブタブの技の「見る」で、かかし相手に技を試せる。</p></details>
 </section>
 <section data-t="job" hidden>
-<p class="tabnote">ジョブを選んで育てる。レベルが上がるとパッシブ（常に効く能力）とスキルポイントが増える。技はJUSTなどでひらめき、2つまで付けられる。</p>
+<p class="tabnote">ジョブを選んで育てる。敵を倒すとジョブのレベルが上がり、Lv20でマスター。マスターしたジョブは頭の上に★★★が付く。</p>
 <h2>ジョブ</h2>
 <div id="jobs"></div>
+</section>
+<section data-t="skill" hidden>
+<p class="tabnote">いまのジョブのパッシブ・技・スキルツリーを選ぶ。パッシブはジョブのレベルで増え、技はJUSTなどでひらめく。技は2つまで付けられる。</p>
 <h2>パッシブ（4つまで付けられる）</h2>
 <div id="pas"></div>
 <h2>サポート枠</h2>
@@ -1686,7 +1689,7 @@ function showTut(){tutI=0;$('#tut').hidden=false;tutDraw()}
 function tutDraw(){const[t,d]=TUT[tutI];$('#tutT').textContent=t;$('#tutD').textContent=d;$('#tutN').textContent=(tutI+1)+' / '+TUT.length;$('#tutNext').textContent=tutI<TUT.length-1?'つぎへ':'はじめる';$('#tutPrev').style.visibility=tutI?'visible':'hidden'}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='tutNext'){if(tutI<TUT.length-1){tutI++;tutDraw()}else{$('#tut').hidden=true;S.tut=1;save()}}else if(b.id==='tutPrev'){if(tutI>0){tutI--;tutDraw()}}else if(b.id==='pvBack')endPreview()});
 /* 戦闘中のひとことヒント（はじめて起きたときに1回だけ） */
-const HINTS={drop:'装備が落ちた！突破すると持ち帰れる。拠点の「装備」タブで付けよう',tech:'技をひらめいた！画面右下の技ボタンで使える',room:'部屋を突破！4部屋目の番人を倒すと、この層をクリア',elite:'エリート出現。頭の上の能力に注意。盾はJUST・壁・ため攻撃で崩せる',card:'カードを手に入れた！拠点の「カード」タブで装備の◇に挿せる',ally:'魔物が仲間になった！拠点の「仲間」タブで連れていく仲間を選べる',bullet:'弾を撃つ敵。近接攻撃をタイミングよく振ると弾き返せる',crack:'壁にひびがある。吹っ飛ばした敵をぶつけると…？',boss:'ボスの攻撃は赤い予兆を見てよけよう。消える直前に回避するとジャスト回避'};
+const HINTS={drop:'装備が落ちた！突破すると持ち帰れる。拠点の「装備」タブで付けよう',tech:'技をひらめいた！画面右下の技ボタンで使える。拠点の「スキル」タブで付け替えられる',room:'部屋を突破！4部屋目の番人を倒すと、この層をクリア',elite:'エリート出現。頭の上の能力に注意。盾はJUST・壁・ため攻撃で崩せる',card:'カードを手に入れた！拠点の「カード」タブで装備の◇に挿せる',ally:'魔物が仲間になった！拠点の「仲間」タブで連れていく仲間を選べる',bullet:'弾を撃つ敵。近接攻撃をタイミングよく振ると弾き返せる',crack:'壁にひびがある。吹っ飛ばした敵をぶつけると…？',boss:'ボスの攻撃は赤い予兆を見てよけよう。消える直前に回避するとジャスト回避'};
 function hint(k){if(!S||S.hints[k]||!G||G.sp==='preview')return;S.hints[k]=1;G.hint={s:HINTS[k],t:0,d:5.5}}
 function drawHint(){if(!G||!G.hint)return;const h=G.hint;h.t+=1/60;if(h.t>h.d){G.hint=null;return}const a=Math.min(1,h.t*4,(h.d-h.t)*2),w=LW-24;g.save();g.globalAlpha=a;g.font='700 11px "M PLUS Rounded 1c",sans-serif';const lines=[];let cur='';for(const ch of h.s){if(g.measureText(cur+ch).width>w-36){lines.push(cur);cur=ch}else cur+=ch}lines.push(cur);const hh=14+lines.length*15,y=64;
  g.fillStyle='rgba(21,19,26,.88)';g.fillRect(12,y,w,hh);g.fillStyle='#ffd34e';g.fillRect(12,y,4,hh);g.font='800 13px "M PLUS Rounded 1c",sans-serif';g.fillText('💡',20,y+20);g.font='700 11px "M PLUS Rounded 1c",sans-serif';g.fillStyle='#f2ede4';lines.forEach((l,i)=>g.fillText(l,40,y+19+i*15));g.restore()}
