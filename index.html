@@ -303,6 +303,7 @@ JUST とジャスト回避のあとは「ひらめき」やすい。技は U・I
 <div class="lay fil" id="eqFil"></div>
 <div class="lay fil" id="eqJob"></div>
 <div class="lay srt" id="eqSrt"></div>
+<div class="lay"><button id="rgT"></button></div>
 <p class="note" style="margin:-4px 0 8px">右の「装備する」ですぐ付け替えられる。装備の名前のところをタップすると、ロックや分解ができる。上の装備欄をタップすると、その部位だけにしぼれる。</p>
 <div id="inv"></div>
 </section>
@@ -497,13 +498,16 @@ const AFX=[['crit','鋭い',3,10],['area','広い',8,20],['atk','強い',2,6],['
 const RV=(lo,hi)=>lo>=hi?hi:Math.round(lo+(hi-lo)*Math.pow(Math.random(),1.7)),RVM=(lo,hi)=>RV(Math.round((lo+hi)/2),hi);
 /* 落ちる装備のジョブ：自分のジョブが35%、残りは他のジョブから */
 function dropJob(){const L=JK.filter(j=>JSETOF[j]&&j!=='mono'&&j!=='hirame'&&JOBS[j].techs&&JOBS[j].techs.length&&j!==S.job);if(!L.length||Math.random()<.35)return S.job;return L[RI(0,L.length-1)]}
-function mk(k){const it=Object.assign({k},UNI[k]);it.u=S.uid++;it.cs=1;for(const s of['atk','hp','crit','spd','luck','def','area'])if(it[s])it[s]=Math.max(1,Math.round(it[s]*(.8+.35*Math.pow(Math.random(),1.7))));return it}
-function baseSt(it,sl,t,L){if(sl==='weapon')it.atk=RI(5,11)+t*4+L*2;else if(sl==='ring')it.atk=RI(2,4)+t+Math.floor(L/2);else if(sl==='amulet')it.crit=RI(3,6)+t;else it.hp=RI(4,12)+t*5+L*2}
+function mk(k){const it=Object.assign({k},UNI[k]);it.u=S.uid++;it.cs=1;for(const s of['atk','hp','crit','spd','luck','def','area'])if(it[s]){const b=it[s];it[s]=Math.max(1,Math.round(b*(.8+.35*Math.pow(Math.random(),1.7))));addRg(it,s,Math.max(1,Math.round(b*.8)),Math.max(1,Math.round(b*1.15)))}return it}
+/* 値の範囲を記録（表示用） */
+function addRg(it,k,lo,hi){it.rg=it.rg||{};const r=it.rg[k]||[0,0];it.rg[k]=[r[0]+lo,r[1]+hi]}
+const rgS=(it,k)=>S.showRg!==0&&it.rg&&it.rg[k]&&it.rg[k][0]!==it.rg[k][1]?`［${it.rg[k][0]}〜${it.rg[k][1]}］`:'';
+function baseSt(it,sl,t,L){if(sl==='weapon'){const b=t*4+L*2;it.atk=RI(5,11)+b;addRg(it,'atk',5+b,11+b)}else if(sl==='ring'){const b=t+Math.floor(L/2);it.atk=RI(2,4)+b;addRg(it,'atk',2+b,4+b)}else if(sl==='amulet'){it.crit=RI(3,6)+t;addRg(it,'crit',3+t,6+t)}else{const b=t*5+L*2;it.hp=RI(4,12)+b;addRg(it,'hp',4+b,12+b)}}
 function gen(rar,L){const sl=SLOTS[RI(0,SLOTS.length-1)][0],t=Math.min(2,RI(0,1)+Math.floor(L/3)),J=dropJob(),JJ=JOBS[J],it={slot:sl,rar,u:S.uid++,cs:slotRoll(),tj:J};let n=sl==='weapon'?JJ.wn[t]:BASE[sl][t];if(sl==='weapon')it.wt=JJ.wt;
  baseSt(it,sl,t,L);
- if(rar===1){const a=AFX[RI(0,3)];it[a[0]]=(it[a[0]]||0)+RV(a[2],a[3]);n=a[1]+n}it.n=n;dressItem(it,rar);if(rar>=1&&Math.random()<.3)rollTA(it);return it}
+ if(rar===1){const a=AFX[RI(0,3)];it[a[0]]=(it[a[0]]||0)+RV(a[2],a[3]);addRg(it,a[0],a[2],a[3]);n=a[1]+n}it.n=n;dressItem(it,rar);if(rar>=1&&Math.random()<.3)rollTA(it);return it}
 function mkSet(sk,L){const own=S.inv.filter(i=>i.set===sk).map(i=>i.slot),miss=SETSL.filter(s=>!own.includes(s)),sl=(miss.length?miss:SETSL)[RI(0,(miss.length?miss:SETSL).length-1)],t=Math.min(2,1+Math.floor(L/3)),it={slot:sl,rar:2,set:sk,u:S.uid++,cs:1,n:SET[sk].n+'の'+SETPN[sl]};baseSt(it,sl,t,L);return it}
-function desc(it){const p=[];if(it.slot==='weapon'&&it.wt&&it.wt!=='any'&&!(job().wt===it.wt)){const js=JK.filter(j=>JOBS[j].wt===it.wt).map(j=>JOBS[j].n);if(js.length)p.push('【'+js.join('・')+'の武器】')}if(it.atk)p.push('攻撃+'+it.atk);if(it.hp)p.push('HP+'+it.hp);if(it.crit)p.push('会心+'+it.crit+'%');if(it.area)p.push('範囲+'+it.area+'%');if(it.spd)p.push('速さ+'+it.spd+'%');if(it.def)p.push('守り+'+it.def+'%');if(it.luck)p.push('幸運+'+it.luck+'%');if(it.vamp)p.push('倒すとHP+'+it.vamp);if(it.tas)for(const a of it.tas)p.push(taDesc(a));if(it.tr)p.push(trDesc(it));if(it.lg)p.push('伝説：与えるダメージ+15%');if(it.set)p.push(SET[it.set].n+'セット'+(SET[it.set].job?'（'+JOBS[SET[it.set].job].n+'専用）':''));if(it.d)p.push(it.d);if(it.cs){const cc=it.cards||[];p.push('カード'+cc.map(c=>'['+ENN[c]+']').join('')+'◇'.repeat(it.cs-cc.length))}return p.join('　')}
+function desc(it){const p=[];if(it.slot==='weapon'&&it.wt&&it.wt!=='any'&&!(job().wt===it.wt)){const js=JK.filter(j=>JOBS[j].wt===it.wt).map(j=>JOBS[j].n);if(js.length)p.push('【'+js.join('・')+'の武器】')}if(it.atk)p.push('攻撃+'+it.atk+rgS(it,'atk'));if(it.hp)p.push('HP+'+it.hp+rgS(it,'hp'));if(it.crit)p.push('会心+'+it.crit+'%'+rgS(it,'crit'));if(it.area)p.push('範囲+'+it.area+'%'+rgS(it,'area'));if(it.spd)p.push('速さ+'+it.spd+'%'+rgS(it,'spd'));if(it.def)p.push('守り+'+it.def+'%'+rgS(it,'def'));if(it.luck)p.push('幸運+'+it.luck+'%'+rgS(it,'luck'));if(it.vamp)p.push('倒すとHP+'+it.vamp+rgS(it,'vamp'));if(it.tas)for(const a of it.tas)p.push(taDesc(a));if(it.tr)p.push(trDesc(it));if(it.lg)p.push('伝説：与えるダメージ+15%');if(it.set)p.push(SET[it.set].n+'セット'+(SET[it.set].job?'（'+JOBS[SET[it.set].job].n+'専用）':''));if(it.d)p.push(it.d);if(it.cs){const cc=it.cards||[];p.push('カード'+cc.map(c=>'['+ENN[c]+']').join('')+'◇'.repeat(it.cs-cc.length))}return p.join('　')}
 const find=u=>S.inv.find(i=>i.u===u);
 /* パッシブ：ジョブごとに6つ。レベルで開放し、4つまで付けられる */
 const PASS={
@@ -1117,8 +1121,8 @@ function salvage(it){const m=S.mat;if(it.rar===0)m.iron+=2;else if(it.rar===1){m
 function removeItem(u){for(const[sl]of SLOTS)if(S.eq[sl]===u)S.eq[sl]=0;S.inv=S.inv.filter(i=>i.u!==u)}
 const CRAFT={n:{iron:8,gem:2},hq:{iron:16,gem:5,soul:1}};
 const canPay=c=>Object.keys(c).every(k=>S.mat[k]>=c[k]),pay=c=>{for(const k in c)S.mat[k]-=c[k]};
-function craftItem(sl,hq){const L=Math.max(1,S.clr),t=Math.min(2,1+Math.floor(L/3)),it={slot:sl,rar:1,u:S.uid++,cs:hq?Math.max(2,slotRoll()):slotRoll()};let n=sl==='weapon'?job().wn[t]:BASE[sl][t];if(sl==='weapon')it.wt=job().wt;baseSt(it,sl,t,L+(hq?2:0));const a=AFX[RI(0,3)],v=hq?RVM(a[2],a[3]):RV(a[2],a[3]);it.tj=S.job;it[a[0]]=(it[a[0]]||0)+v;it.af=a[0];it.afv=v;it.n=a[1]+n;dressItem(it,1);if(sl==='weapon'){rollTrait(it,hq)}if(hq||Math.random()<.3)rollTA(it);if(hq&&it.tas&&it.tas[0].t==='dmg')it.tas[0].v=Math.max(it.tas[0].v,RV(80,100));return it}
-function reroll(it){if(!it.af)return false;const old=AFX.find(a=>a[0]===it.af);it[it.af]-=it.afv;if(!it[it.af])delete it[it.af];const a=AFX[RI(0,3)],v=RI(a[2],a[3]);it[a[0]]=(it[a[0]]||0)+v;it.af=a[0];it.afv=v;it.n=a[1]+it.n.slice(old[1].length);return true}
+function craftItem(sl,hq){const L=Math.max(1,S.clr),t=Math.min(2,1+Math.floor(L/3)),it={slot:sl,rar:1,u:S.uid++,cs:hq?Math.max(2,slotRoll()):slotRoll()};let n=sl==='weapon'?job().wn[t]:BASE[sl][t];if(sl==='weapon')it.wt=job().wt;baseSt(it,sl,t,L+(hq?2:0));const a=AFX[RI(0,3)],v=hq?RVM(a[2],a[3]):RV(a[2],a[3]);it.tj=S.job;addRg(it,a[0],hq?Math.round((a[2]+a[3])/2):a[2],a[3]);it[a[0]]=(it[a[0]]||0)+v;it.af=a[0];it.afv=v;it.n=a[1]+n;dressItem(it,1);if(sl==='weapon'){rollTrait(it,hq)}if(hq||Math.random()<.3)rollTA(it);if(hq&&it.tas&&it.tas[0].t==='dmg'){it.tas[0].v=Math.max(it.tas[0].v,RV(80,100));it.tas[0].lo=80}return it}
+function reroll(it){if(!it.af)return false;const old=AFX.find(a=>a[0]===it.af);it[it.af]-=it.afv;if(!it[it.af])delete it[it.af];if(it.rg&&it.rg[old[0]]){addRg(it,old[0],-old[2],-old[3]);if(!it[old[0]])delete it.rg[old[0]]}const a=AFX[RI(0,3)],v=RV(a[2],a[3]);addRg(it,a[0],a[2],a[3]);it[a[0]]=(it[a[0]]||0)+v;it.af=a[0];it.afv=v;it.n=a[1]+it.n.slice(old[1].length);return true}
 const EXTN={blast:'爆裂の力（吹っ飛んだ敵が壁で大爆発）',pikon:'ピコーンの力（ひらめく確率2倍）',shadow:'盗賊王の力（ジャスト回避のあと2秒間すべて会心）'};
 let smMode='re',smHq=0;
 const SMM={re:['付け直し','魔石3で、名前の前の効果（鋭い・広い・強い・速い）を引き直す'],sv:['分解','装備をこわして素材にする。付けている装備は分解できない'],ta:['技の付け直し','魔石5で、◆技の効果の行き先を、いまのジョブの別の技に変える。強さはそのまま'],ex:['力の抽出','ユニーク装備や伝説の装備をこわして、その力や技の形だけを取り出す。取り出した力と形は、それぞれ1つずつ身にまとえる']};
@@ -1205,14 +1209,14 @@ const WTR={
  whip:[['long','長鞭','鞭の長さ+%v%',15,40],['spin','旋鞭','振り回しのダメージ+%v%',40,100],['pull','絡め取り','当たった敵を手前に引き寄せる',0,0]],
  dagger:[['critx','急所突き','会心+%v%',5,12],['poison','毒刃','当てた敵が3秒間、毒で攻撃の%v%ずつ削られる',20,45],['throw','投げナイフ','3段目でナイフを3本投げる',0,0]],
  mace:[['knock','重撃','吹っ飛ばす力+%v%',20,50],['quake','地響き','3段目でまわりに衝撃波',0,0],['holy','祝福','JUSTの一撃で光の柱が落ちる',0,0]]};
-function rollTrait(it,maxv){const L=WTR[it.wt];if(!L)return;const t=L[RI(0,L.length-1)];it.tr=[t[0],t[3]?(maxv?RVM(t[3],t[4]):RV(t[3],t[4])):1]}
+function rollTrait(it,maxv){const L=WTR[it.wt];if(!L)return;const t=L[RI(0,L.length-1)];it.tr=[t[0],t[3]?(maxv?RVM(t[3],t[4]):RV(t[3],t[4])):1];if(t[3])it.trg=maxv?[Math.round((t[3]+t[4])/2),t[4]]:[t[3],t[4]]}
 function wtr(k){const w=find(S.eq.weapon);return w&&w.tr&&w.tr[0]===k?w.tr[1]:0}
-function trDesc(it){const t=(WTR[it.wt]||[]).find(q=>q[0]===it.tr[0]);return t?'◆'+t[1]+'：'+t[2].replace('%v',it.tr[1]):''}
+function trDesc(it){const t=(WTR[it.wt]||[]).find(q=>q[0]===it.tr[0]);return t?'◆'+t[1]+'：'+t[2].replace('%v',it.tr[1])+(S.showRg!==0&&it.trg?`［${it.trg[0]}〜${it.trg[1]}］`:''):''}
 /* 防具の後ろにつく効果 */
 const SFX=[['def','の守り',3,8],['hp','の生命',10,25],['luck','の幸運',10,30],['vamp','の吸血',1,3],['spd','の疾風',4,10]];
 const ALTN={head:[['革の帽子','バンダナ','羽根の帽子'],['鉄の兜','狩人の頭巾','魔導の帽子'],['鋼の兜','竜の兜','星の冠']],body:[['布の服','旅人の服','皮のマント'],['革の鎧','鎖かたびら','魔導のローブ'],['鋼の鎧','竜の鱗鎧','星の衣']],hand:[['革の小手','布の手袋','皮の腕輪'],['鉄の小手','銀の腕輪','魔導の手袋'],['鋼の小手','竜の爪甲','星の腕輪']],feet:[['革の靴','わらじ','布の靴'],['鉄の靴','羽根の靴','魔導の靴'],['鋼の靴','竜の脚甲','星の靴']],ring:[['銅の指輪','石の指輪','貝の指輪'],['銀の指輪','月の指輪','炎の指輪'],['金の指輪','太陽の指輪','虹の指輪']],amulet:[['木の首飾り','骨の首飾り','貝の首飾り'],['銀の首飾り','月の首飾り','祈りの首飾り'],['金の首飾り','太陽の首飾り','虹の首飾り']]};
 function dressItem(it,rar){if(it.slot==='weapon'){if(rar>=1||Math.random()<.25)rollTrait(it)}else{if(ALTN[it.slot]&&!it.set){const t=Math.max(0,BASE[it.slot].indexOf(it.n.replace(/^(鋭い|広い|強い|速い)/,'')));const nm=ALTN[it.slot][t][RI(0,2)];it.n=it.n.replace(BASE[it.slot][t],nm)}
- if(rar>=1&&Math.random()<.45){const a=SFX[RI(0,SFX.length-1)];it[a[0]]=(it[a[0]]||0)+RV(a[2],a[3]);it.n+=a[1]}}return it}
+ if(rar>=1&&Math.random()<.45){const a=SFX[RI(0,SFX.length-1)];it[a[0]]=(it[a[0]]||0)+RV(a[2],a[3]);addRg(it,a[0],a[2],a[3]);it.n+=a[1]}}return it}
 /* 毒 */
 function updTraits(dt){for(const e of G.E){if(!e.ps||e.dead)continue;e.ps.t-=dt;e.ps.k-=dt;if(e.ps.k<=0){e.ps.k=.5;damage(e,e.ps.d,{src:'poison'});part(e.x,e.y-e.r,3,'#9be15d',50)}if(e.ps.t<=0)e.ps=null}}
 
@@ -1265,9 +1269,9 @@ function stepTrait(step){if(step!==2)return;const P=G.P;
  if(wtr('throw')){for(let i=0;i<3;i++){const a=P.face+(i-1)*.2;G.SH.push({k:'arrow',nui:1,x:P.x,y:P.y,vx:Math.cos(a)*620,vy:Math.sin(a)*620,dmg:ST.atk*.6,launch:false,bn:0,maxbn:0,life:.8,hit:new Set()})}}
  if(wtr('quake')){G.FX.push({k:'ring',x:P.x,y:P.y,t:0,d:.35,r:72});G.shake=Math.max(G.shake,5);for(const e of G.E){if(e.dead||e.fly)continue;const dx=e.x-P.x,dy=e.y-P.y,d=Math.hypot(dx,dy);if(d<72+e.r){const an=Math.atan2(dy,dx);damage(e,ST.atk*.8,{kx:Math.cos(an)*380,ky:Math.sin(an)*380,launch:!e.d.boss,src:'shock'})}}}}
 /* ---------- 伝説の装備（第8層より深くで、まれに出る） ---------- */
-function legend(it){it.rar=5;it.lg=1;it.n='伝説の'+it.n;for(const k of['atk','hp','crit','area','spd','def','luck'])if(it[k])it[k]=Math.round(it[k]*1.8);it.cs=Math.max(it.cs||0,2);
- if(it.slot==='weapon'){if(!it.tr)rollTrait(it,1);else{const t=(WTR[it.wt]||[]).find(q=>q[0]===it.tr[0]);if(t&&t[4])it.tr[1]=Math.max(it.tr[1],RVM(t[3],t[4]))}}
- else if(!SFX.some(a=>it.n.endsWith(a[1]))){const a=SFX[RI(0,SFX.length-1)];it[a[0]]=(it[a[0]]||0)+RVM(a[2],a[3]);it.n+=a[1]}rollTA(it,1);return it}
+function legend(it){it.rar=5;it.lg=1;it.n='伝説の'+it.n;for(const k of['atk','hp','crit','area','spd','def','luck'])if(it[k])it[k]=Math.round(it[k]*1.8);if(it.rg)for(const k in it.rg)if(k!=='vamp')it.rg[k]=it.rg[k].map(v=>Math.round(v*1.8));it.cs=Math.max(it.cs||0,2);
+ if(it.slot==='weapon'){if(!it.tr)rollTrait(it,1);else{const t=(WTR[it.wt]||[]).find(q=>q[0]===it.tr[0]);if(t&&t[4]){it.tr[1]=Math.max(it.tr[1],RVM(t[3],t[4]));it.trg=[Math.round((t[3]+t[4])/2),t[4]]}}}
+ else if(!SFX.some(a=>it.n.endsWith(a[1]))){const a=SFX[RI(0,SFX.length-1)];it[a[0]]=(it[a[0]]||0)+RVM(a[2],a[3]);addRg(it,a[0],Math.round((a[2]+a[3])/2),a[3]);it.n+=a[1]}rollTA(it,1);return it}
 function legendRoll(e){if(!S.ending||(G.L<8&&!G.ab))return;const p=(e.d.boss?.05:e.d.elite?.008:e.d.metal?.05:.0006)*(1+(ST.luck||0)/100);if(Math.random()<p)drop(e,legend(gen(1,G.L)))}
 /* ---------- はぐれ銀スライム（超低確率の仲間） ---------- */
 function ginRoll(){if(G.boss||G.end||G.E.some(e=>e.d.metal)||(Math.random()>=1/150&&!window.GIN))return;window.GIN=0;const e=spawn('gin');e.life=10;G.banner={a:'！？',b:'はぐれ銀スライムがあらわれた！',t:0,d:1.8,c:'#9aa8b8'};tone('square',1600,.08,.05,2400);tone('square',2000,.1,.05,0,.08)}
@@ -1759,6 +1763,7 @@ function campEq(){if(S.seenU===undefined)S.seenU=S.uid;campRec();campTA();
  $('#eq').innerHTML=SLOTS.map(([s,n])=>{const it=find(S.eq[s]);return`<div class="it eqrow${eqF===s?' on':''}"><button class="eqm" data-eqf="${s}"><span class="sl">${n}</span><span><span class="nm" style="color:${it?RCL[it.rar]:'#9a94a0'}">${it?esc(it.n):'なし'}</span><span class="ds">${it?esc(desc(it)):'タップで、付けられる装備を見る'}</span></span></button>${it?`<button class="tagb" data-un="${s}">外す</button>`:''}</div>`}).join('');
  const eqd=new Set(Object.values(S.eq)),all=S.inv.filter(i=>!eqd.has(i.u)),cnt=s=>all.filter(i=>s==='all'||i.slot===s).length;
  $('#eqFil').innerHTML=[['all','全部'],...SLOTS].map(([s,n])=>`<button class="${eqF===s?'sel':''}" data-eqf2="${s}">${n}<small>${cnt(s)}</small></button>`).join('');
+ $('#rgT').textContent='数値の範囲を表示：'+(S.showRg!==0?'オン':'オフ');$('#rgT').className=S.showRg!==0?'sel':'';
  $('#eqSrt').innerHTML=[['rar','めずらしい順'],['pow','強い順'],['job','いまのジョブ向け順'],['new','新しい順']].map(([k,n])=>`<button class="${eqSort===k?'sel':''}" data-eqs="${k}">${n}</button>`).join('');
  const jc=j=>all.filter(i=>(eqF==='all'||i.slot===eqF)&&forJob(i,j)).length;
  $('#eqJob').innerHTML=[['all','全ジョブ'],['mine','いまのジョブ'],...JK.filter(j=>JOBS[j].techs&&JOBS[j].techs.length&&j!==S.job).map(j=>[j,JOBS[j].n]),['any','ジョブを問わない']].map(([k,n])=>{const c=jc(k);return c||k==='all'||k==='mine'?`<button class="${eqJ===k?'sel':''}" data-eqj="${k}">${n}<small>${c}</small></button>`:''}).join('');
@@ -1771,6 +1776,7 @@ function campEq(){if(S.seenU===undefined)S.seenU=S.uid;campRec();campTA();
 function eqClick(b){const d=b.dataset;if(recClick(b))return 1;
  if(d.eqf||d.eqf2){const s=d.eqf||d.eqf2;eqF=d.eqf&&eqF===s?'all':s;eqSel=0;eqShow=30;eqArm=0;if(d.eqf)setTimeout(()=>{const t=$('#eqFil');if(t)t.scrollIntoView({behavior:'smooth',block:'start'})},30);return 1}
  if(d.eqs){eqSort=d.eqs;eqShow=30;return 1}
+ if(b.id==='rgT'){S.showRg=S.showRg===0?1:0;save();SE.pick();return 1}
  if(d.eqj){eqJ=d.eqj;eqShow=30;eqSel=0;return 1}
  if(d.more){eqShow+=30;return 1}
  if(d.isel){const u=+d.isel;eqSel=eqSel===u?0:u;eqArm=0;SE.pick();return 1}
@@ -1911,9 +1917,9 @@ function modOf(k){if(TMOD_FIX[k])return{m:TMOD_FIX[k][0],d:TMOD_FIX[k][1]};if(TA
 
 /* ---------- 装備につける ---------- */
 function rollTA(it,lg){const P=taPool(it.tj),k=P[RI(0,P.length-1)],nd=TA_NODMG.has(k);
- if(lg){it.tas=[{k,t:'mod'},nd?{k,t:'cd',v:RV(30,40)}:{k,t:'dmg',v:RV(100,150)}];return it}
- const t=nd||Math.random()<.35?'cd':'dmg';it.tas=[{k,t,v:t==='dmg'?RV(50,100):RV(15,30)}];return it}
-function taDesc(a){const n=(TECH[a.k]||{n:a.k}).n+(taPool().includes(a.k)||S.job==='mono'?'':'（'+(JOBS[JK.find(j=>JOBS[j].techs&&JOBS[j].techs.includes(a.k))]||{n:'?'}).n+'）');return a.t==='dmg'?`◆${n}の威力+${a.v}%`:a.t==='cd'?`◆${n}の待ち時間-${a.v}%`:`◆${n}：${modOf(a.k).d}`}
+ if(lg){it.tas=[{k,t:'mod'},nd?{k,t:'cd',v:RV(30,40),lo:30,hi:40}:{k,t:'dmg',v:RV(100,150),lo:100,hi:150}];return it}
+ const t=nd||Math.random()<.35?'cd':'dmg';it.tas=[t==='dmg'?{k,t,v:RV(50,100),lo:50,hi:100}:{k,t,v:RV(15,30),lo:15,hi:30}];return it}
+function taDesc(a){const n=(TECH[a.k]||{n:a.k}).n+(taPool().includes(a.k)||S.job==='mono'?'':'（'+(JOBS[JK.find(j=>JOBS[j].techs&&JOBS[j].techs.includes(a.k))]||{n:'?'}).n+'）');const r=S.showRg!==0&&a.lo!==undefined?`［${a.lo}〜${a.hi}］`:'';return a.t==='dmg'?`◆${n}の威力+${a.v}%${r}`:a.t==='cd'?`◆${n}の待ち時間-${a.v}%${r}`:`◆${n}：${modOf(a.k).d}`}
 /* 装備から技ごとの倍率をまとめる（calcのたびに） */
 function taCalc(){const m={},c={},md={};for(const[s]of SLOTS){const it=find(S.eq[s]);if(!it||!it.tas)continue;for(const a of it.tas){if(a.t==='dmg')m[a.k]=(m[a.k]||1)*(1+a.v/100);else if(a.t==='cd')c[a.k]=(c[a.k]||1)*(1-a.v/100);else md[a.k]=1}}
  if(S.tmodOn)md[S.tmodOn]=1;for(const k in c)c[k]=Math.max(.3,c[k]);ST.tam=m;ST.tac=c;ST.tmod=md}

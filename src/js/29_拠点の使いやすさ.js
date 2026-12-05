@@ -17,6 +17,7 @@ function campEq(){if(S.seenU===undefined)S.seenU=S.uid;campRec();campTA();
  $('#eq').innerHTML=SLOTS.map(([s,n])=>{const it=find(S.eq[s]);return`<div class="it eqrow${eqF===s?' on':''}"><button class="eqm" data-eqf="${s}"><span class="sl">${n}</span><span><span class="nm" style="color:${it?RCL[it.rar]:'#9a94a0'}">${it?esc(it.n):'なし'}</span><span class="ds">${it?esc(desc(it)):'タップで、付けられる装備を見る'}</span></span></button>${it?`<button class="tagb" data-un="${s}">外す</button>`:''}</div>`}).join('');
  const eqd=new Set(Object.values(S.eq)),all=S.inv.filter(i=>!eqd.has(i.u)),cnt=s=>all.filter(i=>s==='all'||i.slot===s).length;
  $('#eqFil').innerHTML=[['all','全部'],...SLOTS].map(([s,n])=>`<button class="${eqF===s?'sel':''}" data-eqf2="${s}">${n}<small>${cnt(s)}</small></button>`).join('');
+ $('#rgT').textContent='数値の範囲を表示：'+(S.showRg!==0?'オン':'オフ');$('#rgT').className=S.showRg!==0?'sel':'';
  $('#eqSrt').innerHTML=[['rar','めずらしい順'],['pow','強い順'],['job','いまのジョブ向け順'],['new','新しい順']].map(([k,n])=>`<button class="${eqSort===k?'sel':''}" data-eqs="${k}">${n}</button>`).join('');
  const jc=j=>all.filter(i=>(eqF==='all'||i.slot===eqF)&&forJob(i,j)).length;
  $('#eqJob').innerHTML=[['all','全ジョブ'],['mine','いまのジョブ'],...JK.filter(j=>JOBS[j].techs&&JOBS[j].techs.length&&j!==S.job).map(j=>[j,JOBS[j].n]),['any','ジョブを問わない']].map(([k,n])=>{const c=jc(k);return c||k==='all'||k==='mine'?`<button class="${eqJ===k?'sel':''}" data-eqj="${k}">${n}<small>${c}</small></button>`:''}).join('');
@@ -29,6 +30,7 @@ function campEq(){if(S.seenU===undefined)S.seenU=S.uid;campRec();campTA();
 function eqClick(b){const d=b.dataset;if(recClick(b))return 1;
  if(d.eqf||d.eqf2){const s=d.eqf||d.eqf2;eqF=d.eqf&&eqF===s?'all':s;eqSel=0;eqShow=30;eqArm=0;if(d.eqf)setTimeout(()=>{const t=$('#eqFil');if(t)t.scrollIntoView({behavior:'smooth',block:'start'})},30);return 1}
  if(d.eqs){eqSort=d.eqs;eqShow=30;return 1}
+ if(b.id==='rgT'){S.showRg=S.showRg===0?1:0;save();SE.pick();return 1}
  if(d.eqj){eqJ=d.eqj;eqShow=30;eqSel=0;return 1}
  if(d.more){eqShow+=30;return 1}
  if(d.isel){const u=+d.isel;eqSel=eqSel===u?0:u;eqArm=0;SE.pick();return 1}
