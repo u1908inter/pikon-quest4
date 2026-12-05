@@ -459,7 +459,7 @@ function noise(d,v,f){if(!AC)return;const b=AC.createBuffer(1,Math.floor(AC.samp
 /* BGM（拠点の曲など。ファイルは bgm/ に置く） */
 const BGM={el:null,want:null,fade:null};
 /* ステージごとのBGM（ファイルがあるものだけ） */
-const STAGE_BGM={grass:'grass'};
+const STAGE_BGM={grass:'grass',cave:'cave',hell:'hell'};
 function bgm(name){BGM.want=name;const el=BGM.el;clearInterval(BGM.fade);
  if(!name||S.bgmOff){if(el&&!el.paused){BGM.fade=setInterval(()=>{el.volume=Math.max(0,el.volume-.05);if(el.volume<=0){el.pause();clearInterval(BGM.fade)}},40)}return}
  if(!el||el.dataset.n!==name){if(el)el.pause();BGM.el=new Audio('bgm/'+name+'.mp3');BGM.el.loop=true;BGM.el.dataset.n=name}
@@ -777,7 +777,7 @@ const ET={
 const STE={grass:{m:['slime','slime','bat'],f:'wolf',e:'eSlime',b:'kingS'},forest:{m:['mush','mush','bat'],f:'wolf',e:'trent',b:'lord'},cave:{m:['skull','skull','ghost'],f:'',e:'golemS',b:'golem'},desert:{m:['cactus'],f:'scorpion',e:'giant',b:'scorpionB'},snow:{m:['snowman','snowman','icebat'],f:'wolf',e:'yeti',b:'fenrir'},hell:{m:['imp','darkskull'],f:'',e:'maknight',b:'boss'}};
 const stE=()=>STE[THK_]||STE.grass;
 let G=null;
-function start(L,ab){bgm(null);calc();$('#camp').hidden=true;$('#jobsel').hidden=true;$('#res').hidden=true;$('#ending').hidden=true;{const tk=dbgSt||(ab?abyssTheme(ab):thOf2(L));setTheme(tk);bgm(STAGE_BGM[tk]||null)}$('#pad').hidden=false;stick=null;stickUI();fit();
+function start(L,ab){bgm(null);calc();$('#camp').hidden=true;$('#jobsel').hidden=true;$('#res').hidden=true;$('#ending').hidden=true;{const tk=dbgSt||(ab?abyssTheme(ab):thOf2(L));setTheme(tk);bgm(STAGE_BGM[tk]||null);stTK=tk;curBK=STAGE_BGM[tk]||null}$('#pad').hidden=false;stick=null;stickUI();fit();
  G={L,t:0,kills:0,need:70+L*9,boss:null,end:0,P:{x:LW/2,y:(A.y0+A.y1)/2,hp:ST.hp,max:ST.hp,face:-Math.PI/2,sw:-9,step:0,just:0,dash:0,dx:0,dy:0,thrust:0,hitT:new Set(),inv:0,dcd:0,cd:[0,0],kx:0,ky:0},
   E:[],D:[],SH:[],AL:[],FX:[],cardShow:null,cardBoost:1,scoutBoost:1,PT:[],TX:[],B:[],tele:[],combo:0,ct:0,maxc:0,jc:0,found:[],spawnT:1,eliteT:25,bossT:0,slow:0,stop:0,shake:0,flash:0,flashC:'#fff',banner:null,pity:0,CH:[],HZ:[],EB:[],crack:Math.random()<crackP()?makeCrack():null,dm:dmOf(L),hm:hmOf(L)};
  if(ab)abyssSetup(ab);else{roomInit();if(L===MAXL){G.dm*=.8;G.hm*=.85}}startAllies();techBtns();SE.lv();G.banner=ab?{a:'深淵 '+ab+'層',b:'3分以内に番人を倒せ',t:0,d:2.6,c:'#c070ff'}:{a:(STORY[L]||[TH.n])[0],b:STORY[L]?STORY[L][1]:TH.n,t:0,d:3,c:'#ffd34e'}}
@@ -860,7 +860,7 @@ function update(dt){const P=G.P;G.t+=dt;if(G.fade){roomFade(dt);return}previewUp
  if(hasP('saisei')&&!G.end&&P.hp<P.max){P.rg=(P.rg||0)+P.max*.01*dt;if(P.rg>=1){const a=Math.floor(P.rg);P.rg-=a;P.hp=Math.min(P.max,P.hp+a)}}P.kx*=Math.pow(.001,dt);P.ky*=Math.pow(.001,dt);
  P.x=Math.min(A.x1-10,Math.max(A.x0+10,P.x));P.y=Math.min(A.y1-6,Math.max(A.y0+12,P.y));
  // 雷（回避の跡）
- for(const b of G.B){b.t-=dt;if(b.t<=0&&!b.done){b.done=1;if(b.f){if(b.tk){const nB=G.B.length,nS=G.SH.length,p=TKC;TKC=b.tk;b.f();TKC=p;taTag(b.tk,nB,nS)}else b.f()}else strike(b.x,b.y,ST.atk*1.6,58)}}G.B=G.B.filter(b=>!b.done);updShots(dt);updAllies(dt);updSecret(dt);updDangle(dt);updCharge(dt);updTraits(dt);updHZ(dt);updEB(dt);secretUpd(dt);goldUpd(dt);updAdv2(dt);updTA(dt);
+ for(const b of G.B){b.t-=dt;if(b.t<=0&&!b.done){b.done=1;if(b.f){if(b.tk){const nB=G.B.length,nS=G.SH.length,p=TKC;TKC=b.tk;b.f();TKC=p;taTag(b.tk,nB,nS)}else b.f()}else strike(b.x,b.y,ST.atk*1.6,58)}}G.B=G.B.filter(b=>!b.done);updShots(dt);updAllies(dt);updSecret(dt);updDangle(dt);updCharge(dt);updTraits(dt);updHZ(dt);updEB(dt);secretUpd(dt);goldUpd(dt);updAdv2(dt);updTA(dt);G.bgmChk=(G.bgmChk||0)-dt;bgmBoss();
  // 予兆
  for(const t of G.tele){if(t.dead)continue;t.t+=dt;if(t.t>=t.d){t.dead=1;if(t.boom)bombBoom(t);if(t.dmg){G.FX.push({k:'shock',x:t.x,y:t.y,r:t.r,t:0,d:.35});SE.slam();G.shake=Math.max(G.shake,t.r>90?9:5);part(t.x,t.y,14,'#ff8a6a',200);if(inTele(t,P.x,P.y)&&!bcOn('guard'))hurt(t.dmg)}}}
  G.tele=G.tele.filter(t=>!t.dead);
@@ -2004,6 +2004,10 @@ const heroK=j=>JSPR[j||S.job]?'hero3:'+(j||S.job):'hero3';
 /* ジョブマスターの瞬間 */
 function masterFx(){const P=G.P;G.banner={a:'ジョブマスター！',b:'★ '+job().n+' をマスターした ★',t:0,d:3,c:'#ffd34e'};G.flash=.25;G.flashC='#fff3b0';SE.pikon();setTimeout(()=>SE.lv&&SE.lv(),350);for(let i=0;i<3;i++)setTimeout(()=>{if(G&&!G.end){part(P.x,P.y-30,24,'#ffd34e',260,1);part(P.x,P.y-30,10,'#ffffff',200,1);G.FX.push({k:'ring',x:P.x,y:P.y,t:0,d:.5,r:90})}},i*220);txt(P.x,P.y-80,'MASTER！','#ffd34e',18,2)}
 
+
+/* ボスがいる間はボスの曲、いなくなったらステージの曲に戻す */
+var stTK=null,curBK=null;
+function bgmBoss(){if(!G||G.end||G.sp==='preview')return;if(G.bgmChk>0)return;G.bgmChk=.25;const hb=G.E.some(e=>!e.dead&&e.d.boss),want=hb?'boss':(STAGE_BGM[stTK]||null);if(want!==curBK){curBK=want;bgm(want);if(G.pause&&BGM.el)BGM.el.volume=.15}}
 /* ---------- 拠点 ---------- */
 function jobCv(k){const f=frame(heroK(k),JOBS[k].pal,3,.5),c=document.createElement('canvas');c.width=f.c.width;c.height=f.c.height;c.getContext('2d').drawImage(f.c,0,0);return c}
 function jobSel(){const o=$('#jobsel');o.hidden=false;$('#camp').hidden=true;

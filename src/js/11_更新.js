@@ -15,7 +15,7 @@ function update(dt){const P=G.P;G.t+=dt;if(G.fade){roomFade(dt);return}previewUp
  if(hasP('saisei')&&!G.end&&P.hp<P.max){P.rg=(P.rg||0)+P.max*.01*dt;if(P.rg>=1){const a=Math.floor(P.rg);P.rg-=a;P.hp=Math.min(P.max,P.hp+a)}}P.kx*=Math.pow(.001,dt);P.ky*=Math.pow(.001,dt);
  P.x=Math.min(A.x1-10,Math.max(A.x0+10,P.x));P.y=Math.min(A.y1-6,Math.max(A.y0+12,P.y));
  // 雷（回避の跡）
- for(const b of G.B){b.t-=dt;if(b.t<=0&&!b.done){b.done=1;if(b.f){if(b.tk){const nB=G.B.length,nS=G.SH.length,p=TKC;TKC=b.tk;b.f();TKC=p;taTag(b.tk,nB,nS)}else b.f()}else strike(b.x,b.y,ST.atk*1.6,58)}}G.B=G.B.filter(b=>!b.done);updShots(dt);updAllies(dt);updSecret(dt);updDangle(dt);updCharge(dt);updTraits(dt);updHZ(dt);updEB(dt);secretUpd(dt);goldUpd(dt);updAdv2(dt);updTA(dt);
+ for(const b of G.B){b.t-=dt;if(b.t<=0&&!b.done){b.done=1;if(b.f){if(b.tk){const nB=G.B.length,nS=G.SH.length,p=TKC;TKC=b.tk;b.f();TKC=p;taTag(b.tk,nB,nS)}else b.f()}else strike(b.x,b.y,ST.atk*1.6,58)}}G.B=G.B.filter(b=>!b.done);updShots(dt);updAllies(dt);updSecret(dt);updDangle(dt);updCharge(dt);updTraits(dt);updHZ(dt);updEB(dt);secretUpd(dt);goldUpd(dt);updAdv2(dt);updTA(dt);G.bgmChk=(G.bgmChk||0)-dt;bgmBoss();
  // 予兆
  for(const t of G.tele){if(t.dead)continue;t.t+=dt;if(t.t>=t.d){t.dead=1;if(t.boom)bombBoom(t);if(t.dmg){G.FX.push({k:'shock',x:t.x,y:t.y,r:t.r,t:0,d:.35});SE.slam();G.shake=Math.max(G.shake,t.r>90?9:5);part(t.x,t.y,14,'#ff8a6a',200);if(inTele(t,P.x,P.y)&&!bcOn('guard'))hurt(t.dmg)}}}
  G.tele=G.tele.filter(t=>!t.dead);
