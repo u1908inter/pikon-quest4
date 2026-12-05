@@ -10,6 +10,3 @@ const heroK=j=>JSPR[j||S.job]?'hero3:'+(j||S.job):'hero3';
 /* ジョブマスターの瞬間 */
 function masterFx(){const P=G.P;G.banner={a:'ジョブマスター！',b:'★ '+job().n+' をマスターした ★',t:0,d:3,c:'#ffd34e'};G.flash=.25;G.flashC='#fff3b0';SE.pikon();setTimeout(()=>SE.lv&&SE.lv(),350);for(let i=0;i<3;i++)setTimeout(()=>{if(G&&!G.end){part(P.x,P.y-30,24,'#ffd34e',260,1);part(P.x,P.y-30,10,'#ffffff',200,1);G.FX.push({k:'ring',x:P.x,y:P.y,t:0,d:.5,r:90})}},i*220);txt(P.x,P.y-80,'MASTER！','#ffd34e',18,2)}
 
-/* ジョブ一覧の上の、ジョブをずらりと並べた表（マスターしたジョブは頭の上に★★★） */
-function campJobGrid(){const o=$('#jobGrid');if(!o)return;o.innerHTML=JK.map(k=>{if(!jobOpen(k))return`<div class="jg lk"><span class="st"></span><span class="pv" data-g="${k}"></span><span class="gn">？？？</span></div>`;const lv=S.jobs[k]?S.jobs[k].lv:1;return`<button class="jg${k===S.job?' cur':''}" data-job="${k}"><span class="st">${lv>=MASTER?'★★★':''}</span><span class="pv" data-g="${k}"></span><span class="gn">${JOBS[k].n}</span></button>`}).join('');
- o.querySelectorAll('[data-g]').forEach(el=>el.replaceWith(jobCv(el.dataset.g)))}
