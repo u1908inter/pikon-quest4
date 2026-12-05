@@ -1,5 +1,5 @@
 /* ---------- 拠点 ---------- */
-function jobCv(k){const f=frame('hero3',JOBS[k].pal,3,.5),c=document.createElement('canvas');c.width=f.c.width;c.height=f.c.height;c.getContext('2d').drawImage(f.c,0,0);return c}
+function jobCv(k){const f=frame(heroK(k),JOBS[k].pal,3,.5),c=document.createElement('canvas');c.width=f.c.width;c.height=f.c.height;c.getContext('2d').drawImage(f.c,0,0);return c}
 function jobSel(){const o=$('#jobsel');o.hidden=false;$('#camp').hidden=true;
  o.innerHTML=`<div class="logo">ジョブをえらぶ</div><p class="sub">あとから拠点でいつでも替えられます。レベルはジョブごとに別々です。</p>`+JK.filter(jobOpen).map(k=>`<button class="jobc" data-pick="${k}" style="--jc:${JOBS[k].c}"><span class="pv"></span><span><span class="jn">${JOBS[k].n}<span class="jw">${JOBS[k].w}</span></span><span class="jd">${esc(JOBS[k].d)}</span></span></button>`).join('')+`<p class="note">遊んでいると、新しいジョブが少しずつ開放されます。</p>`;
  o.querySelectorAll('[data-pick]').forEach(b=>b.querySelector('.pv').replaceWith(jobCv(b.dataset.pick)))}
