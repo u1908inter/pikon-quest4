@@ -6,3 +6,6 @@ function voxJ(F,B){const on=(x,y)=>x>=0&&y>=0&&x<12&&y<12&&F[y][x]!=='.',v=[];
   let w=0;for(let i=0;i<12;i++)if(on(i,y))w++;const t=y<=4?(F[y][x]==='a'&&w<=2?0:w<=4?1:3):Math.min(3,d),bc=B[y][11-x];for(let z=-t;z<=t;z++)v.push([x-5.5,11-y,z*1.15,z<0&&bc!=='.'?bc:F[y][x]])}return v}
 for(const j in JSPR){const[f,b,p,ex]=JSPR[j],k='hero3:'+j;VOX[k]=voxJ(f,b).concat(ex);WALK[k]=WALK.hero3;if(JOBS[j]&&PAL[JOBS[j].pal])Object.assign(PAL[JOBS[j].pal],p)}
 const heroK=j=>JSPR[j||S.job]?'hero3:'+(j||S.job):'hero3';
+
+/* ジョブマスターの瞬間 */
+function masterFx(){const P=G.P;G.banner={a:'ジョブマスター！',b:'★ '+job().n+' をマスターした ★',t:0,d:3,c:'#ffd34e'};G.flash=.25;G.flashC='#fff3b0';SE.pikon();setTimeout(()=>SE.lv&&SE.lv(),350);for(let i=0;i<3;i++)setTimeout(()=>{if(G&&!G.end){part(P.x,P.y-30,24,'#ffd34e',260,1);part(P.x,P.y-30,10,'#ffffff',200,1);G.FX.push({k:'ring',x:P.x,y:P.y,t:0,d:.5,r:90})}},i*220);txt(P.x,P.y-80,'MASTER！','#ffd34e',18,2)}

@@ -230,6 +230,10 @@ button.acell{text-align:left;font:inherit;font-size:11px;cursor:pointer;display:
 #pauseOv .go{max-width:300px;width:100%;background:#ffd34e;color:#15131a;border-color:#ffd34e}#pauseOv .go2{max-width:300px;background:transparent;color:#fbf7ee;border-color:#fbf7ee}#pauseOv .go2.warn{background:#e8352b;border-color:#e8352b}#pauseOv .note{color:#c9c2d6;max-width:300px;margin:4px 0 0;font-size:12px}
 .show .xpn{position:absolute;right:84px;bottom:4px;z-index:3;font-size:11px;font-weight:700;color:var(--ink);background:rgba(251,247,238,.85);padding:0 5px;border-radius:3px}
 #pauseOv .pl{margin:0 0 10px;font-size:13px;color:#fbf7ee}#pauseOv .pl b{color:#ffd34e}
+.mstb{display:inline-block;margin-left:6px;padding:1px 7px;font:800 10px 'M PLUS Rounded 1c',sans-serif;letter-spacing:.08em;color:#5a3a00;background:linear-gradient(135deg,#fff3b0,#ffd34e 45%,#e0a800);border:1.5px solid #8a6a00;border-radius:3px;vertical-align:2px;font-style:normal;white-space:nowrap}
+.show .lv .mstb{display:block;margin:0 0 4px auto;width:max-content;font-size:11px;box-shadow:2px 2px 0 var(--ink)}.show .lv .mstb[hidden]{display:none}
+.jobc.mst{border-color:#b8860b;background:linear-gradient(110deg,var(--card) 60%,#fff6cf)}.jobc.mst:not(.sel){box-shadow:4px 4px 0 #b8860b}
+.jobc .mstar{position:absolute;left:6px;top:4px;z-index:3;font-size:16px;color:#ffd34e;text-shadow:0 0 6px rgba(255,200,60,.9),1px 1px 0 #8a6a00}
 </style></head><body>
 <div id="wrap">
 <canvas id="cv"></canvas>
@@ -245,7 +249,7 @@ button.acell{text-align:left;font:inherit;font-size:11px;cursor:pointer;display:
 </div>
 </div>
 <div id="camp" class="ov">
-<header class="show"><div class="ttl">ピコーン・クエスト4<small>見下ろしハクスラ</small></div><canvas id="heroCv" width="176" height="200"></canvas><div class="jn" id="showJob"></div><div class="lv"><span>LEVEL</span><b id="showLv"></b></div><div class="xp"><i id="showXp"></i></div><div class="xpn" id="showNext"></div></header>
+<header class="show"><div class="ttl">ピコーン・クエスト4<small>見下ろしハクスラ</small></div><canvas id="heroCv" width="176" height="200"></canvas><div class="jn" id="showJob"></div><div class="lv"><em id="showMst" class="mstb" hidden>★ JOB MASTER</em><span>LEVEL</span><b id="showLv"></b></div><div class="xp"><i id="showXp"></i></div><div class="xpn" id="showNext"></div></header>
 <nav class="tabs" id="tabs"><button data-tab="go" class="sel">出撃</button><button data-tab="job">ジョブ</button><button data-tab="eq">装備</button><button data-tab="smith">鍛冶</button><button data-tab="card">カード</button><button data-tab="ally">仲間</button><button data-tab="etc">その他</button></nav>
 <section data-t="go">
 <p class="tabnote">層を選んで出撃する。1つの層は4部屋で、4部屋目の番人を倒すと突破。</p>

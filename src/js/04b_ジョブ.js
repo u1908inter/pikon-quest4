@@ -16,8 +16,8 @@ const jst=k=>(S.jobs[k||S.job]=S.jobs[k||S.job]||{lv:1,xp:0});
 /* 深淵の経験値：深さ1ごとに7.7%ずつ増える（深さ30で約9倍、60で約85倍） */
 const abXP=()=>G&&G.ab?Math.pow(1.077,G.ab):1;
 const xpNeed=lv=>lv<=99?Math.round(60+lv*18+lv*lv*6):60648+(lv-99)*120;
-function gainXP(e){if(!S.job||G.sp==='preview')return;const j=jst(),add=(e.pk?3:1)*(e.d.metal?Math.round(xpNeed(Math.min(j.lv,MAXLV-1))*1.3):Math.max(1,Math.round(e.max/G.hm/11*(e.d.boss?3:1)*(1+.08*(G.L-1))*abXP()*.32*xpCatch())));if(j.lv>=MAXLV){j.xp=0;return}j.xp+=add;let up=0;while(j.lv<MAXLV&&j.xp>=xpNeed(j.lv)){j.xp-=xpNeed(j.lv);j.lv++;up++}
- if(up){const old=ST.hp;calc();G.P.max=ST.hp;G.P.hp=Math.min(ST.hp,G.P.hp+(ST.hp-old)+10);SE.lv();txt(G.P.x,G.P.y-70,job().n+' Lv'+j.lv+(j.lv===MASTER?' マスター！':'！'),'#7fe0ff',14,1.4)}}
+function gainXP(e){if(!S.job||G.sp==='preview')return;const j=jst(),add=(e.pk?3:1)*(e.d.metal?Math.round(xpNeed(Math.min(j.lv,MAXLV-1))*1.3):Math.max(1,Math.round(e.max/G.hm/11*(e.d.boss?3:1)*(1+.08*(G.L-1))*abXP()*.32*xpCatch())));if(j.lv>=MAXLV){j.xp=0;return}j.xp+=add;let up=0;const lv0=j.lv;while(j.lv<MAXLV&&j.xp>=xpNeed(j.lv)){j.xp-=xpNeed(j.lv);j.lv++;up++}
+ if(up){const old=ST.hp;calc();G.P.max=ST.hp;G.P.hp=Math.min(ST.hp,G.P.hp+(ST.hp-old)+10);SE.lv();if(lv0<MASTER&&j.lv>=MASTER)masterFx();else txt(G.P.x,G.P.y-70,job().n+' Lv'+j.lv+'！','#7fe0ff',14,1.4)}}
 const wtOf=it=>it.wt||(it.slot==='weapon'?'sword':'');
 function starterWeapon(k){const J=JOBS[k];let w=S.inv.find(i=>i.slot==='weapon'&&wtOf(i)===J.wt);if(!w){w={slot:'weapon',rar:0,n:J.wn[0],atk:8,wt:J.wt,u:S.uid++};S.inv.push(w)}return w}
 function setJob(k){S.job=k;jst(k);S.party=S.party.slice(0,PMAX());const cur=find(S.eq.weapon);if(!cur||(wtOf(cur)!==JOBS[k].wt&&wtOf(cur)!=='any')){const best=S.inv.filter(i=>i.slot==='weapon'&&wtOf(i)===JOBS[k].wt).sort((a,b)=>(b.atk||0)-(a.atk||0))[0]||starterWeapon(k);S.eq.weapon=best.u}save()}
