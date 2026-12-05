@@ -233,7 +233,14 @@ button.acell{text-align:left;font:inherit;font-size:11px;cursor:pointer;display:
 .mstb{display:inline-block;margin-left:6px;padding:1px 7px;font:800 10px 'M PLUS Rounded 1c',sans-serif;letter-spacing:.08em;color:#5a3a00;background:linear-gradient(135deg,#fff3b0,#ffd34e 45%,#e0a800);border:1.5px solid #8a6a00;border-radius:3px;vertical-align:2px;font-style:normal;white-space:nowrap}
 .show .lv .mstb{display:block;margin:0 0 4px auto;width:max-content;font-size:11px;box-shadow:2px 2px 0 var(--ink)}.show .lv .mstb[hidden]{display:none}
 .jobc.mst{border-color:#b8860b;background:linear-gradient(110deg,var(--card) 60%,#fff6cf)}.jobc.mst:not(.sel){box-shadow:4px 4px 0 #b8860b}
-.jobc .mstar{position:absolute;left:6px;top:4px;z-index:3;font-size:16px;color:#ffd34e;text-shadow:0 0 6px rgba(255,200,60,.9),1px 1px 0 #8a6a00}
+.jobc .mstar{position:absolute;left:12px;top:3px;z-index:3;font-size:12px;letter-spacing:1px;color:#ffd34e;text-shadow:0 0 5px rgba(255,200,60,.9),1px 1px 0 #8a6a00}
+#jobGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:4px 2px;padding:10px 8px 8px;margin:0 0 14px;background:linear-gradient(180deg,#2840c8,#1a2a9a);border:3px solid #fbf7ee;border-radius:8px;box-shadow:0 0 0 2px #15131a,4px 4px 0 2px #15131a}
+.jg{display:flex;flex-direction:column;align-items:center;background:none;border:0;padding:2px 0;color:#fbf7ee;font:inherit;cursor:pointer;border-radius:4px;position:relative}
+.jg .st{height:13px;font-size:11px;letter-spacing:1px;color:#ffd34e;text-shadow:0 0 4px rgba(255,210,80,.9),1px 1px 0 #6a4a00;line-height:13px}
+.jg canvas{width:52px;height:auto;image-rendering:pixelated}.jg.lk canvas{filter:brightness(0) opacity(.45)}
+.jg .gn{font-size:10px;font-weight:700;margin-top:-2px;white-space:nowrap;text-shadow:1px 1px 0 #0a1250}
+.jg.cur{background:rgba(255,255,255,.14)}.jg.cur::before{content:'▶';position:absolute;left:-1px;top:30px;font-size:11px;color:#fff;animation:jgb .8s steps(2) infinite}
+@keyframes jgb{50%{opacity:0}}
 </style></head><body>
 <div id="wrap">
 <canvas id="cv"></canvas>
@@ -287,6 +294,7 @@ JUST とジャスト回避のあとは「ひらめき」やすい。技は U・I
 <section data-t="job" hidden>
 <p class="tabnote">ジョブを選んで育てる。レベルが上がるとパッシブ（常に効く能力）とスキルポイントが増える。技はJUSTなどでひらめき、2つまで付けられる。</p>
 <h2>ジョブ</h2>
+<div id="jobGrid"></div>
 <div id="jobs"></div>
 <h2>パッシブ（4つまで付けられる）</h2>
 <div id="pas"></div>
