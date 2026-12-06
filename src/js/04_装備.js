@@ -26,8 +26,8 @@ const RV=(lo,hi)=>lo>=hi?hi:Math.round(lo+(hi-lo)*Math.pow(Math.random(),1.7)),R
 /* 深淵の深さで、落ちる装備の値の幅が広がる（上限ほど大きく伸びる） */
 const DQ=()=>(typeof G!=='undefined'&&G&&G.ab)||window.SIMDQ||0;
 const DSC=(lo,hi,kl,kh)=>{const d=DQ();return[Math.max(1,Math.round(lo*(1+kl*d))),Math.max(1,Math.round(hi*(1+kh*d)))]},SCF=(lo,hi)=>DSC(lo,hi,.02,.045),SCP=(lo,hi)=>DSC(lo,hi,0,.015);
-/* 落ちる装備のジョブ：自分のジョブが35%、残りは他のジョブから */
-function dropJob(){const L=JK.filter(j=>JSETOF[j]&&j!=='mono'&&j!=='hirame'&&JOBS[j].techs&&JOBS[j].techs.length&&j!==S.job);if(!L.length||Math.random()<.35)return S.job;return L[RI(0,L.length-1)]}
+/* 落ちる装備のジョブ：自分のジョブが50%、残りは他のジョブから */
+function dropJob(){const L=JK.filter(j=>JSETOF[j]&&j!=='mono'&&j!=='hirame'&&JOBS[j].techs&&JOBS[j].techs.length&&j!==S.job);if(!L.length||Math.random()<.5)return S.job;return L[RI(0,L.length-1)]}
 function mk(k){const it=Object.assign({k},UNI[k]);it.u=S.uid++;it.cs=1;for(const s of['atk','hp','crit','spd','luck','def','area'])if(it[s]){const b=it[s];it[s]=Math.max(1,Math.round(b*(.8+.35*Math.pow(Math.random(),1.7))));addRg(it,s,Math.max(1,Math.round(b*.8)),Math.max(1,Math.round(b*1.15)))}return it}
 /* 値の範囲を記録（表示用） */
 function addRg(it,k,lo,hi){it.rg=it.rg||{};const r=it.rg[k]||[0,0];it.rg[k]=[r[0]+lo,r[1]+hi]}

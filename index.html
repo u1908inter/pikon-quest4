@@ -533,8 +533,8 @@ const RV=(lo,hi)=>lo>=hi?hi:Math.round(lo+(hi-lo)*Math.pow(Math.random(),1.7)),R
 /* 深淵の深さで、落ちる装備の値の幅が広がる（上限ほど大きく伸びる） */
 const DQ=()=>(typeof G!=='undefined'&&G&&G.ab)||window.SIMDQ||0;
 const DSC=(lo,hi,kl,kh)=>{const d=DQ();return[Math.max(1,Math.round(lo*(1+kl*d))),Math.max(1,Math.round(hi*(1+kh*d)))]},SCF=(lo,hi)=>DSC(lo,hi,.02,.045),SCP=(lo,hi)=>DSC(lo,hi,0,.015);
-/* 落ちる装備のジョブ：自分のジョブが35%、残りは他のジョブから */
-function dropJob(){const L=JK.filter(j=>JSETOF[j]&&j!=='mono'&&j!=='hirame'&&JOBS[j].techs&&JOBS[j].techs.length&&j!==S.job);if(!L.length||Math.random()<.35)return S.job;return L[RI(0,L.length-1)]}
+/* 落ちる装備のジョブ：自分のジョブが50%、残りは他のジョブから */
+function dropJob(){const L=JK.filter(j=>JSETOF[j]&&j!=='mono'&&j!=='hirame'&&JOBS[j].techs&&JOBS[j].techs.length&&j!==S.job);if(!L.length||Math.random()<.5)return S.job;return L[RI(0,L.length-1)]}
 function mk(k){const it=Object.assign({k},UNI[k]);it.u=S.uid++;it.cs=1;for(const s of['atk','hp','crit','spd','luck','def','area'])if(it[s]){const b=it[s];it[s]=Math.max(1,Math.round(b*(.8+.35*Math.pow(Math.random(),1.7))));addRg(it,s,Math.max(1,Math.round(b*.8)),Math.max(1,Math.round(b*1.15)))}return it}
 /* 値の範囲を記録（表示用） */
 function addRg(it,k,lo,hi){it.rg=it.rg||{};const r=it.rg[k]||[0,0];it.rg[k]=[r[0]+lo,r[1]+hi]}
@@ -1176,7 +1176,7 @@ function toast(t){const o=$('#toast');o.textContent=t;o.classList.remove('on');v
 function checkUnlock(){const nu=[];for(const k of JK){if(jobOpen(k)||!JOBS[k].unl||!JOBS[k].unl())continue;S.unl.push(k);nu.push(k)}if(!nu.length)return nu;save();
  if(G){G.newJ=(G.newJ||[]).concat(nu);if(!G.end){SE.pikon();G.stop=Math.max(G.stop,.35);G.flash=.3;G.flashC=JOBS[nu[0]].c;G.banner={a:'新しいジョブ！',b:JOBS[nu[0]].n+'（'+JOBS[nu[0]].w+'）が開放された',t:0,d:2.6,c:JOBS[nu[0]].c}}}
  return nu}
-function heal(n,quiet){const P=G.P;if(bcOn('guard'))return;const a=Math.max(1,Math.round(n*(hasP('shinko')?1.5:1))),b=P.hp;P.hp=Math.min(P.max,P.hp+a);if(P.hp>b&&!quiet)txt(P.x,P.y-50,'+'+(P.hp-b),'#7dffa0',13);
+function heal(n,quiet){const P=G.P;if(bcOn('guard'))return;const a=Math.max(1,Math.round(n*(hasP('shinko')?1.5:1))),b=P.hp;P.hp=Math.min(P.max,P.hp+a);const dh=Math.round(P.hp-b);if(dh>0&&!quiet)txt(P.x,P.y-50,'+'+dh,'#7dffa0',13);
  if(!quiet&&sb('seija')>=4){G.FX.push({k:'ring',x:P.x,y:P.y,t:0,d:.35,r:80});part(P.x,P.y-12,14,'#fff6c8',180,1);for(const e of G.E){if(e.dead)continue;const dx=e.x-P.x,dy=e.y-P.y,d=Math.hypot(dx,dy);if(d<80+e.r){const an=Math.atan2(dy,dx);damage(e,ST.atk*1.4,{kx:Math.cos(an)*420,ky:Math.sin(an)*420,launch:true,src:'chain'})}}}}
 function pillar(x,y,dmg,delay){G.FX.push({k:'ring',x,y,t:0,d:delay||.3,r:30});G.B.push({x,y,t:delay||.3,f:()=>{if(!G)return;G.FX.push({k:'pillar',x,y,t:0,d:.45});part(x,y,12,'#fff6c8',160,1);tone('sine',1320,.18,.05,660);G.shake=Math.max(G.shake,3);
  for(const e of G.E){if(e.dead)continue;if(Math.hypot(e.x-x,e.y-y)<34+e.r)damage(e,dmg,{kx:R(-120,120),ky:R(-120,120),launch:!e.d.boss,src:'chain'})}}})}

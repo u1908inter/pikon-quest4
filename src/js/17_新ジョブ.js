@@ -2,7 +2,7 @@
 function checkUnlock(){const nu=[];for(const k of JK){if(jobOpen(k)||!JOBS[k].unl||!JOBS[k].unl())continue;S.unl.push(k);nu.push(k)}if(!nu.length)return nu;save();
  if(G){G.newJ=(G.newJ||[]).concat(nu);if(!G.end){SE.pikon();G.stop=Math.max(G.stop,.35);G.flash=.3;G.flashC=JOBS[nu[0]].c;G.banner={a:'新しいジョブ！',b:JOBS[nu[0]].n+'（'+JOBS[nu[0]].w+'）が開放された',t:0,d:2.6,c:JOBS[nu[0]].c}}}
  return nu}
-function heal(n,quiet){const P=G.P;if(bcOn('guard'))return;const a=Math.max(1,Math.round(n*(hasP('shinko')?1.5:1))),b=P.hp;P.hp=Math.min(P.max,P.hp+a);if(P.hp>b&&!quiet)txt(P.x,P.y-50,'+'+(P.hp-b),'#7dffa0',13);
+function heal(n,quiet){const P=G.P;if(bcOn('guard'))return;const a=Math.max(1,Math.round(n*(hasP('shinko')?1.5:1))),b=P.hp;P.hp=Math.min(P.max,P.hp+a);const dh=Math.round(P.hp-b);if(dh>0&&!quiet)txt(P.x,P.y-50,'+'+dh,'#7dffa0',13);
  if(!quiet&&sb('seija')>=4){G.FX.push({k:'ring',x:P.x,y:P.y,t:0,d:.35,r:80});part(P.x,P.y-12,14,'#fff6c8',180,1);for(const e of G.E){if(e.dead)continue;const dx=e.x-P.x,dy=e.y-P.y,d=Math.hypot(dx,dy);if(d<80+e.r){const an=Math.atan2(dy,dx);damage(e,ST.atk*1.4,{kx:Math.cos(an)*420,ky:Math.sin(an)*420,launch:true,src:'chain'})}}}}
 function pillar(x,y,dmg,delay){G.FX.push({k:'ring',x,y,t:0,d:delay||.3,r:30});G.B.push({x,y,t:delay||.3,f:()=>{if(!G)return;G.FX.push({k:'pillar',x,y,t:0,d:.45});part(x,y,12,'#fff6c8',160,1);tone('sine',1320,.18,.05,660);G.shake=Math.max(G.shake,3);
  for(const e of G.E){if(e.dead)continue;if(Math.hypot(e.x-x,e.y-y)<34+e.r)damage(e,dmg,{kx:R(-120,120),ky:R(-120,120),launch:!e.d.boss,src:'chain'})}}})}
