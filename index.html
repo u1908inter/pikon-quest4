@@ -100,6 +100,8 @@ h2::before{content:'';flex:none;width:14px;height:14px;background:var(--ac);tran
 .bulk .go2{width:100%;margin:8px 0 4px;height:44px;background:var(--ink);color:var(--paper);border:2px solid var(--ink);font:800 14px "M PLUS Rounded 1c",sans-serif}.bulk .go2.warn{background:#e8352b}.bulk .go2:disabled{opacity:.4}
 .it.lockd .nm::before{content:'🔒';margin-right:2px}
 .abrow{display:flex;align-items:center;gap:6px;justify-content:center}.abrow b{font-family:'Dela Gothic One',sans-serif;font-weight:400;font-size:34px;min-width:70px;text-align:center}.abrow button{padding:0 10px}.abgo{background:#3a1a5a!important;color:#fff!important}
+.pgst{display:flex;align-items:center;gap:5px;margin:0 0 8px;font-size:12px;font-weight:800}.pgst span{margin-right:2px}.pgst button{flex:1;padding:6px 0;border:2px solid var(--ink);background:var(--paper);color:var(--ink);font:inherit;font-weight:800;box-shadow:2px 2px 0 var(--ink)}.pgst button.sel{background:var(--ink);color:var(--paper)}
+.pgb{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .pgw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.pgb{height:auto;display:flex;flex-direction:column;align-items:center;padding:8px 2px;border:2px solid var(--ink);background:var(--paper);box-shadow:3px 3px 0 var(--ink);font:inherit;color:var(--ink)}.pgb b{font-size:16px}.pgb span{font-family:'Dela Gothic One',sans-serif;font-size:20px;color:var(--ac)}.pgb small{font-size:9.5px}.pgb:disabled{opacity:.55;box-shadow:none}
 .story{max-width:320px;margin:10px auto;font-size:13px;line-height:1.6;border-left:4px solid var(--ac);padding:4px 10px;text-align:left}
 #ending[hidden]{display:none}#ending{position:fixed;inset:0;background:#0d0a14;color:#f2ede4;z-index:60;overflow:hidden;display:flex;flex-direction:column;align-items:center}#ending .crawl{flex:1;width:100%;text-align:center;animation:crawl 38s linear forwards;padding-top:100vh}#ending .crawl p{margin:0;font-size:16px;line-height:2.1}#ending .crawl p.big{font-family:'Dela Gothic One',sans-serif;font-size:26px;color:#ffd34e}
@@ -312,7 +314,8 @@ div.spb2.map.off{opacity:1}
 <button class="go abgo" id="abGo">深淵へ</button>
 <h2>深淵の力</h2>
 <div class="card sph"><span>使えるポイント</span><b id="pgN">0</b><button id="pgReset">振り直す</button></div>
-<p class="note" style="margin:-4px 0 8px">深淵を突破するともらえる。上限はなく、ずっと伸び続ける。</p>
+<p class="note" style="margin:-4px 0 8px">深淵を突破するともらえる。上限はなく、ずっと伸び続ける。ボタンを長押しすると連続で割り当てられる。</p>
+<div id="pgStep" class="pgst"></div>
 <div id="pg" class="pgw"></div>
 </div>
 
@@ -1432,9 +1435,19 @@ function pgUsed(){let n=0;for(const k in S.pg)n+=S.pg[k];return n}
 function applyPG(s){const p=S.pg||{};s.atk=Math.round(s.atk*(1+.01*(p.atk||0)));s.hp=Math.round(s.hp*(1+.01*(p.hp||0)));s.crit+=.2*(p.crit||0);s.luck=(s.luck||0)+(p.luck||0)}
 function campAbyss(){const on=!!S.ending;$('#abyssBox').hidden=!on;campGoView();if(!on)return;const mx=S.abOpen||1;abSel=Math.max(1,Math.min(abSel,mx));
  $('#abLv').textContent=abSel;$('#abInfo').textContent=`ひらいている最深 ${mx}層　自己ベスト ${S.abBest||0}層`+(S.abT[abSel]?`　この層の最速 ${fmt(S.abT[abSel])}`:'');
- const fr=(S.ap||0)-pgUsed();$('#pgN').textContent=fr;const rb=$('#pgReset');rb.disabled=!pgUsed();rb.textContent=pgArm?'もう一度で振り直す':'振り直す';rb.classList.toggle('warn',!!pgArm);$('#pg').innerHTML=Object.keys(PG).map(k=>`<button class="pgb" data-pg="${k}"${fr>0?'':' disabled'}><b>${PG[k][0]}</b><span>${S.pg[k]||0}</span><small>${PG[k][1]}</small></button>`).join('')}
+ const fr=(S.ap||0)-pgUsed();$('#pgN').textContent=fr;const rb=$('#pgReset');rb.disabled=!pgUsed();rb.textContent=pgArm?'もう一度で振り直す':'振り直す';rb.classList.toggle('warn',!!pgArm);$('#pg').innerHTML=Object.keys(PG).map(k=>`<button class="pgb" data-pg="${k}"${fr>0?'':' disabled'}><b>${PG[k][0]}</b><span>${S.pg[k]||0}</span><small>${PG[k][1]}</small></button>`).join('');
+ $('#pgStep').innerHTML='<span>1回に</span>'+PGSTEP.map(([v,t])=>`<button data-pgstep="${v}" class="${pgStep===v?'sel':''}">${t}</button>`).join('')}
+/* まとめて割り当て・長押しで連続割り当て */
+const PGSTEP=[[1,'+1'],[10,'+10'],[100,'+100'],[0,'残り全部']];let pgStep=1,pgHold=null,pgSkip=0;
+function pgFree(){return(S.ap||0)-pgUsed()}
+function pgAdd(k,n){const f=pgFree();n=n?Math.min(n,f):f;if(n<=0)return 0;S.pg[k]=(S.pg[k]||0)+n;pgArm=0;pgRefresh();return n}
+function pgRefresh(){const fr=pgFree();$('#pgN').textContent=fr;const rb=$('#pgReset');rb.disabled=!pgUsed();rb.textContent='振り直す';rb.classList.remove('warn');$('#pg').querySelectorAll('[data-pg]').forEach(b=>{b.querySelector('span').textContent=S.pg[b.dataset.pg]||0;b.disabled=fr<=0})}
+function pgStop(){if(!pgHold)return;clearTimeout(pgHold.t);const n=pgHold.n;pgHold=null;if(n){save();calc()}}
+document.addEventListener('pointerdown',e=>{const b=e.target.closest('#pg [data-pg]');if(!b||b.disabled)return;e.preventDefault();pgStop();const k=b.dataset.pg;pgSkip=1;const n=pgAdd(k,pgStep);if(n)SE.pick();pgHold={k,n,c:0,t:0};
+ const tick=()=>{if(!pgHold)return;const h=pgHold;h.c++;const per=h.c<15?1:h.c<40?2:h.c<80?5:20,got=pgAdd(h.k,per);if(!got){pgStop();return}h.n+=got;if(h.c%2===0)SE.pick();h.t=setTimeout(tick,h.c<6?150:h.c<15?90:50)};pgHold.t=setTimeout(tick,420)});
+['pointerup','pointercancel','blur'].forEach(ev=>addEventListener(ev,pgStop));document.addEventListener('pointerleave',pgStop);document.addEventListener('contextmenu',e=>{if(e.target.closest('#pg'))e.preventDefault()});
 let pgArm=0;
-function abyssClick(b){const d=b.dataset;if(b.id==='pgReset'){if(!pgUsed())return 1;if(!pgArm){pgArm=1;return 1}pgArm=0;S.pg={};save();calc();SE.pick();toast('深淵の力を振り直した（ポイントが全部もどった）');return 1}if(d.pg)pgArm=0;if(d.ab){abSel+=+d.ab;return 1}if(d.pg){if((S.ap||0)-pgUsed()>0){S.pg[d.pg]=(S.pg[d.pg]||0)+1;save();SE.pick()}return 1}if(b.id==='abGo'){au();startAbyss(abSel);return 2}if(b.id==='endAgain'){showEnding();return 2}return 0}
+function abyssClick(b){const d=b.dataset;if(b.id==='pgReset'){if(!pgUsed())return 1;if(!pgArm){pgArm=1;return 1}pgArm=0;S.pg={};save();calc();SE.pick();toast('深淵の力を振り直した（ポイントが全部もどった）');return 1}if(d.pg)pgArm=0;if(d.ab){abSel+=+d.ab;return 1}if(d.pgstep!==undefined){pgStep=+d.pgstep;return 1}if(d.pg){if(pgSkip){pgSkip=0;return 3}if(pgAdd(d.pg,pgStep)){save();calc();SE.pick()}return 1}if(b.id==='abGo'){au();startAbyss(abSel);return 2}if(b.id==='endAgain'){showEnding();return 2}return 0}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='toEnd'){$('#res').hidden=true;showEnding()}else if(b.id==='endClose'){$('#ending').hidden=true;camp()}});
 /* ---------- 上級ジョブ（2つのジョブのマスターで開放） ---------- */
 const mastered=k=>(S.jobs[k]&&S.jobs[k].lv>=MASTER);

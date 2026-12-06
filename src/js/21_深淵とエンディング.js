@@ -32,7 +32,17 @@ function pgUsed(){let n=0;for(const k in S.pg)n+=S.pg[k];return n}
 function applyPG(s){const p=S.pg||{};s.atk=Math.round(s.atk*(1+.01*(p.atk||0)));s.hp=Math.round(s.hp*(1+.01*(p.hp||0)));s.crit+=.2*(p.crit||0);s.luck=(s.luck||0)+(p.luck||0)}
 function campAbyss(){const on=!!S.ending;$('#abyssBox').hidden=!on;campGoView();if(!on)return;const mx=S.abOpen||1;abSel=Math.max(1,Math.min(abSel,mx));
  $('#abLv').textContent=abSel;$('#abInfo').textContent=`ひらいている最深 ${mx}層　自己ベスト ${S.abBest||0}層`+(S.abT[abSel]?`　この層の最速 ${fmt(S.abT[abSel])}`:'');
- const fr=(S.ap||0)-pgUsed();$('#pgN').textContent=fr;const rb=$('#pgReset');rb.disabled=!pgUsed();rb.textContent=pgArm?'もう一度で振り直す':'振り直す';rb.classList.toggle('warn',!!pgArm);$('#pg').innerHTML=Object.keys(PG).map(k=>`<button class="pgb" data-pg="${k}"${fr>0?'':' disabled'}><b>${PG[k][0]}</b><span>${S.pg[k]||0}</span><small>${PG[k][1]}</small></button>`).join('')}
+ const fr=(S.ap||0)-pgUsed();$('#pgN').textContent=fr;const rb=$('#pgReset');rb.disabled=!pgUsed();rb.textContent=pgArm?'もう一度で振り直す':'振り直す';rb.classList.toggle('warn',!!pgArm);$('#pg').innerHTML=Object.keys(PG).map(k=>`<button class="pgb" data-pg="${k}"${fr>0?'':' disabled'}><b>${PG[k][0]}</b><span>${S.pg[k]||0}</span><small>${PG[k][1]}</small></button>`).join('');
+ $('#pgStep').innerHTML='<span>1回に</span>'+PGSTEP.map(([v,t])=>`<button data-pgstep="${v}" class="${pgStep===v?'sel':''}">${t}</button>`).join('')}
+/* まとめて割り当て・長押しで連続割り当て */
+const PGSTEP=[[1,'+1'],[10,'+10'],[100,'+100'],[0,'残り全部']];let pgStep=1,pgHold=null,pgSkip=0;
+function pgFree(){return(S.ap||0)-pgUsed()}
+function pgAdd(k,n){const f=pgFree();n=n?Math.min(n,f):f;if(n<=0)return 0;S.pg[k]=(S.pg[k]||0)+n;pgArm=0;pgRefresh();return n}
+function pgRefresh(){const fr=pgFree();$('#pgN').textContent=fr;const rb=$('#pgReset');rb.disabled=!pgUsed();rb.textContent='振り直す';rb.classList.remove('warn');$('#pg').querySelectorAll('[data-pg]').forEach(b=>{b.querySelector('span').textContent=S.pg[b.dataset.pg]||0;b.disabled=fr<=0})}
+function pgStop(){if(!pgHold)return;clearTimeout(pgHold.t);const n=pgHold.n;pgHold=null;if(n){save();calc()}}
+document.addEventListener('pointerdown',e=>{const b=e.target.closest('#pg [data-pg]');if(!b||b.disabled)return;e.preventDefault();pgStop();const k=b.dataset.pg;pgSkip=1;const n=pgAdd(k,pgStep);if(n)SE.pick();pgHold={k,n,c:0,t:0};
+ const tick=()=>{if(!pgHold)return;const h=pgHold;h.c++;const per=h.c<15?1:h.c<40?2:h.c<80?5:20,got=pgAdd(h.k,per);if(!got){pgStop();return}h.n+=got;if(h.c%2===0)SE.pick();h.t=setTimeout(tick,h.c<6?150:h.c<15?90:50)};pgHold.t=setTimeout(tick,420)});
+['pointerup','pointercancel','blur'].forEach(ev=>addEventListener(ev,pgStop));document.addEventListener('pointerleave',pgStop);document.addEventListener('contextmenu',e=>{if(e.target.closest('#pg'))e.preventDefault()});
 let pgArm=0;
-function abyssClick(b){const d=b.dataset;if(b.id==='pgReset'){if(!pgUsed())return 1;if(!pgArm){pgArm=1;return 1}pgArm=0;S.pg={};save();calc();SE.pick();toast('深淵の力を振り直した（ポイントが全部もどった）');return 1}if(d.pg)pgArm=0;if(d.ab){abSel+=+d.ab;return 1}if(d.pg){if((S.ap||0)-pgUsed()>0){S.pg[d.pg]=(S.pg[d.pg]||0)+1;save();SE.pick()}return 1}if(b.id==='abGo'){au();startAbyss(abSel);return 2}if(b.id==='endAgain'){showEnding();return 2}return 0}
+function abyssClick(b){const d=b.dataset;if(b.id==='pgReset'){if(!pgUsed())return 1;if(!pgArm){pgArm=1;return 1}pgArm=0;S.pg={};save();calc();SE.pick();toast('深淵の力を振り直した（ポイントが全部もどった）');return 1}if(d.pg)pgArm=0;if(d.ab){abSel+=+d.ab;return 1}if(d.pgstep!==undefined){pgStep=+d.pgstep;return 1}if(d.pg){if(pgSkip){pgSkip=0;return 3}if(pgAdd(d.pg,pgStep)){save();calc();SE.pick()}return 1}if(b.id==='abGo'){au();startAbyss(abSel);return 2}if(b.id==='endAgain'){showEnding();return 2}return 0}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='toEnd'){$('#res').hidden=true;showEnding()}else if(b.id==='endClose'){$('#ending').hidden=true;camp()}});

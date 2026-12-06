@@ -100,6 +100,8 @@ h2::before{content:'';flex:none;width:14px;height:14px;background:var(--ac);tran
 .bulk .go2{width:100%;margin:8px 0 4px;height:44px;background:var(--ink);color:var(--paper);border:2px solid var(--ink);font:800 14px "M PLUS Rounded 1c",sans-serif}.bulk .go2.warn{background:#e8352b}.bulk .go2:disabled{opacity:.4}
 .it.lockd .nm::before{content:'🔒';margin-right:2px}
 .abrow{display:flex;align-items:center;gap:6px;justify-content:center}.abrow b{font-family:'Dela Gothic One',sans-serif;font-weight:400;font-size:34px;min-width:70px;text-align:center}.abrow button{padding:0 10px}.abgo{background:#3a1a5a!important;color:#fff!important}
+.pgst{display:flex;align-items:center;gap:5px;margin:0 0 8px;font-size:12px;font-weight:800}.pgst span{margin-right:2px}.pgst button{flex:1;padding:6px 0;border:2px solid var(--ink);background:var(--paper);color:var(--ink);font:inherit;font-weight:800;box-shadow:2px 2px 0 var(--ink)}.pgst button.sel{background:var(--ink);color:var(--paper)}
+.pgb{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .pgw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.pgb{height:auto;display:flex;flex-direction:column;align-items:center;padding:8px 2px;border:2px solid var(--ink);background:var(--paper);box-shadow:3px 3px 0 var(--ink);font:inherit;color:var(--ink)}.pgb b{font-size:16px}.pgb span{font-family:'Dela Gothic One',sans-serif;font-size:20px;color:var(--ac)}.pgb small{font-size:9.5px}.pgb:disabled{opacity:.55;box-shadow:none}
 .story{max-width:320px;margin:10px auto;font-size:13px;line-height:1.6;border-left:4px solid var(--ac);padding:4px 10px;text-align:left}
 #ending[hidden]{display:none}#ending{position:fixed;inset:0;background:#0d0a14;color:#f2ede4;z-index:60;overflow:hidden;display:flex;flex-direction:column;align-items:center}#ending .crawl{flex:1;width:100%;text-align:center;animation:crawl 38s linear forwards;padding-top:100vh}#ending .crawl p{margin:0;font-size:16px;line-height:2.1}#ending .crawl p.big{font-family:'Dela Gothic One',sans-serif;font-size:26px;color:#ffd34e}
@@ -312,7 +314,8 @@ div.spb2.map.off{opacity:1}
 <button class="go abgo" id="abGo">深淵へ</button>
 <h2>深淵の力</h2>
 <div class="card sph"><span>使えるポイント</span><b id="pgN">0</b><button id="pgReset">振り直す</button></div>
-<p class="note" style="margin:-4px 0 8px">深淵を突破するともらえる。上限はなく、ずっと伸び続ける。</p>
+<p class="note" style="margin:-4px 0 8px">深淵を突破するともらえる。上限はなく、ずっと伸び続ける。ボタンを長押しすると連続で割り当てられる。</p>
+<div id="pgStep" class="pgst"></div>
 <div id="pg" class="pgw"></div>
 </div>
 
