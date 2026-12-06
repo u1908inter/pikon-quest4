@@ -258,6 +258,9 @@ button.acell{text-align:left;font:inherit;font-size:11px;cursor:pointer;display:
 .smv button b{font-size:15px}.smv button small{font-size:11px;color:var(--dim);line-height:1.4}.smv button i{font-style:normal;font-size:10px;font-weight:800;color:var(--ac);margin-top:auto}
 .smv button.sel{background:var(--ink);color:var(--paper);box-shadow:3px 3px 0 var(--ac)}.smv button.sel small{color:#c9c2d6}.smv button.sel i{color:#ffd34e}
 .smh{margin-top:18px}#smMode{display:none!important}#smPanel>[hidden]{display:none}
+.gv{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;margin:12px 0 4px}.gv button{display:flex;flex-direction:column;align-items:center;gap:1px;padding:10px 4px 8px;border:2px solid var(--ink);background:var(--card);color:var(--ink);font:inherit;box-shadow:3px 3px 0 var(--ink);cursor:pointer}
+.gv button b{font-size:16px}.gv button small{font-size:10px;color:var(--dim)}.gv button.sel{background:var(--ink);color:var(--paper);box-shadow:3px 3px 0 var(--ac)}.gv button.sel small{color:#ffd34e}.gv button.ab.sel{background:#3a1f5a;box-shadow:3px 3px 0 #8a3cc8}
+#gvStory[hidden],#gvSp[hidden]{display:none}
 </style></head><body>
 <div id="wrap">
 <canvas id="cv"></canvas>
@@ -277,17 +280,18 @@ button.acell{text-align:left;font:inherit;font-size:11px;cursor:pointer;display:
 <header class="show"><div class="ttl">ピコーン・クエスト4</div><canvas id="heroCv" width="176" height="200"></canvas><div class="jn" id="showJob"></div><div class="lv"><em id="showMst" class="mstb" hidden>★ JOB MASTER</em><span>LEVEL</span><b id="showLv"></b></div><div class="xp"><i id="showXp"></i></div><div class="xpn" id="showNext"></div></header>
 <nav class="tabs" id="tabs"><button data-tab="go" class="sel">出撃</button><button data-tab="job">ジョブ</button><button data-tab="skill">スキル</button><button data-tab="eq">装備</button><button data-tab="smith">鍛冶</button><button data-tab="card">カード</button><button data-tab="ally">仲間</button><button data-tab="etc">その他</button></nav>
 <section data-t="go">
-<p class="tabnote">層を選んで出撃する。1つの層は4部屋で、4部屋目の番人を倒すと突破。</p>
+<p class="tabnote">どこへ出撃するかを上のボタンで選ぶ。「冒険」は第1〜10層の本編、「深淵」はエンディング後のやり込み。</p>
 <p class="rumor" id="rumor"></p>
 <div class="card">
 <div class="stats" id="stats"></div>
 </div>
-<h2>層をえらぶ</h2>
+<div class="gv" id="goView"></div>
+<div id="gvStory"><h2>層をえらぶ</h2>
 <div class="lay" id="lay"></div>
 <p class="note" id="best"></p>
-<button class="go" id="go">出撃</button>
-<h2>特別な出撃</h2>
-<div id="special"></div>
+<button class="go" id="go">出撃</button></div>
+<div id="gvSp" hidden><h2>特別な出撃</h2>
+<div id="special"></div></div>
 <div id="abyssBox" hidden>
 <h2>深淵</h2>
 <div class="card abx"><div class="abrow"><button data-ab="-10">−10</button><button data-ab="-1">−</button><b id="abLv">1</b><button data-ab="1">＋</button><button data-ab="10">＋10</button></div><p class="note" id="abInfo"></p><p class="note">3分以内に番人を倒すと先の層がひらく。速いほど多くひらく（2分以内で2層、1分半以内で3層）。</p></div>

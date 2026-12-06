@@ -39,3 +39,10 @@ function campJobInfo(){const o=$('#jobInfo');if(!o||!S.job)return;const k=S.job,
  <dt>パッシブ</dt><dd>${po}/${ps.length} 開放</dd>
  ${st?`<dt>セット</dt><dd>${st.n}（このジョブ専用のセット装備）</dd>`:''}
  </dl>`}
+
+/* 出撃タブ：冒険・特別な出撃・深淵を切り替える */
+function campGoView(){const o=$('#goView');if(!o)return;const ab=!!S.ending;let v=S.goV||'story';if(v==='abyss'&&!ab)v='story';
+ const L=[['story','冒険','第'+Math.min(MAXL,(S.clr||0)+1)+'層まで'],['sp','特別な出撃','地図・日替わりなど']];if(ab)L.push(['abyss','深淵','最深 '+(S.abOpen||1)+'層']);
+ o.innerHTML=L.map(([k,n,d])=>`<button class="${v===k?'sel':''}${k==='abyss'?' ab':''}" data-gv="${k}"><b>${n}</b><small>${d}</small></button>`).join('');
+ $('#gvStory').hidden=v!=='story';$('#gvSp').hidden=v!=='sp';if(ab)$('#abyssBox').hidden=v!=='abyss'}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-gv]');if(!b)return;e.stopPropagation();S.goV=b.dataset.gv;save();SE.pick();campGoView()},true);

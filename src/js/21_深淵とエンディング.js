@@ -30,7 +30,7 @@ function abyssResult(k){if(!G.ab)return'';const lv=G.ab,inT=G.t<=AB_T;let up=0,a
 const PG={atk:['力','攻撃+1%'],hp:['体','HP+1%'],crit:['技','会心+0.2%'],luck:['運','幸運+1%']};
 function pgUsed(){let n=0;for(const k in S.pg)n+=S.pg[k];return n}
 function applyPG(s){const p=S.pg||{};s.atk=Math.round(s.atk*(1+.01*(p.atk||0)));s.hp=Math.round(s.hp*(1+.01*(p.hp||0)));s.crit+=.2*(p.crit||0);s.luck=(s.luck||0)+(p.luck||0)}
-function campAbyss(){const on=!!S.ending;$('#abyssBox').hidden=!on;if(!on)return;const mx=S.abOpen||1;abSel=Math.max(1,Math.min(abSel,mx));
+function campAbyss(){const on=!!S.ending;$('#abyssBox').hidden=!on;campGoView();if(!on)return;const mx=S.abOpen||1;abSel=Math.max(1,Math.min(abSel,mx));
  $('#abLv').textContent=abSel;$('#abInfo').textContent=`ひらいている最深 ${mx}層　自己ベスト ${S.abBest||0}層`+(S.abT[abSel]?`　この層の最速 ${fmt(S.abT[abSel])}`:'');
  const fr=(S.ap||0)-pgUsed();$('#pgN').textContent=fr;const rb=$('#pgReset');rb.disabled=!pgUsed();rb.textContent=pgArm?'もう一度で振り直す':'振り直す';rb.classList.toggle('warn',!!pgArm);$('#pg').innerHTML=Object.keys(PG).map(k=>`<button class="pgb" data-pg="${k}"${fr>0?'':' disabled'}><b>${PG[k][0]}</b><span>${S.pg[k]||0}</span><small>${PG[k][1]}</small></button>`).join('')}
 let pgArm=0;

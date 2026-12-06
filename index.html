@@ -258,6 +258,9 @@ button.acell{text-align:left;font:inherit;font-size:11px;cursor:pointer;display:
 .smv button b{font-size:15px}.smv button small{font-size:11px;color:var(--dim);line-height:1.4}.smv button i{font-style:normal;font-size:10px;font-weight:800;color:var(--ac);margin-top:auto}
 .smv button.sel{background:var(--ink);color:var(--paper);box-shadow:3px 3px 0 var(--ac)}.smv button.sel small{color:#c9c2d6}.smv button.sel i{color:#ffd34e}
 .smh{margin-top:18px}#smMode{display:none!important}#smPanel>[hidden]{display:none}
+.gv{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;margin:12px 0 4px}.gv button{display:flex;flex-direction:column;align-items:center;gap:1px;padding:10px 4px 8px;border:2px solid var(--ink);background:var(--card);color:var(--ink);font:inherit;box-shadow:3px 3px 0 var(--ink);cursor:pointer}
+.gv button b{font-size:16px}.gv button small{font-size:10px;color:var(--dim)}.gv button.sel{background:var(--ink);color:var(--paper);box-shadow:3px 3px 0 var(--ac)}.gv button.sel small{color:#ffd34e}.gv button.ab.sel{background:#3a1f5a;box-shadow:3px 3px 0 #8a3cc8}
+#gvStory[hidden],#gvSp[hidden]{display:none}
 </style></head><body>
 <div id="wrap">
 <canvas id="cv"></canvas>
@@ -277,17 +280,18 @@ button.acell{text-align:left;font:inherit;font-size:11px;cursor:pointer;display:
 <header class="show"><div class="ttl">ピコーン・クエスト4</div><canvas id="heroCv" width="176" height="200"></canvas><div class="jn" id="showJob"></div><div class="lv"><em id="showMst" class="mstb" hidden>★ JOB MASTER</em><span>LEVEL</span><b id="showLv"></b></div><div class="xp"><i id="showXp"></i></div><div class="xpn" id="showNext"></div></header>
 <nav class="tabs" id="tabs"><button data-tab="go" class="sel">出撃</button><button data-tab="job">ジョブ</button><button data-tab="skill">スキル</button><button data-tab="eq">装備</button><button data-tab="smith">鍛冶</button><button data-tab="card">カード</button><button data-tab="ally">仲間</button><button data-tab="etc">その他</button></nav>
 <section data-t="go">
-<p class="tabnote">層を選んで出撃する。1つの層は4部屋で、4部屋目の番人を倒すと突破。</p>
+<p class="tabnote">どこへ出撃するかを上のボタンで選ぶ。「冒険」は第1〜10層の本編、「深淵」はエンディング後のやり込み。</p>
 <p class="rumor" id="rumor"></p>
 <div class="card">
 <div class="stats" id="stats"></div>
 </div>
-<h2>層をえらぶ</h2>
+<div class="gv" id="goView"></div>
+<div id="gvStory"><h2>層をえらぶ</h2>
 <div class="lay" id="lay"></div>
 <p class="note" id="best"></p>
-<button class="go" id="go">出撃</button>
-<h2>特別な出撃</h2>
-<div id="special"></div>
+<button class="go" id="go">出撃</button></div>
+<div id="gvSp" hidden><h2>特別な出撃</h2>
+<div id="special"></div></div>
 <div id="abyssBox" hidden>
 <h2>深淵</h2>
 <div class="card abx"><div class="abrow"><button data-ab="-10">−10</button><button data-ab="-1">−</button><b id="abLv">1</b><button data-ab="1">＋</button><button data-ab="10">＋10</button></div><p class="note" id="abInfo"></p><p class="note">3分以内に番人を倒すと先の層がひらく。速いほど多くひらく（2分以内で2層、1分半以内で3層）。</p></div>
@@ -1135,7 +1139,7 @@ function drawCardShow(rdt){const c=G.cardShow;c.t+=rdt;const t=c.t,cx=LW/2,cy=LH
  g.restore();
  if(t>=1.5){g.textAlign='center';g.font='700 20px "M PLUS Rounded 1c",sans-serif';g.fillStyle=c.boss?'#ffd34e':'#fff';g.fillText(c.boss?'ボスカードを手に入れた！':'カードを手に入れた！',cx,cy-H/2-26);g.font='700 12px "M PLUS Rounded 1c",sans-serif';g.fillStyle='#fff';const txt2=c.boss?BCARD[c.k].d:cardDesc(c.k);g.fillText(txt2,cx,cy+H/2+24);if(c.boss){g.fillStyle='#ff9a9a';g.fillText('代償：'+BCARD[c.k].dd,cx,cy+H/2+42)}g.fillStyle='rgba(255,255,255,'+(.5+.5*Math.sin(t*5))+')';g.fillText('タップで続ける',cx,cy+H/2+(c.boss?66:48))}
  if(t>6)G.cardShow=null}
-const RUMOR=['盾を持つ魔物は、JUSTか壁への一撃でないとなかなか崩せないらしい','魔物の放つ弾は、剣や拳でタイミングよく弾き返せるそうだ','第8層より深くでは、金色に輝く伝説の装備が眠っているらしい','銀色に光るスライムを見たら、逃がしてはならない。とても硬いが、会心なら…','キングスライムのカードを持つ者は、ひと振りで二度斬るらしい…','森の主のカードは、赤い印の一撃を寄せつけないという','砂の大蠍のカードを持つと、時の流れがゆるやかに見えるとか','氷狼のカードを持つ者が吹き飛ばした魔物は、凍りついて砕けるそうだ','魔将ガルドンのカード…爆炎をまとい、自らも焼くという','倒した魔物が、まれに起き上がって仲間になりたがるらしい','4つの穴があいた装備を見た者がいるらしい','ジャスト回避を極めた者のもとに、拳ひとつで戦う師匠が現れるという'];
+const RUMOR=['盾を持つ魔物は、攻撃をうまくかわすと盾にひびが入るらしい','魔物の放つ弾は、剣や拳でタイミングよく弾き返せるそうだ','第8層より深くでは、金色に輝く伝説の装備が眠っているらしい','銀色に光るスライムを見たら、逃がしてはならない。とても硬いが、会心なら…','キングスライムのカードを持つ者は、ひと振りで二度斬るらしい…','森の主のカードは、赤い印の一撃を寄せつけないという','砂の大蠍のカードを持つと、時の流れがゆるやかに見えるとか','氷狼のカードを持つ者が吹き飛ばした魔物は、凍りついて砕けるそうだ','魔将ガルドンのカード…爆炎をまとい、自らも焼くという','倒した魔物が、まれに起き上がって仲間になりたがるらしい','4つの穴があいた装備を見た者がいるらしい','ジャスト回避を極めた者のもとに、拳ひとつで戦う師匠が現れるという'];
 
 /* ---------- 仲間 ---------- */
 const hasKan=()=>typeof ST!=='undefined'&&ST&&ST.fx&&ST.fx.kanmuri,allyN=t=>ENN[t]||ET[t].n,isBossA=a=>!!ET[a.t].boss;
@@ -1412,7 +1416,7 @@ function abyssResult(k){if(!G.ab)return'';const lv=G.ab,inT=G.t<=AB_T;let up=0,a
 const PG={atk:['力','攻撃+1%'],hp:['体','HP+1%'],crit:['技','会心+0.2%'],luck:['運','幸運+1%']};
 function pgUsed(){let n=0;for(const k in S.pg)n+=S.pg[k];return n}
 function applyPG(s){const p=S.pg||{};s.atk=Math.round(s.atk*(1+.01*(p.atk||0)));s.hp=Math.round(s.hp*(1+.01*(p.hp||0)));s.crit+=.2*(p.crit||0);s.luck=(s.luck||0)+(p.luck||0)}
-function campAbyss(){const on=!!S.ending;$('#abyssBox').hidden=!on;if(!on)return;const mx=S.abOpen||1;abSel=Math.max(1,Math.min(abSel,mx));
+function campAbyss(){const on=!!S.ending;$('#abyssBox').hidden=!on;campGoView();if(!on)return;const mx=S.abOpen||1;abSel=Math.max(1,Math.min(abSel,mx));
  $('#abLv').textContent=abSel;$('#abInfo').textContent=`ひらいている最深 ${mx}層　自己ベスト ${S.abBest||0}層`+(S.abT[abSel]?`　この層の最速 ${fmt(S.abT[abSel])}`:'');
  const fr=(S.ap||0)-pgUsed();$('#pgN').textContent=fr;const rb=$('#pgReset');rb.disabled=!pgUsed();rb.textContent=pgArm?'もう一度で振り直す':'振り直す';rb.classList.toggle('warn',!!pgArm);$('#pg').innerHTML=Object.keys(PG).map(k=>`<button class="pgb" data-pg="${k}"${fr>0?'':' disabled'}><b>${PG[k][0]}</b><span>${S.pg[k]||0}</span><small>${PG[k][1]}</small></button>`).join('')}
 let pgArm=0;
@@ -2097,6 +2101,13 @@ function campJobInfo(){const o=$('#jobInfo');if(!o||!S.job)return;const k=S.job,
  <dt>パッシブ</dt><dd>${po}/${ps.length} 開放</dd>
  ${st?`<dt>セット</dt><dd>${st.n}（このジョブ専用のセット装備）</dd>`:''}
  </dl>`}
+
+/* 出撃タブ：冒険・特別な出撃・深淵を切り替える */
+function campGoView(){const o=$('#goView');if(!o)return;const ab=!!S.ending;let v=S.goV||'story';if(v==='abyss'&&!ab)v='story';
+ const L=[['story','冒険','第'+Math.min(MAXL,(S.clr||0)+1)+'層まで'],['sp','特別な出撃','地図・日替わりなど']];if(ab)L.push(['abyss','深淵','最深 '+(S.abOpen||1)+'層']);
+ o.innerHTML=L.map(([k,n,d])=>`<button class="${v===k?'sel':''}${k==='abyss'?' ab':''}" data-gv="${k}"><b>${n}</b><small>${d}</small></button>`).join('');
+ $('#gvStory').hidden=v!=='story';$('#gvSp').hidden=v!=='sp';if(ab)$('#abyssBox').hidden=v!=='abyss'}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-gv]');if(!b)return;e.stopPropagation();S.goV=b.dataset.gv;save();SE.pick();campGoView()},true);
 /* ---------- 拠点 ---------- */
 function jobCv(k){const f=frame(heroK(k),JOBS[k].pal,3,.5),c=document.createElement('canvas');c.width=f.c.width;c.height=f.c.height;c.getContext('2d').drawImage(f.c,0,0);return c}
 function jobSel(){const o=$('#jobsel');o.hidden=false;$('#camp').hidden=true;
