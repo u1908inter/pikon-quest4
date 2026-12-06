@@ -26,14 +26,16 @@ function allySkill(o,dt){const a=o.a;if(!a.sk)return;o.skT=(o.skT===undefined?4:
 
 /* ===== 15 やり込み ===== */
 /* 宝の地図：ボスがまれに落とす。強いボスと宝が待つ特別なステージ */
-function mapRoll(e){if(!e.d.boss||e.midb||G.sp)return;if(Math.random()<(G.ab?.15:.08)){S.maps=(S.maps||0)+1;txt(e.x,e.y-60,'宝の地図を手に入れた！','#ffd34e',14,1.6);SE.drop(3)}}
+function mapRoll(e){if(!e.d.boss||e.midb||G.sp)return;if(Math.random()<(G.ab?.15:.08)){const r=Math.random(),q=G.ab?(r<.15?'g':r<.5?'s':'b'):(r<.05?'g':r<.3?'s':'b');mapsN();S.mapR[q]++;txt(e.x,e.y-60,MAPQ[q].n+'の宝の地図を手に入れた！',MAPQ[q].c,14,1.6);SE.drop(q==='g'?4:3)}}
 function startSp(kind){const L=Math.max(1,Math.min(MAXL,S.clr));start(L);G.sp=kind;G.rooms=0;G.need=60+L*8;
- if(kind==='map'){S.maps--;G.hm*=1.6;G.dm*=1.3;G.need=Math.round(G.need*.6);for(let i=0;i<3;i++)G.CH.push({x:A.x0+40+i*((A.x1-A.x0-80)/2),y:A.y1-40,t:0});G.banner={a:'宝の地図',b:'番人をたおして、宝を手に入れろ',t:0,d:2.4,c:'#f5b800'}}
+ if(kind.startsWith('map')){const q=kind.slice(4)||'b',Q=MAPQ[q];mapsN();S.mapR[q]--;G.sp='map';G.mapQ=q;G.hm*=Q.hm;G.dm*=Q.dm;G.need=Math.round(G.need*.6);for(let i=0;i<Q.ch;i++)G.CH.push({x:A.x0+40+i*((A.x1-A.x0-80)/(Q.ch-1)),y:A.y1-40,t:0,q});G.banner={a:Q.n+'の宝の地図',b:'番人をたおして、宝を手に入れろ',t:0,d:2.4,c:Q.c}}
+ if(kind==='bounty')bountyStart();if(kind==='greed')greedStart();
  if(kind==='secret'){G.need=1e9;G.ns=1;G.secretT=90;setTheme('grass');G.banner={a:'ひみつの階層',b:'ピコーンだらけの楽しい場所',t:0,d:2.4,c:'#ffd34e'}}
  if(kind==='gold'){G.need=1e9;G.ns=1;G.goldT=40;setTheme('desert');G.banner={a:'黄金の間',b:'40秒のあいだ、黄金の魔物をたおせ',t:0,d:2.4,c:'#f5b800'}}
  if(kind==='daily'){const d=dailyInfo();setTheme(d.th);G.hm=hmOf(d.L)*1.5;G.dm=dmOf(d.L);G.need=50;G.daily=d;G.banner={a:'今日の深淵',b:d.date+'　'+d.mod.n,t:0,d:2.6,c:'#c070ff'}}
  save()}
-function mapBossLoot(e){if(G.sp!=='map'||!e.d.boss)return;const it=S.ending&&Math.random()<.35?legend(gen(1,G.L)):Math.random()<.5?mk(BOOKU[RI(0,BOOKU.length-1)]):mkSet(JSETOF[dropJob()],G.L+2);drop(e,it);drop(e,gen(1,G.L+2))}
+function mapBossLoot(e){if(G.sp!=='map'||!e.d.boss)return;const q=G.mapQ||'b',Q=MAPQ[q],L=G.L+(q==='g'?4:q==='s'?3:2),tr=()=>Math.random()<.5?mk(BOOKU[RI(0,BOOKU.length-1)]):mkSet(JSETOF[dropJob()],L);
+ drop(e,S.ending&&Math.random()<Q.lg?legend(gen(1,L)):tr());if(q!=='b')drop(e,tr());for(let i=0;i<Q.bl;i++)drop(e,gen(1,L));if(Math.random()<Q.red){const rk=REDK.filter(k=>k!=='pikon');drop(e,mk(rk[RI(0,rk.length-1)]))}S.mat.gem+=Q.gem}
 /* ひみつの階層：ピコーンの剣か、伝説の装備を2つ付けていると入口が見える */
 const secretOpen=()=>{const eqs=Object.values(S.eq).map(find).filter(Boolean);return eqs.some(i=>i.k==='pikon')||eqs.filter(i=>i.lg).length>=2};
 function secretUpd(dt){if(G.sp!=='secret'||G.end)return;G.secretT-=dt;if(G.secretT<=0){clearStage();return}if(G.E.filter(e=>!e.dead).length<10){const e=spawn('slime');e.pk=1;e.max=e.hp=Math.round(e.hp*.5)}}
@@ -44,8 +46,7 @@ function goldLoot(e){if(G.sp!=='gold'||!e.gold)return;drop(e,gen(Math.random()<.
 const DMOD=[{n:'すべての敵が盾を持つ',k:'shield'},{n:'すべての敵が俊足',k:'fast'},{n:'すべての敵が炎の跡を残す',k:'fire'},{n:'すべての敵が自爆する',k:'bomb'},{n:'すべての敵が分裂する',k:'split'}];
 function dailyInfo(){const d=new Date(),ds=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');let h=0;for(const c of ds)h=(h*31+c.charCodeAt(0))%100003;return{date:ds,th:STG[h%STG.length],mod:DMOD[h%DMOD.length],L:4+h%5}}
 function dailyAff(e){if(G&&G.sp==='daily'&&!e.d.metal&&!e.mini){e.aff=e.aff||[];const k=G.daily.mod.k;if(!e.aff.includes(k)){e.aff.push(k);if(k==='shield')e.sh=e.shm=Math.round(e.max*.4);if(k==='fast')e.sp*=1.6;e.ft=0}}}
-function dailyResult(k){if(G.sp!=='daily')return'';const d=G.daily;let best=S.daily[d.date];if(k==='clear'&&(!best||G.t<best)){S.daily[d.date]=G.t;best=G.t}
- return`<tr><td>今日の深淵</td><td>${k==='clear'?fmt(G.t):'たおれた'}${best?'（今日の最速 '+fmt(best)+'）':''}</td></tr>`}
+function dailyResult(k){return bountyResult(k)}
 /* 行商人と青箱：素材で買う。品ぞろえは出撃のたびに変わる */
 function shopRoll(){const s=[];s.push({k:'ao',n:'青箱（中身はひみつ）',c:{gem:3}});const j=JK[RI(0,JK.length-1)];if(JSETOF[j])s.push({k:'set',j,n:SET[JSETOF[j]].n+'セットの装備（'+JOBS[j].n+'）',c:{iron:12,gem:3}});const ck=Object.keys(CARD);s.push({k:'card',ck:ck[RI(0,ck.length-1)],c:{soul:3}});s[2].n=ENN[s[2].ck]+'のカード';if(S.ending)s.push({k:'lgbox',n:'大きな青箱（伝説が出ることも）',c:{soul:8,gem:8}});S.shop={st:s}}
 function openAo(gold){const r=Math.random();let it;if(gold&&r<.15)it=legend(gen(1,Math.max(8,S.clr)));else if(r<.04)it=mk(BOOKU[RI(0,BOOKU.length-1)]);else if(r<.25)it=mkSet(JSETOF[dropJob()],S.clr);else it=gen(r<.7?1:0,Math.max(1,S.clr));S.inv.push(it);bookAdd(it);return it}
@@ -64,9 +65,4 @@ PASS.mono=[];PASS.hirame=[['hpk','ひらめきの才','ひらめく確率3倍',1
 Object.defineProperty(PASS,'mono',{get:()=>{const L=[],seen=new Set();for(const j of JK){if(j==='mono'||j==='hirame'||!mastered(j))continue;for(const p of PASS[j])if(!seen.has(p[0])){seen.add(p[0]);L.push([p[0],p[1],p[2],1])}}return L}});
 Object.assign(PAL,{heroMN:{h:'#5a3a20',s:'#ffd2a8',e:'#222',b:'#f1ece0',w:'#ffd2a8',l:'#7a6a50',c:'#c8bfae'},heroHR:{h:'#f5b800',s:'#ffd2a8',e:'#222',b:'#fff3bf',w:'#f5b800',l:'#6a5a2a',c:'#e0a800'}});
 JSETOF.mono='kensei';JSETOF.hirame='taiken';CHG.mono='回転斬り';CHG.hirame='回転斬り';
-function campSpecial(){const d=dailyInfo(),sec=secretOpen(),row=(k,cls,t,good,how,state,off)=>`<button class="spb2 ${cls}${off?' off':''}" ${off?'disabled':`data-sp="${k}"`}><span class="sph2"><b>${t}</b><em>${state}</em></span><span class="spg">うれしい：${good}</span><span class="spd">${how}</span></button>`;
- $('#special').innerHTML=
- row('map','map','宝の地図で出撃','ユニーク・セット装備が手に入りやすい。エンディング後は伝説の装備も（番人から35%）','はじめから宝箱が3つ置いてある。敵は強め（HP1.6倍・攻撃1.3倍）だが、番人が早く出る。地図はボスがたまに落とす（8%）。',S.maps>0?'地図 '+S.maps+'枚':'地図がない',!(S.maps>0))+
- row('daily','daily','今日の深淵','毎日ちがう条件で腕だめしができる。その日の最速タイムが記録される','毎日変わる地域・強さ・敵の特徴で戦う。今日は「'+THEMES[d.th].n+'・'+d.mod.n+'」。','今日の最速 '+(S.daily[d.date]?fmt(S.daily[d.date]):'まだ'),0)+
- row('secret','secret','ひみつの階層',sec?'まだ覚えていない技を一気にひらめける。経験値も3倍':'？？？',sec?'90秒間、ピコーンスライムだらけ。JUSTすると必ず技をひらめく。':'ピコーンの剣か、伝説の装備を2つ付けると入口が見えるらしい。',sec?'入れる':'とじている',!sec)}
 document.addEventListener('click',e=>{const b=e.target.closest('#res [data-sp]');if(!b)return;$('#res').hidden=true;au();startSp(b.dataset.sp)});

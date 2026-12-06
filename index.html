@@ -262,7 +262,17 @@ button.acell{text-align:left;font:inherit;font-size:11px;cursor:pointer;display:
 .gv button b{font-size:16px}.gv button small{font-size:10px;color:var(--dim)}.gv button.sel{background:var(--ink);color:var(--paper);box-shadow:3px 3px 0 var(--ac)}.gv button.sel small{color:#ffd34e}.gv button.ab.sel{background:#3a1f5a;box-shadow:3px 3px 0 #8a3cc8}
 #gvStory[hidden],#gvSp[hidden]{display:none}
 .spb2{display:flex;flex-direction:column;gap:3px;width:100%;text-align:left;margin-bottom:10px;padding:12px 14px;border:2px solid var(--ink);background:var(--card);color:var(--ink);font:inherit;box-shadow:4px 4px 0 var(--ink);cursor:pointer;border-left:8px solid var(--sc,#999)}
-.spb2.map{--sc:#f5b800}.spb2.daily{--sc:#c070ff}.spb2.secret{--sc:#ffd34e}.spb2.off{opacity:.55;cursor:default;box-shadow:none}
+.spb2.map{--sc:#f5b800}.spb2.daily{--sc:#c070ff}.spb2.secret{--sc:#ffd34e}
+.spb2.bounty{--sc:#e8352b}
+.spb2.greed{--sc:#f5b800}
+div.spb2.map{cursor:default}
+div.spb2.map.off{opacity:1}
+.spb2 .mqs{display:flex;gap:8px;margin-top:6px}
+.spb2 .mq{flex:1;display:flex;flex-direction:column;align-items:center;padding:7px 4px;border:2px solid var(--ink);background:var(--mc);color:#1a1330;font:inherit;box-shadow:3px 3px 0 var(--ink);cursor:pointer}
+.spb2 .mq b{font-size:15px}.spb2 .mq small{font-size:11px;font-weight:800}
+.spb2 .mq:disabled{opacity:.4;box-shadow:none;cursor:default}
+.mq-b{--mc:#e9b384}.mq-s{--mc:#d9e2ec}.mq-g{--mc:#ffd34e}
+.go.greedb{background:linear-gradient(90deg,#ffd34e,#fff3b0,#ffd34e)!important;color:#15131a!important;margin-top:8px}.spb2.off{opacity:.55;cursor:default;box-shadow:none}
 .spb2 .sph2{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.spb2 .sph2 b{font-size:16px}.spb2 .sph2 em{font-style:normal;font-size:11px;font-weight:800;color:var(--ac);white-space:nowrap}
 .spb2 .spg{font-size:13px;font-weight:700;color:#0f8a4c;line-height:1.5}.spb2 .spd{font-size:12px;color:var(--dim);line-height:1.6}
 </style></head><body>
@@ -525,7 +535,7 @@ const SE={
 /* ---------- セーブ ---------- */
 const DEF={inv:[],eq:{weapon:0,hand:0,head:0,body:0,feet:0},tech:{},clr:0,best:{},uid:1,gotU:0,job:'',jobs:{},pas:{},cards:{},bcards:{},album:{},bc:'',allies:[],party:[],secret:0,tut:0,hints:{},book:{},rew:{},maps:0,hidden:{},daily:{},shop:null,teq:{},sup:{},ending:0,abOpen:1,abBest:0,abT:{},ap:0,pg:{},st:{jd:0,streak:0,p5:0},unl:[],mat:{iron:0,gem:0,soul:0},ext:[],extOn:''};
 let S,ST,selL=1,dbgSt='';
-function load(){try{S=JSON.parse(localStorage.getItem('pq4-save'))}catch(e){S=null}if(!S||!S.eq)S=JSON.parse(JSON.stringify(DEF));S.eq=Object.assign({},DEF.eq,S.eq);S.tech=S.tech||{};S.best=S.best||{};S.inv=S.inv||[];S.jobs=S.jobs||{};S.pas=S.pas||{};for(const k of ['cards','bcards','album'])S[k]=S[k]||{};S.bc=S.bc||'';S.allies=S.allies||[];S.party=S.party||[];S.mat=Object.assign({iron:0,gem:0,soul:0},S.mat);S.ext=S.ext||[];S.extOn=S.extOn||'';S.secret=S.secret||0;S.hints=S.hints||{};S.book=S.book||{};S.rew=S.rew||{};S.maps=S.maps||0;S.hidden=S.hidden||{};S.daily=S.daily||{};S.teq=S.teq||{};S.sup=S.sup||{};S.abOpen=S.abOpen||1;S.abT=S.abT||{};S.pg=S.pg||{};S.ap=S.ap||0;S.st=Object.assign({jd:0,streak:0,p5:0},S.st);S.unl=S.unl||[];S.job=S.job||'';if(!S.inv.length&&S.uid===1){}}
+function load(){try{S=JSON.parse(localStorage.getItem('pq4-save'))}catch(e){S=null}if(!S||!S.eq)S=JSON.parse(JSON.stringify(DEF));S.eq=Object.assign({},DEF.eq,S.eq);S.tech=S.tech||{};S.best=S.best||{};S.inv=S.inv||[];S.jobs=S.jobs||{};S.pas=S.pas||{};for(const k of ['cards','bcards','album'])S[k]=S[k]||{};S.bc=S.bc||'';S.allies=S.allies||[];S.party=S.party||[];S.mat=Object.assign({iron:0,gem:0,soul:0},S.mat);S.ext=S.ext||[];S.extOn=S.extOn||'';S.secret=S.secret||0;S.hints=S.hints||{};S.book=S.book||{};S.rew=S.rew||{};S.maps=S.maps||0;S.hidden=S.hidden||{};S.daily=S.daily||{};S.bounty=S.bounty||{};S.teq=S.teq||{};S.sup=S.sup||{};S.abOpen=S.abOpen||1;S.abT=S.abT||{};S.pg=S.pg||{};S.ap=S.ap||0;S.st=Object.assign({jd:0,streak:0,p5:0},S.st);S.unl=S.unl||[];S.job=S.job||'';if(!S.inv.length&&S.uid===1){}}
 function save(){try{localStorage.setItem('pq4-save',JSON.stringify(S))}catch(e){}}
 
 /* ---------- 装備 ---------- */
@@ -824,7 +834,7 @@ function start(L,ab){bgm(null);calc();$('#camp').hidden=true;$('#jobsel').hidden
  if(ab)abyssSetup(ab);else{roomInit();if(L===MAXL){G.dm*=.8;G.hm*=.85}}startAllies();techBtns();SE.lv();G.banner=ab?{a:'深淵 '+ab+'層',b:'3分以内に番人を倒せ',t:0,d:2.6,c:'#c070ff'}:{a:(STORY[L]||[TH.n])[0],b:STORY[L]?STORY[L][1]:TH.n,t:0,d:3,c:'#ffd34e'}}
 function techBtns(){tk().forEach((k,i)=>{const b=$(TBTN[i]);b.hidden=!k||!S.tech[k];if(!k)return;b.firstChild.nodeValue=TECH[k].s})}
 function spawn(type,x,y){const d=ET[type];if(x===undefined){const s=RI(0,3);x=s===0?A.x0+14:s===1?A.x1-14:R(A.x0+20,A.x1-20);y=s===2?A.y0+14:s===3?A.y1-14:R(A.y0+20,A.y1-20)}
- const hp=d.hp*G.hm;const e={type,d,x,y,vx:0,vy:0,hp,max:hp,r:d.r,at:R(1.5,3.5),st:'',hf:0,ib:0,fly:0,rot:0,trail:[],bn:0,dead:0,sp:R(.85,1.15)};G.E.push(e);applyAff(e);dailyAff(e);if(G.sp==='secret'&&type==='slime'){e.pal='slimePK';e.pk=1}if(G.sp==='gold'&&type==='gin')e.pal='slimeG';if(d.boss){G.boss=e;hint('boss');SE.boss();G.banner={a:d.n,b:d.maou?'すべての元凶が姿をあらわした':TH.n+'の番人があらわれた',t:0,d:2,c:'#ff6b6b'}}return e}
+ const hp=d.hp*G.hm;const e={type,d,x,y,vx:0,vy:0,hp,max:hp,r:d.r,at:R(1.5,3.5),st:'',hf:0,ib:0,fly:0,rot:0,trail:[],bn:0,dead:0,sp:R(.85,1.15)};G.E.push(e);applyAff(e);dailyAff(e);bountyAff(e);if(G.sp==='secret'&&type==='slime'){e.pal='slimePK';e.pk=1}if(G.sp==='gold'&&type==='gin')e.pal='slimeG';if(d.boss){G.boss=e;hint('boss');SE.boss();G.banner={a:d.n,b:d.maou?'すべての元凶が姿をあらわした':TH.n+'の番人があらわれた',t:0,d:2,c:'#ff6b6b'}}return e}
 function txt(x,y,s,c,z,d){G.TX.push({x,y,s,c,z:z||12,t:0,d:d||.8})}
 function part(x,y,n,c,sp,gl){for(let i=0;i<n;i++){const a=R(0,TAU),v=R(.3,1)*(sp||120);G.PT.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-30,t:0,d:R(.3,.7),c,s:R(1.5,3.5),gl})}}
 
@@ -876,7 +886,7 @@ function inTele(t,x,y){if(t.k==='c')return Math.hypot(x-t.x,y-t.y)<t.r;const dx=
 function hurt(dmg){const P=G.P;if(P.inv>0||G.end)return;if(P.bar>0&&G.t<(P.barT||0)){P.bar--;P.inv=.5;txt(P.x,P.y-50,'バリア！','#c08aff',13);tone('sine',1100,.15,.05,500);G.FX.push({k:'ring',x:P.x,y:P.y,t:0,d:.3,r:30});return}if(paladinBlock())return;if(hasP('shoheki')&&G.t-(P.shT===undefined?-99:P.shT)>=8){P.shT=G.t;P.inv=.5;txt(P.x,P.y-50,'障壁！','#c08aff',13);tone('sine',1200,.2,.06,600);return}dmg=Math.round(dmg*G.dm*(job().atk==='melee'?.65:1)*(G.t<(P.defT||0)?.5:1)*(hasP('tekkai')?.85:1)*(1-Math.min(50,ST.def)/100)*(bcOn('abyss')?3:1)*redHurtMul());P.hp-=dmg;G.hurtN=(G.hurtN||0)+1;P.inv=.7;SE.hurt();G.shake=Math.max(G.shake,6);G.flash=.12;G.flashC='#ff3040';txt(P.x,P.y-50,'-'+dmg,'#ff6b6b',14);G.combo=0;
  if(P.hp<=0){P.hp=0;G.end={k:'over',t:0};G.banner={a:'力尽きた…',b:'拾った装備は持ち帰れる',t:0,d:9,c:'#ff6b6b'}}}
 function rjPick(){const miss=SET.raijin.p.filter(k=>!S.inv.some(i=>i.k===k));const a=miss.length?miss:SET.raijin.p;return a[RI(0,a.length-1)]}
-function roll(e){const L=G.L;if(e.mini)return;mapRoll(e);mapBossLoot(e);goldLoot(e);legendRoll(e);if(redRoll(e)&&!e.d.boss)return;if(e.d.metal){drop(e,gen(1,L));drop(e,gen(1,L));return}
+function roll(e){const L=G.L;if(e.mini)return;mapRoll(e);mapBossLoot(e);goldLoot(e);bountyLoot(e);greedLoot(e);if(e.greedy)return;legendRoll(e);if(redRoll(e)&&!e.d.boss)return;if(e.d.metal){drop(e,gen(1,L));drop(e,gen(1,L));return}
  if(e.d.boss){if(!S.gotU||Math.random()<.08){drop(e,mk('blast'));S.gotU=1}if(Math.random()<.6)drop(e,mkSet(JSETOF[dropJob()],L));else if(Math.random()<.4)drop(e,mk(rjPick()));drop(e,gen(1,L));return}
  if(e.d.elite){if(Math.random()<.25)drop(e,mkSet(JSETOF[dropJob()],L));else if(Math.random()<.2)drop(e,mk(rjPick()));drop(e,gen(Math.random()<.5?1:0,L));return}
  const r=Math.random()*(hasP('gouyoku')?.45:1)/(1+(ST.luck||0)/100);if(r<.015)drop(e,gen(1,L));else if(r<.05)drop(e,gen(0,L));else if(r<.08)drop(e,{heart:1,rar:0})}
@@ -901,7 +911,7 @@ function update(dt){const P=G.P;G.t+=dt;if(G.fade){roomFade(dt);return}previewUp
  if(hasP('saisei')&&!G.end&&P.hp<P.max){P.rg=(P.rg||0)+P.max*.01*dt;if(P.rg>=1){const a=Math.floor(P.rg);P.rg-=a;P.hp=Math.min(P.max,P.hp+a)}}P.kx*=Math.pow(.001,dt);P.ky*=Math.pow(.001,dt);
  P.x=Math.min(A.x1-10,Math.max(A.x0+10,P.x));P.y=Math.min(A.y1-6,Math.max(A.y0+12,P.y));
  // 雷（回避の跡）
- for(const b of G.B){b.t-=dt;if(b.t<=0&&!b.done){b.done=1;if(b.f){if(b.tk){const nB=G.B.length,nS=G.SH.length,p=TKC;TKC=b.tk;b.f();TKC=p;taTag(b.tk,nB,nS)}else b.f()}else strike(b.x,b.y,ST.atk*1.6,58)}}G.B=G.B.filter(b=>!b.done);updShots(dt);updAllies(dt);updSecret(dt);updDangle(dt);updCharge(dt);updTraits(dt);updHZ(dt);updEB(dt);secretUpd(dt);goldUpd(dt);updAdv2(dt);updTA(dt);G.bgmChk=(G.bgmChk||0)-dt;bgmBoss();
+ for(const b of G.B){b.t-=dt;if(b.t<=0&&!b.done){b.done=1;if(b.f){if(b.tk){const nB=G.B.length,nS=G.SH.length,p=TKC;TKC=b.tk;b.f();TKC=p;taTag(b.tk,nB,nS)}else b.f()}else strike(b.x,b.y,ST.atk*1.6,58)}}G.B=G.B.filter(b=>!b.done);updShots(dt);updAllies(dt);updSecret(dt);updDangle(dt);updCharge(dt);updTraits(dt);updHZ(dt);updEB(dt);secretUpd(dt);goldUpd(dt);greedUpd(dt);updAdv2(dt);updTA(dt);G.bgmChk=(G.bgmChk||0)-dt;bgmBoss();
  // 予兆
  for(const t of G.tele){if(t.dead)continue;t.t+=dt;if(t.t>=t.d){t.dead=1;if(t.boom)bombBoom(t);if(t.dmg){G.FX.push({k:'shock',x:t.x,y:t.y,r:t.r,t:0,d:.35});SE.slam();G.shake=Math.max(G.shake,t.r>90?9:5);part(t.x,t.y,14,'#ff8a6a',200);if(inTele(t,P.x,P.y)&&!bcOn('guard'))hurt(t.dmg)}}}
  G.tele=G.tele.filter(t=>!t.dead);
@@ -949,9 +959,9 @@ function wallHit(e){const sp=Math.hypot(e.vx,e.vy);crackHit(e,sp);if(sp<110)retu
  if(!e.dead)damage(e,ST.atk*(.8+e.bn*.3)*(sb('kensei')>=2?1.5:1)*(1+wtr('wallx')/100),{src:'wall'});if(sb('kensei')>=4){G.FX.push({k:'ring',x:e.x,y:e.y,t:0,d:.3,r:50});for(const o of G.E){if(o===e||o.dead||o.fly)continue;const dx=o.x-e.x,dy=o.y-e.y,dd=Math.hypot(dx,dy);if(dd<50+o.r){const a=Math.atan2(dy,dx);damage(o,ST.atk*1.2,{kx:Math.cos(a)*380,ky:Math.sin(a)*380,launch:true,src:'shock'})}}}else{G.combo++;G.ct=2.6}
  if(ST.fx.blast)blast(e.x,e.y-e.r);if(ST.rj>=3)chain(e)}
 function finish(){const k=G.end.k,L=G.L,t=G.t;let asv=0;const rg=ranchGift();shopRoll();for(const o of (k==='clear'?G.D:[]).concat((G.kept||[]).map(it=>({it}))))if(!o.it.heart){if(S.autoSv&&o.it.rar===0&&!o.it.tr){salvage(o.it);asv++;continue}S.inv.push(o.it);G.found.push(o.it);bookAdd(o.it)}if(k==='clear'&&!G.sp){S.clr=Math.max(S.clr,L);if(!S.best[L]||t<S.best[L])S.best[L]=t;selL=Math.min(MAXL,L+1)}
- const abr=abyssResult(k);const endNow=k==='clear'&&!G.ab&&!G.sp&&L===MAXL&&!S.ending,goldOk=k==='clear'&&!G.ab&&!G.sp&&L>=5&&!G.hurtN;if(endNow)S.ending=1;if(k==='clear'&&!G.sp){S.st.streak++;if(L>=5&&S.st.streak>=5)S.st.p5=1}else S.st.streak=0;checkUnlock();const nu=G.newJ||[];
+ const abr=abyssResult(k);const endNow=k==='clear'&&!G.ab&&!G.sp&&L===MAXL&&!S.ending,goldOk=k==='clear'&&!G.ab&&!G.sp&&L>=5&&!G.hurtN,greedOk=k==='clear'&&!G.sp&&G.greed;if(endNow)S.ending=1;if(k==='clear'&&!G.sp){S.st.streak++;if(L>=5&&S.st.streak>=5)S.st.p5=1}else S.st.streak=0;checkUnlock();const nu=G.newJ||[];
  save();const f=G.found.filter(i=>i.rar>=1).sort((a,b)=>b.rar-a.rar);
- const win=k==='clear',xr=abr+dailyResult(k),rm=G.rooms&&!win?ROOMN[G.room]:'';$('#res').className='ov res '+(win?'win':'lose');$('#res').innerHTML=`<div class="rhead"><p class="rk">${win?'STAGE CLEAR':'DEFEATED'}</p><p class="big">${win?'撃破':'力尽きた'}</p><p class="sub"><span>${TH.n}</span><span>第${L}層</span>${rm?`<span>${rm}（${G.room}/4）</span>`:''}</p></div><div class="rgrid"><div><small>TIME</small><b>${fmt(t)}</b><i>時間</i></div><div><small>MAX COMBO</small><b>${G.maxc}</b><i>最大コンボ</i></div><div><small>JUST</small><b>${G.jc}</b><i>JUSTとジャスト回避</i></div><div><small>LOOT</small><b>${G.found.length}</b><i>拾った装備${asv?'（自動分解 '+asv+'）':''}</i></div></div>${xr?`<table class="rx">${xr}</table>`:''}${goldOk?'<button class="go gold" data-sp="gold">黄金の間へ（ノーダメージ突破のごほうび）</button>':''}${k==='clear'&&!G.ab&&STORY[L]?`<p class="story">${STORY[L][2]}</p>`:''}${endNow?'<button class="go" id="toEnd">エンディングへ</button>':''}${nu.map(j=>`<p class="unl" style="--jc:${JOBS[j].c}">新しいジョブ「${JOBS[j].n}」が開放された！</p>`).join('')}${f.length?`<p class="rlab">手に入れた装備</p>`:''}<div class="found">${f.map(i=>`<div class="fi" style="--rc:${RCL[i.rar]}"><span class="nm">${esc(i.n)}</span><span class="ds">${esc(desc(i))}</span></div>`).join('')}</div><button class="go rback" id="back">拠点にもどる</button>`;
+ const win=k==='clear',xr=abr+dailyResult(k),rm=G.rooms&&!win?ROOMN[G.room]:'';$('#res').className='ov res '+(win?'win':'lose');$('#res').innerHTML=`<div class="rhead"><p class="rk">${win?'STAGE CLEAR':'DEFEATED'}</p><p class="big">${win?'撃破':'力尽きた'}</p><p class="sub"><span>${TH.n}</span><span>第${L}層</span>${rm?`<span>${rm}（${G.room}/4）</span>`:''}</p></div><div class="rgrid"><div><small>TIME</small><b>${fmt(t)}</b><i>時間</i></div><div><small>MAX COMBO</small><b>${G.maxc}</b><i>最大コンボ</i></div><div><small>JUST</small><b>${G.jc}</b><i>JUSTとジャスト回避</i></div><div><small>LOOT</small><b>${G.found.length}</b><i>拾った装備${asv?'（自動分解 '+asv+'）':''}</i></div></div>${xr?`<table class="rx">${xr}</table>`:''}${goldOk?'<button class="go gold" data-sp="gold">黄金の間へ（ノーダメージ突破のごほうび）</button>':''}${greedOk?'<button class="go greedb" data-sp="greed">金色の裂け目へ（欲張りスライムの隠れ家）</button>':''}${k==='clear'&&!G.ab&&STORY[L]?`<p class="story">${STORY[L][2]}</p>`:''}${endNow?'<button class="go" id="toEnd">エンディングへ</button>':''}${nu.map(j=>`<p class="unl" style="--jc:${JOBS[j].c}">新しいジョブ「${JOBS[j].n}」が開放された！</p>`).join('')}${f.length?`<p class="rlab">手に入れた装備</p>`:''}<div class="found">${f.map(i=>`<div class="fi" style="--rc:${RCL[i.rar]}"><span class="nm">${esc(i.n)}</span><span class="ds">${esc(desc(i))}</span></div>`).join('')}</div><button class="go rback" id="back">拠点にもどる</button>`;
  G=null;stick=null;$('#pad').hidden=true;fit();$('#res').hidden=false;if(rg)setTimeout(()=>toast(rg),500);$('#back').onclick=()=>{$('#res').hidden=true;camp()}}
 const fmt=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -961,7 +971,7 @@ let rt=0;
 function draw(rdt){rt+=rdt;rdtH=rdt;g.setTransform(SC,0,0,SC,0,0);g.imageSmoothingEnabled=false;
  if(!G){g.drawImage(FLOOR,0,0,LW,FLOOR.height/FLOOR.q);torches();for(const q of PIL)drawProp(q);pillarLight();g.fillStyle='rgba(8,4,16,.5)';g.fillRect(0,0,LW,LH);return}
  const P=G.P;let sx=0,sy=0;if(G.shake>0){sx=R(-G.shake,G.shake);sy=R(-G.shake,G.shake);G.shake=Math.max(0,G.shake-rdt*40)}
- g.save();g.translate(sx,sy);g.drawImage(FLOOR,0,0,LW,FLOOR.height/FLOOR.q);torches();skyFx();floorLight(P);drawCrack();drawHZ();drawPF();
+ g.save();g.translate(sx,sy);g.drawImage(FLOOR,0,0,LW,FLOOR.height/FLOOR.q);torches();skyFx();floorLight(P);drawCrack();drawHZ();drawPF();drawGreed();
  // 予兆（床の上に遠近をつけて）
  for(const t of G.tele){const p=Math.min(1,t.t/t.d);g.save();g.lineWidth=1.5;g.fillStyle='rgba(255,40,40,.16)';g.strokeStyle='rgba(255,90,90,.8)';
   if(t.k==='c'){const[cx,cy,k,vy]=pj(t.x,t.y);g.beginPath();g.ellipse(cx,cy,t.r*k,t.r*vy,0,0,TAU);g.fill();g.stroke();g.fillStyle='rgba(255,60,60,.35)';g.beginPath();g.ellipse(cx,cy,t.r*k*p,t.r*vy*p,0,0,TAU);g.fill()}
@@ -1572,14 +1582,16 @@ function allySkill(o,dt){const a=o.a;if(!a.sk)return;o.skT=(o.skT===undefined?4:
 
 /* ===== 15 やり込み ===== */
 /* 宝の地図：ボスがまれに落とす。強いボスと宝が待つ特別なステージ */
-function mapRoll(e){if(!e.d.boss||e.midb||G.sp)return;if(Math.random()<(G.ab?.15:.08)){S.maps=(S.maps||0)+1;txt(e.x,e.y-60,'宝の地図を手に入れた！','#ffd34e',14,1.6);SE.drop(3)}}
+function mapRoll(e){if(!e.d.boss||e.midb||G.sp)return;if(Math.random()<(G.ab?.15:.08)){const r=Math.random(),q=G.ab?(r<.15?'g':r<.5?'s':'b'):(r<.05?'g':r<.3?'s':'b');mapsN();S.mapR[q]++;txt(e.x,e.y-60,MAPQ[q].n+'の宝の地図を手に入れた！',MAPQ[q].c,14,1.6);SE.drop(q==='g'?4:3)}}
 function startSp(kind){const L=Math.max(1,Math.min(MAXL,S.clr));start(L);G.sp=kind;G.rooms=0;G.need=60+L*8;
- if(kind==='map'){S.maps--;G.hm*=1.6;G.dm*=1.3;G.need=Math.round(G.need*.6);for(let i=0;i<3;i++)G.CH.push({x:A.x0+40+i*((A.x1-A.x0-80)/2),y:A.y1-40,t:0});G.banner={a:'宝の地図',b:'番人をたおして、宝を手に入れろ',t:0,d:2.4,c:'#f5b800'}}
+ if(kind.startsWith('map')){const q=kind.slice(4)||'b',Q=MAPQ[q];mapsN();S.mapR[q]--;G.sp='map';G.mapQ=q;G.hm*=Q.hm;G.dm*=Q.dm;G.need=Math.round(G.need*.6);for(let i=0;i<Q.ch;i++)G.CH.push({x:A.x0+40+i*((A.x1-A.x0-80)/(Q.ch-1)),y:A.y1-40,t:0,q});G.banner={a:Q.n+'の宝の地図',b:'番人をたおして、宝を手に入れろ',t:0,d:2.4,c:Q.c}}
+ if(kind==='bounty')bountyStart();if(kind==='greed')greedStart();
  if(kind==='secret'){G.need=1e9;G.ns=1;G.secretT=90;setTheme('grass');G.banner={a:'ひみつの階層',b:'ピコーンだらけの楽しい場所',t:0,d:2.4,c:'#ffd34e'}}
  if(kind==='gold'){G.need=1e9;G.ns=1;G.goldT=40;setTheme('desert');G.banner={a:'黄金の間',b:'40秒のあいだ、黄金の魔物をたおせ',t:0,d:2.4,c:'#f5b800'}}
  if(kind==='daily'){const d=dailyInfo();setTheme(d.th);G.hm=hmOf(d.L)*1.5;G.dm=dmOf(d.L);G.need=50;G.daily=d;G.banner={a:'今日の深淵',b:d.date+'　'+d.mod.n,t:0,d:2.6,c:'#c070ff'}}
  save()}
-function mapBossLoot(e){if(G.sp!=='map'||!e.d.boss)return;const it=S.ending&&Math.random()<.35?legend(gen(1,G.L)):Math.random()<.5?mk(BOOKU[RI(0,BOOKU.length-1)]):mkSet(JSETOF[dropJob()],G.L+2);drop(e,it);drop(e,gen(1,G.L+2))}
+function mapBossLoot(e){if(G.sp!=='map'||!e.d.boss)return;const q=G.mapQ||'b',Q=MAPQ[q],L=G.L+(q==='g'?4:q==='s'?3:2),tr=()=>Math.random()<.5?mk(BOOKU[RI(0,BOOKU.length-1)]):mkSet(JSETOF[dropJob()],L);
+ drop(e,S.ending&&Math.random()<Q.lg?legend(gen(1,L)):tr());if(q!=='b')drop(e,tr());for(let i=0;i<Q.bl;i++)drop(e,gen(1,L));if(Math.random()<Q.red){const rk=REDK.filter(k=>k!=='pikon');drop(e,mk(rk[RI(0,rk.length-1)]))}S.mat.gem+=Q.gem}
 /* ひみつの階層：ピコーンの剣か、伝説の装備を2つ付けていると入口が見える */
 const secretOpen=()=>{const eqs=Object.values(S.eq).map(find).filter(Boolean);return eqs.some(i=>i.k==='pikon')||eqs.filter(i=>i.lg).length>=2};
 function secretUpd(dt){if(G.sp!=='secret'||G.end)return;G.secretT-=dt;if(G.secretT<=0){clearStage();return}if(G.E.filter(e=>!e.dead).length<10){const e=spawn('slime');e.pk=1;e.max=e.hp=Math.round(e.hp*.5)}}
@@ -1590,8 +1602,7 @@ function goldLoot(e){if(G.sp!=='gold'||!e.gold)return;drop(e,gen(Math.random()<.
 const DMOD=[{n:'すべての敵が盾を持つ',k:'shield'},{n:'すべての敵が俊足',k:'fast'},{n:'すべての敵が炎の跡を残す',k:'fire'},{n:'すべての敵が自爆する',k:'bomb'},{n:'すべての敵が分裂する',k:'split'}];
 function dailyInfo(){const d=new Date(),ds=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');let h=0;for(const c of ds)h=(h*31+c.charCodeAt(0))%100003;return{date:ds,th:STG[h%STG.length],mod:DMOD[h%DMOD.length],L:4+h%5}}
 function dailyAff(e){if(G&&G.sp==='daily'&&!e.d.metal&&!e.mini){e.aff=e.aff||[];const k=G.daily.mod.k;if(!e.aff.includes(k)){e.aff.push(k);if(k==='shield')e.sh=e.shm=Math.round(e.max*.4);if(k==='fast')e.sp*=1.6;e.ft=0}}}
-function dailyResult(k){if(G.sp!=='daily')return'';const d=G.daily;let best=S.daily[d.date];if(k==='clear'&&(!best||G.t<best)){S.daily[d.date]=G.t;best=G.t}
- return`<tr><td>今日の深淵</td><td>${k==='clear'?fmt(G.t):'たおれた'}${best?'（今日の最速 '+fmt(best)+'）':''}</td></tr>`}
+function dailyResult(k){return bountyResult(k)}
 /* 行商人と青箱：素材で買う。品ぞろえは出撃のたびに変わる */
 function shopRoll(){const s=[];s.push({k:'ao',n:'青箱（中身はひみつ）',c:{gem:3}});const j=JK[RI(0,JK.length-1)];if(JSETOF[j])s.push({k:'set',j,n:SET[JSETOF[j]].n+'セットの装備（'+JOBS[j].n+'）',c:{iron:12,gem:3}});const ck=Object.keys(CARD);s.push({k:'card',ck:ck[RI(0,ck.length-1)],c:{soul:3}});s[2].n=ENN[s[2].ck]+'のカード';if(S.ending)s.push({k:'lgbox',n:'大きな青箱（伝説が出ることも）',c:{soul:8,gem:8}});S.shop={st:s}}
 function openAo(gold){const r=Math.random();let it;if(gold&&r<.15)it=legend(gen(1,Math.max(8,S.clr)));else if(r<.04)it=mk(BOOKU[RI(0,BOOKU.length-1)]);else if(r<.25)it=mkSet(JSETOF[dropJob()],S.clr);else it=gen(r<.7?1:0,Math.max(1,S.clr));S.inv.push(it);bookAdd(it);return it}
@@ -1610,11 +1621,6 @@ PASS.mono=[];PASS.hirame=[['hpk','ひらめきの才','ひらめく確率3倍',1
 Object.defineProperty(PASS,'mono',{get:()=>{const L=[],seen=new Set();for(const j of JK){if(j==='mono'||j==='hirame'||!mastered(j))continue;for(const p of PASS[j])if(!seen.has(p[0])){seen.add(p[0]);L.push([p[0],p[1],p[2],1])}}return L}});
 Object.assign(PAL,{heroMN:{h:'#5a3a20',s:'#ffd2a8',e:'#222',b:'#f1ece0',w:'#ffd2a8',l:'#7a6a50',c:'#c8bfae'},heroHR:{h:'#f5b800',s:'#ffd2a8',e:'#222',b:'#fff3bf',w:'#f5b800',l:'#6a5a2a',c:'#e0a800'}});
 JSETOF.mono='kensei';JSETOF.hirame='taiken';CHG.mono='回転斬り';CHG.hirame='回転斬り';
-function campSpecial(){const d=dailyInfo(),sec=secretOpen(),row=(k,cls,t,good,how,state,off)=>`<button class="spb2 ${cls}${off?' off':''}" ${off?'disabled':`data-sp="${k}"`}><span class="sph2"><b>${t}</b><em>${state}</em></span><span class="spg">うれしい：${good}</span><span class="spd">${how}</span></button>`;
- $('#special').innerHTML=
- row('map','map','宝の地図で出撃','ユニーク・セット装備が手に入りやすい。エンディング後は伝説の装備も（番人から35%）','はじめから宝箱が3つ置いてある。敵は強め（HP1.6倍・攻撃1.3倍）だが、番人が早く出る。地図はボスがたまに落とす（8%）。',S.maps>0?'地図 '+S.maps+'枚':'地図がない',!(S.maps>0))+
- row('daily','daily','今日の深淵','毎日ちがう条件で腕だめしができる。その日の最速タイムが記録される','毎日変わる地域・強さ・敵の特徴で戦う。今日は「'+THEMES[d.th].n+'・'+d.mod.n+'」。','今日の最速 '+(S.daily[d.date]?fmt(S.daily[d.date]):'まだ'),0)+
- row('secret','secret','ひみつの階層',sec?'まだ覚えていない技を一気にひらめける。経験値も3倍':'？？？',sec?'90秒間、ピコーンスライムだらけ。JUSTすると必ず技をひらめく。':'ピコーンの剣か、伝説の装備を2つ付けると入口が見えるらしい。',sec?'入れる':'とじている',!sec)}
 document.addEventListener('click',e=>{const b=e.target.closest('#res [data-sp]');if(!b)return;$('#res').hidden=true;au();startSp(b.dataset.sp)});
 /* ---------- 上級ジョブの残り（聖騎士・召喚士・竜騎士） ---------- */
 Object.assign(JOBS,{
@@ -2116,6 +2122,74 @@ function campGoView(){const o=$('#goView');if(!o)return;const ab=!!S.ending;let 
  o.innerHTML=L.map(([k,n,d])=>`<button class="${v===k?'sel':''}${k==='abyss'?' ab':''}" data-gv="${k}"><b>${n}</b><small>${d}</small></button>`).join('');
  $('#gvStory').hidden=v!=='story';$('#gvSp').hidden=v!=='sp';if(ab)$('#abyssBox').hidden=v!=='abyss'}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-gv]');if(!b)return;e.stopPropagation();S.goV=b.dataset.gv;save();SE.pick();campGoView()},true);
+/* ===== 特別な出撃（賞金首・欲張りスライムの隠れ家・宝の地図のランク） ===== */
+/* ---------- 宝の地図のランク ---------- */
+const MAPQ={
+ b:{n:'銅',c:'#d08a4a',hm:1.6,dm:1.3,ch:3,lg:.35,bl:1,red:0,gem:2},
+ s:{n:'銀',c:'#a9b8c8',hm:2.3,dm:1.55,ch:4,lg:.6,bl:2,red:0,gem:4},
+ g:{n:'金',c:'#f5b800',hm:3.2,dm:1.85,ch:5,lg:1,bl:3,red:.02,gem:8}};
+function mapsN(){if(!S.mapR){S.mapR={b:S.maps||0,s:0,g:0};S.maps=0}return S.mapR.b+S.mapR.s+S.mapR.g}
+/* 銀・金の地図の宝箱は中身が増える */
+const _openChest=openChest;
+openChest=function(c){_openChest(c);if(!c.q||c.q==='b')return;const o={x:c.x,y:c.y},L=G.L+(c.q==='g'?3:2);drop(o,gen(1,L));if(Math.random()<(c.q==='g'?.6:.3))drop(o,mkSet(JSETOF[dropJob()],L));if(c.q==='g'&&S.ending&&Math.random()<.12)drop(o,legend(gen(1,L)))};
+
+/* ---------- 今日の賞金首 ---------- */
+const BTY_PRE=['怒れる','嵐を呼ぶ','不死身の','血に飢えた','黒鉄の','狂乱の','百戦錬磨の','月夜の','呪われし','欲深き'];
+function dayKey(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function dayHash(s){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%1000003;return h}
+function bountyInfo(){const date=dayKey(),h=dayHash(date+'bty'),ths=Object.keys(STE),th=ths[h%ths.length],t=STE[th].b,pool=['shield','fast','fire'],aff=[];
+ let x=h;const n=S.ending?3:2;while(aff.length<n){const k=pool[x%pool.length];if(!aff.includes(k))aff.push(k);x=Math.floor(x/3)+7}
+ const tp=taPool(S.job),tk=tp.length?tp[dayHash(date+S.job)%tp.length]:null;
+ return{date,th,t,aff,tk,nm:BTY_PRE[Math.floor(h/7)%BTY_PRE.length]+(ET[t].n||ENN[t]||t),got:!!(S.bounty&&S.bounty[date])}}
+function bountyStart(){const b=bountyInfo();G.bty=b;if(setTheme(b.th)){}stTK=b.th;curBK=STAGE_BGM[b.th]||null;bgm(curBK);G.hm*=1.3;G.dm*=1.15;G.need=45;
+ G.banner={a:'今日の賞金首',b:b.nm+' を討て',t:0,d:2.6,c:'#e8352b'}}
+/* 番人が出たとき、賞金首に仕立てる */
+function bountyAff(e){if(!G||G.sp!=='bounty'||!e.d.boss||e.type!==G.bty.t||G.btyOn)return;G.btyOn=1;const b=G.bty;
+ e.aff=b.aff.slice();e.max=e.hp=Math.round(e.d.hp*G.hm*2*(1+.2*e.aff.length));e.sh=e.shm=0;if(e.aff.includes('fast'))e.sp*=1.6;if(e.aff.includes('shield')){e.sh=e.shm=Math.round(e.max*.4);hint('shieldE')}e.ft=0;
+ e.nm=b.nm;e.scm=1.15;e.bty=1;setTimeout(()=>{if(G&&G.sp==='bounty')G.banner={a:'賞金首 出現',b:b.nm+'（'+e.aff.map(a=>AFF[a].n).join('・')+'）',t:0,d:2.4,c:'#e8352b'}},50)}
+/* 討伐のごほうび（その日はじめての1回だけ確定） */
+function bountyLoot(e){if(!e.bty)return;const b=G.bty,L=G.L+2;S.bounty=S.bounty||{};if(S.bounty[b.date]){drop(e,gen(1,L));return}S.bounty[b.date]=1;G.btyGot=1;
+ drop(e,mkSet(JSETOF[S.job]||JSETOF[dropJob()],L));
+ let it=null;for(let i=0;i<30;i++){const c=gen(1,L);if(c.tj===S.job||i===29){it=c;break}}
+ if(b.tk&&it){const nd=TA_NODMG.has(b.tk);if(nd)it.tas=[{k:b.tk,t:'cd',v:RV(23,30),lo:15,hi:30}];else{const[lo,hi]=DSC(50,100,.015,.035);it.tas=[{k:b.tk,t:'dmg',v:RV(Math.round((lo+hi)/2),hi),lo,hi}]}}
+ if(it)drop(e,it);if(S.ending&&Math.random()<.25)drop(e,legend(gen(1,L)));S.mat.gem+=6;S.mat.soul+=2;
+ txt(e.x,e.y-70,'賞金を手に入れた！','#ffd34e',15,1.8);SE.pikon()}
+function bountyResult(k){if(G.sp!=='bounty')return'';return`<tr><td>今日の賞金首</td><td>${k==='clear'?(G.btyGot?'討伐！ 今日の賞金を受け取った':'討伐！（今日の賞金は受け取り済み）'):'取り逃がした'}</td></tr>`}
+
+/* ---------- 欲張りスライムの隠れ家 ---------- */
+ET.greed={s:'slime',p:'slimeG',hp:10,sp:150,dmg:0,r:18,sc:5,ai:'flee'};
+const greedP=()=>.03*(1+(ST.luck||0)/200);
+/* ふつうの出撃の途中でまれに金色の裂け目がひらく。突破すれば入れる */
+function greedUpd(dt){if(!G||G.end)return;
+ if(!G.sp&&!G.grR&&G.t>20&&!G.fade){G.grR=1;if(Math.random()<greedP()||window.__greed){G.greed=1;G.grX=R(A.x0+60,A.x1-60);G.grY=R(A.y0+40,A.y0+90);SE.pikon();G.banner={a:'金色の裂け目',b:'この層を突破すれば、欲張りスライムの隠れ家へ',t:0,d:2.8,c:'#f5b800'}}}
+ if(G.sp!=='greed')return;const e=G.grE;if(!e)return;G.grT-=dt;
+ if(!e.dead){e.nm='欲張りスライム　残り'+Math.max(0,Math.ceil(G.grT))+'秒';while(e.hp<e.max*(1-.1*(e.gn+1))&&e.gn<9){e.gn++;const o={x:e.x,y:e.y};drop(o,gen(Math.random()<.55?1:0,G.L+1));S.mat.gem+=1;part(e.x,e.y-14,16,'#ffd34e',200,1);txt(e.x,e.y-34,'ポロッ','#ffd34e',11,.7)}
+  if(Math.random()<.35)G.PT.push({x:e.x+R(-12,12),y:e.y-R(4,20),vx:0,vy:-20,t:0,d:.6,c:'#ffd34e',s:2,gl:1});
+  if(G.grT<=0){e.dead=1;e.gone=1;part(e.x,e.y-12,30,'#ffd34e',220,1);txt(e.x,e.y-36,'にげられた！','#ffd34e',14,1.4);G.boss=null;clearStage();G.banner={a:'にげられた',b:'拾った宝は持って帰れる',t:0,d:9,c:'#f5b800'}}}}
+function greedStart(){G.need=1e9;G.ns=1;setTheme('desert');stTK='desert';G.grT=30;
+ const e=spawn('greed',LW/2,(A.y0+A.y1)/2-40);e.pal='slimeG';e.life=999;e.max=e.hp=Math.max(200,Math.round(ST.atk*55));e.gn=0;e.nm='欲張りスライム';e.greedy=1;G.grE=e;G.boss=e;SE.boss();
+ G.banner={a:'欲張りスライムの隠れ家',b:'30秒以内に追いつめろ。たたくたびに宝を落とす',t:0,d:2.6,c:'#f5b800'}}
+function greedLoot(e){if(!e.greedy)return;const o={x:e.x,y:e.y},L=G.L+3;SE.drop(4);G.flash=.3;G.flashC='#ffe27a';part(e.x,e.y-14,60,'#ffd34e',300,1);
+ for(let i=0;i<4;i++)drop(o,gen(1,L));drop(o,mkSet(JSETOF[dropJob()],L));drop(o,Math.random()<.5?mk(BOOKU[RI(0,BOOKU.length-1)]):mkSet(JSETOF[S.job]||JSETOF[dropJob()],L));
+ if(S.ending&&Math.random()<.3)drop(o,legend(gen(1,L)));if(Math.random()<1/60)drop(o,mk('ougon'));S.mat.gem+=10;S.mat.iron+=20;txt(e.x,e.y-60,'お宝ザクザク！','#ffd34e',16,1.8)}
+/* 裂け目の見た目 */
+function drawGreed(){if(!G||!G.greed||G.sp)return;const[x,y,k]=pj(G.grX,G.grY),t=G.t;g.save();g.globalCompositeOperation='lighter';
+ const r=(16+Math.sin(t*4)*2)*k;const gr=g.createRadialGradient(x,y,0,x,y,r*2.2);gr.addColorStop(0,'rgba(255,226,120,.75)');gr.addColorStop(1,'rgba(255,190,40,0)');g.fillStyle=gr;g.beginPath();g.ellipse(x,y,r*2.2,r*1.1,0,0,TAU);g.fill();
+ g.strokeStyle='#fff3b0';g.lineWidth=2.5*k;g.beginPath();g.moveTo(x-r*.9,y-r*.2);g.lineTo(x-r*.3,y+r*.15);g.lineTo(x+r*.1,y-r*.25);g.lineTo(x+r*.5,y+r*.2);g.lineTo(x+r*.95,y-r*.1);g.stroke();g.restore()}
+/* ---------- 特別な出撃の画面 ---------- */
+function campSpecial(){const b=bountyInfo(),nm=mapsN(),R0=S.mapR;
+ const qb=q=>{const Q=MAPQ[q],n=R0[q]||0;return`<button class="mq mq-${q}" ${n?`data-sp="map:${q}"`:'disabled'}><b>${Q.n}</b><small>${n}枚</small></button>`};
+ $('#special').innerHTML=
+ `<button class="spb2 bounty" data-sp="bounty"><span class="sph2"><b>今日の賞金首</b><em>${b.got?'今日の賞金 受け取り済み':'今日の賞金 まだ'}</em></span>`+
+ `<span class="spg">うれしい：1日1回、討伐すると賞金が確定でもらえる。自分のジョブのセット装備・今日の技が強くなる「◆」つきの青装備・魔石${S.ending?'。伝説の装備が出ることも':''}</span>`+
+ `<span class="spd">今日の獲物は <b>${b.nm}</b>（${THEMES[b.th].n}）。特徴：${b.aff.map(a=>AFF[a].n).join('・')}。${b.tk&&TECH[b.tk]?'今日の技：'+TECH[b.tk].n+'（'+job().n+'）。':''}HPが高く手ごわい。日付が変わると別の獲物になる。</span></button>`+
+ `<div class="spb2 map${nm?'':' off'}"><span class="sph2"><b>宝の地図で出撃</b><em>${nm?'地図 '+nm+'枚':'地図がない'}</em></span>`+
+ `<span class="spg">うれしい：ユニーク・セット装備が手に入りやすい。ランクが高いほど敵も宝も豪華</span>`+
+ `<span class="spd">銅：宝箱3つ。銀：宝箱4つ・敵がもっと強い・伝説が出やすい。金：宝箱5つ・とても強い・エンディング後は番人が伝説を必ず落とし、赤の装備が出ることも。地図はボスがたまに落とす（深淵では銀・金が出やすい）。</span>`+
+ `<span class="mqs">${['b','s','g'].map(qb).join('')}</span></div>`+
+ `<div class="spb2 greed off"><span class="sph2"><b>欲張りスライムの隠れ家</b><em>どこかに入口がある</em></span>`+
+ `<span class="spg">うれしい：たたくたびに宝を落とし、たおすと宝が山ほど出る</span>`+
+ `<span class="spd">ふつうの出撃の途中、まれに「金色の裂け目」がひらく。その層を突破すると入れる。逃げ足が速く、30秒で逃げてしまう。</span></div>`}
 /* ---------- 拠点 ---------- */
 function jobCv(k){const f=frame(heroK(k),JOBS[k].pal,3,.5),c=document.createElement('canvas');c.width=f.c.width;c.height=f.c.height;c.getContext('2d').drawImage(f.c,0,0);return c}
 function jobSel(){const o=$('#jobsel');o.hidden=false;$('#camp').hidden=true;
