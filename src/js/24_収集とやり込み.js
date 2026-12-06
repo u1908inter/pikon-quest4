@@ -53,11 +53,6 @@ function campShop(){if(!S.shop)shopRoll();$('#shop').innerHTML=S.shop.st.map((o,
 function shopClick(b){const i=b.dataset.buy;if(i===undefined)return 0;const o=S.shop.st[+i];if(!o||o.sold||!canPay(o.c))return 1;pay(o.c);o.sold=1;let msg;
  if(o.k==='ao'||o.k==='lgbox'){const it=openAo(o.k==='lgbox');msg='青箱をあけた：'+it.n}else if(o.k==='set'){const it=mkSet(JSETOF[o.j],Math.max(1,S.clr));S.inv.push(it);bookAdd(it);msg=it.n+' を買った'}else{S.cards[o.ck]=(S.cards[o.ck]||0)+1;S.album[o.ck]=(S.album[o.ck]||0)+1;msg=o.n+' を買った'}
  SE.drop(2);toast(msg);save();return 1}
-/* 隠しコマンド技：回避・回避・技1・技2 をすばやく → ピコーン斬り（1回の出撃で1度だけ） */
-const HCMD=['d','d','t0','t1'];
-function cmdPush(c){if(!G||G.end)return;const P=G.P;P.cmd=(P.cmd||[]).filter(q=>G.t-q.t<1.6);P.cmd.push({c,t:G.t});const s=P.cmd.slice(-4).map(q=>q.c);if(s.join()===HCMD.join()&&!G.hcUsed){G.hcUsed=1;P.cmd=[];pikonGiri()}}
-function pikonGiri(){const P=G.P;const first=!S.hidden.pikon;S.hidden.pikon=1;save();SE.pikon();G.stop=Math.max(G.stop,.5);G.flash=.6;G.flashC='#ffd34e';G.shake=14;G.banner={a:first?'隠し技 発見！':'ピコーン斬り',b:first?'ピコーン斬り（1回の出撃で1度だけ）':'すべてをひらめきの光で斬る',t:0,d:2.4,c:'#f5b800',bulb:1};
- for(const e of G.E){if(e.dead)continue;const a=Math.atan2(e.y-P.y,e.x-P.x);damage(e,ST.atk*8,{kx:Math.cos(a)*600,ky:Math.sin(a)*600,launch:!e.d.boss,src:'chg'})}for(let i=0;i<8;i++)G.FX.push({k:'pillar',x:R(A.x0+20,A.x1-20),y:R(A.y0+20,A.y1-20),t:0,d:.6})}
 /* 隠しジョブ（ものまね師・ひらめき師） */
 Object.assign(JOBS,{
  mono:{c:'#868e96',n:'すっぴん',w:'何でも',wt:'any',atk:'melee',adv:1,d:'ジョブの服をぬいだ素の姿。どの武器でも使え、すべてのジョブで覚えた技と、マスターしたジョブのパッシブを自由に付けられる。パッシブは5つまで',pal:'heroMN',hp:105,techs:[],wn:['旅人の剣','旅人の剣','旅人の剣'],unl:()=>JK.filter(j=>j!=='mono'&&j!=='hirame').every(mastered),hint:'すべての道をきわめた者は、何も身につけない姿で最も強くなるという'},
