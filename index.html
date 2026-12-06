@@ -254,6 +254,10 @@ button.acell{text-align:left;font:inherit;font-size:11px;cursor:pointer;display:
 #pgReset.warn{background:#e8352b;color:#fff;border-color:#e8352b}
 .jinfo{position:relative;border-left:8px solid var(--jc,var(--ac))}.jinfo .jh{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:0 0 6px}.jinfo .jh b{font-size:20px}.jinfo .jh span{font-size:12px;color:var(--dim)}
 .jinfo .jdsc{margin:0 0 10px;font-size:13px;line-height:1.7}.jinfo dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;font-size:12px}.jinfo dt{font-weight:800;color:var(--dim)}.jinfo dd{margin:0}
+.smv{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px}.smv button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:10px 12px;border:2px solid var(--ink);background:var(--card);color:var(--ink);font:inherit;box-shadow:3px 3px 0 var(--ink);cursor:pointer;min-height:74px}
+.smv button b{font-size:15px}.smv button small{font-size:11px;color:var(--dim);line-height:1.4}.smv button i{font-style:normal;font-size:10px;font-weight:800;color:var(--ac);margin-top:auto}
+.smv button.sel{background:var(--ink);color:var(--paper);box-shadow:3px 3px 0 var(--ac)}.smv button.sel small{color:#c9c2d6}.smv button.sel i{color:#ffd34e}
+.smh{margin-top:18px}#smMode{display:none!important}#smPanel>[hidden]{display:none}
 </style></head><body>
 <div id="wrap">
 <canvas id="cv"></canvas>
@@ -345,29 +349,34 @@ JUST とジャスト回避のあとは「ひらめき」やすい。技は U・I
 <div id="inv"></div>
 </section>
 <section data-t="smith" hidden>
-<p class="tabnote">いらない装備を分解して素材にし、素材で装備を作ったり効果を付け直したりする場所。行商人もここ。</p>
-<div class="card"><div class="mat" id="mat"></div></div>
-<h2>作る</h2>
+<p class="tabnote">いらない装備を素材にして、新しい装備を作ったり、装備を強くしたりする場所。下から「やりたいこと」をえらぶ。</p>
+<div class="card"><p class="step" style="margin-top:0">持っている素材</p><div class="mat" id="mat"></div></div>
+<h2>やりたいこと</h2>
+<div class="smv" id="smView"></div>
+<div id="smPanel">
+<div id="pvCraft"><h2 class="smh">装備を作る</h2>
 <div class="card">
 <div class="lay" id="craftC"></div>
 <p class="note" id="craftN" style="margin:0 0 10px"></p>
-<p class="step">作る部位をえらぶ</p>
+<p class="step">作る部位をえらぶ（押すとすぐ作る）</p>
 <div class="lay" id="craft" style="margin:0"></div>
-</div>
-<h2>手を加える</h2>
-<div class="lay" id="smMode"></div>
+</div></div>
+<div id="pvList"><h2 class="smh" id="smHead"></h2>
 <p class="note" id="smNote" style="margin:-2px 0 10px"></p>
+<div class="lay" id="smMode" hidden></div>
 <div class="card bulk" id="bulkBox"><p class="step">まとめて分解</p><div class="lay" id="bulkR"></div><button id="bulkGo" class="go2"></button><p class="note">付けている装備・ロックした装備・カードを挿した装備・ユニークは分解しない。</p><div class="row2"><button id="autoSv"></button></div></div>
-<p class="step" style="margin-top:10px">1つずつ：装備をえらぶ</p>
-<div id="smList"></div>
-<h2>行商人</h2>
-<p class="note">品ぞろえは出撃するたびに変わる。素材で買える。</p>
-<div id="shop"></div>
-<h2>身にまとう力</h2>
+<p class="step" style="margin-top:10px" id="smStep">装備をえらぶ → 下に出るボタンで実行</p>
+<div id="smList"></div></div>
+<div id="pvWear"><h2 class="smh">力を身にまとう</h2>
+<p class="note" style="margin:-4px 0 8px">「力を取り出す」で取り出したものを、ここで付け外しする。ユニークの力と技の形を、それぞれ1つずつ付けられる。</p>
+<p class="step">ユニークの力</p>
 <div id="ext"></div>
-<h2>身にまとう技の形</h2>
-<p class="note" style="margin:-4px 0 8px">取り出した技の形は、1つだけ身にまとえる。装備についているのと同じように、その技の形が変わる。</p>
-<div id="extT"></div>
+<p class="step" style="margin-top:12px">技の形</p>
+<div id="extT"></div></div>
+<div id="pvShop"><h2 class="smh">行商人</h2>
+<p class="note">素材で装備が入った箱を買える。品ぞろえは出撃するたびに変わる。</p>
+<div id="shop"></div></div>
+</div>
 </section>
 <section data-t="card" hidden>
 <p class="tabnote">魔物がまれに落とすカードを、装備の◇に挿すと効果が加わる。ボスカードは強力だが代償もある。</p>
@@ -546,7 +555,7 @@ const rgS=(it,k)=>S.showRg!==0&&it.rg&&it.rg[k]&&it.rg[k][0]!==it.rg[k][1]?`［$
 function baseSt(it,sl,t,L){const st=(k,lo,hi,f)=>{const[a,b]=f(lo,hi);it[k]=RV(a,b);addRg(it,k,a,b)};if(DQ())it.dp=DQ();if(sl==='weapon'){const b=t*4+L*2;st('atk',5+b,11+b,SCF)}else if(sl==='ring'){const b=t+Math.floor(L/2);st('atk',2+b,4+b,SCF)}else if(sl==='amulet')st('crit',3+t,6+t,SCP);else{const b=t*5+L*2;st('hp',4+b,12+b,SCF)}}
 function gen(rar,L){const sl=SLOTS[RI(0,SLOTS.length-1)][0],t=Math.min(2,RI(0,1)+Math.floor(L/3)),J=dropJob(),JJ=JOBS[J],it={slot:sl,rar,u:S.uid++,cs:slotRoll(),tj:J};let n=sl==='weapon'?JJ.wn[t]:BASE[sl][t];if(sl==='weapon')it.wt=JJ.wt;
  baseSt(it,sl,t,L);
- if(rar===1){const a=AFX[RI(0,3)],[lo,hi]=(a[0]==='atk'?SCF:SCP)(a[2],a[3]);it[a[0]]=(it[a[0]]||0)+RV(lo,hi);addRg(it,a[0],lo,hi);n=a[1]+n}it.n=n;dressItem(it,rar);if(rar>=1&&Math.random()<.3)rollTA(it);return it}
+ if(rar===1){const a=AFX[RI(0,3)],[lo,hi]=(a[0]==='atk'?SCF:SCP)(a[2],a[3]),v=RV(lo,hi);it[a[0]]=(it[a[0]]||0)+v;it.af=a[0];it.afv=v;addRg(it,a[0],lo,hi);n=a[1]+n}it.n=n;dressItem(it,rar);if(rar>=1&&Math.random()<.3)rollTA(it);return it}
 function mkSet(sk,L){const own=S.inv.filter(i=>i.set===sk).map(i=>i.slot),miss=SETSL.filter(s=>!own.includes(s)),sl=(miss.length?miss:SETSL)[RI(0,(miss.length?miss:SETSL).length-1)],t=Math.min(2,1+Math.floor(L/3)),it={slot:sl,rar:2,set:sk,u:S.uid++,cs:1,n:SET[sk].n+'の'+SETPN[sl]};baseSt(it,sl,t,L);return it}
 function desc(it){const p=[];if(it.dp)p.push('【深さ'+it.dp+'】');if(it.slot==='weapon'&&it.wt&&it.wt!=='any'&&!(job().wt===it.wt)){const js=JK.filter(j=>JOBS[j].wt===it.wt).map(j=>JOBS[j].n);if(js.length)p.push('【'+js.join('・')+'の武器】')}if(it.atk)p.push('攻撃+'+it.atk+rgS(it,'atk'));if(it.hp)p.push('HP+'+it.hp+rgS(it,'hp'));if(it.crit)p.push('会心+'+it.crit+'%'+rgS(it,'crit'));if(it.area)p.push('範囲+'+it.area+'%'+rgS(it,'area'));if(it.spd)p.push('速さ+'+it.spd+'%'+rgS(it,'spd'));if(it.def)p.push('守り+'+it.def+'%'+rgS(it,'def'));if(it.luck)p.push('幸運+'+it.luck+'%'+rgS(it,'luck'));if(it.vamp)p.push('倒すとHP+'+it.vamp+rgS(it,'vamp'));if(it.tas)for(const a of it.tas)p.push(taDesc(a));if(it.tr)p.push(trDesc(it));if(it.lg)p.push('伝説：与えるダメージ+15%');if(it.set)p.push(SET[it.set].n+'セット'+(SET[it.set].job?'（'+JOBS[SET[it.set].job].n+'専用）':''));if(it.d)p.push(it.d);if(it.cs){const cc=it.cards||[];p.push('カード'+cc.map(c=>'['+ENN[c]+']').join('')+'◇'.repeat(it.cs-cc.length))}return p.join('　')}
 const find=u=>S.inv.find(i=>i.u===u);
@@ -1317,7 +1326,7 @@ function stepTrait(step){if(step!==2)return;const P=G.P;
  if(wtr('throw')){for(let i=0;i<3;i++){const a=P.face+(i-1)*.2;G.SH.push({k:'arrow',nui:1,x:P.x,y:P.y,vx:Math.cos(a)*620,vy:Math.sin(a)*620,dmg:ST.atk*.6,launch:false,bn:0,maxbn:0,life:.8,hit:new Set()})}}
  if(wtr('quake')){G.FX.push({k:'ring',x:P.x,y:P.y,t:0,d:.35,r:72});G.shake=Math.max(G.shake,5);for(const e of G.E){if(e.dead||e.fly)continue;const dx=e.x-P.x,dy=e.y-P.y,d=Math.hypot(dx,dy);if(d<72+e.r){const an=Math.atan2(dy,dx);damage(e,ST.atk*.8,{kx:Math.cos(an)*380,ky:Math.sin(an)*380,launch:!e.d.boss,src:'shock'})}}}}
 /* ---------- 伝説の装備（第8層より深くで、まれに出る） ---------- */
-function legend(it){it.rar=5;it.lg=1;it.n='伝説の'+it.n;for(const k of['atk','hp','crit','area','spd','def','luck'])if(it[k])it[k]=Math.round(it[k]*1.8);if(it.rg)for(const k in it.rg)if(k!=='vamp')it.rg[k]=it.rg[k].map(v=>Math.round(v*1.8));it.cs=Math.max(it.cs||0,2);
+function legend(it){it.rar=5;it.lg=1;it.n='伝説の'+it.n;for(const k of['atk','hp','crit','area','spd','def','luck'])if(it[k])it[k]=Math.round(it[k]*1.8);if(it.afv)it.afv=Math.round(it.afv*1.8);if(it.rg)for(const k in it.rg)if(k!=='vamp')it.rg[k]=it.rg[k].map(v=>Math.round(v*1.8));it.cs=Math.max(it.cs||0,2);
  if(it.slot==='weapon'){if(!it.tr)rollTrait(it,1);else{const t=(WTR[it.wt]||[]).find(q=>q[0]===it.tr[0]);if(t&&t[4]){it.tr[1]=Math.max(it.tr[1],RVM(t[3],t[4]));it.trg=[Math.round((t[3]+t[4])/2),t[4]]}}}
  else if(!SFX.some(a=>it.n.endsWith(a[1]))){const a=SFX[RI(0,SFX.length-1)];it[a[0]]=(it[a[0]]||0)+RVM(a[2],a[3]);addRg(it,a[0],Math.round((a[2]+a[3])/2),a[3]);it.n+=a[1]}rollTA(it,1);return it}
 function legendRoll(e){if(!S.ending||(G.L<8&&!G.ab))return;const p=(e.d.boss?.05:e.d.elite?.008:e.d.metal?.05:.0006)*(1+(ST.luck||0)/100);if(Math.random()<p)drop(e,legend(gen(1,G.L)))}
@@ -1867,7 +1876,14 @@ function recClick(b){const d=b.dataset;
 /* ---------- 鍛冶 ---------- */
 let smSel=0,smArm=0;
 const MATD={iron:'どの装備を分解しても出る',gem:'青い装備から出る',soul:'セット装備・ユニークから出る'};
+/* 鍛冶の「やりたいこと」 */
+let smView='craft';
+const SMV=[['craft','装備を作る','素材で青い装備を1つ作る'],['sv','分解する','いらない装備を素材にもどす'],['re','効果を引き直す','鋭い・広い・強い・速いを引き直す'],['ta','◆技を付け替える','◆の効果を別の技に移す'],['ex','力を取り出す','ユニークや伝説から力を抜き出す'],['wear','力を身にまとう','取り出した力の付け外し'],['shop','行商人','素材で装備の箱を買う']];
+function smCount(v){const eqd=new Set(Object.values(S.eq));if(v==='sv')return S.inv.filter(i=>!eqd.has(i.u)).length+'個';if(v==='re')return S.inv.filter(i=>i.af).length+'個';if(v==='ta')return S.inv.filter(i=>i.tas).length+'個';if(v==='ex')return S.inv.filter(i=>(i.fx&&!S.ext.includes(i.fx))||(i.tas&&i.tas.some(a=>a.t==='mod'&&!(S.tmods||[]).includes(a.k)))).length+'個';if(v==='wear')return'力'+S.ext.length+'・形'+(S.tmods||[]).length;if(v==='craft')return canPay(smHq?CRAFT.hq:CRAFT.n)?'作れる':'素材が足りない';return''}
 function campSmith(){const m=S.mat;
+ $('#smView').innerHTML=SMV.map(([k,n,d])=>`<button class="${smView===k?'sel':''}" data-smv="${k}"><b>${n}</b><small>${d}</small><i>${smCount(k)}</i></button>`).join('');
+ const lst=['sv','re','ta','ex'].includes(smView);if(lst)smMode=smView;$('#pvCraft').hidden=smView!=='craft';$('#pvList').hidden=!lst;$('#pvWear').hidden=smView!=='wear';$('#pvShop').hidden=smView!=='shop';
+ if(lst){const v=SMV.find(q=>q[0]===smView);$('#smHead').textContent=v[1];$('#smStep').textContent=smView==='sv'?'1つずつ分解する：装備をえらぶ → 下の「分解する」を押す':'装備をえらぶ → 下に出るボタンで実行'}
  $('#mat').innerHTML=Object.keys(MATN).map(k=>`<span>${MATN[k]} <b>${m[k]}</b><small>${MATD[k]}</small></span>`).join('');
  const c=smHq?CRAFT.hq:CRAFT.n,ok=canPay(c);
  $('#craftC').innerHTML=`<button class="${smHq?'':'sel'}" data-hq="0">ふつう</button><button class="${smHq?'sel':''}" data-hq="1">上質</button>`;
@@ -1885,6 +1901,7 @@ function campSmith(){const m=S.mat;
  const tm=S.tmods||[];$('#extT').innerHTML=tm.length?tm.map(k=>`<button class="pa${S.tmodOn===k?' on':''}" data-tmod="${k}"><span class="ck">${S.tmodOn===k?'✓':''}</span><span><span class="nm">◆${TECH[k]?TECH[k].n:k}</span><span class="ds">${modOf(k).d}</span></span></button>`).join(''):'<p class="note">まだ技の形を取り出していない。「力の抽出」で、技の形がついた伝説の装備から取り出せる。</p>';
  $('#ext').innerHTML=S.ext.length?S.ext.map(k=>`<button class="pa${S.extOn===k?' on':''}" data-ext="${k}"><span class="ck">${S.extOn===k?'✓':''}</span><span><span class="nm">${EXTN[k]||k}</span></span></button>`).join(''):'<p class="note">まだ力を取り出していない。「力の抽出」でユニーク装備から取り出せる。</p>'}
 function smithClick(b){const d=b.dataset;
+ if(d.smv){smView=d.smv;smSel=0;smArm=0;SE.pick();setTimeout(()=>{const t=$('#smPanel');if(t)t.scrollIntoView({behavior:'smooth',block:'start'})},40);return 1}
  if(d.hq!==undefined){smHq=+d.hq;return 1}
  if(d.sm){smMode=d.sm;smSel=0;smArm=0;return 1}
  if(d.craft){const c=smHq?CRAFT.hq:CRAFT.n;if(!canPay(c))return 1;pay(c);const it=craftItem(d.craft,smHq);S.inv.push(it);SE.drop(1);toast(it.n+' を作った（持ち物に入れた）');save();return 1}

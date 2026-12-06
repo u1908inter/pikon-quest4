@@ -69,7 +69,14 @@ function recClick(b){const d=b.dataset;
 /* ---------- 鍛冶 ---------- */
 let smSel=0,smArm=0;
 const MATD={iron:'どの装備を分解しても出る',gem:'青い装備から出る',soul:'セット装備・ユニークから出る'};
+/* 鍛冶の「やりたいこと」 */
+let smView='craft';
+const SMV=[['craft','装備を作る','素材で青い装備を1つ作る'],['sv','分解する','いらない装備を素材にもどす'],['re','効果を引き直す','鋭い・広い・強い・速いを引き直す'],['ta','◆技を付け替える','◆の効果を別の技に移す'],['ex','力を取り出す','ユニークや伝説から力を抜き出す'],['wear','力を身にまとう','取り出した力の付け外し'],['shop','行商人','素材で装備の箱を買う']];
+function smCount(v){const eqd=new Set(Object.values(S.eq));if(v==='sv')return S.inv.filter(i=>!eqd.has(i.u)).length+'個';if(v==='re')return S.inv.filter(i=>i.af).length+'個';if(v==='ta')return S.inv.filter(i=>i.tas).length+'個';if(v==='ex')return S.inv.filter(i=>(i.fx&&!S.ext.includes(i.fx))||(i.tas&&i.tas.some(a=>a.t==='mod'&&!(S.tmods||[]).includes(a.k)))).length+'個';if(v==='wear')return'力'+S.ext.length+'・形'+(S.tmods||[]).length;if(v==='craft')return canPay(smHq?CRAFT.hq:CRAFT.n)?'作れる':'素材が足りない';return''}
 function campSmith(){const m=S.mat;
+ $('#smView').innerHTML=SMV.map(([k,n,d])=>`<button class="${smView===k?'sel':''}" data-smv="${k}"><b>${n}</b><small>${d}</small><i>${smCount(k)}</i></button>`).join('');
+ const lst=['sv','re','ta','ex'].includes(smView);if(lst)smMode=smView;$('#pvCraft').hidden=smView!=='craft';$('#pvList').hidden=!lst;$('#pvWear').hidden=smView!=='wear';$('#pvShop').hidden=smView!=='shop';
+ if(lst){const v=SMV.find(q=>q[0]===smView);$('#smHead').textContent=v[1];$('#smStep').textContent=smView==='sv'?'1つずつ分解する：装備をえらぶ → 下の「分解する」を押す':'装備をえらぶ → 下に出るボタンで実行'}
  $('#mat').innerHTML=Object.keys(MATN).map(k=>`<span>${MATN[k]} <b>${m[k]}</b><small>${MATD[k]}</small></span>`).join('');
  const c=smHq?CRAFT.hq:CRAFT.n,ok=canPay(c);
  $('#craftC').innerHTML=`<button class="${smHq?'':'sel'}" data-hq="0">ふつう</button><button class="${smHq?'sel':''}" data-hq="1">上質</button>`;
@@ -87,6 +94,7 @@ function campSmith(){const m=S.mat;
  const tm=S.tmods||[];$('#extT').innerHTML=tm.length?tm.map(k=>`<button class="pa${S.tmodOn===k?' on':''}" data-tmod="${k}"><span class="ck">${S.tmodOn===k?'✓':''}</span><span><span class="nm">◆${TECH[k]?TECH[k].n:k}</span><span class="ds">${modOf(k).d}</span></span></button>`).join(''):'<p class="note">まだ技の形を取り出していない。「力の抽出」で、技の形がついた伝説の装備から取り出せる。</p>';
  $('#ext').innerHTML=S.ext.length?S.ext.map(k=>`<button class="pa${S.extOn===k?' on':''}" data-ext="${k}"><span class="ck">${S.extOn===k?'✓':''}</span><span><span class="nm">${EXTN[k]||k}</span></span></button>`).join(''):'<p class="note">まだ力を取り出していない。「力の抽出」でユニーク装備から取り出せる。</p>'}
 function smithClick(b){const d=b.dataset;
+ if(d.smv){smView=d.smv;smSel=0;smArm=0;SE.pick();setTimeout(()=>{const t=$('#smPanel');if(t)t.scrollIntoView({behavior:'smooth',block:'start'})},40);return 1}
  if(d.hq!==undefined){smHq=+d.hq;return 1}
  if(d.sm){smMode=d.sm;smSel=0;smArm=0;return 1}
  if(d.craft){const c=smHq?CRAFT.hq:CRAFT.n;if(!canPay(c))return 1;pay(c);const it=craftItem(d.craft,smHq);S.inv.push(it);SE.drop(1);toast(it.n+' を作った（持ち物に入れた）');save();return 1}

@@ -254,6 +254,10 @@ button.acell{text-align:left;font:inherit;font-size:11px;cursor:pointer;display:
 #pgReset.warn{background:#e8352b;color:#fff;border-color:#e8352b}
 .jinfo{position:relative;border-left:8px solid var(--jc,var(--ac))}.jinfo .jh{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:0 0 6px}.jinfo .jh b{font-size:20px}.jinfo .jh span{font-size:12px;color:var(--dim)}
 .jinfo .jdsc{margin:0 0 10px;font-size:13px;line-height:1.7}.jinfo dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;font-size:12px}.jinfo dt{font-weight:800;color:var(--dim)}.jinfo dd{margin:0}
+.smv{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px}.smv button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:10px 12px;border:2px solid var(--ink);background:var(--card);color:var(--ink);font:inherit;box-shadow:3px 3px 0 var(--ink);cursor:pointer;min-height:74px}
+.smv button b{font-size:15px}.smv button small{font-size:11px;color:var(--dim);line-height:1.4}.smv button i{font-style:normal;font-size:10px;font-weight:800;color:var(--ac);margin-top:auto}
+.smv button.sel{background:var(--ink);color:var(--paper);box-shadow:3px 3px 0 var(--ac)}.smv button.sel small{color:#c9c2d6}.smv button.sel i{color:#ffd34e}
+.smh{margin-top:18px}#smMode{display:none!important}#smPanel>[hidden]{display:none}
 </style></head><body>
 <div id="wrap">
 <canvas id="cv"></canvas>
@@ -345,29 +349,34 @@ JUST とジャスト回避のあとは「ひらめき」やすい。技は U・I
 <div id="inv"></div>
 </section>
 <section data-t="smith" hidden>
-<p class="tabnote">いらない装備を分解して素材にし、素材で装備を作ったり効果を付け直したりする場所。行商人もここ。</p>
-<div class="card"><div class="mat" id="mat"></div></div>
-<h2>作る</h2>
+<p class="tabnote">いらない装備を素材にして、新しい装備を作ったり、装備を強くしたりする場所。下から「やりたいこと」をえらぶ。</p>
+<div class="card"><p class="step" style="margin-top:0">持っている素材</p><div class="mat" id="mat"></div></div>
+<h2>やりたいこと</h2>
+<div class="smv" id="smView"></div>
+<div id="smPanel">
+<div id="pvCraft"><h2 class="smh">装備を作る</h2>
 <div class="card">
 <div class="lay" id="craftC"></div>
 <p class="note" id="craftN" style="margin:0 0 10px"></p>
-<p class="step">作る部位をえらぶ</p>
+<p class="step">作る部位をえらぶ（押すとすぐ作る）</p>
 <div class="lay" id="craft" style="margin:0"></div>
-</div>
-<h2>手を加える</h2>
-<div class="lay" id="smMode"></div>
+</div></div>
+<div id="pvList"><h2 class="smh" id="smHead"></h2>
 <p class="note" id="smNote" style="margin:-2px 0 10px"></p>
+<div class="lay" id="smMode" hidden></div>
 <div class="card bulk" id="bulkBox"><p class="step">まとめて分解</p><div class="lay" id="bulkR"></div><button id="bulkGo" class="go2"></button><p class="note">付けている装備・ロックした装備・カードを挿した装備・ユニークは分解しない。</p><div class="row2"><button id="autoSv"></button></div></div>
-<p class="step" style="margin-top:10px">1つずつ：装備をえらぶ</p>
-<div id="smList"></div>
-<h2>行商人</h2>
-<p class="note">品ぞろえは出撃するたびに変わる。素材で買える。</p>
-<div id="shop"></div>
-<h2>身にまとう力</h2>
+<p class="step" style="margin-top:10px" id="smStep">装備をえらぶ → 下に出るボタンで実行</p>
+<div id="smList"></div></div>
+<div id="pvWear"><h2 class="smh">力を身にまとう</h2>
+<p class="note" style="margin:-4px 0 8px">「力を取り出す」で取り出したものを、ここで付け外しする。ユニークの力と技の形を、それぞれ1つずつ付けられる。</p>
+<p class="step">ユニークの力</p>
 <div id="ext"></div>
-<h2>身にまとう技の形</h2>
-<p class="note" style="margin:-4px 0 8px">取り出した技の形は、1つだけ身にまとえる。装備についているのと同じように、その技の形が変わる。</p>
-<div id="extT"></div>
+<p class="step" style="margin-top:12px">技の形</p>
+<div id="extT"></div></div>
+<div id="pvShop"><h2 class="smh">行商人</h2>
+<p class="note">素材で装備が入った箱を買える。品ぞろえは出撃するたびに変わる。</p>
+<div id="shop"></div></div>
+</div>
 </section>
 <section data-t="card" hidden>
 <p class="tabnote">魔物がまれに落とすカードを、装備の◇に挿すと効果が加わる。ボスカードは強力だが代償もある。</p>
