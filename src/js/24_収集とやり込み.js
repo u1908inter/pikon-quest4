@@ -64,5 +64,9 @@ PASS.mono=[];PASS.hirame=[['hpk','ひらめきの才','ひらめく確率3倍',1
 Object.defineProperty(PASS,'mono',{get:()=>{const L=[],seen=new Set();for(const j of JK){if(j==='mono'||j==='hirame'||!mastered(j))continue;for(const p of PASS[j])if(!seen.has(p[0])){seen.add(p[0]);L.push([p[0],p[1],p[2],1])}}return L}});
 Object.assign(PAL,{heroMN:{h:'#5a3a20',s:'#ffd2a8',e:'#222',b:'#f1ece0',w:'#ffd2a8',l:'#7a6a50',c:'#c8bfae'},heroHR:{h:'#f5b800',s:'#ffd2a8',e:'#222',b:'#fff3bf',w:'#f5b800',l:'#6a5a2a',c:'#e0a800'}});
 JSETOF.mono='kensei';JSETOF.hirame='taiken';CHG.mono='回転斬り';CHG.hirame='回転斬り';
-function campSpecial(){const d=dailyInfo(),b=[];if(S.maps>0)b.push(`<button class="spb" data-sp="map"><b>宝の地図で出撃</b><small>残り${S.maps}枚。強い番人と宝箱</small></button>`);b.push(`<button class="spb" data-sp="daily"><b>今日の深淵</b><small>${d.date}　${THEMES[d.th].n}・${d.mod.n}${S.daily[d.date]?'　最速 '+fmt(S.daily[d.date]):''}</small></button>`);if(secretOpen())b.push(`<button class="spb secret" data-sp="secret"><b>ひみつの階層</b><small>？？？</small></button>`);$('#special').innerHTML=b.join('')}
+function campSpecial(){const d=dailyInfo(),sec=secretOpen(),row=(k,cls,t,good,how,state,off)=>`<button class="spb2 ${cls}${off?' off':''}" ${off?'disabled':`data-sp="${k}"`}><span class="sph2"><b>${t}</b><em>${state}</em></span><span class="spg">うれしい：${good}</span><span class="spd">${how}</span></button>`;
+ $('#special').innerHTML=
+ row('map','map','宝の地図で出撃','ユニーク・セット装備が手に入りやすい。エンディング後は伝説の装備も（番人から35%）','はじめから宝箱が3つ置いてある。敵は強め（HP1.6倍・攻撃1.3倍）だが、番人が早く出る。地図はボスがたまに落とす（8%）。',S.maps>0?'地図 '+S.maps+'枚':'地図がない',!(S.maps>0))+
+ row('daily','daily','今日の深淵','だれでも同じ条件なので、タイムを競える。PLiCyのコメントに貼れる結果が出る','毎日変わる地域・強さ・敵の特徴で戦う。今日は「'+THEMES[d.th].n+'・'+d.mod.n+'」。','今日の最速 '+(S.daily[d.date]?fmt(S.daily[d.date]):'まだ'),0)+
+ row('secret','secret','ひみつの階層',sec?'まだ覚えていない技を一気にひらめける。経験値も3倍':'？？？',sec?'90秒間、ピコーンスライムだらけ。JUSTすると必ず技をひらめく。':'ピコーンの剣か、伝説の装備を2つ付けると入口が見えるらしい。',sec?'入れる':'とじている',!sec)}
 document.addEventListener('click',e=>{const b=e.target.closest('#res [data-sp]');if(!b)return;$('#res').hidden=true;au();startSp(b.dataset.sp)});

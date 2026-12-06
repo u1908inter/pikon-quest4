@@ -261,6 +261,10 @@ button.acell{text-align:left;font:inherit;font-size:11px;cursor:pointer;display:
 .gv{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;margin:12px 0 4px}.gv button{display:flex;flex-direction:column;align-items:center;gap:1px;padding:10px 4px 8px;border:2px solid var(--ink);background:var(--card);color:var(--ink);font:inherit;box-shadow:3px 3px 0 var(--ink);cursor:pointer}
 .gv button b{font-size:16px}.gv button small{font-size:10px;color:var(--dim)}.gv button.sel{background:var(--ink);color:var(--paper);box-shadow:3px 3px 0 var(--ac)}.gv button.sel small{color:#ffd34e}.gv button.ab.sel{background:#3a1f5a;box-shadow:3px 3px 0 #8a3cc8}
 #gvStory[hidden],#gvSp[hidden]{display:none}
+.spb2{display:flex;flex-direction:column;gap:3px;width:100%;text-align:left;margin-bottom:10px;padding:12px 14px;border:2px solid var(--ink);background:var(--card);color:var(--ink);font:inherit;box-shadow:4px 4px 0 var(--ink);cursor:pointer;border-left:8px solid var(--sc,#999)}
+.spb2.map{--sc:#f5b800}.spb2.daily{--sc:#c070ff}.spb2.secret{--sc:#ffd34e}.spb2.off{opacity:.55;cursor:default;box-shadow:none}
+.spb2 .sph2{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.spb2 .sph2 b{font-size:16px}.spb2 .sph2 em{font-style:normal;font-size:11px;font-weight:800;color:var(--ac);white-space:nowrap}
+.spb2 .spg{font-size:13px;font-weight:700;color:#0f8a4c;line-height:1.5}.spb2 .spd{font-size:12px;color:var(--dim);line-height:1.6}
 </style></head><body>
 <div id="wrap">
 <canvas id="cv"></canvas>
@@ -1606,7 +1610,11 @@ PASS.mono=[];PASS.hirame=[['hpk','ひらめきの才','ひらめく確率3倍',1
 Object.defineProperty(PASS,'mono',{get:()=>{const L=[],seen=new Set();for(const j of JK){if(j==='mono'||j==='hirame'||!mastered(j))continue;for(const p of PASS[j])if(!seen.has(p[0])){seen.add(p[0]);L.push([p[0],p[1],p[2],1])}}return L}});
 Object.assign(PAL,{heroMN:{h:'#5a3a20',s:'#ffd2a8',e:'#222',b:'#f1ece0',w:'#ffd2a8',l:'#7a6a50',c:'#c8bfae'},heroHR:{h:'#f5b800',s:'#ffd2a8',e:'#222',b:'#fff3bf',w:'#f5b800',l:'#6a5a2a',c:'#e0a800'}});
 JSETOF.mono='kensei';JSETOF.hirame='taiken';CHG.mono='回転斬り';CHG.hirame='回転斬り';
-function campSpecial(){const d=dailyInfo(),b=[];if(S.maps>0)b.push(`<button class="spb" data-sp="map"><b>宝の地図で出撃</b><small>残り${S.maps}枚。強い番人と宝箱</small></button>`);b.push(`<button class="spb" data-sp="daily"><b>今日の深淵</b><small>${d.date}　${THEMES[d.th].n}・${d.mod.n}${S.daily[d.date]?'　最速 '+fmt(S.daily[d.date]):''}</small></button>`);if(secretOpen())b.push(`<button class="spb secret" data-sp="secret"><b>ひみつの階層</b><small>？？？</small></button>`);$('#special').innerHTML=b.join('')}
+function campSpecial(){const d=dailyInfo(),sec=secretOpen(),row=(k,cls,t,good,how,state,off)=>`<button class="spb2 ${cls}${off?' off':''}" ${off?'disabled':`data-sp="${k}"`}><span class="sph2"><b>${t}</b><em>${state}</em></span><span class="spg">うれしい：${good}</span><span class="spd">${how}</span></button>`;
+ $('#special').innerHTML=
+ row('map','map','宝の地図で出撃','ユニーク・セット装備が手に入りやすい。エンディング後は伝説の装備も（番人から35%）','はじめから宝箱が3つ置いてある。敵は強め（HP1.6倍・攻撃1.3倍）だが、番人が早く出る。地図はボスがたまに落とす（8%）。',S.maps>0?'地図 '+S.maps+'枚':'地図がない',!(S.maps>0))+
+ row('daily','daily','今日の深淵','だれでも同じ条件なので、タイムを競える。PLiCyのコメントに貼れる結果が出る','毎日変わる地域・強さ・敵の特徴で戦う。今日は「'+THEMES[d.th].n+'・'+d.mod.n+'」。','今日の最速 '+(S.daily[d.date]?fmt(S.daily[d.date]):'まだ'),0)+
+ row('secret','secret','ひみつの階層',sec?'まだ覚えていない技を一気にひらめける。経験値も3倍':'？？？',sec?'90秒間、ピコーンスライムだらけ。JUSTすると必ず技をひらめく。':'ピコーンの剣か、伝説の装備を2つ付けると入口が見えるらしい。',sec?'入れる':'とじている',!sec)}
 document.addEventListener('click',e=>{const b=e.target.closest('#res [data-sp]');if(!b)return;$('#res').hidden=true;au();startSp(b.dataset.sp)});
 /* ---------- 上級ジョブの残り（聖騎士・召喚士・竜騎士） ---------- */
 Object.assign(JOBS,{
