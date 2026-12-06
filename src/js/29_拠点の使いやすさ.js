@@ -41,9 +41,27 @@ function eqClick(b){const d=b.dataset;if(recClick(b))return 1;
 
 /* おすすめ装備：部位ごとに、いまのジョブで付けられるいちばん強い装備を選ぶ */
 let recUndo=null;
-function recPlan(){const plan={};for(const[s]of SLOTS){const cur=find(S.eq[s]);let best=cur,bs=iScore(cur);for(const it of S.inv)if(it.slot===s&&canWear(it)&&iScore(it)>bs){best=it;bs=iScore(it)}if(best&&(!cur||best.u!==cur.u))plan[s]=best}return plan}
-function campRec(){const pl=recPlan(),n=Object.keys(pl).length;$('#recBox').innerHTML=`<button class="recb" data-rec="1"${n?'':' disabled'}>${n?'おすすめ装備にする（'+n+'か所が変わる）':'いまの装備がおすすめのとおり'}</button>${n?`<p class="note">${Object.keys(pl).map(s=>SLN(s)+'：'+esc(pl[s].n)).join('　')}</p>`:''}${recUndo?'<button class="go2 ghost" data-recundo="1">元の装備に戻す</button>':''}`}
+/* おすすめの方針：バランス・攻撃・守り・会心・セット・◆技特化 */
+const REC_M=[['bal','バランス'],['atk','攻撃'],['def','守り'],['crit','会心'],['set','セット']];
+const recMode=()=>S.recM||'bal';
+function taSc(it,k){let v=0;for(const a of it.tas||[])if(a.k===k)v+=a.t==='dmg'?Math.log(1+a.v/100)*100:a.t==='cd'?a.v*1.5:80;return v}
+function recScore(it,m){if(!it)return 0;const st=k=>it[k]||0;
+ if(m==='atk')return st('atk')*3+st('crit')*1.5+st('area')*.6+st('spd')*.4+tk().filter(Boolean).reduce((s,k)=>s+taSc(it,k)*.4,0)+(it.fx?10:0)+(it.tr?8:0);
+ if(m==='def')return st('hp')*1.2+st('def')*4+st('vamp')*6+st('atk')*.5+st('spd')*.3;
+ if(m==='crit')return st('crit')*4+st('atk')*1+st('area')*.3;
+ if(m==='set')return iScore(it)+(it.set&&SET[it.set].job===S.job?80:0);
+ if(m.startsWith('t:'))return taSc(it,m.slice(2))*1+iScore(it)*.12;
+ return iScore(it)}
+function recPlan(m){m=m||recMode();const plan={};for(const[s]of SLOTS){const cur=find(S.eq[s]);let best=cur,bs=recScore(cur,m);for(const it of S.inv)if(it.slot===s&&canWear(it)){const v=recScore(it,m);if(v>bs+1e-9){best=it;bs=v}}if(best&&(!cur||best.u!==cur.u))plan[s]=best}return plan}
+/* 付け替えたらどう変わるか（実際に計算してみる） */
+function recPreview(pl,m){const keep=Object.assign({},S.eq),b0={atk:ST.atk,hp:ST.hp,crit:ST.crit,def:ST.def||0},k=m.startsWith('t:')?m.slice(2):null,t0=k?taMul(k):0;for(const s in pl)S.eq[s]=pl[s].u;calc();const r={atk:[b0.atk,ST.atk],hp:[b0.hp,ST.hp],crit:[b0.crit,ST.crit],def:[b0.def,ST.def||0]};if(k)r.ta=[t0,taMul(k),hasMod(k)];S.eq=keep;calc();return r}
+function campRec(){const m=recMode(),ks=[...new Set(tk().filter(Boolean).concat(taPool()))].filter(k=>TECH[k]&&(S.tech[k]||S.inv.some(it=>it.tas&&it.tas.some(a=>a.k===k))));
+ if(m.startsWith('t:')&&!ks.includes(m.slice(2)))S.recM='bal';
+ const pl=recPlan(),n=Object.keys(pl).length,M=recMode();let pv='';
+ if(n){const r=recPreview(pl,M),f=(a,b,u='')=>a===b?'':`<span>${a}${u}→<b class="${b>a?'up':'dn'}">${b}${u}</b></span>`;pv=`<p class="recpv">${M.startsWith('t:')?`<span>◆${TECH[M.slice(2)].n} ×${r.ta[0].toFixed(1)}→<b class="${r.ta[1]>r.ta[0]?'up':'dn'}">×${r.ta[1].toFixed(1)}</b>${r.ta[2]?'（形あり）':''}</span>`:''}${f(r.atk[0],r.atk[1])?'攻撃 '+f(r.atk[0],r.atk[1]):''}${f(r.hp[0],r.hp[1])?' HP '+f(r.hp[0],r.hp[1]):''}${f(r.crit[0],r.crit[1],'%')?' 会心 '+f(r.crit[0],r.crit[1],'%'):''}</p>`}
+ $('#recBox').innerHTML=`<p class="step" style="margin:0 0 4px">おすすめの方針</p><div class="lay recm">${REC_M.map(([k,nm])=>`<button class="${M===k?'sel':''}" data-recm="${k}">${nm}</button>`).join('')}${ks.map(k=>`<button class="${M==='t:'+k?'sel':''} tk" data-recm="t:${k}">◆${TECH[k].n}</button>`).join('')}</div><button class="recb" data-rec="1"${n?'':' disabled'}>${n?'おすすめ装備にする（'+n+'か所が変わる）':'いまの装備がこの方針のおすすめどおり'}</button>${pv}${n?`<p class="note">${Object.keys(pl).map(s=>SLN(s)+'：'+esc(pl[s].n)).join('　')}</p>`:''}${recUndo?'<button class="go2 ghost" data-recundo="1">元の装備に戻す</button>':''}`}
 function recClick(b){const d=b.dataset;
+ if(d.recm){S.recM=d.recm;save();SE.pick();return 1}
  if(d.rec){const pl=recPlan();if(!Object.keys(pl).length)return 1;recUndo=Object.assign({},S.eq);for(const s in pl)S.eq[s]=pl[s].u;save();SE.lv();toast('おすすめ装備にした');return 1}
  if(d.recundo){if(recUndo){S.eq=Object.assign({},recUndo);recUndo=null;save();SE.pick();toast('元の装備に戻した')}return 1}
  return 0}
