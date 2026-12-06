@@ -1417,7 +1417,7 @@ const STORY={
  10:['魔王の城','すべての番人を越えて、魔王のもとへ。','魔王はくずれ落ち、空がもとの色にもどった。']};
 const thOf2=L=>L===MAXL?'hell':STG[(L-1)%STG.length];
 const ENDING=['魔王はくずれ落ち、','空はもとの色にもどった。','','王国の人びとは、','名もない旅人のうわさをした。','「ひらめく勇者がいたらしい」','','けれど、魔王の玉座の下には、','まだ底の見えない穴がひらいていた。','','──深淵。','','そこには、伝説の装備と、','かつての番人たちが待っている。','','ピコーン・クエスト4','THE END','','つくった人：u1908inter','','遊んでくれて、ありがとう'];
-function showEnding(){const o=$('#ending');o.hidden=false;o.querySelector('.crawl').innerHTML=ENDING.map(l=>l?`<p${/THE END|ピコーン/.test(l)?' class="big"':''}>${esc(l)}</p>`:'<p>&nbsp;</p>').join('');const c=o.querySelector('.crawl');c.style.animation='none';void c.offsetWidth;c.style.animation='';bgm('camp')}
+function showEnding(){const o=$('#ending');o.hidden=false;o.querySelector('.crawl').innerHTML=ENDING.map(l=>l?`<p${/THE END|ピコーン/.test(l)?' class="big"':''}>${esc(l)}</p>`:'<p>&nbsp;</p>').join('');const c=o.querySelector('.crawl');c.style.animation='none';void c.offsetWidth;c.style.animation='';bgm('ending')}
 /* ---------- 深淵（エンディング後。段階難易度・3分の制限時間・自己ベスト） ---------- */
 let abSel=1;const AB_T=180;
 const BOSSES=['kingS','lord','golem','scorpionB','fenrir','boss','maou'];
