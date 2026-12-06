@@ -251,6 +251,7 @@ button.acell{text-align:left;font:inherit;font-size:11px;cursor:pointer;display:
 #title .tap{position:relative;margin:0;padding:10px 26px;background:#15131a;color:#fbf7ee;font:800 16px 'M PLUS Rounded 1c',sans-serif;letter-spacing:.15em;animation:tblink 1.1s ease-in-out infinite}
 @keyframes tblink{50%{opacity:.35}}
 #title .tf{position:absolute;bottom:14px;margin:0;font-size:11px;color:#6a6470}
+#pgReset.warn{background:#e8352b;color:#fff;border-color:#e8352b}
 </style></head><body>
 <div id="wrap">
 <canvas id="cv"></canvas>
@@ -286,7 +287,7 @@ button.acell{text-align:left;font:inherit;font-size:11px;cursor:pointer;display:
 <div class="card abx"><div class="abrow"><button data-ab="-10">−10</button><button data-ab="-1">−</button><b id="abLv">1</b><button data-ab="1">＋</button><button data-ab="10">＋10</button></div><p class="note" id="abInfo"></p><p class="note">3分以内に番人を倒すと先の層がひらく。速いほど多くひらく（2分以内で2層、1分半以内で3層）。</p></div>
 <button class="go abgo" id="abGo">深淵へ</button>
 <h2>深淵の力</h2>
-<div class="card sph"><span>使えるポイント</span><b id="pgN">0</b></div>
+<div class="card sph"><span>使えるポイント</span><b id="pgN">0</b><button id="pgReset">振り直す</button></div>
 <p class="note" style="margin:-4px 0 8px">深淵を突破するともらえる。上限はなく、ずっと伸び続ける。</p>
 <div id="pg" class="pgw"></div>
 </div>
@@ -1399,8 +1400,9 @@ function pgUsed(){let n=0;for(const k in S.pg)n+=S.pg[k];return n}
 function applyPG(s){const p=S.pg||{};s.atk=Math.round(s.atk*(1+.01*(p.atk||0)));s.hp=Math.round(s.hp*(1+.01*(p.hp||0)));s.crit+=.2*(p.crit||0);s.luck=(s.luck||0)+(p.luck||0)}
 function campAbyss(){const on=!!S.ending;$('#abyssBox').hidden=!on;if(!on)return;const mx=S.abOpen||1;abSel=Math.max(1,Math.min(abSel,mx));
  $('#abLv').textContent=abSel;$('#abInfo').textContent=`ひらいている最深 ${mx}層　自己ベスト ${S.abBest||0}層`+(S.abT[abSel]?`　この層の最速 ${fmt(S.abT[abSel])}`:'');
- const fr=(S.ap||0)-pgUsed();$('#pgN').textContent=fr;$('#pg').innerHTML=Object.keys(PG).map(k=>`<button class="pgb" data-pg="${k}"${fr>0?'':' disabled'}><b>${PG[k][0]}</b><span>${S.pg[k]||0}</span><small>${PG[k][1]}</small></button>`).join('')}
-function abyssClick(b){const d=b.dataset;if(d.ab){abSel+=+d.ab;return 1}if(d.pg){if((S.ap||0)-pgUsed()>0){S.pg[d.pg]=(S.pg[d.pg]||0)+1;save();SE.pick()}return 1}if(b.id==='abGo'){au();startAbyss(abSel);return 2}if(b.id==='endAgain'){showEnding();return 2}return 0}
+ const fr=(S.ap||0)-pgUsed();$('#pgN').textContent=fr;const rb=$('#pgReset');rb.disabled=!pgUsed();rb.textContent=pgArm?'もう一度で振り直す':'振り直す';rb.classList.toggle('warn',!!pgArm);$('#pg').innerHTML=Object.keys(PG).map(k=>`<button class="pgb" data-pg="${k}"${fr>0?'':' disabled'}><b>${PG[k][0]}</b><span>${S.pg[k]||0}</span><small>${PG[k][1]}</small></button>`).join('')}
+let pgArm=0;
+function abyssClick(b){const d=b.dataset;if(b.id==='pgReset'){if(!pgUsed())return 1;if(!pgArm){pgArm=1;return 1}pgArm=0;S.pg={};save();calc();SE.pick();toast('深淵の力を振り直した（ポイントが全部もどった）');return 1}if(d.pg)pgArm=0;if(d.ab){abSel+=+d.ab;return 1}if(d.pg){if((S.ap||0)-pgUsed()>0){S.pg[d.pg]=(S.pg[d.pg]||0)+1;save();SE.pick()}return 1}if(b.id==='abGo'){au();startAbyss(abSel);return 2}if(b.id==='endAgain'){showEnding();return 2}return 0}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='toEnd'){$('#res').hidden=true;showEnding()}else if(b.id==='endClose'){$('#ending').hidden=true;camp()}});
 /* ---------- 上級ジョブ（2つのジョブのマスターで開放） ---------- */
 const mastered=k=>(S.jobs[k]&&S.jobs[k].lv>=MASTER);

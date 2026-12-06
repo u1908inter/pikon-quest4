@@ -251,6 +251,7 @@ button.acell{text-align:left;font:inherit;font-size:11px;cursor:pointer;display:
 #title .tap{position:relative;margin:0;padding:10px 26px;background:#15131a;color:#fbf7ee;font:800 16px 'M PLUS Rounded 1c',sans-serif;letter-spacing:.15em;animation:tblink 1.1s ease-in-out infinite}
 @keyframes tblink{50%{opacity:.35}}
 #title .tf{position:absolute;bottom:14px;margin:0;font-size:11px;color:#6a6470}
+#pgReset.warn{background:#e8352b;color:#fff;border-color:#e8352b}
 </style></head><body>
 <div id="wrap">
 <canvas id="cv"></canvas>
@@ -286,7 +287,7 @@ button.acell{text-align:left;font:inherit;font-size:11px;cursor:pointer;display:
 <div class="card abx"><div class="abrow"><button data-ab="-10">−10</button><button data-ab="-1">−</button><b id="abLv">1</b><button data-ab="1">＋</button><button data-ab="10">＋10</button></div><p class="note" id="abInfo"></p><p class="note">3分以内に番人を倒すと先の層がひらく。速いほど多くひらく（2分以内で2層、1分半以内で3層）。</p></div>
 <button class="go abgo" id="abGo">深淵へ</button>
 <h2>深淵の力</h2>
-<div class="card sph"><span>使えるポイント</span><b id="pgN">0</b></div>
+<div class="card sph"><span>使えるポイント</span><b id="pgN">0</b><button id="pgReset">振り直す</button></div>
 <p class="note" style="margin:-4px 0 8px">深淵を突破するともらえる。上限はなく、ずっと伸び続ける。</p>
 <div id="pg" class="pgw"></div>
 </div>
