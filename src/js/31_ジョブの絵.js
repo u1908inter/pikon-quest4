@@ -14,3 +14,11 @@ function masterFx(){const P=G.P;G.banner={a:'ジョブマスター！',b:'★ '+
 /* 番人（4部屋目）や深淵のボスがいる間はボスの曲。3部屋目の大ボスはステージの曲のまま */
 var stTK=null,curBK=null;
 function bgmBoss(){if(!G||G.end||G.sp==='preview')return;if(G.bgmChk>0)return;G.bgmChk=.25;const hb=G.E.some(e=>!e.dead&&e.d.boss&&!e.bigB),want=hb?'boss':(STAGE_BGM[stTK]||null);if(want!==curBK){curBK=want;bgm(want);if(G.pause&&BGM.el)BGM.el.volume=.15}}
+
+/* バトル中のヒント：出ている間はゲームを止める */
+let hintAt=0;
+function showHintOv(s){if(!G||G.end)return;G.hintP=1;hintAt=performance.now();$('#hintTx').textContent=s;$('#hintOv').hidden=false;for(const k in keys)delete keys[k];stick=null;SE.pick()}
+function closeHint(){if(performance.now()-hintAt<350)return;$('#hintOv').hidden=true;if(G)G.hintP=0;SE.pick()}
+$('#hintOk').addEventListener('click',e=>{e.stopPropagation();closeHint()});
+$('#hintOv').addEventListener('click',e=>{e.stopPropagation();closeHint()});
+addEventListener('keydown',e=>{if(G&&G.hintP&&(e.code==='Enter'||e.code==='Space'||e.code==='KeyJ'||e.code==='Escape')){e.preventDefault();e.stopImmediatePropagation();closeHint()}},true);
