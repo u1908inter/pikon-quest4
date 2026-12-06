@@ -28,3 +28,14 @@ addEventListener('keydown',e=>{if(G&&G.hintP&&(e.code==='Enter'||e.code==='Space
  const spin=()=>{if(!on)return;a+=.025;try{const f=frame(heroK(S&&S.job?S.job:'kenshi'),JOBS[S&&S.job?S.job:'kenshi'].pal,3,a);x.clearRect(0,0,cv.width,cv.height);const sc=Math.min(cv.width/f.c.width,cv.height/f.c.height);x.drawImage(f.c,(cv.width-f.c.width*sc)/2,cv.height-f.c.height*sc,f.c.width*sc,f.c.height*sc)}catch(e){}requestAnimationFrame(spin)};requestAnimationFrame(spin);
  const go=e=>{if(!on)return;e&&e.stopPropagation();on=false;au();[523,659,784,1047].forEach((f,i)=>tone('square',f,.12,.05,0,i*.08));bgm(S&&S.job?'camp':BGM.want||'camp');t.classList.add('out');setTimeout(()=>{t.hidden=true},480)};
  t.addEventListener('click',go);addEventListener('keydown',e=>{if(on&&(e.code==='Enter'||e.code==='Space')){e.preventDefault();go()}},true)})();
+
+/* ジョブタブ：いまのジョブの概要 */
+function campJobInfo(){const o=$('#jobInfo');if(!o||!S.job)return;const k=S.job,J=JOBS[k],j=jst(),lv=j.lv,ts=[...new Set(J.techs||[])],lt=ts.filter(t=>S.tech[t]).length,eq=tk().filter(Boolean).map(t=>TECH[t].n),ps=PASS[k]||[],po=ps.filter(p=>lv>=p[3]).length,st=JSETOF[k]&&SET[JSETOF[k]];
+ o.style.setProperty('--jc',J.c);
+ o.innerHTML=`<div class="jh"><b>${J.n}</b><span>武器：${J.w}</span><span>Lv${lv}</span>${lv>=MASTER?'<b class="mstb">★ MASTER</b>':''}${J.adv?'<span>上級ジョブ</span>':''}</div><p class="jdsc">${esc(J.d)}</p><dl>
+ <dt>戦い方</dt><dd>${J.atk==='melee'?'近接（受けるダメージ-35%、当てると少し回復）':'離れて戦う'}</dd>
+ <dt>ため攻撃</dt><dd>${CHG[k]||'なし'}（攻撃ボタンを長押しして離す）</dd>
+ <dt>技</dt><dd>${ts.length?`ひらめいた技 ${lt}/${ts.length}`:'ほかのジョブの技を使う'}${eq.length?'　付けている技：'+eq.join('・'):''}</dd>
+ <dt>パッシブ</dt><dd>${po}/${ps.length} 開放</dd>
+ ${st?`<dt>セット</dt><dd>${st.n}（このジョブ専用のセット装備）</dd>`:''}
+ </dl>`}

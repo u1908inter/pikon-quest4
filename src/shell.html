@@ -252,6 +252,8 @@ button.acell{text-align:left;font:inherit;font-size:11px;cursor:pointer;display:
 @keyframes tblink{50%{opacity:.35}}
 #title .tf{position:absolute;bottom:14px;margin:0;font-size:11px;color:#6a6470}
 #pgReset.warn{background:#e8352b;color:#fff;border-color:#e8352b}
+.jinfo{position:relative;border-left:8px solid var(--jc,var(--ac))}.jinfo .jh{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:0 0 6px}.jinfo .jh b{font-size:20px}.jinfo .jh span{font-size:12px;color:var(--dim)}
+.jinfo .jdsc{margin:0 0 10px;font-size:13px;line-height:1.7}.jinfo dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;font-size:12px}.jinfo dt{font-weight:800;color:var(--dim)}.jinfo dd{margin:0}
 </style></head><body>
 <div id="wrap">
 <canvas id="cv"></canvas>
@@ -305,6 +307,7 @@ JUST とジャスト回避のあとは「ひらめき」やすい。技は U・I
 </section>
 <section data-t="job" hidden>
 <p class="tabnote">ジョブを選んで育てる。敵を倒すとジョブのレベルが上がり、Lv20でマスター。マスターしたジョブは頭の上に★★★が付く。</p>
+<div id="jobInfo" class="card jinfo"></div>
 <h2>ジョブ</h2>
 <div id="jobs"></div>
 </section>

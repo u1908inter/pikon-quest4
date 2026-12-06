@@ -252,6 +252,8 @@ button.acell{text-align:left;font:inherit;font-size:11px;cursor:pointer;display:
 @keyframes tblink{50%{opacity:.35}}
 #title .tf{position:absolute;bottom:14px;margin:0;font-size:11px;color:#6a6470}
 #pgReset.warn{background:#e8352b;color:#fff;border-color:#e8352b}
+.jinfo{position:relative;border-left:8px solid var(--jc,var(--ac))}.jinfo .jh{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:0 0 6px}.jinfo .jh b{font-size:20px}.jinfo .jh span{font-size:12px;color:var(--dim)}
+.jinfo .jdsc{margin:0 0 10px;font-size:13px;line-height:1.7}.jinfo dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;font-size:12px}.jinfo dt{font-weight:800;color:var(--dim)}.jinfo dd{margin:0}
 </style></head><body>
 <div id="wrap">
 <canvas id="cv"></canvas>
@@ -305,6 +307,7 @@ JUST とジャスト回避のあとは「ひらめき」やすい。技は U・I
 </section>
 <section data-t="job" hidden>
 <p class="tabnote">ジョブを選んで育てる。敵を倒すとジョブのレベルが上がり、Lv20でマスター。マスターしたジョブは頭の上に★★★が付く。</p>
+<div id="jobInfo" class="card jinfo"></div>
 <h2>ジョブ</h2>
 <div id="jobs"></div>
 </section>
@@ -2064,6 +2067,17 @@ addEventListener('keydown',e=>{if(G&&G.hintP&&(e.code==='Enter'||e.code==='Space
  const spin=()=>{if(!on)return;a+=.025;try{const f=frame(heroK(S&&S.job?S.job:'kenshi'),JOBS[S&&S.job?S.job:'kenshi'].pal,3,a);x.clearRect(0,0,cv.width,cv.height);const sc=Math.min(cv.width/f.c.width,cv.height/f.c.height);x.drawImage(f.c,(cv.width-f.c.width*sc)/2,cv.height-f.c.height*sc,f.c.width*sc,f.c.height*sc)}catch(e){}requestAnimationFrame(spin)};requestAnimationFrame(spin);
  const go=e=>{if(!on)return;e&&e.stopPropagation();on=false;au();[523,659,784,1047].forEach((f,i)=>tone('square',f,.12,.05,0,i*.08));bgm(S&&S.job?'camp':BGM.want||'camp');t.classList.add('out');setTimeout(()=>{t.hidden=true},480)};
  t.addEventListener('click',go);addEventListener('keydown',e=>{if(on&&(e.code==='Enter'||e.code==='Space')){e.preventDefault();go()}},true)})();
+
+/* ジョブタブ：いまのジョブの概要 */
+function campJobInfo(){const o=$('#jobInfo');if(!o||!S.job)return;const k=S.job,J=JOBS[k],j=jst(),lv=j.lv,ts=[...new Set(J.techs||[])],lt=ts.filter(t=>S.tech[t]).length,eq=tk().filter(Boolean).map(t=>TECH[t].n),ps=PASS[k]||[],po=ps.filter(p=>lv>=p[3]).length,st=JSETOF[k]&&SET[JSETOF[k]];
+ o.style.setProperty('--jc',J.c);
+ o.innerHTML=`<div class="jh"><b>${J.n}</b><span>武器：${J.w}</span><span>Lv${lv}</span>${lv>=MASTER?'<b class="mstb">★ MASTER</b>':''}${J.adv?'<span>上級ジョブ</span>':''}</div><p class="jdsc">${esc(J.d)}</p><dl>
+ <dt>戦い方</dt><dd>${J.atk==='melee'?'近接（受けるダメージ-35%、当てると少し回復）':'離れて戦う'}</dd>
+ <dt>ため攻撃</dt><dd>${CHG[k]||'なし'}（攻撃ボタンを長押しして離す）</dd>
+ <dt>技</dt><dd>${ts.length?`ひらめいた技 ${lt}/${ts.length}`:'ほかのジョブの技を使う'}${eq.length?'　付けている技：'+eq.join('・'):''}</dd>
+ <dt>パッシブ</dt><dd>${po}/${ps.length} 開放</dd>
+ ${st?`<dt>セット</dt><dd>${st.n}（このジョブ専用のセット装備）</dd>`:''}
+ </dl>`}
 /* ---------- 拠点 ---------- */
 function jobCv(k){const f=frame(heroK(k),JOBS[k].pal,3,.5),c=document.createElement('canvas');c.width=f.c.width;c.height=f.c.height;c.getContext('2d').drawImage(f.c,0,0);return c}
 function jobSel(){const o=$('#jobsel');o.hidden=false;$('#camp').hidden=true;
@@ -2073,7 +2087,7 @@ $('#jobsel').addEventListener('click',e=>{const b=e.target.closest('[data-pick]'
 function camp(){bgm('camp');if(S.job){collCheck();if(!S.tut)setTimeout(showTut,300)}if(S.job)pq3Gift();$('#bgmT').textContent='BGM：'+(S.bgmOff?'オフ':'オン');if(!S.job)return jobSel();$('#jobsel').hidden=true;calc();const jj=jst();$('#wrap').style.setProperty('--ac',job().c);$('#showJob').textContent=job().n;$('#showJob').style.fontSize=(job().n.length<=2?56:job().n.length<=3?48:40)+'px';$('#showLv').textContent=jj.lv;$('#showMst').hidden=jj.lv<MASTER;$('#showXp').style.width=(jj.lv>=MAXLV?100:Math.round(jj.xp/xpNeed(jj.lv)*100))+'%';$('#showNext').textContent=nextTxt(jj);const c=$('#camp');c.hidden=false;
  $('#jobs').innerHTML=JK.map(k=>{if(!jobOpen(k))return`<div class="jobc lock" style="--jc:#9a94a0"><span class="pv" data-lk="${k}"></span><span style="flex:1"><span class="jn">？？？<span class="jw">${JOBS[k].w}</span></span><span class="jd">うわさ：${JOBS[k].hint}</span></span></div>`;const j=S.jobs[k],lv=j?j.lv:1,cur=k===S.job,xp=j?(lv>=MAXLV?1:j.xp/xpNeed(lv)):0;return`<button class="jobc${cur?' sel':''}${lv>=MASTER?' mst':''}" data-job="${k}" style="--jc:${JOBS[k].c}">${lv>=MASTER?'<b class="mstar">★★★</b>':''}<span class="pv"></span><span style="flex:1"><span class="jn">${JOBS[k].n}<span class="jw">${JOBS[k].w}　Lv${lv}</span>${lv>=MASTER?'<b class="mstb">★ MASTER</b>':''}</span><span class="jd">${cur?'いまのジョブ':'タップで替える'}${j&&lv<MAXLV?'　次のLvまであと '+(xpNeed(lv)-j.xp).toLocaleString():''}</span><span class="xpb"><i style="width:${Math.round(xp*100)}%"></i></span></span></button>`}).join('')+`${14-JK.length<=0?'':`<p class="note" style="text-align:center;margin:8px 0">${JK.every(jobOpen)?'いま遊べるジョブはすべて開放済み。上級ジョブ・隠しジョブ（あと'+(14-JK.length)+'つ）はこれから追加予定':'？？？　まだ見ぬジョブがあと'+(14-JK.length)+'ある'}</p>`}`;
  $('#jobs').querySelectorAll('[data-lk]').forEach(el=>el.replaceWith(Object.assign(jobCv(el.dataset.lk),{className:'pv'})));$('#allyH').textContent='仲間（'+PMAX()+'体まで連れていける）';
- $('#jobs').querySelectorAll('[data-job]').forEach(b=>b.querySelector('.pv').replaceWith(jobCv(b.dataset.job)));
+ $('#jobs').querySelectorAll('[data-job]').forEach(b=>b.querySelector('.pv').replaceWith(jobCv(b.dataset.job)));campJobInfo();
  $('#stats').innerHTML=`<span><b>${job().n}</b>Lv${jst().lv}　${THEMES[thOf2(selL)].n}へ</span><span>攻撃 <b>${ST.atk}</b></span><span>HP <b>${ST.hp}</b></span><span>会心 <b>${ST.crit}%</b></span><span>範囲 <b>+${ST.area}%</b></span><span>速さ <b>+${ST.spd}%</b></span>`;$('#stats2').innerHTML=`<span><b>${job().n}</b>Lv${jst().lv}</span><span>攻撃 <b>${ST.atk}</b></span><span>HP <b>${ST.hp}</b></span><span>会心 <b>${ST.crit}%</b></span><span>範囲 <b>+${ST.area}%</b></span><span>速さ <b>+${ST.spd}%</b></span>`;
  const mx=Math.min(MAXL,S.clr+1);selL=Math.min(selL,mx);$('#lay').innerHTML=Array.from({length:mx},(_,i)=>`<button class="${i+1===selL?'sel':''}" data-l="${i+1}">${i+1}</button>`).join('');
  $('#best').textContent='第'+selL+'層：'+(STORY[selL]?STORY[selL][0]:THEMES[thOf2(selL)].n)+'　'+(S.best[selL]?'自己ベスト '+fmt(S.best[selL]):'まだ突破していない');if(dbgSt)$('#best').textContent+='（ステージは'+THEMES[dbgSt].n+'に固定中）';if(setTheme(dbgSt||thOf(selL)))fit();
