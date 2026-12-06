@@ -9,7 +9,7 @@ const cardDesc=k=>{const f=CARD[k],p=[];if(f.atk)p.push('攻撃+'+f.atk);if(f.hp
 const bcOn=k=>ST&&ST.bc===k;
 function slotRoll(){const r=Math.random();return r<.5?0:r<.8?1:r<.93?2:r<.98?3:4}
 function cardFx(s){for(const[sl]of SLOTS){const it=find(S.eq[sl]);if(!it||!it.cards)continue;for(const c of it.cards){const f=CARD[c];if(!f)continue;s.atk+=f.atk||0;s.hp+=f.hp||0;s.crit+=f.crit||0;s.area+=f.area||0;s.spd+=f.spd||0;s.def+=f.def||0}}
- const b=S.bc&&BCARD[S.bc];s.bc=b?b.k:'';if(s.bc==='twin')s.hp=Math.round(s.hp*.5);if(s.bc==='frost')s.hp=Math.round(s.hp*.7)}
+ const bk=activeBC(),b=bk&&BCARD[bk];s.bc=b?b.k:'';if(s.bc==='twin')s.hp=Math.round(s.hp*.5);if(s.bc==='frost')s.hp=Math.round(s.hp*.7)}
 function cardRoll(e){if(e.d.boss){const t=Math.min(1,(G.L-1)/14),p=1/600+(1/200-1/600)*t;if(BCARD[e.type]&&Math.random()<p*G.cardBoost)gotCard(e.type,1,e);return}
  if(CARD[e.type]&&Math.random()<(e.d.elite?1/300:1/1500)*G.cardBoost)gotCard(e.type,0,e)}
 function gotCard(k,boss,e){hint('card');const box=boss?S.bcards:S.cards;box[k]=(box[k]||0)+1;S.album[k]=(S.album[k]||0)+1;G.cardShow={k,boss,t:0,x:e?e.x:G.P.x,y:e?e.y:G.P.y};SE.drop(3);save()}

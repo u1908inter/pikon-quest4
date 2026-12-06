@@ -266,6 +266,11 @@ button.acell{text-align:left;font:inherit;font-size:11px;cursor:pointer;display:
 .spb2{display:flex;flex-direction:column;gap:3px;width:100%;text-align:left;margin-bottom:10px;padding:12px 14px;border:2px solid var(--ink);background:var(--card);color:var(--ink);font:inherit;box-shadow:4px 4px 0 var(--ink);cursor:pointer;border-left:8px solid var(--sc,#999)}
 .spb2.map{--sc:#f5b800}.spb2.daily{--sc:#c070ff}.spb2.secret{--sc:#ffd34e}
 .spb2.bounty{--sc:#e8352b}
+.bcnow{margin:0 0 8px;padding:8px 10px;border:2px solid #b07800;background:#fff3c4;font-size:13px}.bcnow b{color:#b07800}.bcnow small{font-size:11.5px;color:var(--dim)}
+.cchips .bcc b{color:#b07800}
+.eqcb.sel{background:var(--ink)!important;color:var(--paper)!important}
+.eqcards{margin-top:8px;padding-top:6px;border-top:1px dashed #c8bfae}.eqcards .step small{font-weight:700;color:#d04040}
+.cchips button.warn{background:#e8352b!important;color:#fff!important;border-color:#e8352b!important}.cchips button.warn small,.cchips button.warn span{color:#fff!important}
 .spb2.shin{--sc:#7a1a4a;background:linear-gradient(135deg,#2a1030,#120818);color:#f2ede4}.spb2.shin .spd{color:#c8b8d8}.spb2.shin .spg{color:#ffd34e}.spb2.shin .sph2 em{color:#ff8ab0}
 .mr{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
 .mr .mt{display:flex;align-items:center;gap:10px;padding:9px 12px;border:2px solid var(--ink);background:var(--card);color:var(--ink);font:inherit;box-shadow:3px 3px 0 var(--ink);text-align:left}
@@ -423,8 +428,8 @@ div.spb2.map.off{opacity:1}
 </div>
 </section>
 <section data-t="card" hidden>
-<p class="tabnote">魔物がまれに落とすカードを、装備の◇に挿すと効果が加わる。ボスカードは強力だが代償もある。</p>
-<h2>ボスカード（1枚だけ付けられる）</h2>
+<p class="tabnote">魔物がまれに落とすカードを、装備の◇に挿すと効果が加わる。ボスカードも装備に挿して使う（1つの装備に1枚、効くのは1枚だけ）。強力だが代償もある。</p>
+<h2>ボスカードを挿す</h2>
 <div id="bcard"></div>
 <h2>カードを挿す</h2>
 <p class="note">カード→装備の順にえらび、最後に確認してから挿す。挿したカードは外せない。</p>
@@ -575,7 +580,7 @@ const SE={
 /* ---------- セーブ ---------- */
 const DEF={inv:[],eq:{weapon:0,hand:0,head:0,body:0,feet:0},tech:{},clr:0,best:{},uid:1,gotU:0,job:'',jobs:{},pas:{},cards:{},bcards:{},album:{},bc:'',allies:[],party:[],secret:0,tut:0,hints:{},book:{},rew:{},maps:0,hidden:{},daily:{},shop:null,teq:{},sup:{},ending:0,abOpen:1,abBest:0,abT:{},ap:0,pg:{},st:{jd:0,streak:0,p5:0},unl:[],mat:{iron:0,gem:0,soul:0},ext:[],extOn:''};
 let S,ST,selL=1,dbgSt='';
-function load(){try{S=JSON.parse(localStorage.getItem('pq4-save'))}catch(e){S=null}if(!S||!S.eq)S=JSON.parse(JSON.stringify(DEF));S.eq=Object.assign({},DEF.eq,S.eq);S.tech=S.tech||{};S.best=S.best||{};S.inv=S.inv||[];S.jobs=S.jobs||{};S.pas=S.pas||{};for(const k of ['cards','bcards','album'])S[k]=S[k]||{};S.bc=S.bc||'';S.allies=S.allies||[];S.party=S.party||[];S.mat=Object.assign({iron:0,gem:0,soul:0},S.mat);S.ext=S.ext||[];S.extOn=S.extOn||'';S.secret=S.secret||0;S.hints=S.hints||{};S.book=S.book||{};S.rew=S.rew||{};S.maps=S.maps||0;S.hidden=S.hidden||{};S.daily=S.daily||{};S.bounty=S.bounty||{};S.goals=S.goals||{};S.ach=S.ach||{};S.st=S.st||{};S.teq=S.teq||{};S.sup=S.sup||{};S.abOpen=S.abOpen||1;S.abT=S.abT||{};S.pg=S.pg||{};S.ap=S.ap||0;S.st=Object.assign({jd:0,streak:0,p5:0},S.st);S.unl=S.unl||[];S.job=S.job||'';if(!S.inv.length&&S.uid===1){}}
+function load(){try{S=JSON.parse(localStorage.getItem('pq4-save'))}catch(e){S=null}if(!S||!S.eq)S=JSON.parse(JSON.stringify(DEF));S.eq=Object.assign({},DEF.eq,S.eq);S.tech=S.tech||{};S.best=S.best||{};S.inv=S.inv||[];S.jobs=S.jobs||{};S.pas=S.pas||{};for(const k of ['cards','bcards','album'])S[k]=S[k]||{};S.bc=S.bc||'';S.allies=S.allies||[];S.party=S.party||[];S.mat=Object.assign({iron:0,gem:0,soul:0},S.mat);S.ext=S.ext||[];S.extOn=S.extOn||'';S.secret=S.secret||0;S.hints=S.hints||{};S.book=S.book||{};S.rew=S.rew||{};S.maps=S.maps||0;S.hidden=S.hidden||{};S.daily=S.daily||{};S.bounty=S.bounty||{};S.goals=S.goals||{};S.bc='';S.ach=S.ach||{};S.st=S.st||{};S.teq=S.teq||{};S.sup=S.sup||{};S.abOpen=S.abOpen||1;S.abT=S.abT||{};S.pg=S.pg||{};S.ap=S.ap||0;S.st=Object.assign({jd:0,streak:0,p5:0},S.st);S.unl=S.unl||[];S.job=S.job||'';if(!S.inv.length&&S.uid===1){}}
 function save(){try{localStorage.setItem('pq4-save',JSON.stringify(S))}catch(e){}}
 
 /* ---------- 装備 ---------- */
@@ -617,7 +622,7 @@ function gen(rar,L){const sl=SLOTS[RI(0,SLOTS.length-1)][0],t=Math.min(2,RI(0,1)
  baseSt(it,sl,t,L);
  if(rar===1){const a=AFX[RI(0,3)],[lo,hi]=(a[0]==='atk'?SCF:SCP)(a[2],a[3]),v=RV(lo,hi);it[a[0]]=(it[a[0]]||0)+v;it.af=a[0];it.afv=v;addRg(it,a[0],lo,hi);n=a[1]+n}it.n=n;dressItem(it,rar);if(rar>=1&&Math.random()<.3)rollTA(it);return it}
 function mkSet(sk,L){const own=S.inv.filter(i=>i.set===sk).map(i=>i.slot),miss=SETSL.filter(s=>!own.includes(s)),sl=(miss.length?miss:SETSL)[RI(0,(miss.length?miss:SETSL).length-1)],t=Math.min(2,1+Math.floor(L/3)),it={slot:sl,rar:2,set:sk,u:S.uid++,cs:1,n:SET[sk].n+'の'+SETPN[sl]};baseSt(it,sl,t,L);return it}
-function desc(it){const p=[];if(it.dp)p.push('【深さ'+it.dp+'】');if(it.slot==='weapon'&&it.wt&&it.wt!=='any'&&!(job().wt===it.wt)){const js=JK.filter(j=>JOBS[j].wt===it.wt).map(j=>JOBS[j].n);if(js.length)p.push('【'+js.join('・')+'の武器】')}if(it.atk)p.push('攻撃+'+it.atk+rgS(it,'atk'));if(it.hp)p.push('HP+'+it.hp+rgS(it,'hp'));if(it.crit)p.push('会心+'+it.crit+'%'+rgS(it,'crit'));if(it.area)p.push('範囲+'+it.area+'%'+rgS(it,'area'));if(it.spd)p.push('速さ+'+it.spd+'%'+rgS(it,'spd'));if(it.def)p.push('守り+'+it.def+'%'+rgS(it,'def'));if(it.luck)p.push('幸運+'+it.luck+'%'+rgS(it,'luck'));if(it.vamp)p.push('倒すとHP+'+it.vamp+rgS(it,'vamp'));if(it.tas)for(const a of it.tas)p.push(taDesc(a));if(it.tr)p.push(trDesc(it));if(it.lg)p.push('伝説：与えるダメージ+15%');if(it.set)p.push(SET[it.set].n+'セット'+(SET[it.set].job?'（'+JOBS[SET[it.set].job].n+'専用）':''));if(it.d)p.push(it.d);if(it.cs){const cc=it.cards||[];p.push('カード'+cc.map(c=>'['+ENN[c]+']').join('')+'◇'.repeat(it.cs-cc.length))}return p.join('　')}
+function desc(it){const p=[];if(it.dp)p.push('【深さ'+it.dp+'】');if(it.slot==='weapon'&&it.wt&&it.wt!=='any'&&!(job().wt===it.wt)){const js=JK.filter(j=>JOBS[j].wt===it.wt).map(j=>JOBS[j].n);if(js.length)p.push('【'+js.join('・')+'の武器】')}if(it.atk)p.push('攻撃+'+it.atk+rgS(it,'atk'));if(it.hp)p.push('HP+'+it.hp+rgS(it,'hp'));if(it.crit)p.push('会心+'+it.crit+'%'+rgS(it,'crit'));if(it.area)p.push('範囲+'+it.area+'%'+rgS(it,'area'));if(it.spd)p.push('速さ+'+it.spd+'%'+rgS(it,'spd'));if(it.def)p.push('守り+'+it.def+'%'+rgS(it,'def'));if(it.luck)p.push('幸運+'+it.luck+'%'+rgS(it,'luck'));if(it.vamp)p.push('倒すとHP+'+it.vamp+rgS(it,'vamp'));if(it.tas)for(const a of it.tas)p.push(taDesc(a));if(it.tr)p.push(trDesc(it));if(it.lg)p.push('伝説：与えるダメージ+15%');if(it.set)p.push(SET[it.set].n+'セット'+(SET[it.set].job?'（'+JOBS[SET[it.set].job].n+'専用）':''));if(it.d)p.push(it.d);if(it.cs){const cc=it.cards||[];p.push('カード'+cc.map(c=>'['+ENN[c]+']').join('')+'◇'.repeat(it.cs-cc.length))}if(it.bc)p.push('ボスカード['+(ENN[it.bc]||ET[it.bc].n)+']');return p.join('　')}
 const find=u=>S.inv.find(i=>i.u===u);
 /* パッシブ：ジョブごとに6つ。レベルで開放し、4つまで付けられる */
 const PASS={
@@ -1176,7 +1181,7 @@ const cardDesc=k=>{const f=CARD[k],p=[];if(f.atk)p.push('攻撃+'+f.atk);if(f.hp
 const bcOn=k=>ST&&ST.bc===k;
 function slotRoll(){const r=Math.random();return r<.5?0:r<.8?1:r<.93?2:r<.98?3:4}
 function cardFx(s){for(const[sl]of SLOTS){const it=find(S.eq[sl]);if(!it||!it.cards)continue;for(const c of it.cards){const f=CARD[c];if(!f)continue;s.atk+=f.atk||0;s.hp+=f.hp||0;s.crit+=f.crit||0;s.area+=f.area||0;s.spd+=f.spd||0;s.def+=f.def||0}}
- const b=S.bc&&BCARD[S.bc];s.bc=b?b.k:'';if(s.bc==='twin')s.hp=Math.round(s.hp*.5);if(s.bc==='frost')s.hp=Math.round(s.hp*.7)}
+ const bk=activeBC(),b=bk&&BCARD[bk];s.bc=b?b.k:'';if(s.bc==='twin')s.hp=Math.round(s.hp*.5);if(s.bc==='frost')s.hp=Math.round(s.hp*.7)}
 function cardRoll(e){if(e.d.boss){const t=Math.min(1,(G.L-1)/14),p=1/600+(1/200-1/600)*t;if(BCARD[e.type]&&Math.random()<p*G.cardBoost)gotCard(e.type,1,e);return}
  if(CARD[e.type]&&Math.random()<(e.d.elite?1/300:1/1500)*G.cardBoost)gotCard(e.type,0,e)}
 function gotCard(k,boss,e){hint('card');const box=boss?S.bcards:S.cards;box[k]=(box[k]||0)+1;S.album[k]=(S.album[k]||0)+1;G.cardShow={k,boss,t:0,x:e?e.x:G.P.x,y:e?e.y:G.P.y};SE.drop(3);save()}
@@ -1903,7 +1908,7 @@ function campEq(){if(S.seenU===undefined)S.seenU=S.uid;campRec();campTA();
  const nNew=all.filter(i=>i.u>sv).length;$('#eqNew').textContent=nNew?`新しく手に入れた装備が ${nNew} 個ある（NEW）`:'';
  $('#inv').innerHTML=L.length?L.slice(0,eqShow).map(i=>{const cur=find(S.eq[i.slot]),ok=canWear(i),better=ok&&iScore(i)>iScore(cur),sel=eqSel===i.u;
   return`<div class="it eqrow${i.lock?' lockd':''}${sel?' open':''}"><button class="eqm" data-isel="${i.u}"><span class="sl">${SLN(i.slot)}</span><span style="flex:1;min-width:0"><span class="nm" style="color:${RCL[i.rar]}">${i.u>sv?'<b class="new">NEW</b>':''}${better?'<b class="upb">↑ 強い</b>':''}${esc(i.n)}</span><span class="ds">${esc(desc(i))}</span>${diffHtml(i)}<span class="more">${sel?'▲ とじる':'▼ ロック・分解'}</span></span></button>${ok?`<button class="eqb" data-ieq="${i.u}">装備<br>する</button>`:'<span class="eqx">この<br>ジョブは<br>不可</span>'}</div>`+
-  (sel?`<div class="acts"><div class="row2" style="margin-top:0"><button data-ilk="${i.u}">${i.lock?'ロックを外す':'ロックする（分解されなくなる）'}</button><button class="${eqArm===i.u?'warn':''}" data-isv="${i.u}"${i.lock?' disabled':''}>${i.lock?'ロック中は分解できない':eqArm===i.u?'もう一度押すと分解する':'分解する（'+salvTxt(i)+'）'}</button></div></div>`:'')}).join('')+(L.length>eqShow?`<button class="go2 ghost" data-more="1">もっと見る（あと${L.length-eqShow}個）</button>`:''):`<p class="note">${eqF==='all'?'まだ何も持っていない':'この部位の装備を持っていない'}</p>`}
+  (sel?`<div class="acts"><div class="row2" style="margin-top:0"><button data-ilk="${i.u}">${i.lock?'ロックを外す':'ロックする（分解されなくなる）'}</button><button class="${eqArm===i.u?'warn':''}" data-isv="${i.u}"${i.lock?' disabled':''}>${i.lock?'ロック中は分解できない':eqArm===i.u?'もう一度押すと分解する':'分解する（'+salvTxt(i)+'）'}</button></div>${eqCardsH(i)}</div>`:'')}).join('')+(L.length>eqShow?`<button class="go2 ghost" data-more="1">もっと見る（あと${L.length-eqShow}個）</button>`:''):`<p class="note">${eqF==='all'?'まだ何も持っていない':'この部位の装備を持っていない'}</p>`}
 function eqClick(b){const d=b.dataset;if(recClick(b))return 1;
  if(d.eqf||d.eqf2){const s=d.eqf||d.eqf2;eqF=d.eqf&&eqF===s?'all':s;eqSel=0;eqShow=30;eqArm=0;if(d.eqf)setTimeout(()=>{const t=$('#eqFil');if(t)t.scrollIntoView({behavior:'smooth',block:'start'})},30);return 1}
  if(d.eqs){eqSort=d.eqs;eqShow=30;return 1}
@@ -2450,6 +2455,37 @@ GOALS.push(['g_shin','真・魔王をたおす',()=>(S.st&&S.st.shin||0)>=1]);
 /* 拠点を開くたびに更新 */
 {const _camp=camp;camp=function(){const r=_camp.apply(this,arguments);try{campMusic();campStatsTitle();const ea=$('#endAgain');if(ea&&S.trueEnd&&!$('#trueAgain'))ea.insertAdjacentHTML('afterend','<button id="trueAgain">真のエンディングをもう一度見る</button>')}catch(e){console.error(e)}return r}}
 setTimeout(titleScreenTitle,0);
+/* ===== ボスカードは装備に挿して使う（1つの装備に1枚。効くのは付けている装備の1枚だけ） ===== */
+function activeBC(){for(const[sl]of SLOTS){const it=find(S.eq[sl]);if(it&&it.bc&&BCARD[it.bc])return it.bc}return''}
+let bSel='',bTgt=0;
+function campCards(){const own=Object.keys(S.bcards).filter(k=>S.bcards[k]>0),eqs=SLOTS.map(([s])=>find(S.eq[s])).filter(Boolean),act=activeBC(),actIt=eqs.find(i=>i.bc===act);
+ if(bSel&&!(S.bcards[bSel]>0)){bSel='';bTgt=0}
+ let h=act?`<p class="bcnow">いま効いているボスカード：<b>${cardName(act)}</b>（${esc(actIt.n)}）<br><small>${BCARD[act].d}／<span style="color:#d04040">代償：${BCARD[act].dd}</span></small></p>`:'<p class="note" style="margin:0 0 6px">いま効いているボスカードはない。</p>';
+ h+=own.length?`<p class="step">① 挿すボスカードをえらぶ</p><div class="cchips">${own.map(k=>`<button class="${bSel===k?'sel':''} bcc" data-bsel="${k}"><b>${cardName(k)}</b>×${S.bcards[k]}<small>${BCARD[k].d}<br><span style="color:#d04040">代償：${BCARD[k].dd}</span></small></button>`).join('')}</div>`:'<p class="note">挿せるボスカードを持っていない。ボスがごくまれに落とす。</p>';
+ if(bSel){h+=`<p class="step">② 挿す装備をえらぶ（付けている装備）</p>`+(eqs.length?eqs.map(it=>`<button class="it${bTgt===it.u?' open':''}" data-btgt="${it.u}"><span class="sl">${SLN(it.slot)}</span><span style="flex:1;min-width:0"><span class="nm" style="color:${RCL[it.rar]}">${esc(it.n)}</span><span class="ds">${esc(desc(it))}</span></span><span class="tag">${it.bc?'ボス済':'あき'}</span></button>`+(bTgt===it.u?`<div class="acts warnbox"><p><b>${cardName(bSel)}</b>を<br><b>${esc(it.n)}</b> に挿します。</p><p class="lack">挿したボスカードは外せません。装備を分解するとカードもなくなります。${it.bc?'<br>この装備の '+cardName(it.bc)+' は消えます。':''}${act&&actIt!==it?'<br>ほかの装備の '+cardName(act)+' と同時には効きません（武器→手→頭→体→足の順で先のものだけ効く）。':''}</p><div class="row2"><button class="go2" data-bok="1">挿す</button><button class="go2 ghost" data-bno="1">やめる</button></div></div>`:'')).join(''):'<p class="note">装備を付けていない。</p>')}
+ $('#bcard').innerHTML=h;campCins();campAlbum()}
+document.addEventListener('click',e=>{const b=e.target.closest('#bcard button');if(!b)return;const d=b.dataset;e.stopPropagation();au();
+ if(d.bsel){bSel=bSel===d.bsel?'':d.bsel;bTgt=0;SE.pick()}
+ else if(d.btgt){bTgt=bTgt===+d.btgt?0:+d.btgt;SE.pick()}
+ else if(d.bno){bTgt=0}
+ else if(d.bok){const it=find(bTgt);if(it&&S.bcards[bSel]>0){it.bc=bSel;S.bcards[bSel]--;SE.lv();toast(cardName(bSel)+' を挿した');save()}bTgt=0;bSel=''}
+ camp()},true);
+/* ---------- 装備画面から、えらんだ装備にカードを挿す ---------- */
+let eqCard=0,eqCArm='';
+function eqCardsH(i){const free=(i.cs||0)-(i.cards||[]).length,own=Object.keys(S.cards).filter(k=>S.cards[k]>0),bown=Object.keys(S.bcards).filter(k=>S.bcards[k]>0);if(!(free>0&&own.length)&&!bown.length)return'';
+ let h=`<div class="row2"><button class="eqcb${eqCard===i.u?' sel':''}" data-eqcard="${i.u}">${eqCard===i.u?'カードをとじる':'カードを挿す'+(free>0?'（◇あと'+free+'）':'')}</button></div>`;if(eqCard!==i.u)return h;
+ h+='<div class="eqcards">';
+ if(free>0&&own.length)h+=`<p class="step">カード（◇に挿す）</p><div class="cchips">${own.map(k=>{const a=eqCArm===i.u+':c:'+k;return`<button class="${a?'warn':''}" data-eqc="${i.u}:c:${k}"><b>${a?'もう一度押すと挿す':cardName(k)}</b>×${S.cards[k]}<small>${cardDesc(k)}</small></button>`}).join('')}</div>`;
+ else if(own.length)h+='<p class="note">この装備には、あいた◇がない。</p>';
+ if(bown.length)h+=`<p class="step">ボスカード（1つの装備に1枚）${i.bc?'<small>　いまの '+cardName(i.bc)+' は消える</small>':''}</p><div class="cchips">${bown.map(k=>{const a=eqCArm===i.u+':b:'+k;return`<button class="bcc${a?' warn':''}" data-eqc="${i.u}:b:${k}"><b>${a?'もう一度押すと挿す':cardName(k)}</b>×${S.bcards[k]}<small>${BCARD[k].d}<br><span style="color:#d04040">代償：${BCARD[k].dd}</span></small></button>`}).join('')}</div>`;
+ return h+'<p class="note" style="margin:4px 0 0">挿したカードは外せない。装備を分解するとカードもなくなる。</p></div>'}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-eqcard],[data-eqc]');if(!b)return;e.stopPropagation();au();const d=b.dataset;
+ if(d.eqcard){eqCard=eqCard===+d.eqcard?0:+d.eqcard;eqCArm='';SE.pick();camp();return}
+ if(eqCArm!==d.eqc){eqCArm=d.eqc;SE.pick();camp();return}
+ const[u,t,k]=d.eqc.split(':'),it=find(+u);eqCArm='';
+ if(it&&t==='c'&&S.cards[k]>0&&(it.cards||[]).length<(it.cs||0)){it.cards=(it.cards||[]).concat(k);S.cards[k]--;SE.lv();toast(cardName(k)+' を挿した');save()}
+ if(it&&t==='b'&&S.bcards[k]>0){it.bc=k;S.bcards[k]--;SE.lv();toast(cardName(k)+' を挿した'+(Object.values(S.eq).includes(it.u)?'':'（付けると効く）'));save()}
+ calc();camp()},true);
 /* ---------- 拠点 ---------- */
 function jobCv(k){const f=frame(heroK(k),heroPal(k),3,.5),c=document.createElement('canvas');c.width=f.c.width;c.height=f.c.height;c.getContext('2d').drawImage(f.c,0,0);return c}
 function jobSel(){const o=$('#jobsel');o.hidden=false;$('#camp').hidden=true;
@@ -2471,9 +2507,6 @@ function camp(){bgm('camp');if(S.job){collCheck();if(!S.tut)setTimeout(showTut,3
  campTech()}
 $('#camp').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;au();{const cr=cardClick(b);if(cr===2)return;if(cr||eqClick(b)||allyClick(b)){camp();return}const ar=abyssClick(b);if(ar===2)return;if(b.dataset.tprev){au();startPreview(b.dataset.tprev);return}if(b.id==='tutOpen'){showTut();return}if(ar||smithClick(b)||bulkClick(b)||treeClick(b)||supClick(b)||techClick(b)||shopClick(b)){camp();return}}
  if(b.dataset.sp){au();startSp(b.dataset.sp);return}if(b.dataset.st!==undefined){dbgSt=b.dataset.st;camp()}else if(b.dataset.l){selL=+b.dataset.l;camp()}else if(b.dataset.un){S.eq[b.dataset.un]=0;save();camp()}else if(b.dataset.bc!==undefined){S.bc=S.bc===b.dataset.bc?'':b.dataset.bc;SE.pick();save();camp()}else if(b.dataset.cput){const[u,k]=b.dataset.cput.split(':'),it=find(+u);if(it&&S.cards[k]>0&&(it.cards||[]).length<it.cs){it.cards=(it.cards||[]).concat(k);S.cards[k]--;SE.lv();save();camp()}}else if(b.dataset.ally){const id=+b.dataset.ally,i=S.party.indexOf(id);if(i>=0)S.party.splice(i,1);else if(S.party.length<PMAX())S.party.push(id);else{SE.hurt();return}SE.pick();save();camp()}else if(b.dataset.pa){const k=b.dataset.pa,pl=pas(),def=PASS[S.job].find(q=>q[0]===k);if(jst().lv<def[3]){SE.hurt();return}const i=pl.indexOf(k);if(i>=0)pl.splice(i,1);else if(pl.length<pslot())pl.push(k);else{SE.hurt();return}SE.pick();save();camp()}else if(b.dataset.job){if(b.dataset.job!==S.job){setJob(b.dataset.job);SE.lv();camp()}}else if(b.dataset.eq){const it=find(+b.dataset.eq);if(it&&it.slot==='weapon'&&job().wt!=='any'&&wtOf(it)!==job().wt&&wtOf(it)!=='any'){SE.hurt();return}if(it){S.eq[it.slot]=it.u;save();SE.pick();camp()}}});
-function campCards(){const bk=Object.keys(S.bcards).filter(k=>S.bcards[k]>0);
- $('#bcard').innerHTML=bk.length?bk.map(k=>`<button class="pa${S.bc===k?' on':''}" data-bc="${k}"><span class="ck">${S.bc===k?'✓':''}</span><span><span class="nm" style="color:#b07800">${cardName(k)}</span><span class="ds" style="display:block;font-size:12px;color:var(--dim)">${BCARD[k].d}<br><span style="color:#ff9a9a">代償：${BCARD[k].dd}</span></span></span></button>`).join(''):'<p class="note">まだ持っていない。ボスがごくまれに落とす。</p>';
- campCins();campAlbum()}
 $('#dcard').onclick=()=>{const ks=Object.keys(CARD);for(let i=0;i<3;i++){const k=ks[RI(0,ks.length-1)];S.cards[k]=(S.cards[k]||0)+1;S.album[k]=(S.album[k]||0)+1}save();camp()};
 $('#dbcard').onclick=()=>{const ks=Object.keys(BCARD),k=ks[RI(0,ks.length-1)];S.bcards[k]=(S.bcards[k]||0)+1;S.album[k]=(S.album[k]||0)+1;save();camp()};
 $('#dally').onclick=()=>{const ks=Object.keys(ENN),t=ks[RI(0,ks.length-1)],a={t,lv:1,xp:0,cap:rollCap(),id:S.uid++};S.allies.push(a);if(S.party.length<PMAX())S.party.push(a.id);save();camp()};
