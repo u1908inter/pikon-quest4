@@ -130,7 +130,7 @@ const ACH=[
 const achN=()=>nk(S.ach);
 function achCheck(c){const got=[];for(const a of ACH){if(S.ach[a[0]])continue;let ok=false;try{ok=!!a[3](c)}catch(_){}if(ok){S.ach[a[0]]=1;got.push(a[1])}}if(got.length)save();return got}
 function campAch(){const o=$('#ach');if(!o)return;const n=achN();
- const op=o.querySelector('details')&&o.querySelector('details').open;o.innerHTML=`<details class="achd"${op?' open':''}><summary class="achn">達成 <b>${n}</b>／${ACH.length}　<small>タップで一覧</small></summary><div class="achg">${ACH.map(a=>{const on=S.ach[a[0]];return`<div class="ac${on?' on':''}"><b>${on?'★ ':''}${a[1]}</b><small>${a[2]}</small></div>`}).join('')}</div></details>`}
+ const op=o.querySelector('details')&&o.querySelector('details').open;o.innerHTML=`<details class="achd"${op?' open':''}><summary class="achn">達成 <b>${n}</b>／${ACH.length}　<small>タップで一覧</small></summary><p class="ttlnow">称号：<b>${titleOf()||'なし'}</b>　<small>達成した実績をタップすると称号にできる</small></p><div class="achg">${ACH.map(a=>{const on=S.ach[a[0]],sel=S.title===a[0];return on?`<button class="ac on${sel?' sel':''}" data-ttl="${a[0]}"><b>${sel?'👑 ':'★ '}${a[1]}</b><small>${a[2]}</small></button>`:`<div class="ac"><b>${a[1]}</b><small>${a[2]}</small></div>`}).join('')}</div></details>`}
 
 /* 数を数える（分解・鍛冶・合成） */
 {const _sv=salvage;salvage=function(it){S.st.sv=(S.st.sv||0)+1;return _sv(it)};

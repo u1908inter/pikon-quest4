@@ -9,9 +9,9 @@ const hasA=(e,k)=>e.aff&&e.aff.includes(k);
 /* 盾：JUST・ため攻撃・ぶつけた敵でまるごと削れる。ジャスト回避で3秒ひび割れ（どの攻撃でもまるごと）。叩き続けても12回で割れる */
 const SH_HITS=12;
 function shieldCrack(){const P=G.P;let n=0;for(const e of G.E){if(e.dead||!(e.sh>0)||Math.hypot(e.x-P.x,e.y-P.y)>170)continue;e.shCr=G.t+3;n++;part(e.x,e.y-e.r,10,'#ffffff',140,1);txt(e.x,e.y-e.r*2-14,'盾にひび！','#ffffff',12,1)}if(n){tone('triangle',1800,.08,.05,600);hint('shield')}}
-function shieldHit(e,amt,o){if(!(e.sh>0))return amt;const cr=e.shCr>G.t,full=cr||o.just||o.src==='wall'||o.src==='fly'||o.src==='chg'||o.src==='shatter',eff=full?1:.25;e.sh-=amt*eff;
- if(!full){e.shN=(e.shN||0)+1;if(e.shN>=SH_HITS)e.sh=0}
- if(e.sh>0){txt(e.x+R(-6,6),e.y-e.r*2-8,full?'盾-'+Math.round(amt):'盾 '+(SH_HITS-(e.shN||0)),'#9ccfff',full?12:9,.5);part(e.x,e.y-e.r,full?6:2,'#9ccfff',90,1);o.launch=false;return 0}
+function shieldHit(e,amt,o){if(!(e.sh>0))return amt;const cr=e.shCr>G.t,full=cr||o.just||o.src==='wall'||o.src==='fly'||o.src==='chg'||o.src==='shatter',sm=typeof SUMON!=='undefined'&&SUMON&&!full,eff=full?1:sm?.6:.25;e.sh-=amt*eff;
+ if(!full){e.shN=(e.shN||0)+(sm?2:1);if(e.shN>=SH_HITS)e.sh=0}
+ if(e.sh>0){txt(e.x+R(-6,6),e.y-e.r*2-8,full?'盾-'+Math.round(amt):'盾 '+(SH_HITS-(e.shN||0)),'#9ccfff',full?12:9,.5);part(e.x,e.y-e.r,full?6:2,'#9ccfff',90,1);o.launch=false;return sm?Math.max(1,Math.round(amt*.3)):0}
  const over=e.shN>=SH_HITS&&!full?amt:-e.sh/eff;e.sh=0;G.FX.push({k:'ring',x:e.x,y:e.y,t:0,d:.35,r:e.r*2.2});part(e.x,e.y-e.r,18,'#9ccfff',200,1);txt(e.x,e.y-e.r*2-20,'盾が割れた！','#9ccfff',13,1);tone('triangle',1400,.12,.06,300);G.stop=Math.max(G.stop,.06);return over}
 function affKill(e){const P=G.P;
  if(hasA(e,'split'))for(let i=0;i<2;i++){const c=spawn(e.type,e.x+(i?14:-14),e.y+R(-6,6));c.mini=1;c.max=c.hp=Math.round(e.max*.3);c.r=e.r*.72;c.scm=.72;c.vx=(i?1:-1)*160;c.vy=R(-60,60);c.aff=null;c.sh=0;txt(e.x,e.y-40,'分裂！','#9be15d',12,.8)}

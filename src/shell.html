@@ -266,6 +266,19 @@ button.acell{text-align:left;font:inherit;font-size:11px;cursor:pointer;display:
 .spb2{display:flex;flex-direction:column;gap:3px;width:100%;text-align:left;margin-bottom:10px;padding:12px 14px;border:2px solid var(--ink);background:var(--card);color:var(--ink);font:inherit;box-shadow:4px 4px 0 var(--ink);cursor:pointer;border-left:8px solid var(--sc,#999)}
 .spb2.map{--sc:#f5b800}.spb2.daily{--sc:#c070ff}.spb2.secret{--sc:#ffd34e}
 .spb2.bounty{--sc:#e8352b}
+.spb2.shin{--sc:#7a1a4a;background:linear-gradient(135deg,#2a1030,#120818);color:#f2ede4}.spb2.shin .spd{color:#c8b8d8}.spb2.shin .spg{color:#ffd34e}.spb2.shin .sph2 em{color:#ff8ab0}
+.mr{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.mr .mt{display:flex;align-items:center;gap:10px;padding:9px 12px;border:2px solid var(--ink);background:var(--card);color:var(--ink);font:inherit;box-shadow:3px 3px 0 var(--ink);text-align:left}
+.mr .mt span{font-family:'Dela Gothic One',sans-serif;font-size:13px;color:var(--dim)}.mr .mt b{flex:1;font-size:14px}.mr .mt em{font-style:normal;font-size:12px;font-weight:800;color:var(--ac)}
+.mr .mt.pl{background:var(--ink);color:var(--paper)}.mr .mt.pl em{color:#ffd34e}.mr .mt:disabled{opacity:.45;box-shadow:none}
+#jobInfo .alt{display:flex;align-items:center;gap:6px;margin-top:8px;padding-top:8px;border-top:1px dashed #c8bfae;font-size:12px;font-weight:800}
+#jobInfo .alt span{margin-right:4px}#jobInfo .alt small{font-weight:700;color:var(--dim)}
+#jobInfo .alt button{padding:5px 12px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);font:inherit;font-size:12px;font-weight:800;box-shadow:2px 2px 0 var(--ink)}#jobInfo .alt button.sel{background:var(--ink);color:var(--paper)}
+#stats .ttl{display:block;width:100%;font-weight:800;color:#b07800}
+.tttl{position:relative;margin:-4px 0 12px;font:800 14px 'M PLUS Rounded 1c',sans-serif;color:#b07800;letter-spacing:.08em}
+.tttl[hidden]{display:none}
+.ttlnow{margin:0 0 8px;font-size:13px}.ttlnow b{color:#b07800}.ttlnow small{font-size:11px;color:var(--dim)}
+.achg button.ac{font:inherit;text-align:left;cursor:pointer;background:var(--card)}.achg .ac.sel{background:#fff3c4;border-color:#b07800;box-shadow:2px 2px 0 #b07800}
 .goals .gh{display:flex;align-items:center;gap:8px;margin-bottom:6px}.goals .gh b{font-size:16px}.goals .gh span{font-size:12px;font-weight:800;color:var(--dim);flex:1}
 .goals .gh button,.goals .gi button{padding:5px 10px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);font:inherit;font-size:12px;font-weight:800;box-shadow:2px 2px 0 var(--ink)}
 .goals .gh .gall,.goals .gi.ok button{background:#f5b800;color:#15131a}
@@ -434,8 +447,10 @@ div.spb2.map.off{opacity:1}
 </section>
 <section data-t="etc" hidden>
 <p class="tabnote">実績、遊び方の説明と設定、試作用の便利なボタン。</p>
-<h2>実績</h2>
+<h2>実績と称号</h2>
 <div id="ach"></div>
+<h2>音楽室</h2>
+<div id="music"></div>
 <h2>遊び方</h2>
 <button id="tutOpen" class="tutb">はじめての方へ（説明をもう一度見る）</button>
 <details><summary>あそびかた</summary>
@@ -464,7 +479,7 @@ JUST とジャスト回避のあとは「ひらめき」やすい。技は U・I
 <div id="res" class="ov res" hidden></div>
 <div id="jobsel" class="ov" hidden></div>
 </div>
-<div id="title"><div class="tbg"></div><p class="tk">PIKON QUEST</p><h1 class="tth">ピコーン・<br>クエスト<span>4</span></h1><canvas id="titleCv" width="176" height="200"></canvas><p class="tap">タップしてはじめる</p><p class="tf">つくった人：u1908inter　ver.__BUILD__</p></div>
+<div id="title"><div class="tbg"></div><p class="tk">PIKON QUEST</p><h1 class="tth">ピコーン・<br>クエスト<span>4</span></h1><canvas id="titleCv" width="176" height="200"></canvas><p id="tTitle" class="tttl" hidden></p><p class="tap">タップしてはじめる</p><p class="tf">つくった人：u1908inter　ver.__BUILD__</p></div>
 <script>
 /*@@JS@@*/
 </script>
