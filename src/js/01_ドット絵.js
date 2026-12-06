@@ -51,5 +51,5 @@ function frame(k,p,s,yaw,ph){ph=WALK[k]?(ph||0):0;const i=((Math.round(yaw/TAU*N
  const o=document.createElement('canvas');o.width=W;o.height=H;const ox2=o.getContext('2d'),sil=document.createElement('canvas');sil.width=W;sil.height=H;const sx=sil.getContext('2d');sx.drawImage(c,0,0);sx.globalCompositeOperation='source-in';sx.fillStyle='rgba(12,6,22,.92)';sx.fillRect(0,0,W,H);
  for(const [dx,dy] of [[-2,0],[2,0],[0,-2],[0,2]])ox2.drawImage(sil,dx,dy);ox2.drawImage(c,0,0);
  return FR[key]={c:o,ax:ox,ay:oy,hh:12*CP*u}}
-function put(k,p,x,y,s,flip,rot,yaw,m,ph,sq){const f=frame(k,p,s,yaw||0,ph);g.save();g.translate(x,y);if(m&&m!==1)g.scale(m,m);if(sq&&sq!==1)g.scale(1/Math.sqrt(sq),sq);if(rot){g.translate(0,-f.hh/4);g.rotate(rot);g.translate(0,f.hh/4)}if(flip)g.scale(-1,1);g.drawImage(f.c,-f.ax/2,-f.ay/2,f.c.width/2,f.c.height/2);g.restore()}
+function put(k,p,x,y,s,flip,rot,yaw,m,ph,sq){const f=frame(k,p,s,yaw||0,ph);g.save();g.translate(x,y);if(m&&m!==1)g.scale(m,m);if(sq&&sq!==1)g.scale(1/Math.sqrt(sq),sq);if(rot){g.translate(0,-f.hh/4);g.rotate(rot);g.translate(0,f.hh/4)}if(flip)g.scale(-1,1);if(SMOOTH&&!(S&&S.fxLo)){g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high'}g.drawImage(f.c,-f.ax/2,-f.ay/2,f.c.width/2,f.c.height/2);g.restore()}
 

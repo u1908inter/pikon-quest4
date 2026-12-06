@@ -545,7 +545,7 @@ function frame(k,p,s,yaw,ph){ph=WALK[k]?(ph||0):0;const i=((Math.round(yaw/TAU*N
  const o=document.createElement('canvas');o.width=W;o.height=H;const ox2=o.getContext('2d'),sil=document.createElement('canvas');sil.width=W;sil.height=H;const sx=sil.getContext('2d');sx.drawImage(c,0,0);sx.globalCompositeOperation='source-in';sx.fillStyle='rgba(12,6,22,.92)';sx.fillRect(0,0,W,H);
  for(const [dx,dy] of [[-2,0],[2,0],[0,-2],[0,2]])ox2.drawImage(sil,dx,dy);ox2.drawImage(c,0,0);
  return FR[key]={c:o,ax:ox,ay:oy,hh:12*CP*u}}
-function put(k,p,x,y,s,flip,rot,yaw,m,ph,sq){const f=frame(k,p,s,yaw||0,ph);g.save();g.translate(x,y);if(m&&m!==1)g.scale(m,m);if(sq&&sq!==1)g.scale(1/Math.sqrt(sq),sq);if(rot){g.translate(0,-f.hh/4);g.rotate(rot);g.translate(0,f.hh/4)}if(flip)g.scale(-1,1);g.drawImage(f.c,-f.ax/2,-f.ay/2,f.c.width/2,f.c.height/2);g.restore()}
+function put(k,p,x,y,s,flip,rot,yaw,m,ph,sq){const f=frame(k,p,s,yaw||0,ph);g.save();g.translate(x,y);if(m&&m!==1)g.scale(m,m);if(sq&&sq!==1)g.scale(1/Math.sqrt(sq),sq);if(rot){g.translate(0,-f.hh/4);g.rotate(rot);g.translate(0,f.hh/4)}if(flip)g.scale(-1,1);if(SMOOTH&&!(S&&S.fxLo)){g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high'}g.drawImage(f.c,-f.ax/2,-f.ay/2,f.c.width/2,f.c.height/2);g.restore()}
 
 /* ---------- 音 ---------- */
 let AC=null,M=null;const thr={};
@@ -952,7 +952,7 @@ function update(dt){const P=G.P;G.t+=dt;if(G.fade){roomFade(dt);return}previewUp
  const[ix,iy]=inputVec();P.dcd-=dt;P.inv-=dt;P.cd[0]-=dt;P.cd[1]-=dt;
  if(P.dash>0){P.dash-=dt;const sp=P.thrust?820:540;P.x+=P.dx*sp*dt;P.y+=P.dy*sp*dt;if(Math.random()<.8)G.PT.push({x:P.x,y:P.y-12,vx:0,vy:0,t:0,d:.25,c:P.thrust?'#ffd34e':'#7fe0ff',s:4,gl:1,ghost:1});
   if(P.thrust){for(const e of G.E){if(e.dead||P.hitT.has(e))continue;if(Math.hypot(e.x-P.x,e.y-P.y)<26+e.r){P.hitT.add(e);if(P.steal)stealFrom(e);damage(e,ST.atk*3*P.thrust,{kx:P.dx*640,ky:P.dy*640,launch:true,src:'tech'});G.stop=Math.max(G.stop,.04);G.shake=Math.max(G.shake,4)}}if(P.dash<=0){P.thrust=0;P.steal=0}}}
- else if(!G.end||G.end.k==='clear'){const sp=118*(1+ST.spd/100)*(bcOn('time')?.5:1)*(G.t-P.sw<.18?.35:1)*(P.dang||P.jump?0:1)*(G.t<(P.spdT||0)?1+(P.spdB||0):1)*((P.chg||0)>.15?.45:1);P.x+=ix*sp*dt+P.kx*dt;P.y+=iy*sp*dt+P.ky*dt;P.wd=(P.wd||0)+Math.hypot(ix,iy)*sp*dt/34;if(ix||iy){if(G.t-P.sw>.25)P.face=Math.atan2(iy,ix)}}
+ else if(!G.end||G.end.k==='clear'){const sp=118*(1+ST.spd/100)*(bcOn('time')?.5:1)*(G.t-P.sw<.18?.35:1)*(P.dang||P.jump?0:1)*(G.t<(P.spdT||0)?1+(P.spdB||0):1)*((P.chg||0)>.15?.45:1);const ea=1-Math.exp(-dt*24);P.mvx=(P.mvx||0)+(ix*sp-(P.mvx||0))*ea;P.mvy=(P.mvy||0)+(iy*sp-(P.mvy||0))*ea;P.x+=P.mvx*dt+P.kx*dt;P.y+=P.mvy*dt+P.ky*dt;P.wd=(P.wd||0)+Math.hypot(P.mvx,P.mvy)*dt/34;if(ix||iy){if(G.t-P.sw>.25)P.face=Math.atan2(iy,ix)}}
  if(hasP('saisei')&&!G.end&&P.hp<P.max){P.rg=(P.rg||0)+P.max*.01*dt;if(P.rg>=1){const a=Math.floor(P.rg);P.rg-=a;P.hp=Math.min(P.max,P.hp+a)}}P.kx*=Math.pow(.001,dt);P.ky*=Math.pow(.001,dt);
  P.x=Math.min(A.x1-10,Math.max(A.x0+10,P.x));P.y=Math.min(A.y1-6,Math.max(A.y0+12,P.y));
  // 雷（回避の跡）
@@ -1081,7 +1081,7 @@ function draw(rdt){rt+=rdt;rdtH=rdt;g.setTransform(SC,0,0,SC,0,0);g.imageSmoothi
  // 光と影
  const[hx,hy]=pj(P.x,P.y);const vg=g.createRadialGradient(hx,hy-20,50,hx,hy-20,Math.max(LW,LH)*.75);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,TH.vg);g.fillStyle=vg;g.fillRect(-20,-20,LW+40,LH+40);grade();justFlash(rdt);
  // 文字
- const HB=heroBox();g.textAlign='center';for(const t of G.TX){t.t+=rdt;const p=t.t/t.d;if(p>1){t.dead=1;continue}const[x,y]=pj(t.x,t.y);const yy=y-p*22,pop=p<.15?1+(.15-p)*4:1;g.font=Math.round(t.z*pop)+"px 'Dela Gothic One',sans-serif";g.globalAlpha=(p>.7?(1-p)/.3:1)*(hitHB(HB,x-g.measureText(t.s).width/2,yy-t.z*pop,x+g.measureText(t.s).width/2,yy+3)?.28:1);g.fillStyle='#000';g.fillText(t.s,x+1,yy+1);g.fillStyle=t.c;g.fillText(t.s,x,yy)}g.globalAlpha=1;G.TX=G.TX.filter(t=>!t.dead);
+ const HB=heroBox();g.textAlign='center';for(const t of G.TX){t.t+=rdt;const p=t.t/t.d;if(p>1){t.dead=1;continue}const[x,y]=pj(t.x,t.y);const yy=y-(1-(1-p)*(1-p))*26,pop=p<.15?1+(.15-p)*4:1;g.font=Math.round(t.z*pop)+"px 'Dela Gothic One',sans-serif";g.globalAlpha=(p>.7?(1-p)/.3:1)*(hitHB(HB,x-g.measureText(t.s).width/2,yy-t.z*pop,x+g.measureText(t.s).width/2,yy+3)?.28:1);g.fillStyle='#000';g.fillText(t.s,x+1,yy+1);g.fillStyle=t.c;g.fillText(t.s,x,yy)}g.globalAlpha=1;G.TX=G.TX.filter(t=>!t.dead);
  g.restore();
  hud(rdt);drawHint();drawFade()}
 function torches(){if(TH.back!=='brick')return;g.save();g.globalCompositeOperation='lighter';for(const tx of torchX()){const wy=wyB(tx)-WH;const f=1+Math.sin(rt*13+tx)*.08+Math.sin(rt*7.3+tx)*.06,r=46*f;const gr=g.createRadialGradient(tx,wy+12,0,tx,wy+12,r);gr.addColorStop(0,TH.light===2?'rgba(255,80,40,.6)':'rgba(255,170,70,.55)');gr.addColorStop(1,'rgba(255,120,30,0)');g.fillStyle=gr;g.beginPath();g.arc(tx,wy+12,r,0,TAU);g.fill();g.fillStyle='#ffd27a';g.fillRect(tx-2,wy+7+Math.sin(rt*20+tx),4,6);g.fillStyle='#fff3c0';g.fillRect(tx-1,wy+10,2,3)}g.restore()}
@@ -1164,9 +1164,9 @@ function heroBox(){const P=G.P,[x,y,k]=pj(P.x,P.y);return[x-16*k,y-46*k,x+16*k,y
 const hitHB=(b,x0,y0,x1,y1)=>x0<b[2]&&x1>b[0]&&y0<b[3]&&y1>b[1];
 /* ---------- ループ ---------- */
 let last=0;
-function loop(ts){requestAnimationFrame(loop);const dt=Math.min(.033,(ts-last)/1000||0);last=ts;
+function loop(ts){requestAnimationFrame(loop);FRB=0;const dt=Math.min(.033,(ts-last)/1000||0);last=ts;
  pauseBtn();if(G){if(G.cardShow||G.pause||G.hintP){}else if(G.stop>0)G.stop-=dt;else{const s=G.slow>0?.3:1;if(G.slow>0)G.slow-=dt;update(dt*s)}}
- draw(dt);if(!G&&S&&S.job&&!$('#camp').hidden)drawShow()}
+ draw(dt);warmStep();if(!G&&S&&S.job&&!$('#camp').hidden)drawShow()}
 const hcv=$('#heroCv'),hg=hcv.getContext('2d');
 function drawShow(){const f=frame(heroK(),heroPal(),3,rt*.9);hg.setTransform(1,0,0,1,0,0);hg.clearRect(0,0,hcv.width,hcv.height);hg.imageSmoothingEnabled=false;const sc=Math.min(hcv.width/(f.c.width/2),hcv.height/(f.c.height/2))*.74,w=f.c.width/2*sc,h=f.c.height/2*sc;hg.drawImage(f.c,(hcv.width-w)/2,hcv.height-h+Math.sin(rt*2)*3,w,h)}
 
@@ -2523,6 +2523,22 @@ function drawSpark(f,p){const[x,y,k]=pj(f.x,f.y),yy=y-f.h*k;g.save();g.lineCap='
 /* 設定 */
 document.addEventListener('click',e=>{if(!e.target.closest('#fxT'))return;S.fxLo=!S.fxLo;save();$('#fxT').textContent='画面の演出：'+(S.fxLo?'軽め':'きれい')});
 {const _camp=camp;camp=function(){const r=_camp.apply(this,arguments);const b=$('#fxT');if(b)b.textContent='画面の演出：'+(S.fxLo?'軽め':'きれい');return r}}
+/* ===== 動きのなめらかさ ===== */
+var SMOOTH=true,FRB=0;
+/* 絵を初めて作るとカクつくので、1コマで絵作りに使うのは約3ミリ秒まで。足りないときは近い向きの絵で代用する */
+{const _fr=frame;frame=function(k,p,s,yaw,ph){const php=WALK[k]?(ph||0):0,i=((Math.round((yaw||0)/TAU*NF)%NF)+NF)%NF,b=k+'|'+p+'|'+s+'|';
+ const hit=FR[b+i+'|'+php];if(hit)return hit;
+ if(FRB>=3){for(let d=1;d<=8;d++){for(const j of[i+d,i-d]){const f=FR[b+((j%NF)+NF)%NF+'|'+php];if(f){WQ.push([k,p,s,yaw,ph]);return f}}}
+  for(let q=0;q<NPH;q++){const f=FR[b+i+'|'+q];if(f)return f}}
+ const t0=performance.now(),r=_fr(k,p,s,yaw,ph);FRB+=performance.now()-t0;return r}}
+/* 出撃の前後のすきまに、よく使う絵を先に作っておく */
+const WQ=[];
+function warmStep(){}
+const ric=window.requestIdleCallback||(f=>setTimeout(()=>f({timeRemaining:()=>6}),50));
+(function idle(dl){let n=0;while(WQ.length&&dl.timeRemaining()>3&&n<8){const[k,p,s,yaw,ph]=WQ.shift();const php=WALK[k]?(ph||0):0,i=((Math.round((yaw||0)/TAU*NF)%NF)+NF)%NF;if(!FR[k+'|'+p+'|'+s+'|'+i+'|'+php]){FRB=-99;frame(k,p,s,yaw,ph);FRB=0;n++}}ric(idle)})({timeRemaining:()=>0});
+function warmFor(ts){for(const t of ts){const d=ET[t];if(!d)continue;const s=d.sc,p=d.p;for(let i=0;i<NF;i++){WQ.push([d.s,p,s,i/NF*TAU,0]);if(WALK[d.s]&&i%4===0)for(let q=1;q<NPH;q++)WQ.push([d.s,p,s,i/NF*TAU,q])}}}
+function warmHero(){const k=heroK(),p=heroPal();for(let i=0;i<NF;i++){WQ.unshift([k,p,3,i/NF*TAU,0]);if(WALK[k])for(let q=1;q<NPH;q++)WQ.push([k,p,3,i/NF*TAU,q])}}
+{const _st=start;start=function(){const r=_st.apply(this,arguments);try{WQ.length=0;warmHero();const st=stE();warmFor([...(st.m||[]),st.b].filter(Boolean))}catch(e){}return r}}
 /* ---------- 拠点 ---------- */
 function jobCv(k){const f=frame(heroK(k),heroPal(k),3,.5),c=document.createElement('canvas');c.width=f.c.width;c.height=f.c.height;c.getContext('2d').drawImage(f.c,0,0);return c}
 function jobSel(){const o=$('#jobsel');o.hidden=false;$('#camp').hidden=true;
