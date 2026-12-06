@@ -35,6 +35,7 @@ const TUT=[
  ['回避','回避ボタン（K・Shift）で前へ転がる。地面の赤い予兆が消える直前に避けると「ジャスト回避」で、時間がゆっくりになる。'],
  ['ひらめき','JUSTやジャスト回避をすると、ときどき「ピコーン！」と技をひらめく。技は技ボタン（U・I）で使う。'],
  ['ため攻撃','攻撃ボタンを長押しすると力がたまり、離すとジョブごとのため攻撃が出る。1秒ためると最大。'],
+ ['盾の敵','青い盾をまとった敵には、ふつうの攻撃はほとんど効かない。JUST・ため攻撃・吹っ飛ばした敵をぶつけると大きく削れる。盾の敵の攻撃をジャスト回避すると盾にひびが入り、3秒間はどの攻撃でも削れる。12回叩いても割れる。'],
  ['部屋を進む','1つの層は4つの部屋。敵を倒すと部屋のボスが出て、倒すと奥へ進む。4部屋目の番人を倒すと層を突破。'],
  ['拠点','出撃のあとは拠点に戻る。拾った装備を付ける・ジョブを育てる・カードを挿す・鍛冶で装備を作る。わからないときは、各タブの上の説明を見てね。']];
 let tutI=0;
@@ -42,7 +43,7 @@ function showTut(){tutI=0;$('#tut').hidden=false;tutDraw()}
 function tutDraw(){const[t,d]=TUT[tutI];$('#tutT').textContent=t;$('#tutD').textContent=d;$('#tutN').textContent=(tutI+1)+' / '+TUT.length;$('#tutNext').textContent=tutI<TUT.length-1?'つぎへ':'はじめる';$('#tutPrev').style.visibility=tutI?'visible':'hidden'}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='tutNext'){if(tutI<TUT.length-1){tutI++;tutDraw()}else{$('#tut').hidden=true;S.tut=1;save()}}else if(b.id==='tutPrev'){if(tutI>0){tutI--;tutDraw()}}else if(b.id==='pvBack')endPreview()});
 /* 戦闘中のひとことヒント（はじめて起きたときに1回だけ） */
-const HINTS={drop:'装備が落ちた！突破すると持ち帰れる。拠点の「装備」タブで付けよう',tech:'技をひらめいた！画面右下の技ボタンで使える。拠点の「スキル」タブで付け替えられる',room:'部屋を突破！4部屋目の番人を倒すと、この層をクリア',elite:'エリート出現。頭の上の能力に注意。盾はJUST・壁・ため攻撃で崩せる',card:'カードを手に入れた！拠点の「カード」タブで装備の◇に挿せる',ally:'魔物が仲間になった！拠点の「仲間」タブで連れていく仲間を選べる',bullet:'弾を撃つ敵。近接攻撃をタイミングよく振ると弾き返せる',crack:'壁にひびがある。吹っ飛ばした敵をぶつけると…？',boss:'ボスの攻撃は赤い予兆を見てよけよう。消える直前に回避するとジャスト回避'};
+const HINTS={shield:'盾にひびが入った！3秒間はどの攻撃でも盾を削れる',shieldE:'青い盾の敵：JUST・ため攻撃で削れる。攻撃をジャスト回避すると盾にひびが入る',drop:'装備が落ちた！突破すると持ち帰れる。拠点の「装備」タブで付けよう',tech:'技をひらめいた！画面右下の技ボタンで使える。拠点の「スキル」タブで付け替えられる',room:'部屋を突破！4部屋目の番人を倒すと、この層をクリア',elite:'エリート出現。頭の上の能力に注意。盾はJUST・ため攻撃・ぶつけた敵で崩せる。ジャスト回避でひびが入り、12回叩いても割れる',card:'カードを手に入れた！拠点の「カード」タブで装備の◇に挿せる',ally:'魔物が仲間になった！拠点の「仲間」タブで連れていく仲間を選べる',bullet:'弾を撃つ敵。近接攻撃をタイミングよく振ると弾き返せる',crack:'壁にひびがある。吹っ飛ばした敵をぶつけると…？',boss:'ボスの攻撃は赤い予兆を見てよけよう。消える直前に回避するとジャスト回避'};
 function hint(k){if(!S||S.hints[k]||!G||G.sp==='preview')return;S.hints[k]=1;G.hint={s:HINTS[k],t:0,d:5.5}}
 function drawHint(){if(!G||!G.hint)return;const h=G.hint;h.t+=1/60;if(h.t>h.d){G.hint=null;return}const a=Math.min(1,h.t*4,(h.d-h.t)*2),w=LW-24;g.save();g.globalAlpha=a;g.font='700 11px "M PLUS Rounded 1c",sans-serif';const lines=[];let cur='';for(const ch of h.s){if(g.measureText(cur+ch).width>w-36){lines.push(cur);cur=ch}else cur+=ch}lines.push(cur);const hh=14+lines.length*15,y=64;
  g.fillStyle='rgba(21,19,26,.88)';g.fillRect(12,y,w,hh);g.fillStyle='#ffd34e';g.fillRect(12,y,4,hh);g.font='800 13px "M PLUS Rounded 1c",sans-serif';g.fillText('💡',20,y+20);g.font='700 11px "M PLUS Rounded 1c",sans-serif';g.fillStyle='#f2ede4';lines.forEach((l,i)=>g.fillText(l,40,y+19+i*15));g.restore()}

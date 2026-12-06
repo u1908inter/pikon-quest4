@@ -51,7 +51,7 @@ function strike(x,y,dmg,r){G.FX.push({k:'strike',x,y,t:0,d:.25});part(x,y,16,'#7
 function dodgePress(){const P=G.P;if(G.end)return;if(P.dcd>0||P.dash>0||P.jump)return;P.chg=0;P.chgF=0;let[ix,iy]=inputVec();if(!ix&&!iy){ix=Math.cos(P.face);iy=Math.sin(P.face)}const l=Math.hypot(ix,iy);P.dx=ix/l;P.dy=iy/l;P.dash=.18;P.inv=.32;redDodge();P.dcd=.5*(hasP('karuwaza')?.65:1);P.thrust=0;SE.dodge();
  let j=false;for(const t of G.tele){if(!t.dead&&t.dmg&&t.t>t.d-(hasP('mikiri')?.55:.35)&&inTele(t,P.x,P.y))j=true}
  for(const e of G.E)if(!e.dead&&e.st==='charge'&&Math.hypot(e.x-P.x,e.y-P.y)<(hasP('mikiri')?115:80))j=true;
- if(j){S.st.jd=(S.st.jd||0)+1;jdodgeHook();G.slow=.75;redJust();SE.jdodge();txt(P.x,P.y-56,'ジャスト回避！','#7fe0ff',16,.9);G.flash=.18;G.flashC='#7fe0ff';P.inv=.7;G.jc++;justEvent()}
+ if(j){S.st.jd=(S.st.jd||0)+1;jdodgeHook();G.slow=.75;redJust();shieldCrack();SE.jdodge();txt(P.x,P.y-56,'ジャスト回避！','#7fe0ff',16,.9);G.flash=.18;G.flashC='#7fe0ff';P.inv=.7;G.jc++;justEvent()}
  if(ST.rj>=2)G.B.push({x:P.x,y:P.y,t:.15})}
 function justEvent(){if(G.sp==='preview')return;const left=job().techs.filter(k=>!S.tech[k]);if(!left.length)return;G.pity++;const p=bcOn('time')||G.sp==='secret'?1:(S.job==='hirame'?3:1)*(hasP('hpk')?3:1)*.12*(ST.fx.pikon?2:1)*(1+.25*trb('pk'));if(Math.random()<p||G.pity>=6){G.pity=0;learn(S.job==='hirame'?left[RI(0,left.length-1)]:left[0])}}
 function learn(k){hint('tech');S.tech[k]={n:0};S.st.learnN=(S.st.learnN||0)+1;autoEquip(k);save();SE.pikon();G.stop=Math.max(G.stop,.45);G.flash=.3;G.flashC='#ffd34e';G.banner={a:'ピコーン！',b:TECH[k].n+' をひらめいた！',t:0,d:2.4,c:'#ffd34e',bulb:1};techBtns()}

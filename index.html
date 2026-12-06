@@ -818,7 +818,7 @@ function strike(x,y,dmg,r){G.FX.push({k:'strike',x,y,t:0,d:.25});part(x,y,16,'#7
 function dodgePress(){const P=G.P;if(G.end)return;if(P.dcd>0||P.dash>0||P.jump)return;P.chg=0;P.chgF=0;let[ix,iy]=inputVec();if(!ix&&!iy){ix=Math.cos(P.face);iy=Math.sin(P.face)}const l=Math.hypot(ix,iy);P.dx=ix/l;P.dy=iy/l;P.dash=.18;P.inv=.32;redDodge();P.dcd=.5*(hasP('karuwaza')?.65:1);P.thrust=0;SE.dodge();
  let j=false;for(const t of G.tele){if(!t.dead&&t.dmg&&t.t>t.d-(hasP('mikiri')?.55:.35)&&inTele(t,P.x,P.y))j=true}
  for(const e of G.E)if(!e.dead&&e.st==='charge'&&Math.hypot(e.x-P.x,e.y-P.y)<(hasP('mikiri')?115:80))j=true;
- if(j){S.st.jd=(S.st.jd||0)+1;jdodgeHook();G.slow=.75;redJust();SE.jdodge();txt(P.x,P.y-56,'ジャスト回避！','#7fe0ff',16,.9);G.flash=.18;G.flashC='#7fe0ff';P.inv=.7;G.jc++;justEvent()}
+ if(j){S.st.jd=(S.st.jd||0)+1;jdodgeHook();G.slow=.75;redJust();shieldCrack();SE.jdodge();txt(P.x,P.y-56,'ジャスト回避！','#7fe0ff',16,.9);G.flash=.18;G.flashC='#7fe0ff';P.inv=.7;G.jc++;justEvent()}
  if(ST.rj>=2)G.B.push({x:P.x,y:P.y,t:.15})}
 function justEvent(){if(G.sp==='preview')return;const left=job().techs.filter(k=>!S.tech[k]);if(!left.length)return;G.pity++;const p=bcOn('time')||G.sp==='secret'?1:(S.job==='hirame'?3:1)*(hasP('hpk')?3:1)*.12*(ST.fx.pikon?2:1)*(1+.25*trb('pk'));if(Math.random()<p||G.pity>=6){G.pity=0;learn(S.job==='hirame'?left[RI(0,left.length-1)]:left[0])}}
 function learn(k){hint('tech');S.tech[k]={n:0};S.st.learnN=(S.st.learnN||0)+1;autoEquip(k);save();SE.pikon();G.stop=Math.max(G.stop,.45);G.flash=.3;G.flashC='#ffd34e';G.banner={a:'ピコーン！',b:TECH[k].n+' をひらめいた！',t:0,d:2.4,c:'#ffd34e',bulb:1};techBtns()}
@@ -1317,12 +1317,16 @@ const AFF={shield:{n:'盾',c:'#6fb4ff'},split:{n:'分裂',c:'#9be15d'},fast:{n:'
 function affCount(d){const L=G.L,ab=G.ab||0;if(d.boss)return ab?(ab>=10?2:1):L>=8?1:0;if(d.elite)return ab?(ab>=10?3:2):L>=7?2:L>=3?1:0;return (ab||L>=8)&&Math.random()<(ab?.08:.05)?1:0}
 function applyAff(e){if(e.d.metal||e.mini)return;const n=affCount(e.d);if(!n)return;let pool=Object.keys(AFF);if(e.d.boss)pool=pool.filter(k=>k!=='split'&&k!=='bomb');e.aff=[];
  for(let i=0;i<n&&pool.length;i++){const k=pool.splice(RI(0,pool.length-1),1)[0];e.aff.push(k)}
- e.max=e.hp=Math.round(e.hp*(1+.2*e.aff.length));if(e.aff.includes('fast'))e.sp*=1.6;if(e.aff.includes('shield'))e.sh=e.shm=Math.round(e.max*.4);e.ft=0}
+ e.max=e.hp=Math.round(e.hp*(1+.2*e.aff.length));if(e.aff.includes('fast'))e.sp*=1.6;if(e.aff.includes('shield')){e.sh=e.shm=Math.round(e.max*.4);hint('shieldE')}e.ft=0}
 const hasA=(e,k)=>e.aff&&e.aff.includes(k);
 // 盾：JUST・壁・吹っ飛び・ため攻撃なら満額、それ以外は1/4しか削れない
-function shieldHit(e,amt,o){if(!(e.sh>0))return amt;const full=o.just||o.src==='wall'||o.src==='fly'||o.src==='chg'||o.src==='shatter',eff=full?1:.25;e.sh-=amt*eff;
- if(e.sh>0){txt(e.x+R(-6,6),e.y-e.r*2-8,full?'盾-'+Math.round(amt):'盾','#9ccfff',full?12:9,.5);part(e.x,e.y-e.r,full?6:2,'#9ccfff',90,1);o.launch=false;return 0}
- const over=-e.sh/eff;e.sh=0;G.FX.push({k:'ring',x:e.x,y:e.y,t:0,d:.35,r:e.r*2.2});part(e.x,e.y-e.r,18,'#9ccfff',200,1);txt(e.x,e.y-e.r*2-20,'盾が割れた！','#9ccfff',13,1);tone('triangle',1400,.12,.06,300);G.stop=Math.max(G.stop,.06);return over}
+/* 盾：JUST・ため攻撃・ぶつけた敵でまるごと削れる。ジャスト回避で3秒ひび割れ（どの攻撃でもまるごと）。叩き続けても12回で割れる */
+const SH_HITS=12;
+function shieldCrack(){const P=G.P;let n=0;for(const e of G.E){if(e.dead||!(e.sh>0)||Math.hypot(e.x-P.x,e.y-P.y)>170)continue;e.shCr=G.t+3;n++;part(e.x,e.y-e.r,10,'#ffffff',140,1);txt(e.x,e.y-e.r*2-14,'盾にひび！','#ffffff',12,1)}if(n){tone('triangle',1800,.08,.05,600);hint('shield')}}
+function shieldHit(e,amt,o){if(!(e.sh>0))return amt;const cr=e.shCr>G.t,full=cr||o.just||o.src==='wall'||o.src==='fly'||o.src==='chg'||o.src==='shatter',eff=full?1:.25;e.sh-=amt*eff;
+ if(!full){e.shN=(e.shN||0)+1;if(e.shN>=SH_HITS)e.sh=0}
+ if(e.sh>0){txt(e.x+R(-6,6),e.y-e.r*2-8,full?'盾-'+Math.round(amt):'盾 '+(SH_HITS-(e.shN||0)),'#9ccfff',full?12:9,.5);part(e.x,e.y-e.r,full?6:2,'#9ccfff',90,1);o.launch=false;return 0}
+ const over=e.shN>=SH_HITS&&!full?amt:-e.sh/eff;e.sh=0;G.FX.push({k:'ring',x:e.x,y:e.y,t:0,d:.35,r:e.r*2.2});part(e.x,e.y-e.r,18,'#9ccfff',200,1);txt(e.x,e.y-e.r*2-20,'盾が割れた！','#9ccfff',13,1);tone('triangle',1400,.12,.06,300);G.stop=Math.max(G.stop,.06);return over}
 function affKill(e){const P=G.P;
  if(hasA(e,'split'))for(let i=0;i<2;i++){const c=spawn(e.type,e.x+(i?14:-14),e.y+R(-6,6));c.mini=1;c.max=c.hp=Math.round(e.max*.3);c.r=e.r*.72;c.scm=.72;c.vx=(i?1:-1)*160;c.vy=R(-60,60);c.aff=null;c.sh=0;txt(e.x,e.y-40,'分裂！','#9be15d',12,.8)}
  if(hasA(e,'bomb')){const x=e.x,y=e.y;G.tele.push({k:'c',x,y,r:70,t:0,d:.9,dmg:18,boom:1});txt(x,y-40,'自爆する！','#ff4a4a',13,1)}}
@@ -1331,7 +1335,10 @@ function affUpd(e,dt){if(!e.aff||e.dead||G.end)return;if(hasA(e,'fire')){e.ft-=d
  if(hasA(e,'fast')&&Math.random()<.3)G.PT.push({x:e.x+R(-4,4),y:e.y,vx:0,vy:0,t:0,d:.25,c:'#ffe066',s:2,gl:1,h:R(2,10),ghost:1})}
 function updHZ(dt){const P=G.P;for(const h of G.HZ){h.t+=dt;if(!G.end&&h.t>.25&&h.t<h.d-.2&&Math.hypot(P.x-h.x,P.y-h.y)<h.r+6&&P.dash<=0)hurt(4)}G.HZ=G.HZ.filter(h=>h.t<h.d)}
 function drawHZ(){for(const h of G.HZ){const[x,y,k]=pj(h.x,h.y),a=Math.min(1,h.t/.25,(h.d-h.t)/.5),f=1+Math.sin(rt*18+h.x)*.12;g.save();g.globalAlpha=.8*a;g.fillStyle='rgba(255,90,20,.5)';g.beginPath();g.ellipse(x,y,h.r*k*f,h.r*.45*k*f,0,0,TAU);g.fill();g.globalCompositeOperation='lighter';g.fillStyle='rgba(255,200,80,.6)';g.beginPath();g.ellipse(x,y-2*k,h.r*.5*k,h.r*.22*k,0,0,TAU);g.fill();if(Math.random()<.15)G.PT.push({x:h.x+R(-6,6),y:h.y,vx:0,vy:0,t:0,d:.4,c:'#ffb347',s:2,gl:1,h:R(4,14),ghost:1});g.restore()}}
-function drawShield(e,x,y,k){if(!(e.sh>0))return;const r=e.r*1.6*k*(e.scm||1)*(1+Math.sin(rt*5)*.04);g.save();g.globalCompositeOperation='lighter';const gr=g.createRadialGradient(x,y-r*.7,r*.4,x,y-r*.7,r);gr.addColorStop(0,'rgba(120,180,255,0)');gr.addColorStop(1,'rgba(120,180,255,.45)');g.fillStyle=gr;g.beginPath();g.arc(x,y-r*.7,r,0,TAU);g.fill();g.restore()}
+function drawShield(e,x,y,k){if(!(e.sh>0))return;const r=e.r*1.6*k*(e.scm||1)*(1+Math.sin(rt*5)*.04);g.save();g.globalCompositeOperation='lighter';const gr=g.createRadialGradient(x,y-r*.7,r*.4,x,y-r*.7,r);gr.addColorStop(0,'rgba(120,180,255,0)');gr.addColorStop(1,'rgba(120,180,255,.45)');g.fillStyle=gr;g.beginPath();g.arc(x,y-r*.7,r,0,TAU);g.fill();
+ /* ひび：叩いた回数で増え、ジャスト回避のひび割れ中は白く光る */
+ const n=Math.min(6,Math.floor((e.shN||0)/2)),cr=e.shCr>G.t;if(n||cr){g.strokeStyle=cr?`rgba(255,255,255,${.75+Math.sin(rt*20)*.25})`:'rgba(210,235,255,.8)';g.lineWidth=(cr?2.2:1.4)*k;const m=cr?6:n;for(let i=0;i<m;i++){const a=i/6*TAU+.4,cx=x,cy=y-r*.7;g.beginPath();g.moveTo(cx+Math.cos(a)*r*.2,cy+Math.sin(a)*r*.2);g.lineTo(cx+Math.cos(a+.15)*r*.55,cy+Math.sin(a+.15)*r*.55);g.lineTo(cx+Math.cos(a-.08)*r*.95,cy+Math.sin(a-.08)*r*.95);g.stroke()}}
+ g.restore()}
 /* ---------- 弾を撃つ敵（予兆の線のあとに撃つ。近接で弾き返せる） ---------- */
 function enemyShoot(e){hint('bullet');const P=G.P,a=Math.atan2(P.y-e.y,P.x-e.x);e.st='aim2';e.ca=a;e.tele={k:'l',x:e.x,y:e.y,a,len:180,w:10,t:0,d:.55,dmg:0};G.tele.push(e.tele)}
 function fireEB(e){const sp=150+G.L*4,n=e.d.elite||hasA(e,'fast')?3:1;for(let i=0;i<n;i++){const a=e.ca+(i-(n-1)/2)*.25;G.EB.push({x:e.x,y:e.y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,t:0,dmg:e.d.dmg*.8,c:e.d.bc||'#c070ff'})}tone('square',520,.06,.03,260)}
@@ -1633,7 +1640,7 @@ function roomInit(){G.rooms=4;G.room=1;G.rk=0;G.need=roomNeed(G.L,1);G.kept=[]}
 const roomKills=()=>G.rooms?G.rk:G.kills;
 function roomBoss(){const r=G.room,se=stE();let e;
  if(r===4){e=spawn(G.L===MAXL?'maou':se.b,LW/2,A.y0+50);return}
- if(r<3){e=spawn(se.e,LW/2,A.y0+50);e.max=e.hp=Math.round(e.max*(r===1?3:5));e.scm=r===1?1.3:1.5;e.r*=r===1?1.2:1.35;e.nm=(r===1?'小ボス・':'中ボス・')+ENN[se.e];e.rb=1;if(r===2&&!e.aff){e.aff=['shield'];e.sh=e.shm=Math.round(e.max*.4)}G.boss=e;SE.boss();G.banner={a:r===1?'小ボス':'中ボス',b:ENN[se.e]+'が立ちはだかる',t:0,d:1.8,c:'#ff9a3c'};return}
+ if(r<3){e=spawn(se.e,LW/2,A.y0+50);e.max=e.hp=Math.round(e.max*(r===1?3:5));e.scm=r===1?1.3:1.5;e.r*=r===1?1.2:1.35;e.nm=(r===1?'小ボス・':'中ボス・')+ENN[se.e];e.rb=1;if(r===2&&!e.aff){e.aff=['shield'];e.sh=e.shm=Math.round(e.max*.4);hint('shieldE')}G.boss=e;SE.boss();G.banner={a:r===1?'小ボス':'中ボス',b:ENN[se.e]+'が立ちはだかる',t:0,d:1.8,c:'#ff9a3c'};return}
  const others=Object.keys(STE).filter(k=>STE[k]!==se).map(k=>STE[k].b),t=others[RI(0,others.length-1)];e=spawn(t,LW/2,A.y0+50);e.max=e.hp=Math.round(e.max*.55);e.bigB=1;e.nm='大ボス・'+e.d.n;G.banner={a:'大ボス',b:'よその地の番人 '+e.d.n+' があらわれた',t:0,d:2,c:'#ff6b6b'}}
 function roomClear(){const P=G.P;G.boss=null;G.bossT=0;G.rk=0;for(const e of G.E)if(!e.dead){e.dead=1;e.gone=1;part(e.x,e.y-e.r,8,'#ccc',100)}G.tele=[];G.EB=[];G.HZ=[];
  for(const o of G.D)if(!o.it.heart)G.kept.push(o.it);G.D=[];P.hp=Math.min(P.max,P.hp+Math.round(P.max*.15));
@@ -1678,6 +1685,7 @@ const TUT=[
  ['回避','回避ボタン（K・Shift）で前へ転がる。地面の赤い予兆が消える直前に避けると「ジャスト回避」で、時間がゆっくりになる。'],
  ['ひらめき','JUSTやジャスト回避をすると、ときどき「ピコーン！」と技をひらめく。技は技ボタン（U・I）で使う。'],
  ['ため攻撃','攻撃ボタンを長押しすると力がたまり、離すとジョブごとのため攻撃が出る。1秒ためると最大。'],
+ ['盾の敵','青い盾をまとった敵には、ふつうの攻撃はほとんど効かない。JUST・ため攻撃・吹っ飛ばした敵をぶつけると大きく削れる。盾の敵の攻撃をジャスト回避すると盾にひびが入り、3秒間はどの攻撃でも削れる。12回叩いても割れる。'],
  ['部屋を進む','1つの層は4つの部屋。敵を倒すと部屋のボスが出て、倒すと奥へ進む。4部屋目の番人を倒すと層を突破。'],
  ['拠点','出撃のあとは拠点に戻る。拾った装備を付ける・ジョブを育てる・カードを挿す・鍛冶で装備を作る。わからないときは、各タブの上の説明を見てね。']];
 let tutI=0;
@@ -1685,7 +1693,7 @@ function showTut(){tutI=0;$('#tut').hidden=false;tutDraw()}
 function tutDraw(){const[t,d]=TUT[tutI];$('#tutT').textContent=t;$('#tutD').textContent=d;$('#tutN').textContent=(tutI+1)+' / '+TUT.length;$('#tutNext').textContent=tutI<TUT.length-1?'つぎへ':'はじめる';$('#tutPrev').style.visibility=tutI?'visible':'hidden'}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='tutNext'){if(tutI<TUT.length-1){tutI++;tutDraw()}else{$('#tut').hidden=true;S.tut=1;save()}}else if(b.id==='tutPrev'){if(tutI>0){tutI--;tutDraw()}}else if(b.id==='pvBack')endPreview()});
 /* 戦闘中のひとことヒント（はじめて起きたときに1回だけ） */
-const HINTS={drop:'装備が落ちた！突破すると持ち帰れる。拠点の「装備」タブで付けよう',tech:'技をひらめいた！画面右下の技ボタンで使える。拠点の「スキル」タブで付け替えられる',room:'部屋を突破！4部屋目の番人を倒すと、この層をクリア',elite:'エリート出現。頭の上の能力に注意。盾はJUST・壁・ため攻撃で崩せる',card:'カードを手に入れた！拠点の「カード」タブで装備の◇に挿せる',ally:'魔物が仲間になった！拠点の「仲間」タブで連れていく仲間を選べる',bullet:'弾を撃つ敵。近接攻撃をタイミングよく振ると弾き返せる',crack:'壁にひびがある。吹っ飛ばした敵をぶつけると…？',boss:'ボスの攻撃は赤い予兆を見てよけよう。消える直前に回避するとジャスト回避'};
+const HINTS={shield:'盾にひびが入った！3秒間はどの攻撃でも盾を削れる',shieldE:'青い盾の敵：JUST・ため攻撃で削れる。攻撃をジャスト回避すると盾にひびが入る',drop:'装備が落ちた！突破すると持ち帰れる。拠点の「装備」タブで付けよう',tech:'技をひらめいた！画面右下の技ボタンで使える。拠点の「スキル」タブで付け替えられる',room:'部屋を突破！4部屋目の番人を倒すと、この層をクリア',elite:'エリート出現。頭の上の能力に注意。盾はJUST・ため攻撃・ぶつけた敵で崩せる。ジャスト回避でひびが入り、12回叩いても割れる',card:'カードを手に入れた！拠点の「カード」タブで装備の◇に挿せる',ally:'魔物が仲間になった！拠点の「仲間」タブで連れていく仲間を選べる',bullet:'弾を撃つ敵。近接攻撃をタイミングよく振ると弾き返せる',crack:'壁にひびがある。吹っ飛ばした敵をぶつけると…？',boss:'ボスの攻撃は赤い予兆を見てよけよう。消える直前に回避するとジャスト回避'};
 function hint(k){if(!S||S.hints[k]||!G||G.sp==='preview')return;S.hints[k]=1;G.hint={s:HINTS[k],t:0,d:5.5}}
 function drawHint(){if(!G||!G.hint)return;const h=G.hint;h.t+=1/60;if(h.t>h.d){G.hint=null;return}const a=Math.min(1,h.t*4,(h.d-h.t)*2),w=LW-24;g.save();g.globalAlpha=a;g.font='700 11px "M PLUS Rounded 1c",sans-serif';const lines=[];let cur='';for(const ch of h.s){if(g.measureText(cur+ch).width>w-36){lines.push(cur);cur=ch}else cur+=ch}lines.push(cur);const hh=14+lines.length*15,y=64;
  g.fillStyle='rgba(21,19,26,.88)';g.fillRect(12,y,w,hh);g.fillStyle='#ffd34e';g.fillRect(12,y,4,hh);g.font='800 13px "M PLUS Rounded 1c",sans-serif';g.fillText('💡',20,y+20);g.font='700 11px "M PLUS Rounded 1c",sans-serif';g.fillStyle='#f2ede4';lines.forEach((l,i)=>g.fillText(l,40,y+19+i*15));g.restore()}
