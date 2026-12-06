@@ -266,6 +266,25 @@ button.acell{text-align:left;font:inherit;font-size:11px;cursor:pointer;display:
 .spb2{display:flex;flex-direction:column;gap:3px;width:100%;text-align:left;margin-bottom:10px;padding:12px 14px;border:2px solid var(--ink);background:var(--card);color:var(--ink);font:inherit;box-shadow:4px 4px 0 var(--ink);cursor:pointer;border-left:8px solid var(--sc,#999)}
 .spb2.map{--sc:#f5b800}.spb2.daily{--sc:#c070ff}.spb2.secret{--sc:#ffd34e}
 .spb2.bounty{--sc:#e8352b}
+.goals .gh{display:flex;align-items:center;gap:8px;margin-bottom:6px}.goals .gh b{font-size:16px}.goals .gh span{font-size:12px;font-weight:800;color:var(--dim);flex:1}
+.goals .gh button,.goals .gi button{padding:5px 10px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);font:inherit;font-size:12px;font-weight:800;box-shadow:2px 2px 0 var(--ink)}
+.goals .gh .gall,.goals .gi.ok button{background:#f5b800;color:#15131a}
+.goals .gi button:disabled{opacity:.4;box-shadow:none}
+.goals .gi{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px dashed #c8bfae}
+.goals .gt{flex:1;display:flex;flex-direction:column;gap:1px}.goals .gt b{font-size:13.5px}.goals .gi.ok .gt b{color:#b07800}
+.goals .gt em{font-style:normal;font-size:11px;font-weight:800;color:var(--ac)}.goals .gt small{font-size:11px;color:var(--dim)}
+.goals .glist{margin-top:8px;max-height:46vh;overflow:auto;border-top:2px solid var(--ink)}
+.goals .glist p{display:flex;gap:6px;margin:0;padding:5px 0;border-bottom:1px solid #e3dccd;font-size:12.5px;align-items:baseline}
+.goals .glist p b{width:1.2em;flex:none;text-align:center}.goals .glist p span{flex:1}.goals .glist p small{font-size:10.5px;color:var(--dim);flex:none;max-width:45%;text-align:right}
+.goals .glist p.got{color:#999}.goals .glist p.got b{color:#2a8a4a}.goals .glist p.ok b{color:#d49a00}
+.tabs button.bdg{position:relative}.tabs button.bdg::after{content:'!';position:absolute;top:-8px;right:-6px;width:18px;height:18px;border-radius:50%;background:#e8352b;color:#fff;font-size:12px;line-height:18px;text-align:center;transform:skewX(12deg)}
+.achd{margin-bottom:10px}.achd summary{cursor:pointer;padding:9px 12px;border:2px solid var(--ink);background:var(--card);box-shadow:3px 3px 0 var(--ink);list-style:none}.achd summary small{font-size:11px;color:var(--dim)}.achd[open] summary{margin-bottom:8px}
+.achn{margin:0 0 6px;font-size:13px}.achn b{font-size:18px;color:var(--ac)}
+.achg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:12px}
+.achg .ac{padding:7px 8px;border:2px solid #c8bfae;background:var(--card);color:#9a94a0;display:flex;flex-direction:column;gap:2px}
+.achg .ac b{font-size:12.5px}.achg .ac small{font-size:10.5px;line-height:1.4}
+.achg .ac.on{border-color:var(--ink);color:var(--ink);box-shadow:2px 2px 0 var(--ink)}.achg .ac.on b{color:#b07800}
+.achr{margin:8px 0}.achr p{margin:3px 0;font-weight:800;color:#b07800;font-size:14px}.achr p.gr{color:var(--ac);font-size:12.5px}
 .spb2.greed{--sc:#f5b800}
 div.spb2.map{cursor:default}
 div.spb2.map.off{opacity:1}
@@ -301,6 +320,7 @@ div.spb2.map.off{opacity:1}
 <div class="card">
 <div class="stats" id="stats"></div>
 </div>
+<div class="card goals" id="goals"></div>
 <div class="gv" id="goView"></div>
 <div id="gvStory"><h2>層をえらぶ</h2>
 <div class="lay" id="lay"></div>
@@ -413,7 +433,9 @@ div.spb2.map.off{opacity:1}
 <div id="ranch" class="card" style="margin-top:14px"></div>
 </section>
 <section data-t="etc" hidden>
-<p class="tabnote">遊び方の説明と設定、試作用の便利なボタン。</p>
+<p class="tabnote">実績、遊び方の説明と設定、試作用の便利なボタン。</p>
+<h2>実績</h2>
+<div id="ach"></div>
 <h2>遊び方</h2>
 <button id="tutOpen" class="tutb">はじめての方へ（説明をもう一度見る）</button>
 <details><summary>あそびかた</summary>
