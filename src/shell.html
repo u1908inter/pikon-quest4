@@ -242,6 +242,15 @@ button.acell{text-align:left;font:inherit;font-size:11px;cursor:pointer;display:
 #hintOv .go{width:100%;height:50px;font-size:17px}#hintOv .hn{margin:8px 0 0;font-size:11px;color:#6a6470}
 .recm{margin-bottom:8px}.recm button{font-size:12px;padding:0 9px;height:34px}.recm button.tk{border-color:#8a3cc8;color:#8a3cc8}.recm button.tk.sel{background:#8a3cc8;color:#fff}
 .recpv{margin:-2px 0 6px;font-size:12px;display:flex;flex-wrap:wrap;gap:4px 10px}.recpv b.up{color:#0f8a4c}.recpv b.dn{color:#d9002a}
+#title{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#f3efe6;overflow:hidden;cursor:pointer;color:#15131a;transition:opacity .45s}#title.out{opacity:0;pointer-events:none}#title[hidden]{display:none}
+#title .tbg{position:absolute;left:-20%;right:-20%;top:30%;height:30%;background:var(--ac,#2a6bff);transform:rotate(-12deg);box-shadow:0 14px 0 #15131a}
+#title .tk{position:relative;margin:0 0 6px;font:800 12px 'M PLUS Rounded 1c',sans-serif;letter-spacing:.6em;padding-left:.6em;color:#6a6470}
+#title .tth{position:relative;margin:0;border:0;padding:0;background:none;box-shadow:none;font-family:'Dela Gothic One',sans-serif;font-weight:400;font-size:min(10.5vw,46px);line-height:1.1;text-align:center;letter-spacing:.04em;width:100%;white-space:nowrap;text-shadow:4px 4px 0 #fff;animation:rIn .8s cubic-bezier(.2,.9,.3,1) both}
+#title .tth span{display:inline-block;margin-left:6px;font-size:1.6em;vertical-align:-.15em;color:#ffd34e;-webkit-text-stroke:3px #15131a;text-shadow:5px 5px 0 #15131a;transform:rotate(8deg)}
+#title canvas{position:relative;width:150px;height:auto;image-rendering:pixelated;margin:6px 0 10px;filter:drop-shadow(4px 6px 0 rgba(21,19,26,.35))}
+#title .tap{position:relative;margin:0;padding:10px 26px;background:#15131a;color:#fbf7ee;font:800 16px 'M PLUS Rounded 1c',sans-serif;letter-spacing:.15em;animation:tblink 1.1s ease-in-out infinite}
+@keyframes tblink{50%{opacity:.35}}
+#title .tf{position:absolute;bottom:14px;margin:0;font-size:11px;color:#6a6470}
 </style></head><body>
 <div id="wrap">
 <canvas id="cv"></canvas>
@@ -397,6 +406,7 @@ JUST とジャスト回避のあとは「ひらめき」やすい。技は U・I
 <div id="res" class="ov res" hidden></div>
 <div id="jobsel" class="ov" hidden></div>
 </div>
+<div id="title"><div class="tbg"></div><p class="tk">PIKON QUEST</p><h1 class="tth">ピコーン・<br>クエスト<span>4</span></h1><canvas id="titleCv" width="176" height="200"></canvas><p class="tap">タップしてはじめる</p><p class="tf">つくった人：u1908inter　ver.__BUILD__</p></div>
 <script>
 /*@@JS@@*/
 </script>

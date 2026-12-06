@@ -22,3 +22,9 @@ function closeHint(){if(performance.now()-hintAt<350)return;$('#hintOv').hidden=
 $('#hintOk').addEventListener('click',e=>{e.stopPropagation();closeHint()});
 $('#hintOv').addEventListener('click',e=>{e.stopPropagation();closeHint()});
 addEventListener('keydown',e=>{if(G&&G.hintP&&(e.code==='Enter'||e.code==='Space'||e.code==='KeyJ'||e.code==='Escape')){e.preventDefault();e.stopImmediatePropagation();closeHint()}},true);
+
+/* タイトル画面：タップで音を鳴らして始める */
+(function(){const t=$('#title');if(!t)return;if(navigator.webdriver&&!location.hash.includes('title')){t.hidden=true;return}let on=true,a=0;const cv=$('#titleCv'),x=cv.getContext('2d');x.imageSmoothingEnabled=false;
+ const spin=()=>{if(!on)return;a+=.025;try{const f=frame(heroK(S&&S.job?S.job:'kenshi'),JOBS[S&&S.job?S.job:'kenshi'].pal,3,a);x.clearRect(0,0,cv.width,cv.height);const sc=Math.min(cv.width/f.c.width,cv.height/f.c.height);x.drawImage(f.c,(cv.width-f.c.width*sc)/2,cv.height-f.c.height*sc,f.c.width*sc,f.c.height*sc)}catch(e){}requestAnimationFrame(spin)};requestAnimationFrame(spin);
+ const go=e=>{if(!on)return;e&&e.stopPropagation();on=false;au();[523,659,784,1047].forEach((f,i)=>tone('square',f,.12,.05,0,i*.08));bgm(S&&S.job?'camp':BGM.want||'camp');t.classList.add('out');setTimeout(()=>{t.hidden=true},480)};
+ t.addEventListener('click',go);addEventListener('keydown',e=>{if(on&&(e.code==='Enter'||e.code==='Space')){e.preventDefault();go()}},true)})();
