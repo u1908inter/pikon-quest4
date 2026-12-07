@@ -27,8 +27,8 @@ function heroPal(j){j=j||S.job;const J=JOBS[j];if(!J)return'heroF';return S.alt&
  d.innerHTML=mastered(k)?`<span>衣装</span><button data-alt="0" class="${on?'':'sel'}">ふつう</button><button data-alt="1" class="${on?'sel':''}">色違い</button>`:`<span>衣装</span><small>マスターすると色違いの衣装が選べる</small>`;o.appendChild(d)}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-alt]');if(!b)return;e.stopPropagation();au();S.alt=S.alt||{};S.alt[S.job]=b.dataset.alt==='1';save();SE.pick();camp()},true);
 
-/* ---------- 真・魔王の玉座（深淵の50層に届くとひらく） ---------- */
-const SHIN_D=40,shinOpen=()=>!!S.ending&&(S.abBest||0)>=50;
+/* ---------- 真・魔王の玉座（深淵の30層に届くとひらく） ---------- */
+const SHIN_D=40,shinOpen=()=>!!S.ending&&(S.abBest||0)>=30;
 function startShin(){start(MAXL,SHIN_D);G.sp='shin';G.rooms=0;G.need=25;setTheme('hell');stTK='hell';curBK='hell';bgm('hell');G.banner={a:'真・魔王の玉座',b:'深淵の底で、本当の元凶が待っている',t:0,d:2.8,c:'#c070ff'};save()}
 function shinAff(e){if(!G||G.sp!=='shin'||e.type!=='maou'||G.shinOn)return;G.shinOn=1;e.shin=1;e.aff=['shield','fast','fire'];e.max=e.hp=Math.round(e.d.hp*G.hm*4);e.sh=e.shm=Math.round(e.max*.3);e.sp*=1.3;e.ft=0;e.nm='真・魔王';e.pal='shinmaou';e.scm=1.25;e.sk=3;
  setTimeout(()=>{if(G&&G.sp==='shin')G.banner={a:'真・魔王',b:'すべての深淵を統べるもの',t:0,d:2.6,c:'#ff4a6a'}},60)}
@@ -49,7 +49,7 @@ function showTrueEnding(){const o=$('#ending');o.hidden=false;const c=o.querySel
 document.addEventListener('click',e=>{if(e.target.closest('#trueAgain'))showTrueEnding()});
 /* 特別な出撃に玉座のカードを足す */
 {const _cs=campSpecial;campSpecial=function(){_cs.apply(this,arguments);if(!S.ending)return;const op=shinOpen(),w=(S.st&&S.st.shin)||0;
- $('#special').insertAdjacentHTML('afterbegin',`<button class="spb2 shin${op?'':' off'}" ${op?'data-sp="shin"':'disabled'}><span class="sph2"><b>真・魔王の玉座</b><em>${op?(w?'討伐 '+w+'回':'まだ倒していない'):'とじている'}</em></span><span class="spg">報酬：${op?'伝説の装備が確定（はじめては2つ）。赤の装備が出ることも。はじめて倒すと真のエンディング':'？？？'}</span><span class="spd">${op?'深淵'+SHIN_D+'層の強さ。真・魔王は盾・俊足・炎をすべて持ち、流星・弾の環・眷属召喚を使う。HPが半分を切ると本気を出す。':'深淵の50層に届くと、玉座への道がひらくらしい。'}</span></button>`)}}
+ $('#special').insertAdjacentHTML('afterbegin',`<button class="spb2 shin${op?'':' off'}" ${op?'data-sp="shin"':'disabled'}><span class="sph2"><b>真・魔王の玉座</b><em>${op?(w?'討伐 '+w+'回':'まだ倒していない'):'とじている'}</em></span><span class="spg">報酬：${op?'伝説の装備が確定（はじめては2つ）。赤の装備が出ることも。はじめて倒すと真のエンディング':'？？？'}</span><span class="spd">${op?'目安：深淵60層を越えられるくらいの強さ。真・魔王は盾・俊足・炎をすべて持ち、流星・弾の環・眷属召喚を使う。HPが半分を切ると本気を出す。':'深淵の30層に届くと、玉座への道がひらくらしい。'}</span></button>`)}}
 {const _sp=startSp;startSp=function(kind){if(kind==='shin'){au();return startShin()}return _sp(kind)}}
 
 /* 実績と目標を足す */
