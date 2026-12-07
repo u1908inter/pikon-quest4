@@ -74,13 +74,21 @@ function hirameUpd(dt){if(!G||G.end)return;for(const s of G.SH)if(s.tk==='pierce
  if(G.hrNeed<99&&eRank(e)>=G.hrNeed){const yy=y-(e.r*2.3+18)*k*(e.scm||1),s=k*(1+Math.sin(rt*6)*.08);g.save();g.globalAlpha=.9;g.fillStyle='#ffd34e';g.strokeStyle='#15131a';g.lineWidth=1.5;g.beginPath();g.arc(x,yy,5*s,0,TAU);g.fill();g.stroke();g.fillStyle='#9a9aa8';g.fillRect(x-2.5*s,yy+4*s,5*s,3*s);g.restore()}}}
 /* ===== スキル画面：系統図で見せる ===== */
 {const _ct=campTech;campTech=function(){const T=TREE[S.job];if(!T)return _ct.apply(this,arguments);const J=job(),q=tkEq();
- const card=(k,s)=>{const t=S.tech[k];if(t){const on=q.indexOf(k),kw=t.n>=KIWAMI;return`<div class="tlr"><button class="tl${on>=0?' on':''}" data-teq="${k}"><b>${TECH[k].n}</b><span class="td">${TECH[k].d||''}</span><span>Lv${tlv(k)}　使った回数 ${t.n}　${kw?'<em>極み：奥義（3回に1回 威力2.5倍）</em>':'極みまで あと'+(KIWAMI-t.n)+'回'}</span>${on>=0?`<i>技${on+1}</i>`:''}</button><button class="pvb" data-tprev="${k}">見る</button></div>`}
+ const card=(k,s)=>{const t=S.tech[k];if(t){const on=q.indexOf(k),kw=t.n>=KIWAMI;return`<div class="tcol"><div class="tlr"><button class="tl${on>=0?' on':''}" data-teq="${k}"><b>${TECH[k].n}</b><span class="td">${TECH[k].d||''}</span><span>Lv${tlv(k)}　使った回数 ${t.n}　${kw?'<em>極み：奥義（3回に1回 威力2.5倍）</em>':'極みまで あと'+(KIWAMI-t.n)+'回'}</span>${on>=0?`<i>技${on+1}</i>`:''}</button><button class="pvb" data-tprev="${k}">見る</button></div>`+(tPick===k?pickBox(k,q):'')+'</div>'}
   const pre=TINFO[k].pre,hint=s===0?'ふつうの攻撃でJUSTを決めるとひらめく':S.tech[pre]?`「${TECH[pre].n}」を、格${tRank(k)}以上の敵のそばで使うとひらめく`:'前の技をひらめくと、ヒントが出る';
   return`<p class="tl dim tq"><b>？？？</b><span>${hint}</span></p>`};
  const lr=G?0:Math.floor((selL+1)/2);
- let h=`<div class="tslots">${q.map((k,i)=>`<button class="${tSlot===i?'sel':''}" data-tslot="${i}"><small>技${i+1}（${i?'I':'U'}）</small><b>${S.tech[k]?TECH[k].n:'—'}</b></button>`).join('')}</div><p class="note" style="margin:4px 0 8px">枠を選んでから、下の技をタップすると入れ替わる。</p>`;
+ let h=`<div class="tslots">${q.map((k,i)=>`<button class="tsv" data-tslot="${i}"><small>技${i+1}（${i?'I':'U'}）</small><b>${S.tech[k]?TECH[k].n:'—'}</b></button>`).join('')}</div><p class="note" style="margin:4px 0 8px">技をタップすると、技1・技2のどちらに入れるか選べる。</p>`;
  h+=`<p class="note tgnote">技は3つの系統に分かれ、1段目→2段目→3段目とひらめいていく。強い相手（格の高い敵）のそばで技を使うほどひらめきやすい。敵の格：第1〜2層は1、3〜4層は2…と上がり、エリートは+1、ボスは+2、深淵はさらに高い。ひらめけそうな敵の頭上には電球が出る。</p>`;
  T.L.forEach((ln,l)=>{h+=`<div class="tgl"><p class="tgh">${T.N[l]}</p>`+ln.map((k,s)=>`<div class="tgs"><span class="tgt">${s+1}段目<small>格${TRK[s]}</small></span>${card(k,s)}</div>`).join('')+`</div>`});
- if(T.H){const k=T.H;h+=`<div class="tgl hid"><p class="tgh">隠し技</p><div class="tgs"><span class="tgt">隠し<small>格${TRH}</small></span>${S.tech[k]?card(k,3):`<p class="tl dim tq"><b>？？？</b><span>ヒント：${HIDC[k]}</span></p>`}</div></div>`}
+ if(T.H){const k=T.H;h+=`<div class="tgl hid"><p class="tgh">隠し技</p><div class="tgs"><span class="tgt">隠し<small>格${TRH}</small></span>${S.tech[k]?card(k,3):`<p class="tl dim tq"><b>？？？</b><span>${mastered(S.job)?'ヒント：'+HIDC[k]:'ヒント：このジョブをマスターすると見える'}</span></p>`}</div></div>`}
  else h+=`<p class="note">このジョブの3段目と隠し技は、これから追加予定。</p>`;
  h+=CHG[S.job]?`<button class="pvc" data-tprev="__chg">ため攻撃「${CHG[S.job]}」を見る</button>`:'';$('#tech').innerHTML=h}}
+
+/* 技をタップ → 技1・技2のどちらに入れるか選ぶ */
+let tPick='';
+function pickBox(k,q){return`<div class="tpick"><span>${TECH[k].n} を</span>${[0,1].map(i=>`<button data-tset="${i}"><small>技${i+1}（${i?'I':'U'}）</small><b>${q[i]===k?'いまここ':q[i]&&S.tech[q[i]]?TECH[q[i]].n+' と入れかえ':'あき'}</b></button>`).join('')}<button class="ghost" data-tset="x">やめる</button></div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('#tech [data-teq],#tech [data-tset]');if(!b)return;e.stopPropagation();au();SE.pick();
+ if(b.dataset.teq!==undefined){tPick=tPick===b.dataset.teq?'':b.dataset.teq}
+ else{const v=b.dataset.tset;if(v!=='x'&&tPick){const q=tkEq(),i=+v,o=q.indexOf(tPick);if(o>=0&&o!==i)q[o]=q[i];q[i]=tPick;save();toast(TECH[tPick].n+' を技'+(i+1)+'に入れた')}tPick=''}
+ camp()},true);

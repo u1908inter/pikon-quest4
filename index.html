@@ -311,11 +311,13 @@ button.acell{text-align:left;font:inherit;font-size:11px;cursor:pointer;display:
 .goals .glist p b{width:1.2em;flex:none;text-align:center}.goals .glist p span{flex:1}.goals .glist p small{font-size:10.5px;color:var(--dim);flex:none;max-width:45%;text-align:right}
 .goals .glist p.got{color:#999}.goals .glist p.got b{color:#2a8a4a}.goals .glist p.ok b{color:#d49a00}
 .tabs button[hidden]{display:none}
+.tpick{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:-2px 0 10px;padding:8px 10px;background:#fff3c4;border:2px solid #b07800;box-shadow:3px 3px 0 #b07800}.tpick span{width:100%;font-weight:800;font-size:13px}.tpick button{flex:1;display:flex;flex-direction:column;align-items:center;padding:8px 6px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);font:inherit;box-shadow:2px 2px 0 var(--ink)}.tpick button small{font-size:11px;font-weight:800}.tpick button b{font-size:12px}.tpick button.ghost{flex:none;background:transparent;box-shadow:none;border-style:dashed;font-size:12px}
+.tslots .tsv{cursor:default}
 .tgnote{margin:0 0 10px;padding:8px 10px;background:#fff3c4;border-left:4px solid #f5b800;font-size:12px;line-height:1.6}
 .tgl{margin:0 0 12px;padding:8px 10px;border:2px solid var(--ink);background:var(--card);box-shadow:3px 3px 0 var(--ink)}
 .tgl.hid{border-style:dashed}
 .tgh{margin:0 0 6px;font:800 14px 'Dela Gothic One',sans-serif}
-.tgs{display:flex;gap:8px;align-items:stretch;margin-bottom:6px}.tgs>.tlr,.tgs>.tq{flex:1;min-width:0;margin:0}
+.tgs{display:flex;gap:8px;align-items:stretch;margin-bottom:6px}.tgs>.tlr,.tgs>.tq,.tgs>.tcol{flex:1;min-width:0;margin:0}.tcol .tlr{margin:0}.tcol .tpick{margin:6px 0 0}
 .tgt{flex:none;width:3.4em;display:flex;flex-direction:column;justify-content:center;font-weight:800;font-size:12px;text-align:center}.tgt small{font-size:10px;color:var(--dim);font-weight:700}
 .tq{display:flex;flex-direction:column;gap:2px;padding:8px 10px}.tq span{font-size:11.5px}
 .svbox textarea{width:100%;box-sizing:border-box;font:12px/1.4 monospace;padding:8px;border:2px solid var(--ink);background:#fff;color:#15131a;word-break:break-all;margin-bottom:6px}.svbox:empty{display:none}.svbox{margin-bottom:12px}#svLoad.warn{background:#e8352b;color:#fff}
@@ -1672,8 +1674,8 @@ function techHitExtra(e,dmg){const P=G.P;if(G.t<(P.poisT||0)&&!e.dead)e.ps={t:3,
 function runeSwing(){const P=G.P;if(G.t<(P.runeT||0)){const x=P.x+Math.cos(P.face)*40,y=P.y+Math.sin(P.face)*40;magicBoom(x,y,26,ST.atk*.5,'#c9b8ff',1)}}
 /* 拠点：技の一覧と、付ける技の入れ替え */
 let tSlot=0;
-function campTech(){const J=job(),q=tkEq();$('#tech').innerHTML=`<div class="tslots">${q.map((k,i)=>`<button class="${tSlot===i?'sel':''}" data-tslot="${i}"><small>技${i+1}（${i?'I':'U'}）</small><b>${S.tech[k]?TECH[k].n:'—'}</b></button>`).join('')}</div><p class="note" style="margin:4px 0 8px">枠を選んでから、下の技をタップすると入れ替わる。</p>`+
- (J.techs.length>12?J.techs.filter(k=>S.tech[k]).concat(J.techs.some(k=>!S.tech[k])?['__']:[]):J.techs).map(k=>{if(k==='__')return`<p class="tl dim">？？？ まだひらめいていない技が あと${J.techs.filter(k=>!S.tech[k]).length}</p>`;const t=S.tech[k];if(!t)return`<p class="tl dim">？？？（${J.n}の技。JUST やジャスト回避でひらめく）</p>`;const on=q.indexOf(k),kw=t.n>=KIWAMI;return`<div class="tlr"><button class="tl${on>=0?' on':''}" data-teq="${k}"><b>${TECH[k].n}</b><span class="td">${TECH[k].d||''}</span><span>Lv${tlv(k)}　使った回数 ${t.n}　${kw?'<em>極み：奥義（3回に1回 威力2.5倍）</em>':'極みまで あと'+(KIWAMI-t.n)+'回'}</span>${on>=0?`<i>技${on+1}</i>`:''}</button><button class="pvb" data-tprev="${k}">見る</button></div>`}).join('')+(CHG[S.job]?`<button class="pvc" data-tprev="__chg">ため攻撃「${CHG[S.job]}」を見る</button>`:'')}
+function campTech(){const J=job(),q=tkEq();$('#tech').innerHTML=`<div class="tslots">${q.map((k,i)=>`<button class="tsv" data-tslot="${i}"><small>技${i+1}（${i?'I':'U'}）</small><b>${S.tech[k]?TECH[k].n:'—'}</b></button>`).join('')}</div><p class="note" style="margin:4px 0 8px">技をタップすると、技1・技2のどちらに入れるか選べる。</p>`+
+ (J.techs.length>12?J.techs.filter(k=>S.tech[k]).concat(J.techs.some(k=>!S.tech[k])?['__']:[]):J.techs).map(k=>{if(k==='__')return`<p class="tl dim">？？？ まだひらめいていない技が あと${J.techs.filter(k=>!S.tech[k]).length}</p>`;const t=S.tech[k];if(!t)return`<p class="tl dim">？？？（${J.n}の技。JUST やジャスト回避でひらめく）</p>`;const on=q.indexOf(k),kw=t.n>=KIWAMI;return`<div class="tlr"><button class="tl${on>=0?' on':''}" data-teq="${k}"><b>${TECH[k].n}</b><span class="td">${TECH[k].d||''}</span><span>Lv${tlv(k)}　使った回数 ${t.n}　${kw?'<em>極み：奥義（3回に1回 威力2.5倍）</em>':'極みまで あと'+(KIWAMI-t.n)+'回'}</span>${on>=0?`<i>技${on+1}</i>`:''}</button><button class="pvb" data-tprev="${k}">見る</button></div>`+(tPick===k?pickBox(k,q):'')}).join('')+(CHG[S.job]?`<button class="pvc" data-tprev="__chg">ため攻撃「${CHG[S.job]}」を見る</button>`:'')}
 function techClick(b){const d=b.dataset;if(d.tprev){au();startPreview(d.tprev);return 2}if(d.tslot!==undefined){tSlot=+d.tslot;return 1}if(d.teq){const q=tkEq(),k=d.teq,o=q.indexOf(k);if(o>=0&&o!==tSlot){q[o]=q[tSlot]}q[tSlot]=k;save();SE.pick();return 1}return 0}
 /* ===== 14 収集の仕上げ ===== */
 /* 装備図鑑：拾った装備の名前（ユニーク・セット・伝説）を記録 */
@@ -2754,16 +2756,24 @@ function hirameUpd(dt){if(!G||G.end)return;for(const s of G.SH)if(s.tk==='pierce
  if(G.hrNeed<99&&eRank(e)>=G.hrNeed){const yy=y-(e.r*2.3+18)*k*(e.scm||1),s=k*(1+Math.sin(rt*6)*.08);g.save();g.globalAlpha=.9;g.fillStyle='#ffd34e';g.strokeStyle='#15131a';g.lineWidth=1.5;g.beginPath();g.arc(x,yy,5*s,0,TAU);g.fill();g.stroke();g.fillStyle='#9a9aa8';g.fillRect(x-2.5*s,yy+4*s,5*s,3*s);g.restore()}}}
 /* ===== スキル画面：系統図で見せる ===== */
 {const _ct=campTech;campTech=function(){const T=TREE[S.job];if(!T)return _ct.apply(this,arguments);const J=job(),q=tkEq();
- const card=(k,s)=>{const t=S.tech[k];if(t){const on=q.indexOf(k),kw=t.n>=KIWAMI;return`<div class="tlr"><button class="tl${on>=0?' on':''}" data-teq="${k}"><b>${TECH[k].n}</b><span class="td">${TECH[k].d||''}</span><span>Lv${tlv(k)}　使った回数 ${t.n}　${kw?'<em>極み：奥義（3回に1回 威力2.5倍）</em>':'極みまで あと'+(KIWAMI-t.n)+'回'}</span>${on>=0?`<i>技${on+1}</i>`:''}</button><button class="pvb" data-tprev="${k}">見る</button></div>`}
+ const card=(k,s)=>{const t=S.tech[k];if(t){const on=q.indexOf(k),kw=t.n>=KIWAMI;return`<div class="tcol"><div class="tlr"><button class="tl${on>=0?' on':''}" data-teq="${k}"><b>${TECH[k].n}</b><span class="td">${TECH[k].d||''}</span><span>Lv${tlv(k)}　使った回数 ${t.n}　${kw?'<em>極み：奥義（3回に1回 威力2.5倍）</em>':'極みまで あと'+(KIWAMI-t.n)+'回'}</span>${on>=0?`<i>技${on+1}</i>`:''}</button><button class="pvb" data-tprev="${k}">見る</button></div>`+(tPick===k?pickBox(k,q):'')+'</div>'}
   const pre=TINFO[k].pre,hint=s===0?'ふつうの攻撃でJUSTを決めるとひらめく':S.tech[pre]?`「${TECH[pre].n}」を、格${tRank(k)}以上の敵のそばで使うとひらめく`:'前の技をひらめくと、ヒントが出る';
   return`<p class="tl dim tq"><b>？？？</b><span>${hint}</span></p>`};
  const lr=G?0:Math.floor((selL+1)/2);
- let h=`<div class="tslots">${q.map((k,i)=>`<button class="${tSlot===i?'sel':''}" data-tslot="${i}"><small>技${i+1}（${i?'I':'U'}）</small><b>${S.tech[k]?TECH[k].n:'—'}</b></button>`).join('')}</div><p class="note" style="margin:4px 0 8px">枠を選んでから、下の技をタップすると入れ替わる。</p>`;
+ let h=`<div class="tslots">${q.map((k,i)=>`<button class="tsv" data-tslot="${i}"><small>技${i+1}（${i?'I':'U'}）</small><b>${S.tech[k]?TECH[k].n:'—'}</b></button>`).join('')}</div><p class="note" style="margin:4px 0 8px">技をタップすると、技1・技2のどちらに入れるか選べる。</p>`;
  h+=`<p class="note tgnote">技は3つの系統に分かれ、1段目→2段目→3段目とひらめいていく。強い相手（格の高い敵）のそばで技を使うほどひらめきやすい。敵の格：第1〜2層は1、3〜4層は2…と上がり、エリートは+1、ボスは+2、深淵はさらに高い。ひらめけそうな敵の頭上には電球が出る。</p>`;
  T.L.forEach((ln,l)=>{h+=`<div class="tgl"><p class="tgh">${T.N[l]}</p>`+ln.map((k,s)=>`<div class="tgs"><span class="tgt">${s+1}段目<small>格${TRK[s]}</small></span>${card(k,s)}</div>`).join('')+`</div>`});
- if(T.H){const k=T.H;h+=`<div class="tgl hid"><p class="tgh">隠し技</p><div class="tgs"><span class="tgt">隠し<small>格${TRH}</small></span>${S.tech[k]?card(k,3):`<p class="tl dim tq"><b>？？？</b><span>ヒント：${HIDC[k]}</span></p>`}</div></div>`}
+ if(T.H){const k=T.H;h+=`<div class="tgl hid"><p class="tgh">隠し技</p><div class="tgs"><span class="tgt">隠し<small>格${TRH}</small></span>${S.tech[k]?card(k,3):`<p class="tl dim tq"><b>？？？</b><span>${mastered(S.job)?'ヒント：'+HIDC[k]:'ヒント：このジョブをマスターすると見える'}</span></p>`}</div></div>`}
  else h+=`<p class="note">このジョブの3段目と隠し技は、これから追加予定。</p>`;
  h+=CHG[S.job]?`<button class="pvc" data-tprev="__chg">ため攻撃「${CHG[S.job]}」を見る</button>`:'';$('#tech').innerHTML=h}}
+
+/* 技をタップ → 技1・技2のどちらに入れるか選ぶ */
+let tPick='';
+function pickBox(k,q){return`<div class="tpick"><span>${TECH[k].n} を</span>${[0,1].map(i=>`<button data-tset="${i}"><small>技${i+1}（${i?'I':'U'}）</small><b>${q[i]===k?'いまここ':q[i]&&S.tech[q[i]]?TECH[q[i]].n+' と入れかえ':'あき'}</b></button>`).join('')}<button class="ghost" data-tset="x">やめる</button></div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('#tech [data-teq],#tech [data-tset]');if(!b)return;e.stopPropagation();au();SE.pick();
+ if(b.dataset.teq!==undefined){tPick=tPick===b.dataset.teq?'':b.dataset.teq}
+ else{const v=b.dataset.tset;if(v!=='x'&&tPick){const q=tkEq(),i=+v,o=q.indexOf(tPick);if(o>=0&&o!==i)q[o]=q[i];q[i]=tPick;save();toast(TECH[tPick].n+' を技'+(i+1)+'に入れた')}tPick=''}
+ camp()},true);
 /* ===== 新しい技（剣士・魔法使い・狩人の3段目と隠し技）。見た目はすべて専用 ===== */
 const XT={};
 {const _tf=techFire;techFire=function(k,lv,mult,n){if(XT[k]){XT[k](lv||1,mult||1,n);return}return _tf.apply(this,arguments)}}
