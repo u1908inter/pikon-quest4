@@ -2524,7 +2524,7 @@ function showTrueEnding(){const o=$('#ending');o.hidden=false;const c=o.querySel
 document.addEventListener('click',e=>{if(e.target.closest('#trueAgain'))showTrueEnding()});
 /* 特別な出撃に玉座のカードを足す */
 {const _cs=campSpecial;campSpecial=function(){_cs.apply(this,arguments);if(!S.ending)return;const op=shinOpen(),w=(S.st&&S.st.shin)||0;
- $('#special').insertAdjacentHTML('afterbegin',`<button class="spb2 shin${op?'':' off'}" ${op?'data-sp="shin"':'disabled'}><span class="sph2"><b>真・魔王の玉座</b><em>${op?(w?'討伐 '+w+'回':'まだ倒していない'):'とじている'}</em></span><span class="spg">報酬：${op?'伝説の装備が確定（はじめては2つ）。赤の装備が出ることも。はじめて倒すと真のエンディング':'？？？'}</span><span class="spd">${op?'目安：深淵60層を越えられるくらいの強さ。真・魔王は盾・俊足・炎をすべて持ち、流星・弾の環・眷属召喚を使う。HPが半分を切ると本気を出す。':'深淵の30層に届くと、玉座への道がひらくらしい。'}</span></button>`)}}
+ $('#special').insertAdjacentHTML('afterbegin',`<button class="spb2 shin${op?'':' off'}" ${op?'data-sp="shin"':'disabled'}><span class="sph2"><b>真・魔王の玉座</b><em>${op?(w?'討伐 '+w+'回':'まだ倒していない'):'とじている'}</em></span><span class="spg">報酬：${op?'伝説の装備が確定（はじめては2つ）。赤の装備が出ることも。はじめて倒すと真のエンディング':'？？？'}</span><span class="spd">${op?'真・魔王は盾・俊足・炎をすべて持ち、流星・弾の環・眷属召喚を使う。HPが半分を切ると本気を出す。':'深淵の30層に届くと、玉座への道がひらくらしい。'}</span></button>`)}}
 {const _sp=startSp;startSp=function(kind){if(kind==='shin'){au();return startShin()}return _sp(kind)}}
 
 /* 実績と目標を足す */
