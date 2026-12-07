@@ -266,6 +266,9 @@ button.acell{text-align:left;font:inherit;font-size:11px;cursor:pointer;display:
 .spb2{display:flex;flex-direction:column;gap:3px;width:100%;text-align:left;margin-bottom:10px;padding:12px 14px;border:2px solid var(--ink);background:var(--card);color:var(--ink);font:inherit;box-shadow:4px 4px 0 var(--ink);cursor:pointer;border-left:8px solid var(--sc,#999)}
 .spb2.map{--sc:#f5b800}.spb2.daily{--sc:#c070ff}.spb2.secret{--sc:#ffd34e}
 .spb2.bounty{--sc:#e8352b}
+.volbox{display:flex;flex-direction:column;gap:6px;margin:8px 0 12px;padding:10px 12px;border:2px solid var(--ink);background:var(--card);box-shadow:3px 3px 0 var(--ink)}
+.volbox.pz{width:min(280px,80vw);margin:4px auto 12px;color:#15131a}
+.vol{display:flex;align-items:center;gap:10px;font-weight:800;font-size:13px}.vol span{width:4em}.vol input{flex:1;accent-color:#e8352b;height:28px}.vol b{width:2.2em;text-align:right;font-family:'Dela Gothic One',sans-serif;font-size:13px}
 .bcnow{margin:0 0 8px;padding:8px 10px;border:2px solid #b07800;background:#fff3c4;font-size:13px}.bcnow b{color:#b07800}.bcnow small{font-size:11.5px;color:var(--dim)}
 .cchips .bcc b{color:#b07800}
 .eqcb.sel{background:var(--ink)!important;color:var(--paper)!important}
@@ -319,7 +322,7 @@ div.spb2.map.off{opacity:1}
 <canvas id="cv"></canvas>
 <button id="pauseB" hidden aria-label="ポーズ"><i></i><i></i></button>
 <div id="hintOv" hidden><div class="hb"><p class="hk">HINT</p><p class="ht" id="hintTx"></p><button class="go" id="hintOk">わかった</button><p class="hn">ヒントの間はゲームが止まっている</p></div></div>
-<div id="pauseOv" hidden><p class="pt">PAUSE</p><p class="ps">ポーズ中</p><p class="pl" id="pzLv"></p><button class="go" id="pzGo">つづける</button><button class="go2 ghost" id="pzQuit">あきらめて拠点にもどる</button><p class="note" id="pzNote">力尽きたときと同じ扱いになる。拾った装備は持ち帰れる。</p></div>
+<div id="pauseOv" hidden><p class="pt">PAUSE</p><p class="ps">ポーズ中</p><p class="pl" id="pzLv"></p><div id="pzVol" class="volbox pz"></div><button class="go" id="pzGo">つづける</button><button class="go2 ghost" id="pzQuit">あきらめて拠点にもどる</button><p class="note" id="pzNote">力尽きたときと同じ扱いになる。拾った装備は持ち帰れる。</p></div>
 <div id="pad" hidden>
 <div id="zone"><div id="base"></div><div id="knob"></div><span class="hint">ここをドラッグして移動</span></div>
 <div id="ctl">
@@ -471,6 +474,7 @@ JUST とジャスト回避のあとは「ひらめき」やすい。技は U・I
 <h2>設定</h2>
 <div class="row2"><button id="endAgain">エンディングをもう一度見る</button></div>
 <div class="row2"><button id="bgmT">BGM：オン</button><button id="fxT">画面の演出：きれい</button></div>
+<div id="volBox" class="volbox"></div>
 <h2>試作用</h2>
 <p class="note" style="margin:0 0 6px">ステージを選ぶ（デバッグ）</p>
 <div class="lay" id="dbg"></div>
@@ -549,17 +553,19 @@ function put(k,p,x,y,s,flip,rot,yaw,m,ph,sq){const f=frame(k,p,s,yaw||0,ph);g.sa
 
 /* ---------- 音 ---------- */
 let AC=null,M=null;const thr={};
-function au(){try{if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)();M=AC.createGain();M.gain.value=.5;M.connect(AC.destination)}AC.resume()}catch(e){}}
+function au(){try{if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)();M=AC.createGain();M.gain.value=seVol();M.connect(AC.destination)}AC.resume()}catch(e){}}
 function tone(t,f,d,v,f2,dl){if(!AC)return;const s=AC.currentTime+(dl||0),o=AC.createOscillator(),n=AC.createGain();o.type=t;o.frequency.setValueAtTime(f,s);if(f2)o.frequency.exponentialRampToValueAtTime(f2,s+d);n.gain.setValueAtTime(v,s);n.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(n).connect(M);o.start(s);o.stop(s+d+.02)}
 function noise(d,v,f){if(!AC)return;const b=AC.createBuffer(1,Math.floor(AC.sampleRate*d),AC.sampleRate),a=b.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=(Math.random()*2-1)*(1-i/a.length);const s=AC.createBufferSource(),fl=AC.createBiquadFilter(),n=AC.createGain();s.buffer=b;fl.type='lowpass';fl.frequency.value=f;n.gain.value=v;s.connect(fl).connect(n).connect(M);s.start()}
 /* BGM（拠点の曲など。ファイルは bgm/ に置く） */
 const BGM={el:null,want:null,fade:null};
+/* 音量（設定とポーズ画面で変えられる。0〜100） */
+const bgmVol=()=>.4*((S&&S.bgmV!=null?S.bgmV:70)/100),seVol=()=>.5*((S&&S.seV!=null?S.seV:100)/100);
 /* ステージごとのBGM（ファイルがあるものだけ） */
 const STAGE_BGM={grass:'grass',forest:'forest',cave:'cave',desert:'desert',snow:'snow',hell:'hell'};
 function bgm(name){BGM.want=name;const el=BGM.el;clearInterval(BGM.fade);
  if(!name||S.bgmOff){if(el&&!el.paused){BGM.fade=setInterval(()=>{el.volume=Math.max(0,el.volume-.05);if(el.volume<=0){el.pause();clearInterval(BGM.fade)}},40)}return}
  if(!el||el.dataset.n!==name){if(el)el.pause();BGM.el=new Audio('bgm/'+name+'.mp3');BGM.el.loop=true;BGM.el.dataset.n=name}
- const a=BGM.el;a.volume=.45;if(a.paused)a.play().catch(()=>{})}
+ const a=BGM.el;a.volume=bgmVol()*(G&&G.pause?.33:1);if(a.paused)a.play().catch(()=>{})}
 addEventListener('pointerdown',()=>{if(BGM.want&&!S.bgmOff&&(!BGM.el||BGM.el.paused))bgm(BGM.want)},true);
 const mid=m=>440*Math.pow(2,(m-69)/12);
 function once(k,ms){const n=performance.now();if(n-(thr[k]||0)<ms)return false;thr[k]=n;return true}
@@ -2055,7 +2061,7 @@ function allyClick(b){const d=b.dataset;
 const allyFull=()=>false;
 
 /* 技の見本ではBGMを止めず、小さく流す */
-function bgmLow(){if(S.bgmOff)return;bgm('camp');if(BGM.el)BGM.el.volume=.14}
+function bgmLow(){if(S.bgmOff)return;bgm('camp');if(BGM.el)BGM.el.volume=bgmVol()*.31}
 
 /* デバッグ：全ジョブの技を見本で見る */
 let dbgJ='';
@@ -2120,7 +2126,7 @@ function campTA(){const o=$('#taBox');if(!o)return;const ks=[...new Set([...Obje
 function placePause(){const b=$('#pauseB');if(!b)return;const k=cv.getBoundingClientRect().width/LW;Object.assign(b.style,{left:Math.round(192*k)+'px',top:Math.round(38*k)+'px',width:Math.round(30*k)+'px',height:Math.round(18*k)+'px'})}
 let pzShown=false;function pauseBtn(){if((!G||G.end)&&!$('#hintOv').hidden){$('#hintOv').hidden=true}const on=!!(G&&!G.end&&G.sp!=='preview'&&!G.fade);if(on!==pzShown){pzShown=on;$('#pauseB').hidden=!on;if(!on){$('#pauseOv').hidden=true}}}
 let pzArm=0;
-function setPause(v){if(!G||G.end||G.sp==='preview')return;G.pause=v;if(v){const j=jst();$('#pzLv').innerHTML=`${job().n} <b>Lv${j.lv}</b>　${nextTxt(j)}`}$('#pauseOv').hidden=!v;pzArm=0;$('#pzQuit').classList.remove('warn');$('#pzQuit').textContent='あきらめて拠点にもどる';if(BGM.el)BGM.el.volume=v?.15:.45;if(v){for(const k in keys)delete keys[k];stick=null}}
+function setPause(v){if(!G||G.end||G.sp==='preview')return;G.pause=v;if(v){const j=jst();$('#pzLv').innerHTML=`${job().n} <b>Lv${j.lv}</b>　${nextTxt(j)}`}$('#pauseOv').hidden=!v;pzArm=0;$('#pzQuit').classList.remove('warn');$('#pzQuit').textContent='あきらめて拠点にもどる';if(BGM.el)BGM.el.volume=bgmVol()*(v?.33:1);if(v)volDraw();if(v){for(const k in keys)delete keys[k];stick=null}}
 $('#pauseB').addEventListener('click',e=>{e.stopPropagation();au();SE.pick();setPause(true)});
 $('#pzGo').addEventListener('click',e=>{e.stopPropagation();SE.pick();setPause(false)});
 $('#pzQuit').addEventListener('click',e=>{e.stopPropagation();if(!pzArm){pzArm=1;e.currentTarget.classList.add('warn');e.currentTarget.textContent='もう一度押すと拠点にもどる';return}setPause(false);if(G&&!G.end){G.P.hp=0;G.end={k:'lose',t:0}}});
@@ -2144,7 +2150,7 @@ function masterFx(){const P=G.P;G.banner={a:'ジョブマスター！',b:'★ '+
 
 /* 番人（4部屋目）や深淵のボスがいる間はボスの曲。3部屋目の大ボスはステージの曲のまま */
 var stTK=null,curBK=null;
-function bgmBoss(){if(!G||G.end||G.sp==='preview')return;if(G.bgmChk>0)return;G.bgmChk=.25;const hb=G.E.some(e=>!e.dead&&e.d.boss&&!e.bigB),want=hb?(G.bossTrk=G.bossTrk||(Math.random()<.5?'boss':'boss2')):(G.bossTrk=null,STAGE_BGM[stTK]||null);if(want!==curBK){curBK=want;bgm(want);if(G.pause&&BGM.el)BGM.el.volume=.15}}
+function bgmBoss(){if(!G||G.end||G.sp==='preview')return;if(G.bgmChk>0)return;G.bgmChk=.25;const hb=G.E.some(e=>!e.dead&&e.d.boss&&!e.bigB),want=hb?(G.bossTrk=G.bossTrk||(Math.random()<.5?'boss':'boss2')):(G.bossTrk=null,STAGE_BGM[stTK]||null);if(want!==curBK){curBK=want;bgm(want);if(G.pause&&BGM.el)BGM.el.volume=bgmVol()*.33}}
 
 /* バトル中のヒント：出ている間はゲームを止める */
 let hintAt=0;
@@ -2458,6 +2464,14 @@ setTimeout(titleScreenTitle,0);
 
 /* デバッグ：音楽室の曲をすべて解放 */
 document.addEventListener('click',e=>{if(!e.target.closest('#dmusic'))return;e.stopPropagation();S.heard=S.heard||{};for(const[k]of TRACKS)S.heard[k]=1;S.mrDbg=1;save();toast('音楽室の曲をすべて解放した');camp()},true);
+
+/* ---------- 音量の調整（設定とポーズ画面） ---------- */
+function volHTML(){const b=S.bgmV!=null?S.bgmV:70,e=S.seV!=null?S.seV:100;return`<label class="vol"><span>BGM</span><input type="range" min="0" max="100" step="5" value="${b}" data-vol="bgmV"><b>${b}</b></label><label class="vol"><span>効果音</span><input type="range" min="0" max="100" step="5" value="${e}" data-vol="seV"><b>${e}</b></label>`}
+function volDraw(){for(const id of['#volBox','#pzVol']){const o=$(id);if(o&&!o.contains(document.activeElement))o.innerHTML=volHTML()}}
+document.addEventListener('input',e=>{const r=e.target.closest('[data-vol]');if(!r)return;const k=r.dataset.vol,v=+r.value;S[k]=v;r.nextElementSibling.textContent=v;
+ if(k==='bgmV'&&BGM.el)BGM.el.volume=bgmVol()*(G&&G.pause?.33:1);if(k==='seV'){au();if(M)M.gain.value=seVol();if(once('volse',90))SE.pick()}});
+document.addEventListener('change',e=>{const r=e.target.closest('[data-vol]');if(!r)return;save();for(const id of['#volBox','#pzVol']){const o=$(id);if(o&&!o.contains(r))o.innerHTML=volHTML()}});
+{const _camp=camp;camp=function(){const r=_camp.apply(this,arguments);try{const o=$('#volBox');if(o&&!o.contains(document.activeElement))o.innerHTML=volHTML()}catch(e){}return r}}
 /* ===== ボスカードは装備に挿して使う（1つの装備に1枚。効くのは付けている装備の1枚だけ） ===== */
 function activeBC(){for(const[sl]of SLOTS){const it=find(S.eq[sl]);if(it&&it.bc&&BCARD[it.bc])return it.bc}return''}
 let bSel='',bTgt=0;

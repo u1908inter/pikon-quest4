@@ -1,16 +1,18 @@
 /* ---------- 音 ---------- */
 let AC=null,M=null;const thr={};
-function au(){try{if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)();M=AC.createGain();M.gain.value=.5;M.connect(AC.destination)}AC.resume()}catch(e){}}
+function au(){try{if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)();M=AC.createGain();M.gain.value=seVol();M.connect(AC.destination)}AC.resume()}catch(e){}}
 function tone(t,f,d,v,f2,dl){if(!AC)return;const s=AC.currentTime+(dl||0),o=AC.createOscillator(),n=AC.createGain();o.type=t;o.frequency.setValueAtTime(f,s);if(f2)o.frequency.exponentialRampToValueAtTime(f2,s+d);n.gain.setValueAtTime(v,s);n.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(n).connect(M);o.start(s);o.stop(s+d+.02)}
 function noise(d,v,f){if(!AC)return;const b=AC.createBuffer(1,Math.floor(AC.sampleRate*d),AC.sampleRate),a=b.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=(Math.random()*2-1)*(1-i/a.length);const s=AC.createBufferSource(),fl=AC.createBiquadFilter(),n=AC.createGain();s.buffer=b;fl.type='lowpass';fl.frequency.value=f;n.gain.value=v;s.connect(fl).connect(n).connect(M);s.start()}
 /* BGM（拠点の曲など。ファイルは bgm/ に置く） */
 const BGM={el:null,want:null,fade:null};
+/* 音量（設定とポーズ画面で変えられる。0〜100） */
+const bgmVol=()=>.4*((S&&S.bgmV!=null?S.bgmV:70)/100),seVol=()=>.5*((S&&S.seV!=null?S.seV:100)/100);
 /* ステージごとのBGM（ファイルがあるものだけ） */
 const STAGE_BGM={grass:'grass',forest:'forest',cave:'cave',desert:'desert',snow:'snow',hell:'hell'};
 function bgm(name){BGM.want=name;const el=BGM.el;clearInterval(BGM.fade);
  if(!name||S.bgmOff){if(el&&!el.paused){BGM.fade=setInterval(()=>{el.volume=Math.max(0,el.volume-.05);if(el.volume<=0){el.pause();clearInterval(BGM.fade)}},40)}return}
  if(!el||el.dataset.n!==name){if(el)el.pause();BGM.el=new Audio('bgm/'+name+'.mp3');BGM.el.loop=true;BGM.el.dataset.n=name}
- const a=BGM.el;a.volume=.45;if(a.paused)a.play().catch(()=>{})}
+ const a=BGM.el;a.volume=bgmVol()*(G&&G.pause?.33:1);if(a.paused)a.play().catch(()=>{})}
 addEventListener('pointerdown',()=>{if(BGM.want&&!S.bgmOff&&(!BGM.el||BGM.el.paused))bgm(BGM.want)},true);
 const mid=m=>440*Math.pow(2,(m-69)/12);
 function once(k,ms){const n=performance.now();if(n-(thr[k]||0)<ms)return false;thr[k]=n;return true}

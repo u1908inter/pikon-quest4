@@ -266,6 +266,9 @@ button.acell{text-align:left;font:inherit;font-size:11px;cursor:pointer;display:
 .spb2{display:flex;flex-direction:column;gap:3px;width:100%;text-align:left;margin-bottom:10px;padding:12px 14px;border:2px solid var(--ink);background:var(--card);color:var(--ink);font:inherit;box-shadow:4px 4px 0 var(--ink);cursor:pointer;border-left:8px solid var(--sc,#999)}
 .spb2.map{--sc:#f5b800}.spb2.daily{--sc:#c070ff}.spb2.secret{--sc:#ffd34e}
 .spb2.bounty{--sc:#e8352b}
+.volbox{display:flex;flex-direction:column;gap:6px;margin:8px 0 12px;padding:10px 12px;border:2px solid var(--ink);background:var(--card);box-shadow:3px 3px 0 var(--ink)}
+.volbox.pz{width:min(280px,80vw);margin:4px auto 12px;color:#15131a}
+.vol{display:flex;align-items:center;gap:10px;font-weight:800;font-size:13px}.vol span{width:4em}.vol input{flex:1;accent-color:#e8352b;height:28px}.vol b{width:2.2em;text-align:right;font-family:'Dela Gothic One',sans-serif;font-size:13px}
 .bcnow{margin:0 0 8px;padding:8px 10px;border:2px solid #b07800;background:#fff3c4;font-size:13px}.bcnow b{color:#b07800}.bcnow small{font-size:11.5px;color:var(--dim)}
 .cchips .bcc b{color:#b07800}
 .eqcb.sel{background:var(--ink)!important;color:var(--paper)!important}
@@ -319,7 +322,7 @@ div.spb2.map.off{opacity:1}
 <canvas id="cv"></canvas>
 <button id="pauseB" hidden aria-label="ポーズ"><i></i><i></i></button>
 <div id="hintOv" hidden><div class="hb"><p class="hk">HINT</p><p class="ht" id="hintTx"></p><button class="go" id="hintOk">わかった</button><p class="hn">ヒントの間はゲームが止まっている</p></div></div>
-<div id="pauseOv" hidden><p class="pt">PAUSE</p><p class="ps">ポーズ中</p><p class="pl" id="pzLv"></p><button class="go" id="pzGo">つづける</button><button class="go2 ghost" id="pzQuit">あきらめて拠点にもどる</button><p class="note" id="pzNote">力尽きたときと同じ扱いになる。拾った装備は持ち帰れる。</p></div>
+<div id="pauseOv" hidden><p class="pt">PAUSE</p><p class="ps">ポーズ中</p><p class="pl" id="pzLv"></p><div id="pzVol" class="volbox pz"></div><button class="go" id="pzGo">つづける</button><button class="go2 ghost" id="pzQuit">あきらめて拠点にもどる</button><p class="note" id="pzNote">力尽きたときと同じ扱いになる。拾った装備は持ち帰れる。</p></div>
 <div id="pad" hidden>
 <div id="zone"><div id="base"></div><div id="knob"></div><span class="hint">ここをドラッグして移動</span></div>
 <div id="ctl">
@@ -471,6 +474,7 @@ JUST とジャスト回避のあとは「ひらめき」やすい。技は U・I
 <h2>設定</h2>
 <div class="row2"><button id="endAgain">エンディングをもう一度見る</button></div>
 <div class="row2"><button id="bgmT">BGM：オン</button><button id="fxT">画面の演出：きれい</button></div>
+<div id="volBox" class="volbox"></div>
 <h2>試作用</h2>
 <p class="note" style="margin:0 0 6px">ステージを選ぶ（デバッグ）</p>
 <div class="lay" id="dbg"></div>

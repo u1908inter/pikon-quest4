@@ -173,7 +173,7 @@ function allyClick(b){const d=b.dataset;
 const allyFull=()=>false;
 
 /* 技の見本ではBGMを止めず、小さく流す */
-function bgmLow(){if(S.bgmOff)return;bgm('camp');if(BGM.el)BGM.el.volume=.14}
+function bgmLow(){if(S.bgmOff)return;bgm('camp');if(BGM.el)BGM.el.volume=bgmVol()*.31}
 
 /* デバッグ：全ジョブの技を見本で見る */
 let dbgJ='';

@@ -57,7 +57,7 @@ function campTA(){const o=$('#taBox');if(!o)return;const ks=[...new Set([...Obje
 function placePause(){const b=$('#pauseB');if(!b)return;const k=cv.getBoundingClientRect().width/LW;Object.assign(b.style,{left:Math.round(192*k)+'px',top:Math.round(38*k)+'px',width:Math.round(30*k)+'px',height:Math.round(18*k)+'px'})}
 let pzShown=false;function pauseBtn(){if((!G||G.end)&&!$('#hintOv').hidden){$('#hintOv').hidden=true}const on=!!(G&&!G.end&&G.sp!=='preview'&&!G.fade);if(on!==pzShown){pzShown=on;$('#pauseB').hidden=!on;if(!on){$('#pauseOv').hidden=true}}}
 let pzArm=0;
-function setPause(v){if(!G||G.end||G.sp==='preview')return;G.pause=v;if(v){const j=jst();$('#pzLv').innerHTML=`${job().n} <b>Lv${j.lv}</b>　${nextTxt(j)}`}$('#pauseOv').hidden=!v;pzArm=0;$('#pzQuit').classList.remove('warn');$('#pzQuit').textContent='あきらめて拠点にもどる';if(BGM.el)BGM.el.volume=v?.15:.45;if(v){for(const k in keys)delete keys[k];stick=null}}
+function setPause(v){if(!G||G.end||G.sp==='preview')return;G.pause=v;if(v){const j=jst();$('#pzLv').innerHTML=`${job().n} <b>Lv${j.lv}</b>　${nextTxt(j)}`}$('#pauseOv').hidden=!v;pzArm=0;$('#pzQuit').classList.remove('warn');$('#pzQuit').textContent='あきらめて拠点にもどる';if(BGM.el)BGM.el.volume=bgmVol()*(v?.33:1);if(v)volDraw();if(v){for(const k in keys)delete keys[k];stick=null}}
 $('#pauseB').addEventListener('click',e=>{e.stopPropagation();au();SE.pick();setPause(true)});
 $('#pzGo').addEventListener('click',e=>{e.stopPropagation();SE.pick();setPause(false)});
 $('#pzQuit').addEventListener('click',e=>{e.stopPropagation();if(!pzArm){pzArm=1;e.currentTarget.classList.add('warn');e.currentTarget.textContent='もう一度押すと拠点にもどる';return}setPause(false);if(G&&!G.end){G.P.hp=0;G.end={k:'lose',t:0}}});

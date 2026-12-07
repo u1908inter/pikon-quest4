@@ -62,3 +62,11 @@ setTimeout(titleScreenTitle,0);
 
 /* デバッグ：音楽室の曲をすべて解放 */
 document.addEventListener('click',e=>{if(!e.target.closest('#dmusic'))return;e.stopPropagation();S.heard=S.heard||{};for(const[k]of TRACKS)S.heard[k]=1;S.mrDbg=1;save();toast('音楽室の曲をすべて解放した');camp()},true);
+
+/* ---------- 音量の調整（設定とポーズ画面） ---------- */
+function volHTML(){const b=S.bgmV!=null?S.bgmV:70,e=S.seV!=null?S.seV:100;return`<label class="vol"><span>BGM</span><input type="range" min="0" max="100" step="5" value="${b}" data-vol="bgmV"><b>${b}</b></label><label class="vol"><span>効果音</span><input type="range" min="0" max="100" step="5" value="${e}" data-vol="seV"><b>${e}</b></label>`}
+function volDraw(){for(const id of['#volBox','#pzVol']){const o=$(id);if(o&&!o.contains(document.activeElement))o.innerHTML=volHTML()}}
+document.addEventListener('input',e=>{const r=e.target.closest('[data-vol]');if(!r)return;const k=r.dataset.vol,v=+r.value;S[k]=v;r.nextElementSibling.textContent=v;
+ if(k==='bgmV'&&BGM.el)BGM.el.volume=bgmVol()*(G&&G.pause?.33:1);if(k==='seV'){au();if(M)M.gain.value=seVol();if(once('volse',90))SE.pick()}});
+document.addEventListener('change',e=>{const r=e.target.closest('[data-vol]');if(!r)return;save();for(const id of['#volBox','#pzVol']){const o=$(id);if(o&&!o.contains(r))o.innerHTML=volHTML()}});
+{const _camp=camp;camp=function(){const r=_camp.apply(this,arguments);try{const o=$('#volBox');if(o&&!o.contains(document.activeElement))o.innerHTML=volHTML()}catch(e){}return r}}
