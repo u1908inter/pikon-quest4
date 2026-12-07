@@ -56,7 +56,16 @@ function hirameUse(k){if(!G||G.sp==='preview')return;const kids=Object.keys(TINF
 /* ひらめいた瞬間：時間が止まり、そのまま技が出る */
 function learnH(k,fire){learn(k);G.banner={a:'ピコーン！',b:TECH[k].n+' をひらめいた！',t:0,d:2.6,c:'#ffd34e',bulb:1};G.stop=Math.max(G.stop,.6);const P=G.P;
  txt(P.x,P.y-96,TECH[k].n,'#ffd34e',20,1.6);for(let i=0;i<24;i++){const a=i/24*TAU;G.PT.push({x:P.x,y:P.y,vx:Math.cos(a)*160,vy:Math.sin(a)*110,t:0,d:.7,c:'#ffe27a',s:3,gl:1,h:30})}
- if(fire)G.B.push({x:0,y:0,t:.65,f:()=>{if(!G||G.end)return;const pTK=TKC;TKC=k;techFire(k,1,1,nearest(P.x,P.y,200));TKC=pTK}})}
+ if(fire)G.B.push({x:0,y:0,t:.65,f:()=>{if(!G||G.end)return;const pTK=TKC;TKC=k;techFire(k,1,1,nearest(P.x,P.y,200));TKC=pTK}});
+ G.B.push({x:0,y:0,t:fire?1.15:.7,f:()=>askEquip(k)})}
+/* バトル中にひらめいたら、技1・技2のどちらに付けるかを聞く（選ぶまで止まる） */
+let lrnK='',lrnAt=0;
+function askEquip(k){if(!G||G.end||G.sp==='preview'||!S.tech[k])return;const q=tkEq();if(q.includes(k))return;lrnK=k;lrnAt=performance.now();G.hintP=1;for(const kk in keys)delete keys[kk];stick=null;
+ $('#lrnTx').innerHTML=`<b>${TECH[k].n}</b> をひらめいた！<br><small>${TECH[k].d||''}</small><br>このまま使う？`;
+ $('#lrnB').innerHTML=[0,1].map(i=>`<button class="go2" data-lrn="${i}">技${i+1}（${i?'I':'U'}）に付ける<small>${q[i]&&S.tech[q[i]]?'いま：'+TECH[q[i]].n:'あき'}</small></button>`).join('')+`<button class="go2 ghost" data-lrn="x">付けない（あとでスキルで付けられる）</button>`;$('#lrnOv').hidden=false}
+document.addEventListener('click',e=>{const b=e.target.closest('#lrnOv [data-lrn]');if(!b)return;e.stopPropagation();if(performance.now()-lrnAt<300)return;const v=b.dataset.lrn;
+ if(v!=='x'&&lrnK&&G){const q=tkEq(),i=+v,o=q.indexOf(lrnK);if(o>=0&&o!==i)q[o]=q[i];q[i]=lrnK;G.P.cd[i]=0;save();techBtns();txt(G.P.x,G.P.y-70,TECH[lrnK].n+' を技'+(i+1)+'に','#ffd34e',13,1.2)}
+ $('#lrnOv').hidden=true;lrnK='';if(G)G.hintP=0;SE.pick()},true);
 {const _ut=useTech;useTech=function(i){const k=tk()[i],P=G&&G.P,ok=G&&!G.end&&S.tech[k]&&P.cd[i]<=0&&P.dash<=0;const r=_ut.apply(this,arguments);if(ok)hirameUse(k);return r}}
 /* 隠し技の条件 */
 {const _h=hurt;hurt=function(){const P=G&&G.P,before=P&&P.hp;const r=_h.apply(this,arguments);if(G&&P&&P.hp<before)G.jsk=0;return r}}
