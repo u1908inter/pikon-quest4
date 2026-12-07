@@ -17,7 +17,7 @@ Object.assign(TECH,{
  midare:{n:'乱れ撃ち',s:'乱撃',cd:8,d:'その場で回りながら、全方向に16本の矢を連射する'},
  senbon:{n:'千本矢',s:'千本',cd:16,d:'空に巨大な矢の影が現れ、広い範囲に矢が一斉に降りそそぐ'}});
 /* 名前の変更 */
-TECH.ignis.n='ファイア';TECH.ignis.s='炎';TECH.frost.n='ブリザド';TECH.frost.s='氷';TECH.rain.n='でたらめ矢';TECH.rain.s='乱矢';
+TECH.ignis.n='ファイア';TECH.ignis.s='炎';TECH.frost.n='ブリザド';TECH.frost.s='氷';TECH.rain.n='でたらめ矢';TECH.rain.s='乱矢';TECH.rain.d='狙った場所のまわりに、矢をでたらめに降らせる';
 /* 系統図（[1段目,2段目,3段目]×3 と 隠し技） */
 const TREE={
  kenshi:{L:[['senpu','hayate','reppu'],['ryusei','shinku','tensho'],['kabuto','kiaitame','itto']],H:'muso',N:['風の系統','突きの系統','剛の系統']},
