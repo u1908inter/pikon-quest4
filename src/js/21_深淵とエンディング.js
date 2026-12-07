@@ -1,4 +1,4 @@
-const HM0=1.6,DM0=1.25,hmOf=L=>HM0*Math.pow(1.3,Math.min(L,7)-1)*Math.pow(1.16,Math.max(0,L-7)),dmOf=L=>DM0*Math.pow(1.15,Math.min(L,7)-1)*Math.pow(1.05,Math.max(0,L-7));
+const HM0=1.6,DM0=1.25,hmOf=L=>HM0*Math.pow(1.3,Math.min(L,7)-1)*Math.pow(1.16,Math.max(0,L-7)),dmOf=L=>DM0*Math.pow(1.15,Math.min(L,7)-1)*Math.pow(1.05,Math.max(0,L-7)),stHM=L=>L>=6?1+.05*(Math.min(L,10)-5):1,stDM=L=>L>=6?1+.025*(Math.min(L,10)-5):1;
 /* ---------- 物語（第10層の魔王でエンディング） ---------- */
 const MAXL=10;
 const STORY={

@@ -37,7 +37,10 @@ const TINFO={};            /* 技 → {j:ジョブ, l:系統, s:段, pre:前の�
 for(const j in TREE){const T=TREE[j];T.L.forEach((ln,l)=>ln.forEach((k,s)=>{TINFO[k]={j,l,s,pre:s?ln[s-1]:null}}));if(T.H)TINFO[T.H]={j,l:-1,s:3,pre:null,hid:1};
  JOBS[j].techs=[0,1,2].flatMap(s=>T.L.map(ln=>ln[s]).filter(Boolean)).concat(T.H?[T.H]:[])}
 const tRank=k=>{const t=TINFO[k];return !t?1:t.hid?TRH:TRK[t.s]};
-const HIDC={muso:'JUSTを5回続けたまま、兜割りで敵を倒す',sangen:'ファイアで燃えている敵を、ブリザドで凍らせて倒す',senbon:'1本の貫通矢で5体以上を貫く'};
+const HIDN={muso:100,sangen:30,senbon:20,muga:30,gattai:10,tozokuo:300,shinsei:5,mniji:500,oboro:100,shinseiken:300,zenin:10,ryujin:10};
+const HIDC={muso:'JUSTを5回続けたまま、兜割りで敵を倒す（通算100回）',sangen:'ファイアで燃えている敵を、ブリザドで凍らせて倒す（通算30回）',senbon:'1本の貫通矢で5体以上を貫く（通算20回）'};
+/* 隠し技の条件は通算で数える（そのジョブで遊んでいるときだけ） */
+function hidAdd(k,n){if(!G||G.sp==='preview'||S.tech[k]||!myTech(k))return;S.hc=S.hc||{};S.hc[k]=(S.hc[k]||0)+(n||1);if(S.hc[k]>=HIDN[k])hidCheck(k)}
 /* 敵の格：物語は層、深淵は深さで決まる。エリートは+1、ボスは+2 */
 function eRank(e){const base=G.ab?5+Math.floor(G.ab/4):Math.floor((G.L+1)/2);return base+(e.d.maou?3:e.d.boss?2:e.d.elite?1:0)}
 function nearRank(){const P=G.P;let r=0;for(const e of G.E){if(e.dead||Math.hypot(e.x-P.x,e.y-P.y)>230)continue;r=Math.max(r,eRank(e))}return r}
@@ -71,9 +74,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('#lrnOv [data-lrn
 {const _h=hurt;hurt=function(){const P=G&&G.P,before=P&&P.hp;const r=_h.apply(this,arguments);if(G&&P&&P.hp<before)G.jsk=0;return r}}
 function hidCheck(k){if(!G||G.sp==='preview'||S.tech[k]||!myTech(k))return;learnH(k,1);txt(G.P.x,G.P.y-120,'隠し技！','#ff8ab0',16,1.6)}
 function hirameKill(e){if(!G)return;const lt=G.lt&&G.t-G.lt.t<1.5?G.lt.k:null,tk2=TKC||lt;
- if(tk2==='kabuto'&&(G.jsk||0)>=5)hidCheck('muso');
- if(tk2==='frost'&&e.fireT>G.t)hidCheck('sangen')}
-function hirameUpd(dt){if(!G||G.end)return;for(const s of G.SH)if(s.tk==='pierce'&&s.hit&&s.hit.size>=5&&!s.hc){s.hc=1;hidCheck('senbon')}
+ if(tk2==='kabuto'&&(G.jsk||0)>=5)hidAdd('muso');
+ if(tk2==='frost'&&e.fireT>G.t)hidAdd('sangen')}
+function hirameUpd(dt){if(!G||G.end)return;for(const s of G.SH)if(s.tk==='pierce'&&s.hit&&s.hit.size>=5&&!s.hc){s.hc=1;hidAdd('senbon')}
  G.hrT=(G.hrT||0)-dt;if(G.hrT<=0){G.hrT=.5;let need=99;for(const k of tk())if(S.tech[k])for(const c in TINFO)if(TINFO[c].pre===k&&myTech(c)&&!S.tech[c])need=Math.min(need,tRank(c));G.hrNeed=need}}
 /* ファイアで燃えた敵には、しばらく小さな炎 */
 {const _th=taHit;taHit=function(e,amt,k){if(k==='ignis')e.fireT=G.t+4;return _th.apply(this,arguments)}}
@@ -90,7 +93,7 @@ function hirameUpd(dt){if(!G||G.end)return;for(const s of G.SH)if(s.tk==='pierce
  let h=`<div class="tslots">${q.map((k,i)=>`<button class="tsv" data-tslot="${i}"><small>技${i+1}（${i?'I':'U'}）</small><b>${S.tech[k]?TECH[k].n:'—'}</b></button>`).join('')}</div><p class="note" style="margin:4px 0 8px">技をタップすると、技1・技2のどちらに入れるか選べる。</p>`;
  h+=`<p class="note tgnote">技は3つの系統に分かれ、1段目→2段目→3段目とひらめいていく。強い相手（格の高い敵）のそばで技を使うほどひらめきやすい。敵の格：第1〜2層は1、3〜4層は2…と上がり、エリートは+1、ボスは+2、深淵はさらに高い。ひらめけそうな敵の頭上には電球が出る。</p>`;
  T.L.forEach((ln,l)=>{h+=`<div class="tgl"><p class="tgh">${T.N[l]}</p>`+ln.map((k,s)=>`<div class="tgs"><span class="tgt">${s+1}段目<small>格${TRK[s]}</small></span>${card(k,s)}</div>`).join('')+`</div>`});
- if(T.H){const k=T.H;h+=`<div class="tgl hid"><p class="tgh">隠し技</p><div class="tgs"><span class="tgt">隠し<small>格${TRH}</small></span>${S.tech[k]?card(k,3):`<p class="tl dim tq"><b>？？？</b><span>${mastered(S.job)?'ヒント：'+HIDC[k]:'ヒント：このジョブをマスターすると見える'}</span></p>`}</div></div>`}
+ if(T.H){const k=T.H;h+=`<div class="tgl hid"><p class="tgh">隠し技</p><div class="tgs"><span class="tgt">隠し<small>格${TRH}</small></span>${S.tech[k]?card(k,3):`<p class="tl dim tq"><b>？？？</b><span>${mastered(S.job)?'ヒント：'+HIDC[k]+'　いま '+Math.min(HIDN[k],(S.hc&&S.hc[k])||0)+'／'+HIDN[k]:'ヒント：このジョブをマスターすると見える'}</span></p>`}</div></div>`}
  else h+=`<p class="note">このジョブの3段目と隠し技は、これから追加予定。</p>`;
  h+=CHG[S.job]?`<button class="pvc" data-tprev="__chg">ため攻撃「${CHG[S.job]}」を見る</button>`:'';$('#tech').innerHTML=h}}
 

@@ -37,7 +37,7 @@ Object.assign(TECH,{
  ryuka:{n:'竜化',s:'竜化',cd:22,d:'10秒間竜の姿になり、ふつうの攻撃が炎の息になる'},
  ryujin:{n:'竜神降臨',s:'竜神',cd:24,d:'竜の幻影が空を回り、6秒間地上へ火の玉を落とし続ける'}});
 const T3={bu:['senretsu','kikoho','tenshoryu','muga'],mamono:['hyakuju','soukou','kizuna','gattai'],tozoku:['gosso','yamiuchi','dokuarashi','tozokuo'],soryo:['tennosabaki','kiseki','seiiki','shinsei'],mken:['mbaku','mgou','mhyoga','mniji'],ninja:['fuuma','tajuu','kakurei','oboro'],paladin:['tenkou','furaku','seikojin','shinseiken'],summon:['fushicho','tsukime','kyoshin','zenin'],dragoon:['tenryu','ryugaso','ryuka','ryujin']};
-Object.assign(HIDC,{muga:'HPが2割以下のときに、JUSTを3回決める',gattai:'仲間を3体連れて、ボスを倒す',tozokuo:'1回の出撃で20回盗む',shinsei:'ダメージを受けずにボスを倒す',mniji:'魔法剣をまとったまま30体倒す',oboro:'分身がいるあいだに、JUSTを10回決める',shinseiken:'女神の盾で合計50回防ぐ',zenin:'召喚した幻獣で、ボスにとどめを刺す',ryujin:'ジャンプ中にボスを倒す'});
+Object.assign(HIDC,{muga:'HPが2割以下のときに、JUSTを決める（通算30回）',gattai:'仲間を3体連れて、ボスを倒す（通算10回）',tozokuo:'敵から盗む（通算300回）',shinsei:'ダメージを受けずにボスを倒す（通算5回）',mniji:'魔法剣をまとったまま敵を倒す（通算500体）',oboro:'分身がいるあいだに、JUSTを決める（通算100回）',shinseiken:'女神の盾で防ぐ（通算300回）',zenin:'召喚した幻獣で、ボスにとどめを刺す（通算10回）',ryujin:'ジャンプ中にボスを倒す（通算10回）'});
 for(const j in T3){const T=TREE[j],[a,b,c,h]=T3[j];T.L[0].push(a);T.L[1].push(b);T.L[2].push(c);T.H=h;
  T.L.forEach((ln,l)=>ln.forEach((k,s)=>{TINFO[k]={j,l,s,pre:s?ln[s-1]:null}}));TINFO[h]={j,l:-1,s:3,pre:null,hid:1};
  JOBS[j].techs=[0,1,2].flatMap(s=>T.L.map(ln=>ln[s]).filter(Boolean)).concat([h])}
@@ -129,15 +129,15 @@ XT.ryujin=(lv,m)=>{G.FX.push({k:'x_dsky',t:0,d:6.4});SE.boss();for(let i=0;i<15;
 /* 分身4体 */
 {const _cp=clonePos;clonePos=function(i){const P=G.P;if(G.t<(P.clone4T||0)){const a=P.face+Math.PI/4+i*Math.PI/2;return[P.x+Math.cos(a)*34,P.y+Math.sin(a)*34]}return _cp(i)}}
 /* 盗んだ回数、倒したときの処理（盗賊王・隠し技の条件） */
-{const _st=stealFrom;stealFrom=function(e){const was=e.stolen;const r=_st.apply(this,arguments);if(!was&&e.stolen&&G){G.stealN=(G.stealN||0)+1;if(G.stealN>=20)hidCheck('tozokuo')}return r}}
+{const _st=stealFrom;stealFrom=function(e){const was=e.stolen;const r=_st.apply(this,arguments);if(!was&&e.stolen&&G)hidAdd('tozokuo');return r}}
 {const _hk=hirameKill;hirameKill=function(e){_hk(e);if(!G)return;const P=G.P,lt=G.lt&&G.t-G.lt.t<2?G.lt.k:null,tk2=TKC||lt;
  if(G.t<(P.kingT||0)&&!e.d.metal)drop(e,gen(Math.random()<.5?1:0,G.L+1));
- if(P.ench&&G.t<P.ench.t){G.enchK=(G.enchK||0)+1;if(G.enchK>=30)hidCheck('mniji')}
- if(e.d.boss){if(S.party.length>=3)hidCheck('gattai');if(!G.hurtN)hidCheck('shinsei');if(P.jump)hidCheck('ryujin');if(tk2&&/^s_/.test(tk2))hidCheck('zenin')}}}
+ if(P.ench&&G.t<P.ench.t)hidAdd('mniji');
+ if(e.d.boss){if(S.party.length>=3)hidAdd('gattai');if(!G.hurtN)hidAdd('shinsei');if(P.jump)hidAdd('ryujin');if(tk2&&/^s_/.test(tk2))hidAdd('zenin')}}}
 /* JUSTのたびに：無我（HP2割以下で3回）・朧（分身中に10回） */
-{const _je=justEvent;justEvent=function(){_je.apply(this,arguments);if(!G||G.sp==='preview')return;const P=G.P;if(P.hp<=P.max*.2){G.lowJ=(G.lowJ||0)+1;if(G.lowJ>=3)hidCheck('muga')}if(G.t<(P.cloneT||0)){G.cloneJ=(G.cloneJ||0)+1;if(G.cloneJ>=10)hidCheck('oboro')}}}
+{const _je=justEvent;justEvent=function(){_je.apply(this,arguments);if(!G||G.sp==='preview')return;const P=G.P;if(P.hp<=P.max*.2)hidAdd('muga');if(G.t<(P.cloneT||0))hidAdd('oboro')}}
 /* 女神の盾で防いだ回数（通算） */
-{const _tx=txt;txt=function(x,y,s){if(s==='防いだ！'&&S&&S.job==='paladin'){S.aegN=(S.aegN||0)+1;if(S.aegN>=50)hidCheck('shinseiken')}return _tx.apply(this,arguments)}}
+{const _tx=txt;txt=function(x,y,s){if(s==='防いだ！'&&S&&S.job==='paladin')hidAdd('shinseiken');return _tx.apply(this,arguments)}}
 /* ===== 専用の見た目（第2弾） ===== */
 const ring=(x,y,rx,ry,c,w)=>{g.strokeStyle=c;g.lineWidth=w;g.beginPath();g.ellipse(x,y,rx,ry,0,0,TAU);g.stroke()};
 {const _dx2=drawX;drawX=function(f,p){const K=f.k,P=G.P,fd=p>.85?(1-p)/.15:p<.1?p/.1:1;g.save();g.globalCompositeOperation='source-over';let done=1;

@@ -945,7 +945,7 @@ const stE=()=>STE[THK_]||STE.grass;
 let G=null;
 function start(L,ab){bgm(null);calc();$('#camp').hidden=true;$('#jobsel').hidden=true;$('#res').hidden=true;$('#ending').hidden=true;{const tk=dbgSt||(ab?abyssTheme(ab):thOf2(L));setTheme(tk);bgm(STAGE_BGM[tk]||null);stTK=tk;curBK=STAGE_BGM[tk]||null}$('#pad').hidden=false;stick=null;stickUI();fit();
  G={L,t:0,kills:0,need:70+L*9,boss:null,end:0,P:{x:LW/2,y:(A.y0+A.y1)/2,hp:ST.hp,max:ST.hp,face:-Math.PI/2,sw:-9,step:0,just:0,dash:0,dx:0,dy:0,thrust:0,hitT:new Set(),inv:0,dcd:0,cd:[0,0],kx:0,ky:0},
-  E:[],D:[],SH:[],AL:[],FX:[],cardShow:null,cardBoost:1,scoutBoost:1,PT:[],TX:[],B:[],tele:[],combo:0,ct:0,maxc:0,jc:0,found:[],spawnT:1,eliteT:25,bossT:0,slow:0,stop:0,shake:0,flash:0,flashC:'#fff',banner:null,pity:0,CH:[],HZ:[],EB:[],crack:Math.random()<crackP()?makeCrack():null,dm:dmOf(L),hm:hmOf(L)};
+  E:[],D:[],SH:[],AL:[],FX:[],cardShow:null,cardBoost:1,scoutBoost:1,PT:[],TX:[],B:[],tele:[],combo:0,ct:0,maxc:0,jc:0,found:[],spawnT:1,eliteT:25,bossT:0,slow:0,stop:0,shake:0,flash:0,flashC:'#fff',banner:null,pity:0,CH:[],HZ:[],EB:[],crack:Math.random()<crackP()?makeCrack():null,dm:dmOf(L)*stDM(L),hm:hmOf(L)*stHM(L)};
  if(ab)abyssSetup(ab);else{roomInit();if(L===MAXL){G.dm*=.8;G.hm*=.85}}startAllies();techBtns();SE.lv();G.banner=ab?{a:'深淵 '+ab+'層',b:'3分以内に番人を倒せ',t:0,d:2.6,c:'#c070ff'}:{a:(STORY[L]||[TH.n])[0],b:STORY[L]?STORY[L][1]:TH.n,t:0,d:3,c:'#ffd34e'}}
 function techBtns(){tk().forEach((k,i)=>{const b=$(TBTN[i]);b.hidden=!k||!S.tech[k];if(!k)return;b.firstChild.nodeValue=TECH[k].s})}
 function spawn(type,x,y){const d=ET[type];if(x===undefined){const s=RI(0,3);x=s===0?A.x0+14:s===1?A.x1-14:R(A.x0+20,A.x1-20);y=s===2?A.y0+14:s===3?A.y1-14:R(A.y0+20,A.y1-20)}
@@ -1513,7 +1513,7 @@ function updEB(dt){const P=G.P,J=job(),mel=J.atk==='melee';for(const b of G.EB){
   if(mel&&G.t-P.sw<.14&&d<50*(1+ST.area/100)){let a=Math.atan2(b.y-P.y,b.x-P.x)-P.face;a=Math.atan2(Math.sin(a),Math.cos(a));if(Math.abs(a)<1.4){const sp=Math.hypot(b.vx,b.vy)*(P.just?2.6:1.8),n=nearest(b.x,b.y,300),ta=n?Math.atan2(n.y-b.y,n.x-b.x):P.face;b.vx=Math.cos(ta)*sp;b.vy=Math.sin(ta)*sp;b.pl=1;b.just=P.just;b.c=P.just?'#ffd34e':'#fff';txt(b.x,b.y-20,P.just?'はじき返し！':'はじいた','#fff',11,.6);part(b.x,b.y-10,6,'#fff',120,1);tone('triangle',1600,.05,.05);continue}}
   if(d<10&&P.dash<=0){hurt(b.dmg);b.dead=1}}G.EB=G.EB.filter(b=>!b.dead)}
 function drawEB(){for(const b of G.EB){const[x,y,k]=pj(b.x,b.y),hy=y-14*k,r=5*k;g.save();g.globalCompositeOperation='lighter';const gr=g.createRadialGradient(x,hy,0,x,hy,r*2.4);gr.addColorStop(0,'#fff');gr.addColorStop(.4,b.c);gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.beginPath();g.arc(x,hy,r*2.4,0,TAU);g.fill();g.restore();g.fillStyle='rgba(0,0,0,.3)';g.beginPath();g.ellipse(x,y,r,r*.4,0,0,TAU);g.fill()}}
-const HM0=1.6,DM0=1.25,hmOf=L=>HM0*Math.pow(1.3,Math.min(L,7)-1)*Math.pow(1.16,Math.max(0,L-7)),dmOf=L=>DM0*Math.pow(1.15,Math.min(L,7)-1)*Math.pow(1.05,Math.max(0,L-7));
+const HM0=1.6,DM0=1.25,hmOf=L=>HM0*Math.pow(1.3,Math.min(L,7)-1)*Math.pow(1.16,Math.max(0,L-7)),dmOf=L=>DM0*Math.pow(1.15,Math.min(L,7)-1)*Math.pow(1.05,Math.max(0,L-7)),stHM=L=>L>=6?1+.05*(Math.min(L,10)-5):1,stDM=L=>L>=6?1+.025*(Math.min(L,10)-5):1;
 /* ---------- 物語（第10層の魔王でエンディング） ---------- */
 const MAXL=10;
 const STORY={
@@ -2309,14 +2309,14 @@ function campSpecial(){const b=bountyInfo(),nm=mapsN(),R0=S.mapR;
  const qb=q=>{const Q=MAPQ[q],n=R0[q]||0;return`<button class="mq mq-${q}" ${n?`data-sp="map:${q}"`:'disabled'}><b>${Q.n}</b><small>${n}枚</small></button>`};
  $('#special').innerHTML=
  `<button class="spb2 bounty" data-sp="bounty"><span class="sph2"><b>今日の賞金首</b><em>${b.got?'今日の賞金 受け取り済み':'今日の賞金 まだ'}</em></span>`+
- `<span class="spg">うれしい：1日1回、討伐すると賞金が確定でもらえる。自分のジョブのセット装備・今日の技が強くなる「◆」つきの青装備・魔石${S.ending?'。伝説の装備が出ることも':''}</span>`+
+ `<span class="spg">報酬：1日1回、討伐すると賞金が確定でもらえる。自分のジョブのセット装備・今日の技が強くなる「◆」つきの青装備・魔石${S.ending?'。伝説の装備が出ることも':''}</span>`+
  `<span class="spd">今日の獲物は <b>${b.nm}</b>（${THEMES[b.th].n}）。特徴：${b.aff.map(a=>AFF[a].n).join('・')}。${b.tk&&TECH[b.tk]?'今日の技：'+TECH[b.tk].n+'（'+job().n+'）。':''}HPが高く手ごわい。日付が変わると別の獲物になる。</span></button>`+
  `<div class="spb2 map${nm?'':' off'}"><span class="sph2"><b>宝の地図で出撃</b><em>${nm?'地図 '+nm+'枚':'地図がない'}</em></span>`+
- `<span class="spg">うれしい：ユニーク・セット装備が手に入りやすい。ランクが高いほど敵も宝も豪華</span>`+
+ `<span class="spg">報酬：ユニーク・セット装備が手に入りやすい。ランクが高いほど敵も宝も豪華</span>`+
  `<span class="spd">銅：宝箱3つ。銀：宝箱4つ・敵がもっと強い・伝説が出やすい。金：宝箱5つ・とても強い・エンディング後は番人が伝説を必ず落とし、赤の装備が出ることも。地図はボスがたまに落とす（深淵では銀・金が出やすい）。</span>`+
  `<span class="mqs">${['b','s','g'].map(qb).join('')}</span></div>`+
  `<div class="spb2 greed off"><span class="sph2"><b>欲張りスライムの隠れ家</b><em>どこかに入口がある</em></span>`+
- `<span class="spg">うれしい：たたくたびに宝を落とし、倒すと宝が山ほど出る</span>`+
+ `<span class="spg">報酬：たたくたびに宝を落とし、倒すと宝が山ほど出る</span>`+
  `<span class="spd">ふつうの出撃の途中、まれに「金色の裂け目」がひらく。その層を突破すると入れる。逃げ足が速く、30秒で逃げてしまう。</span></div>`}
 /* ===== 目標と実績（PQ2・PQ3と同じ形） ===== */
 const nk=o=>Object.keys(o||{}).length,stv=k=>(S.st&&S.st[k])||0;
@@ -2496,8 +2496,8 @@ function heroPal(j){j=j||S.job;const J=JOBS[j];if(!J)return'heroF';return S.alt&
  d.innerHTML=mastered(k)?`<span>衣装</span><button data-alt="0" class="${on?'':'sel'}">ふつう</button><button data-alt="1" class="${on?'sel':''}">色違い</button>`:`<span>衣装</span><small>マスターすると色違いの衣装が選べる</small>`;o.appendChild(d)}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-alt]');if(!b)return;e.stopPropagation();au();S.alt=S.alt||{};S.alt[S.job]=b.dataset.alt==='1';save();SE.pick();camp()},true);
 
-/* ---------- 真・魔王の玉座（深淵の30層に届くとひらく） ---------- */
-const SHIN_D=40,shinOpen=()=>!!S.ending&&(S.abBest||0)>=30;
+/* ---------- 真・魔王の玉座（深淵の50層に届くとひらく） ---------- */
+const SHIN_D=40,shinOpen=()=>!!S.ending&&(S.abBest||0)>=50;
 function startShin(){start(MAXL,SHIN_D);G.sp='shin';G.rooms=0;G.need=25;setTheme('hell');stTK='hell';curBK='hell';bgm('hell');G.banner={a:'真・魔王の玉座',b:'深淵の底で、本当の元凶が待っている',t:0,d:2.8,c:'#c070ff'};save()}
 function shinAff(e){if(!G||G.sp!=='shin'||e.type!=='maou'||G.shinOn)return;G.shinOn=1;e.shin=1;e.aff=['shield','fast','fire'];e.max=e.hp=Math.round(e.d.hp*G.hm*4);e.sh=e.shm=Math.round(e.max*.3);e.sp*=1.3;e.ft=0;e.nm='真・魔王';e.pal='shinmaou';e.scm=1.25;e.sk=3;
  setTimeout(()=>{if(G&&G.sp==='shin')G.banner={a:'真・魔王',b:'すべての深淵を統べるもの',t:0,d:2.6,c:'#ff4a6a'}},60)}
@@ -2518,7 +2518,7 @@ function showTrueEnding(){const o=$('#ending');o.hidden=false;const c=o.querySel
 document.addEventListener('click',e=>{if(e.target.closest('#trueAgain'))showTrueEnding()});
 /* 特別な出撃に玉座のカードを足す */
 {const _cs=campSpecial;campSpecial=function(){_cs.apply(this,arguments);if(!S.ending)return;const op=shinOpen(),w=(S.st&&S.st.shin)||0;
- $('#special').insertAdjacentHTML('afterbegin',`<button class="spb2 shin${op?'':' off'}" ${op?'data-sp="shin"':'disabled'}><span class="sph2"><b>真・魔王の玉座</b><em>${op?(w?'討伐 '+w+'回':'まだ倒していない'):'とじている'}</em></span><span class="spg">うれしい：${op?'伝説の装備が確定（はじめては2つ）。赤の装備が出ることも。はじめて倒すと真のエンディング':'？？？'}</span><span class="spd">${op?'深淵'+SHIN_D+'層の強さ。真・魔王は盾・俊足・炎をすべて持ち、流星・弾の環・眷属召喚を使う。HPが半分を切ると本気を出す。':'深淵の30層に届くと、玉座への道がひらくらしい。'}</span></button>`)}}
+ $('#special').insertAdjacentHTML('afterbegin',`<button class="spb2 shin${op?'':' off'}" ${op?'data-sp="shin"':'disabled'}><span class="sph2"><b>真・魔王の玉座</b><em>${op?(w?'討伐 '+w+'回':'まだ倒していない'):'とじている'}</em></span><span class="spg">報酬：${op?'伝説の装備が確定（はじめては2つ）。赤の装備が出ることも。はじめて倒すと真のエンディング':'？？？'}</span><span class="spd">${op?'深淵'+SHIN_D+'層の強さ。真・魔王は盾・俊足・炎をすべて持ち、流星・弾の環・眷属召喚を使う。HPが半分を切ると本気を出す。':'深淵の50層に届くと、玉座への道がひらくらしい。'}</span></button>`)}}
 {const _sp=startSp;startSp=function(kind){if(kind==='shin'){au();return startShin()}return _sp(kind)}}
 
 /* 実績と目標を足す */
@@ -2721,7 +2721,10 @@ const TINFO={};            /* 技 → {j:ジョブ, l:系統, s:段, pre:前の�
 for(const j in TREE){const T=TREE[j];T.L.forEach((ln,l)=>ln.forEach((k,s)=>{TINFO[k]={j,l,s,pre:s?ln[s-1]:null}}));if(T.H)TINFO[T.H]={j,l:-1,s:3,pre:null,hid:1};
  JOBS[j].techs=[0,1,2].flatMap(s=>T.L.map(ln=>ln[s]).filter(Boolean)).concat(T.H?[T.H]:[])}
 const tRank=k=>{const t=TINFO[k];return !t?1:t.hid?TRH:TRK[t.s]};
-const HIDC={muso:'JUSTを5回続けたまま、兜割りで敵を倒す',sangen:'ファイアで燃えている敵を、ブリザドで凍らせて倒す',senbon:'1本の貫通矢で5体以上を貫く'};
+const HIDN={muso:100,sangen:30,senbon:20,muga:30,gattai:10,tozokuo:300,shinsei:5,mniji:500,oboro:100,shinseiken:300,zenin:10,ryujin:10};
+const HIDC={muso:'JUSTを5回続けたまま、兜割りで敵を倒す（通算100回）',sangen:'ファイアで燃えている敵を、ブリザドで凍らせて倒す（通算30回）',senbon:'1本の貫通矢で5体以上を貫く（通算20回）'};
+/* 隠し技の条件は通算で数える（そのジョブで遊んでいるときだけ） */
+function hidAdd(k,n){if(!G||G.sp==='preview'||S.tech[k]||!myTech(k))return;S.hc=S.hc||{};S.hc[k]=(S.hc[k]||0)+(n||1);if(S.hc[k]>=HIDN[k])hidCheck(k)}
 /* 敵の格：物語は層、深淵は深さで決まる。エリートは+1、ボスは+2 */
 function eRank(e){const base=G.ab?5+Math.floor(G.ab/4):Math.floor((G.L+1)/2);return base+(e.d.maou?3:e.d.boss?2:e.d.elite?1:0)}
 function nearRank(){const P=G.P;let r=0;for(const e of G.E){if(e.dead||Math.hypot(e.x-P.x,e.y-P.y)>230)continue;r=Math.max(r,eRank(e))}return r}
@@ -2755,9 +2758,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('#lrnOv [data-lrn
 {const _h=hurt;hurt=function(){const P=G&&G.P,before=P&&P.hp;const r=_h.apply(this,arguments);if(G&&P&&P.hp<before)G.jsk=0;return r}}
 function hidCheck(k){if(!G||G.sp==='preview'||S.tech[k]||!myTech(k))return;learnH(k,1);txt(G.P.x,G.P.y-120,'隠し技！','#ff8ab0',16,1.6)}
 function hirameKill(e){if(!G)return;const lt=G.lt&&G.t-G.lt.t<1.5?G.lt.k:null,tk2=TKC||lt;
- if(tk2==='kabuto'&&(G.jsk||0)>=5)hidCheck('muso');
- if(tk2==='frost'&&e.fireT>G.t)hidCheck('sangen')}
-function hirameUpd(dt){if(!G||G.end)return;for(const s of G.SH)if(s.tk==='pierce'&&s.hit&&s.hit.size>=5&&!s.hc){s.hc=1;hidCheck('senbon')}
+ if(tk2==='kabuto'&&(G.jsk||0)>=5)hidAdd('muso');
+ if(tk2==='frost'&&e.fireT>G.t)hidAdd('sangen')}
+function hirameUpd(dt){if(!G||G.end)return;for(const s of G.SH)if(s.tk==='pierce'&&s.hit&&s.hit.size>=5&&!s.hc){s.hc=1;hidAdd('senbon')}
  G.hrT=(G.hrT||0)-dt;if(G.hrT<=0){G.hrT=.5;let need=99;for(const k of tk())if(S.tech[k])for(const c in TINFO)if(TINFO[c].pre===k&&myTech(c)&&!S.tech[c])need=Math.min(need,tRank(c));G.hrNeed=need}}
 /* ファイアで燃えた敵には、しばらく小さな炎 */
 {const _th=taHit;taHit=function(e,amt,k){if(k==='ignis')e.fireT=G.t+4;return _th.apply(this,arguments)}}
@@ -2774,7 +2777,7 @@ function hirameUpd(dt){if(!G||G.end)return;for(const s of G.SH)if(s.tk==='pierce
  let h=`<div class="tslots">${q.map((k,i)=>`<button class="tsv" data-tslot="${i}"><small>技${i+1}（${i?'I':'U'}）</small><b>${S.tech[k]?TECH[k].n:'—'}</b></button>`).join('')}</div><p class="note" style="margin:4px 0 8px">技をタップすると、技1・技2のどちらに入れるか選べる。</p>`;
  h+=`<p class="note tgnote">技は3つの系統に分かれ、1段目→2段目→3段目とひらめいていく。強い相手（格の高い敵）のそばで技を使うほどひらめきやすい。敵の格：第1〜2層は1、3〜4層は2…と上がり、エリートは+1、ボスは+2、深淵はさらに高い。ひらめけそうな敵の頭上には電球が出る。</p>`;
  T.L.forEach((ln,l)=>{h+=`<div class="tgl"><p class="tgh">${T.N[l]}</p>`+ln.map((k,s)=>`<div class="tgs"><span class="tgt">${s+1}段目<small>格${TRK[s]}</small></span>${card(k,s)}</div>`).join('')+`</div>`});
- if(T.H){const k=T.H;h+=`<div class="tgl hid"><p class="tgh">隠し技</p><div class="tgs"><span class="tgt">隠し<small>格${TRH}</small></span>${S.tech[k]?card(k,3):`<p class="tl dim tq"><b>？？？</b><span>${mastered(S.job)?'ヒント：'+HIDC[k]:'ヒント：このジョブをマスターすると見える'}</span></p>`}</div></div>`}
+ if(T.H){const k=T.H;h+=`<div class="tgl hid"><p class="tgh">隠し技</p><div class="tgs"><span class="tgt">隠し<small>格${TRH}</small></span>${S.tech[k]?card(k,3):`<p class="tl dim tq"><b>？？？</b><span>${mastered(S.job)?'ヒント：'+HIDC[k]+'　いま '+Math.min(HIDN[k],(S.hc&&S.hc[k])||0)+'／'+HIDN[k]:'ヒント：このジョブをマスターすると見える'}</span></p>`}</div></div>`}
  else h+=`<p class="note">このジョブの3段目と隠し技は、これから追加予定。</p>`;
  h+=CHG[S.job]?`<button class="pvc" data-tprev="__chg">ため攻撃「${CHG[S.job]}」を見る</button>`:'';$('#tech').innerHTML=h}}
 
@@ -2794,7 +2797,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('#tech [data-teq]
 onCamp(()=>{if(S.hirLock){S.hirLock=0;save();toast('ひらめき師は「エンディングを見て、技を80個ひらめく」でひらくジョブになりました。剣士に着がえています')}});
 /* ===== 新しい技（剣士・魔法使い・狩人の3段目と隠し技）。見た目はすべて専用 ===== */
 const XT={};
-{const _tf=techFire;techFire=function(k,lv,mult,n){if(XT[k]){XT[k](lv||1,mult||1,n);return}return _tf.apply(this,arguments)}}
+const XM={reppu:7,tensho:1.1,itto:3,muso:1.75,indig:2.1,sangen:5.1,ryuseigun:2.4,pierce:.65,hitchu:5.7,midare:1.85,senbon:8,senretsu:2.45,hyakuju:2.5,yamiuchi:2.35,tennosabaki:1.8,shinsei:3.5,mhyoga:4,fuuma:1.95,tenkou:1.65,shinseiken:5.1,s_fire:.7,s_thun:.7,kyoshin:4.5,zenin:4.7,tenryu:1.7,ryujin:2.8};
+{const _tf=techFire;techFire=function(k,lv,mult,n){mult=(mult||1)*(XM[k]||1);if(XT[k]){XT[k](lv||1,mult,n);return}return _tf.call(this,k,lv,mult,n)}}
 const clampX=x=>Math.min(A.x1-12,Math.max(A.x0+12,x)),clampY=y=>Math.min(A.y1-8,Math.max(A.y0+12,y));
 const hitC=(x,y,r,dmg,o)=>{let n=0;for(const e of G.E){if(e.dead)continue;if(Math.hypot(e.x-x,e.y-y)>r+e.r)continue;damage(e,dmg,Object.assign({src:'tech'},typeof o==='function'?o(e):o||{}));n++}return n};
 const onLine=(e,x,y,a,L,w)=>{const dx=e.x-x,dy=e.y-y,u=dx*Math.cos(a)+dy*Math.sin(a),v=-dx*Math.sin(a)+dy*Math.cos(a);return u>-e.r&&u<L+e.r&&Math.abs(v)<w/2+e.r};
@@ -2925,7 +2929,7 @@ Object.assign(TECH,{
  ryuka:{n:'竜化',s:'竜化',cd:22,d:'10秒間竜の姿になり、ふつうの攻撃が炎の息になる'},
  ryujin:{n:'竜神降臨',s:'竜神',cd:24,d:'竜の幻影が空を回り、6秒間地上へ火の玉を落とし続ける'}});
 const T3={bu:['senretsu','kikoho','tenshoryu','muga'],mamono:['hyakuju','soukou','kizuna','gattai'],tozoku:['gosso','yamiuchi','dokuarashi','tozokuo'],soryo:['tennosabaki','kiseki','seiiki','shinsei'],mken:['mbaku','mgou','mhyoga','mniji'],ninja:['fuuma','tajuu','kakurei','oboro'],paladin:['tenkou','furaku','seikojin','shinseiken'],summon:['fushicho','tsukime','kyoshin','zenin'],dragoon:['tenryu','ryugaso','ryuka','ryujin']};
-Object.assign(HIDC,{muga:'HPが2割以下のときに、JUSTを3回決める',gattai:'仲間を3体連れて、ボスを倒す',tozokuo:'1回の出撃で20回盗む',shinsei:'ダメージを受けずにボスを倒す',mniji:'魔法剣をまとったまま30体倒す',oboro:'分身がいるあいだに、JUSTを10回決める',shinseiken:'女神の盾で合計50回防ぐ',zenin:'召喚した幻獣で、ボスにとどめを刺す',ryujin:'ジャンプ中にボスを倒す'});
+Object.assign(HIDC,{muga:'HPが2割以下のときに、JUSTを決める（通算30回）',gattai:'仲間を3体連れて、ボスを倒す（通算10回）',tozokuo:'敵から盗む（通算300回）',shinsei:'ダメージを受けずにボスを倒す（通算5回）',mniji:'魔法剣をまとったまま敵を倒す（通算500体）',oboro:'分身がいるあいだに、JUSTを決める（通算100回）',shinseiken:'女神の盾で防ぐ（通算300回）',zenin:'召喚した幻獣で、ボスにとどめを刺す（通算10回）',ryujin:'ジャンプ中にボスを倒す（通算10回）'});
 for(const j in T3){const T=TREE[j],[a,b,c,h]=T3[j];T.L[0].push(a);T.L[1].push(b);T.L[2].push(c);T.H=h;
  T.L.forEach((ln,l)=>ln.forEach((k,s)=>{TINFO[k]={j,l,s,pre:s?ln[s-1]:null}}));TINFO[h]={j,l:-1,s:3,pre:null,hid:1};
  JOBS[j].techs=[0,1,2].flatMap(s=>T.L.map(ln=>ln[s]).filter(Boolean)).concat([h])}
@@ -3017,15 +3021,15 @@ XT.ryujin=(lv,m)=>{G.FX.push({k:'x_dsky',t:0,d:6.4});SE.boss();for(let i=0;i<15;
 /* 分身4体 */
 {const _cp=clonePos;clonePos=function(i){const P=G.P;if(G.t<(P.clone4T||0)){const a=P.face+Math.PI/4+i*Math.PI/2;return[P.x+Math.cos(a)*34,P.y+Math.sin(a)*34]}return _cp(i)}}
 /* 盗んだ回数、倒したときの処理（盗賊王・隠し技の条件） */
-{const _st=stealFrom;stealFrom=function(e){const was=e.stolen;const r=_st.apply(this,arguments);if(!was&&e.stolen&&G){G.stealN=(G.stealN||0)+1;if(G.stealN>=20)hidCheck('tozokuo')}return r}}
+{const _st=stealFrom;stealFrom=function(e){const was=e.stolen;const r=_st.apply(this,arguments);if(!was&&e.stolen&&G)hidAdd('tozokuo');return r}}
 {const _hk=hirameKill;hirameKill=function(e){_hk(e);if(!G)return;const P=G.P,lt=G.lt&&G.t-G.lt.t<2?G.lt.k:null,tk2=TKC||lt;
  if(G.t<(P.kingT||0)&&!e.d.metal)drop(e,gen(Math.random()<.5?1:0,G.L+1));
- if(P.ench&&G.t<P.ench.t){G.enchK=(G.enchK||0)+1;if(G.enchK>=30)hidCheck('mniji')}
- if(e.d.boss){if(S.party.length>=3)hidCheck('gattai');if(!G.hurtN)hidCheck('shinsei');if(P.jump)hidCheck('ryujin');if(tk2&&/^s_/.test(tk2))hidCheck('zenin')}}}
+ if(P.ench&&G.t<P.ench.t)hidAdd('mniji');
+ if(e.d.boss){if(S.party.length>=3)hidAdd('gattai');if(!G.hurtN)hidAdd('shinsei');if(P.jump)hidAdd('ryujin');if(tk2&&/^s_/.test(tk2))hidAdd('zenin')}}}
 /* JUSTのたびに：無我（HP2割以下で3回）・朧（分身中に10回） */
-{const _je=justEvent;justEvent=function(){_je.apply(this,arguments);if(!G||G.sp==='preview')return;const P=G.P;if(P.hp<=P.max*.2){G.lowJ=(G.lowJ||0)+1;if(G.lowJ>=3)hidCheck('muga')}if(G.t<(P.cloneT||0)){G.cloneJ=(G.cloneJ||0)+1;if(G.cloneJ>=10)hidCheck('oboro')}}}
+{const _je=justEvent;justEvent=function(){_je.apply(this,arguments);if(!G||G.sp==='preview')return;const P=G.P;if(P.hp<=P.max*.2)hidAdd('muga');if(G.t<(P.cloneT||0))hidAdd('oboro')}}
 /* 女神の盾で防いだ回数（通算） */
-{const _tx=txt;txt=function(x,y,s){if(s==='防いだ！'&&S&&S.job==='paladin'){S.aegN=(S.aegN||0)+1;if(S.aegN>=50)hidCheck('shinseiken')}return _tx.apply(this,arguments)}}
+{const _tx=txt;txt=function(x,y,s){if(s==='防いだ！'&&S&&S.job==='paladin')hidAdd('shinseiken');return _tx.apply(this,arguments)}}
 /* ===== 専用の見た目（第2弾） ===== */
 const ring=(x,y,rx,ry,c,w)=>{g.strokeStyle=c;g.lineWidth=w;g.beginPath();g.ellipse(x,y,rx,ry,0,0,TAU);g.stroke()};
 {const _dx2=drawX;drawX=function(f,p){const K=f.k,P=G.P,fd=p>.85?(1-p)/.15:p<.1?p/.1:1;g.save();g.globalCompositeOperation='source-over';let done=1;

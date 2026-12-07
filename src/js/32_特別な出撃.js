@@ -57,12 +57,12 @@ function campSpecial(){const b=bountyInfo(),nm=mapsN(),R0=S.mapR;
  const qb=q=>{const Q=MAPQ[q],n=R0[q]||0;return`<button class="mq mq-${q}" ${n?`data-sp="map:${q}"`:'disabled'}><b>${Q.n}</b><small>${n}枚</small></button>`};
  $('#special').innerHTML=
  `<button class="spb2 bounty" data-sp="bounty"><span class="sph2"><b>今日の賞金首</b><em>${b.got?'今日の賞金 受け取り済み':'今日の賞金 まだ'}</em></span>`+
- `<span class="spg">うれしい：1日1回、討伐すると賞金が確定でもらえる。自分のジョブのセット装備・今日の技が強くなる「◆」つきの青装備・魔石${S.ending?'。伝説の装備が出ることも':''}</span>`+
+ `<span class="spg">報酬：1日1回、討伐すると賞金が確定でもらえる。自分のジョブのセット装備・今日の技が強くなる「◆」つきの青装備・魔石${S.ending?'。伝説の装備が出ることも':''}</span>`+
  `<span class="spd">今日の獲物は <b>${b.nm}</b>（${THEMES[b.th].n}）。特徴：${b.aff.map(a=>AFF[a].n).join('・')}。${b.tk&&TECH[b.tk]?'今日の技：'+TECH[b.tk].n+'（'+job().n+'）。':''}HPが高く手ごわい。日付が変わると別の獲物になる。</span></button>`+
  `<div class="spb2 map${nm?'':' off'}"><span class="sph2"><b>宝の地図で出撃</b><em>${nm?'地図 '+nm+'枚':'地図がない'}</em></span>`+
- `<span class="spg">うれしい：ユニーク・セット装備が手に入りやすい。ランクが高いほど敵も宝も豪華</span>`+
+ `<span class="spg">報酬：ユニーク・セット装備が手に入りやすい。ランクが高いほど敵も宝も豪華</span>`+
  `<span class="spd">銅：宝箱3つ。銀：宝箱4つ・敵がもっと強い・伝説が出やすい。金：宝箱5つ・とても強い・エンディング後は番人が伝説を必ず落とし、赤の装備が出ることも。地図はボスがたまに落とす（深淵では銀・金が出やすい）。</span>`+
  `<span class="mqs">${['b','s','g'].map(qb).join('')}</span></div>`+
  `<div class="spb2 greed off"><span class="sph2"><b>欲張りスライムの隠れ家</b><em>どこかに入口がある</em></span>`+
- `<span class="spg">うれしい：たたくたびに宝を落とし、倒すと宝が山ほど出る</span>`+
+ `<span class="spg">報酬：たたくたびに宝を落とし、倒すと宝が山ほど出る</span>`+
  `<span class="spd">ふつうの出撃の途中、まれに「金色の裂け目」がひらく。その層を突破すると入れる。逃げ足が速く、30秒で逃げてしまう。</span></div>`}

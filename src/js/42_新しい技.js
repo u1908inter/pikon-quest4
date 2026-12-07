@@ -1,6 +1,7 @@
 /* ===== 新しい技（剣士・魔法使い・狩人の3段目と隠し技）。見た目はすべて専用 ===== */
 const XT={};
-{const _tf=techFire;techFire=function(k,lv,mult,n){if(XT[k]){XT[k](lv||1,mult||1,n);return}return _tf.apply(this,arguments)}}
+const XM={reppu:7,tensho:1.1,itto:3,muso:1.75,indig:2.1,sangen:5.1,ryuseigun:2.4,pierce:.65,hitchu:5.7,midare:1.85,senbon:8,senretsu:2.45,hyakuju:2.5,yamiuchi:2.35,tennosabaki:1.8,shinsei:3.5,mhyoga:4,fuuma:1.95,tenkou:1.65,shinseiken:5.1,s_fire:.7,s_thun:.7,kyoshin:4.5,zenin:4.7,tenryu:1.7,ryujin:2.8};
+{const _tf=techFire;techFire=function(k,lv,mult,n){mult=(mult||1)*(XM[k]||1);if(XT[k]){XT[k](lv||1,mult,n);return}return _tf.call(this,k,lv,mult,n)}}
 const clampX=x=>Math.min(A.x1-12,Math.max(A.x0+12,x)),clampY=y=>Math.min(A.y1-8,Math.max(A.y0+12,y));
 const hitC=(x,y,r,dmg,o)=>{let n=0;for(const e of G.E){if(e.dead)continue;if(Math.hypot(e.x-x,e.y-y)>r+e.r)continue;damage(e,dmg,Object.assign({src:'tech'},typeof o==='function'?o(e):o||{}));n++}return n};
 const onLine=(e,x,y,a,L,w)=>{const dx=e.x-x,dy=e.y-y,u=dx*Math.cos(a)+dy*Math.sin(a),v=-dx*Math.sin(a)+dy*Math.cos(a);return u>-e.r&&u<L+e.r&&Math.abs(v)<w/2+e.r};
