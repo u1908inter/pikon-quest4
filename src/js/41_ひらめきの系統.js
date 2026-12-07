@@ -46,12 +46,12 @@ const myTech=k=>{const t=TINFO[k];return t&&(S.job==='hirame'||t.j===S.job)};
 /* 1段目：JUSTでひらめく */
 justEvent=function(){if(G.sp==='preview')return;G.jsk=(G.jsk||0)+1;
  const left=Object.keys(TINFO).filter(k=>TINFO[k].s===0&&myTech(k)&&!S.tech[k]);if(!left.length)return;G.pity++;
- const p=bcOn('time')||G.sp==='secret'?1:(S.job==='hirame'?3:1)*(hasP('hpk')?3:1)*.12*(ST.fx.pikon?2:1)*(1+.25*trb('pk'));
+ const p=bcOn('time')||G.sp==='secret'?1:(hasP('hpk')?1.5:1)*.12*(ST.fx.pikon?2:1)*(1+.25*trb('pk'));
  if(Math.random()<p||G.pity>=6){G.pity=0;const ord=left.sort((a,b)=>TINFO[a].l-TINFO[b].l);learnH(S.job==='hirame'?left[RI(0,left.length-1)]:ord[0])}};
 /* 2段目・3段目：前の技を、格の高い敵のそばで使うとひらめく */
 function hirameUse(k){if(!G||G.sp==='preview')return;const kids=Object.keys(TINFO).filter(c=>TINFO[c].pre===k&&myTech(c)&&!S.tech[c]);if(!kids.length)return;
  const r=nearRank();S.hp=S.hp||{};for(const c of kids){const need=tRank(c);if(r<need){if(!G.hrMiss){G.hrMiss=1;txt(G.P.x,G.P.y-86,'もっと強い相手なら…','#c8c0d8',11,1)}continue}
-  S.hp[c]=(S.hp[c]||0)+1;const p=Math.min(.45,.1*(1+.5*(r-need))*(S.job==='hirame'?2:1)*(hasP('hpk')?2:1)*(ST.fx.pikon?1.5:1));
+  S.hp[c]=(S.hp[c]||0)+1;const p=Math.min(.45,.1*(1+.5*(r-need))*(hasP('hpk')?1.5:1)*(ST.fx.pikon?1.5:1));
   if(Math.random()<p||S.hp[c]>=14){S.hp[c]=0;learnH(c,1);return}}}
 /* ひらめいた瞬間：時間が止まり、そのまま技が出る */
 function learnH(k,fire){learn(k);G.banner={a:'ピコーン！',b:TECH[k].n+' をひらめいた！',t:0,d:2.6,c:'#ffd34e',bulb:1};G.stop=Math.max(G.stop,.6);const P=G.P;
@@ -101,3 +101,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('#tech [data-teq]
  if(b.dataset.teq!==undefined){tPick=tPick===b.dataset.teq?'':b.dataset.teq}
  else{const v=b.dataset.tset;if(v!=='x'&&tPick){const q=tkEq(),i=+v,o=q.indexOf(tPick);if(o>=0&&o!==i)q[o]=q[i];q[i]=tPick;save();toast(TECH[tPick].n+' を技'+(i+1)+'に入れた')}tPick=''}
  camp()},true);
+
+/* ひらめき師：ひらめいた技は最初からLv2、使うたびに2回分数える（極みまでの回数が半分） */
+{const _ln=learn;learn=function(k){const r=_ln.apply(this,arguments);if(S.job==='hirame'&&S.tech[k]&&S.tech[k].n<8)S.tech[k].n=8;return r}}
+{const _ut2=useTech;useTech=function(i){const k=tk()[i],n0=S.tech[k]&&S.tech[k].n;const r=_ut2.apply(this,arguments);if(S.job==='hirame'&&S.tech[k]&&S.tech[k].n>n0){S.tech[k].n++;if(S.tech[k].n===KIWAMI)kiwamiCheck(k)}return r}}
+/* 開放条件が変わったので、条件を満たしていないセーブではひらめき師をいったん閉じる */
+{const _ld=load;load=function(){const r=_ld.apply(this,arguments);try{if(S.unl&&S.unl.includes('hirame')&&!JOBS.hirame.unl()){S.unl=S.unl.filter(j=>j!=='hirame');if(S.job==='hirame'){S.job='kenshi';S.hirLock=1}}}catch(e){}return r}}
+onCamp(()=>{if(S.hirLock){S.hirLock=0;save();toast('ひらめき師は「エンディングを見て、技を80個ひらめく」でひらくジョブになりました。剣士に着がえています')}});

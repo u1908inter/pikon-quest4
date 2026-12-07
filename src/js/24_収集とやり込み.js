@@ -57,11 +57,11 @@ function shopClick(b){const i=b.dataset.buy;if(i===undefined)return 0;const o=S.
 /* 隠しジョブ（ものまね師・ひらめき師） */
 Object.assign(JOBS,{
  mono:{c:'#868e96',n:'すっぴん',w:'何でも',wt:'any',atk:'melee',adv:1,d:'ジョブの服をぬいだ素の姿。どの武器でも使え、すべてのジョブで覚えた技と、マスターしたジョブのパッシブを自由に付けられる。パッシブは5つまで',pal:'heroMN',hp:105,techs:[],wn:['旅人の剣','旅人の剣','旅人の剣'],unl:()=>JK.filter(j=>j!=='mono'&&j!=='hirame').every(mastered),hint:'すべての道をきわめた者は、何も身につけない姿で最も強くなるという'},
- hirame:{c:'#f5b800',n:'ひらめき師',w:'何でも',wt:'any',atk:'melee',adv:1,d:'ひらめきやすさが段違い。どのジョブの技でも、偶然ひらめくことがある',pal:'heroHR',hp:100,techs:[],wn:['ひらめきの杖','ひらめきの杖','ひらめきの杖'],crit:5,unl:()=>(S.st.learnN||0)>=100,hint:'百の技をひらめいた者の頭上には、いつも電球が光っているという'}});
+ hirame:{c:'#f5b800',n:'ひらめき師',w:'何でも',wt:'any',atk:'melee',adv:1,d:'どのジョブの技でも系統どおりにひらめけて、全ジョブの技から好きな2つを付けられる。ひらめいた技は最初からLv2で、極みまでの回数が半分',pal:'heroHR',hp:100,techs:[],wn:['ひらめきの杖','ひらめきの杖','ひらめきの杖'],crit:5,unl:()=>!!S.ending&&(S.st.learnN||0)>=80,hint:'魔王を倒し、八十の技をひらめいた者の頭上には、いつも電球が光っているという'}});
 JK.push('mono','hirame');
 const ALLT=()=>JK.filter(j=>j!=='mono'&&j!=='hirame').flatMap(j=>JOBS[j].techs);
 Object.defineProperty(JOBS.mono,'techs',{get:()=>ALLT().filter(k=>S.tech[k])});Object.defineProperty(JOBS.hirame,'techs',{get:()=>ALLT()});
-PASS.mono=[];PASS.hirame=[['hpk','ひらめきの才','ひらめく確率3倍',1],['shippu','疾風','移動速度+12%',3],['karuwaza','軽業','回避の間隔-35%',6],['mikiri','見切り','ジャスト回避の受付が長くなる',9],['tekkai','鉄壁','受けるダメージ-15%',12],['kyusho','急所','会心のダメージが2倍から3倍に',15]];
+PASS.mono=[];PASS.hirame=[['hpk','ひらめきの才','ひらめく確率1.5倍',1],['shippu','疾風','移動速度+12%',3],['karuwaza','軽業','回避の間隔-35%',6],['mikiri','見切り','ジャスト回避の受付が長くなる',9],['tekkai','鉄壁','受けるダメージ-15%',12],['kyusho','急所','会心のダメージが2倍から3倍に',15]];
 Object.defineProperty(PASS,'mono',{get:()=>{const L=[],seen=new Set();for(const j of JK){if(j==='mono'||j==='hirame'||!mastered(j))continue;for(const p of PASS[j])if(!seen.has(p[0])){seen.add(p[0]);L.push([p[0],p[1],p[2],1])}}return L}});
 Object.assign(PAL,{heroMN:{h:'#5a3a20',s:'#ffd2a8',e:'#222',b:'#f1ece0',w:'#ffd2a8',l:'#7a6a50',c:'#c8bfae'},heroHR:{h:'#f5b800',s:'#ffd2a8',e:'#222',b:'#fff3bf',w:'#f5b800',l:'#6a5a2a',c:'#e0a800'}});
 JSETOF.mono='kensei';JSETOF.hirame='taiken';CHG.mono='回転斬り';CHG.hirame='回転斬り';
