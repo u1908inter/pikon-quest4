@@ -3085,6 +3085,9 @@ const ring=(x,y,rx,ry,c,w)=>{g.strokeStyle=c;g.lineWidth=w;g.beginPath();g.ellip
  else if(K==='x_breath'){const[x,y,k]=pj(f.x,f.y);g.globalCompositeOperation='lighter';for(let i=0;i<10;i++){const b=f.a+R(-.45,.45),d=(20+p*110)*Math.random()+20,[u,v]=pj(f.x+Math.cos(b)*d,f.y+Math.sin(b)*d);g.fillStyle=`rgba(255,${120+R(0,100)},40,${.7*(1-p)})`;g.beginPath();g.arc(u,v-18*k,(6+p*8)*k,0,TAU);g.fill()}}
  else done=0;
  g.restore();if(!done)return _dx2(f,p)}}
+/* 攻撃しない補助の技は、◆の「威力」ではなく「再使用短縮」がつくように */
+for(const k of ['kizuna','kiseki','tozokuo','muga','tsukime','gosso'])TA_NODMG.add(k);
+onCamp(()=>{if(!S.inv||S.nodm2)return;S.nodm2=1;for(const it of S.inv)for(const a of it.tas||[])if(a.t==='dmg'&&TA_NODMG.has(a.k)){a.t='cd';a.v=Math.min(40,Math.round(a.v*.3))}save()});
 /* ---------- 拠点 ---------- */
 function jobCv(k){const f=frame(heroK(k),heroPal(k),3,.5),c=document.createElement('canvas');c.width=f.c.width;c.height=f.c.height;c.getContext('2d').drawImage(f.c,0,0);return c}
 function jobSel(){const o=$('#jobsel');o.hidden=false;$('#camp').hidden=true;
