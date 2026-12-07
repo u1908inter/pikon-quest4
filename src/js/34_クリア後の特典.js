@@ -4,7 +4,7 @@ var SUMON=0;
 {const _so=summonOnce;summonOnce=function(){const n0=G.B.length;const r=_so.apply(this,arguments);for(let i=n0;i<G.B.length;i++){const b=G.B[i];if(b.f&&!b.sum){const f=b.f;b.sum=1;b.f=()=>{SUMON=1;try{f()}finally{SUMON=0}}}}return r}}
 
 /* ---------- 音楽室 ---------- */
-const TRACKS=[['camp','拠点のテーマ'],['grass','草原'],['cave','洞窟'],['hell','魔界'],['boss','ボス戦'],['boss2','ボス戦2'],['ending','エンディング']];
+const TRACKS=[['camp','拠点のテーマ'],['grass','草原'],['forest','森'],['cave','洞窟'],['desert','砂漠'],['snow','雪山'],['hell','魔界'],['boss','ボス戦'],['boss2','ボス戦2'],['ending','エンディング']];
 const MR={cur:null};
 {const _bgm=bgm;bgm=function(name,fromMR){if(!fromMR){if(MR.cur&&name==='camp')name=MR.cur;else if(name!=='camp')MR.cur=null}if(name&&S){S.heard=S.heard||{};if(!S.heard[name]){S.heard[name]=1}}return _bgm(name)}}
 function campMusic(){const o=$('#music');if(!o)return;if(!S.ending){o.innerHTML='<p class="note">エンディングを見るとひらく。</p>';return}const H=S.heard||{};
