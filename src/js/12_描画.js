@@ -5,7 +5,7 @@ function draw(rdt){rt+=rdt;rdtH=rdt;g.setTransform(SC,0,0,SC,0,0);g.imageSmoothi
  const P=G.P;let sx=0,sy=0;if(G.shake>0){sx=R(-G.shake,G.shake);sy=R(-G.shake,G.shake);G.shake=Math.max(0,G.shake-rdt*40)}
  g.save();g.translate(sx,sy);camT(rdt);g.drawImage(FLOOR,0,0,LW,FLOOR.height/FLOOR.q);torches();skyFx();floorLight(P);drawCrack();drawHZ();drawPF();drawGreed();
  // 予兆（床の上に遠近をつけて）
- for(const t of G.tele){const p=Math.min(1,t.t/t.d);g.save();g.lineWidth=1.5;g.fillStyle='rgba(255,40,40,.16)';g.strokeStyle='rgba(255,90,90,.8)';
+ for(const t of G.tele){const p=Math.min(1,t.t/t.d),late=p>.78&&t.dmg;g.save();g.lineWidth=late?3:1.5;g.fillStyle='rgba(255,40,40,.16)';g.strokeStyle=late&&Math.floor(t.t*22)%2?'#ffffff':'rgba(255,90,90,.85)';
   if(t.k==='c'){const[cx,cy,k,vy]=pj(t.x,t.y);g.beginPath();g.ellipse(cx,cy,t.r*k,t.r*vy,0,0,TAU);g.fill();g.stroke();g.fillStyle='rgba(255,60,60,.35)';g.beginPath();g.ellipse(cx,cy,t.r*k*p,t.r*vy*p,0,0,TAU);g.fill()}
   else{const c=Math.cos(t.a),s=Math.sin(t.a),q=(u,v)=>pj(t.x+c*u-s*v,t.y+s*u+c*v),quad=L=>{const a=q(0,-t.w/2),b=q(L,-t.w/2),cc=q(L,t.w/2),d=q(0,t.w/2);g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.lineTo(cc[0],cc[1]);g.lineTo(d[0],d[1]);g.closePath()};
    quad(t.len);g.fill();g.stroke();g.fillStyle='rgba(255,60,60,.35)';quad(t.len*p);g.fill()}g.restore()}

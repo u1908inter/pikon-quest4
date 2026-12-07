@@ -28,10 +28,10 @@ function allySkill(o,dt){const a=o.a;if(!a.sk)return;o.skT=(o.skT===undefined?4:
 /* 宝の地図：ボスがまれに落とす。強いボスと宝が待つ特別なステージ */
 function mapRoll(e){if(!e.d.boss||e.midb||G.sp)return;if(Math.random()<(G.ab?.15:.08)){const r=Math.random(),q=G.ab?(r<.15?'g':r<.5?'s':'b'):(r<.05?'g':r<.3?'s':'b');mapsN();S.mapR[q]++;txt(e.x,e.y-60,MAPQ[q].n+'の宝の地図を手に入れた！',MAPQ[q].c,14,1.6);SE.drop(q==='g'?4:3)}}
 function startSp(kind){const L=Math.max(1,Math.min(MAXL,S.clr));start(L);G.sp=kind;G.rooms=0;G.need=60+L*8;
- if(kind.startsWith('map')){const q=kind.slice(4)||'b',Q=MAPQ[q];mapsN();S.mapR[q]--;G.sp='map';G.mapQ=q;G.hm*=Q.hm;G.dm*=Q.dm;G.need=Math.round(G.need*.6);for(let i=0;i<Q.ch;i++)G.CH.push({x:A.x0+40+i*((A.x1-A.x0-80)/(Q.ch-1)),y:A.y1-40,t:0,q});G.banner={a:Q.n+'の宝の地図',b:'番人をたおして、宝を手に入れろ',t:0,d:2.4,c:Q.c}}
+ if(kind.startsWith('map')){const q=kind.slice(4)||'b',Q=MAPQ[q];mapsN();S.mapR[q]--;G.sp='map';G.mapQ=q;G.hm*=Q.hm;G.dm*=Q.dm;G.need=Math.round(G.need*.6);for(let i=0;i<Q.ch;i++)G.CH.push({x:A.x0+40+i*((A.x1-A.x0-80)/(Q.ch-1)),y:A.y1-40,t:0,q});G.banner={a:Q.n+'の宝の地図',b:'番人を倒して、宝を手に入れろ',t:0,d:2.4,c:Q.c}}
  if(kind==='bounty')bountyStart();if(kind==='greed')greedStart();
  if(kind==='secret'){G.need=1e9;G.ns=1;G.secretT=90;setTheme('grass');G.banner={a:'ひみつの階層',b:'ピコーンだらけの楽しい場所',t:0,d:2.4,c:'#ffd34e'}}
- if(kind==='gold'){G.need=1e9;G.ns=1;G.goldT=40;setTheme('desert');G.banner={a:'黄金の間',b:'40秒のあいだ、黄金の魔物をたおせ',t:0,d:2.4,c:'#f5b800'}}
+ if(kind==='gold'){G.need=1e9;G.ns=1;G.goldT=40;setTheme('desert');G.banner={a:'黄金の間',b:'40秒のあいだ、黄金の魔物を倒せ',t:0,d:2.4,c:'#f5b800'}}
  if(kind==='daily'){const d=dailyInfo();setTheme(d.th);G.hm=hmOf(d.L)*1.5;G.dm=dmOf(d.L);G.need=50;G.daily=d;G.banner={a:'今日の深淵',b:d.date+'　'+d.mod.n,t:0,d:2.6,c:'#c070ff'}}
  save()}
 function mapBossLoot(e){if(G.sp!=='map'||!e.d.boss)return;const q=G.mapQ||'b',Q=MAPQ[q],L=G.L+(q==='g'?4:q==='s'?3:2),tr=()=>Math.random()<.5?mk(BOOKU[RI(0,BOOKU.length-1)]):mkSet(JSETOF[dropJob()],L);

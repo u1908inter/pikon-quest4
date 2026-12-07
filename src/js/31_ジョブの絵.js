@@ -13,7 +13,7 @@ function masterFx(){const P=G.P;G.banner={a:'ジョブマスター！',b:'★ '+
 
 /* 番人（4部屋目）や深淵のボスがいる間はボスの曲。3部屋目の大ボスはステージの曲のまま */
 var stTK=null,curBK=null;
-function bgmBoss(){if(!G||G.end||G.sp==='preview')return;if(G.bgmChk>0)return;G.bgmChk=.25;const hb=G.E.some(e=>!e.dead&&e.d.boss&&!e.bigB),want=hb?(G.bossTrk=G.bossTrk||(Math.random()<.5?'boss':'boss2')):(G.bossTrk=null,STAGE_BGM[stTK]||null);if(want!==curBK){curBK=want;bgm(want);if(G.pause&&BGM.el)BGM.el.volume=bgmVol()*.33}}
+function bgmBoss(){if(!G||G.end||G.sp==='preview')return;if(G.bgmChk>0)return;G.bgmChk=.25;const hb=G.E.some(e=>!e.dead&&e.d.boss&&!e.bigB),want=hb?(G.bossTrk=G.bossTrk||G.bossPick||(Math.random()<.5?'boss':'boss2')):(G.bossTrk=null,STAGE_BGM[stTK]||null);if(want!==curBK){curBK=want;bgm(want);if(G.pause&&BGM.el)BGM.el.volume=bgmVol()*.33}}
 
 /* バトル中のヒント：出ている間はゲームを止める */
 let hintAt=0;

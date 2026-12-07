@@ -2,6 +2,18 @@
 <html lang="ja"><head><meta charset="utf-8"><!--GC-->
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>ピコーン・クエスト4</title>
+<meta name="description" content="ひらめいて強くなる、スマホで遊べるアクションRPG。技をひらめき、装備を集め、深淵の底をめざそう。">
+<meta name="theme-color" content="#15131a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ピコーン4">
+<meta property="og:type" content="website"><meta property="og:title" content="ピコーン・クエスト4">
+<meta property="og:description" content="ひらめいて強くなる、スマホで遊べるアクションRPG。">
+<meta property="og:url" content="https://u1908inter.github.io/pikon-quest4/">
+<meta property="og:image" content="https://u1908inter.github.io/pikon-quest4/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Dela+Gothic+One&display=swap" rel="stylesheet">
 <style>
 /* VOICE: 冒険者の作戦ボード。紙とインクに、ジョブの色をひと筋。軽快で、ちょっと生意気
@@ -298,6 +310,10 @@ button.acell{text-align:left;font:inherit;font-size:11px;cursor:pointer;display:
 .goals .glist p{display:flex;gap:6px;margin:0;padding:5px 0;border-bottom:1px solid #e3dccd;font-size:12.5px;align-items:baseline}
 .goals .glist p b{width:1.2em;flex:none;text-align:center}.goals .glist p span{flex:1}.goals .glist p small{font-size:10.5px;color:var(--dim);flex:none;max-width:45%;text-align:right}
 .goals .glist p.got{color:#999}.goals .glist p.got b{color:#2a8a4a}.goals .glist p.ok b{color:#d49a00}
+.tabs button[hidden]{display:none}
+.svbox textarea{width:100%;box-sizing:border-box;font:12px/1.4 monospace;padding:8px;border:2px solid var(--ink);background:#fff;color:#15131a;word-break:break-all;margin-bottom:6px}.svbox:empty{display:none}.svbox{margin-bottom:12px}#svLoad.warn{background:#e8352b;color:#fff}
+.tabs button.newt{position:relative;background:#fff3c4}.tabs button.newt::before{content:'NEW';position:absolute;top:-9px;right:-8px;padding:1px 5px;background:#e8352b;color:#fff;font:800 9px 'Dela Gothic One',sans-serif;transform:skewX(12deg);letter-spacing:.05em}
+.goals .gt small.gtip{color:#2a7ab0;font-weight:700}
 .tabs button.bdg{position:relative}.tabs button.bdg::after{content:'!';position:absolute;top:-8px;right:-6px;width:18px;height:18px;border-radius:50%;background:#e8352b;color:#fff;font-size:12px;line-height:18px;text-align:center;transform:skewX(12deg)}
 .achd{margin-bottom:10px}.achd summary{cursor:pointer;padding:9px 12px;border:2px solid var(--ink);background:var(--card);box-shadow:3px 3px 0 var(--ink);list-style:none}.achd summary small{font-size:11px;color:var(--dim)}.achd[open] summary{margin-bottom:8px}
 .achn{margin:0 0 6px;font-size:13px}.achn b{font-size:18px;color:var(--ac)}
@@ -475,6 +491,10 @@ JUST とジャスト回避のあとは「ひらめき」やすい。技は U・I
 <div class="row2"><button id="endAgain">エンディングをもう一度見る</button></div>
 <div class="row2"><button id="bgmT">BGM：オン</button><button id="fxT">画面の演出：きれい</button></div>
 <div id="volBox" class="volbox"></div>
+<h2>セーブの持ち出し</h2>
+<p class="note" style="margin:0 0 6px">セーブはこのブラウザの中にだけある。機種変更やデータ消去の前に書き出しておくと、別の端末でも続きから遊べる。</p>
+<div class="row2"><button id="svOut">セーブを書き出す</button><button id="svImp">セーブを読み込む</button></div>
+<div id="svBox" class="svbox"></div>
 <h2>試作用</h2>
 <p class="note" style="margin:0 0 6px">ステージを選ぶ（デバッグ）</p>
 <div class="lay" id="dbg"></div>

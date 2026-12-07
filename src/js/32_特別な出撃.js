@@ -64,5 +64,5 @@ function campSpecial(){const b=bountyInfo(),nm=mapsN(),R0=S.mapR;
  `<span class="spd">銅：宝箱3つ。銀：宝箱4つ・敵がもっと強い・伝説が出やすい。金：宝箱5つ・とても強い・エンディング後は番人が伝説を必ず落とし、赤の装備が出ることも。地図はボスがたまに落とす（深淵では銀・金が出やすい）。</span>`+
  `<span class="mqs">${['b','s','g'].map(qb).join('')}</span></div>`+
  `<div class="spb2 greed off"><span class="sph2"><b>欲張りスライムの隠れ家</b><em>どこかに入口がある</em></span>`+
- `<span class="spg">うれしい：たたくたびに宝を落とし、たおすと宝が山ほど出る</span>`+
+ `<span class="spg">うれしい：たたくたびに宝を落とし、倒すと宝が山ほど出る</span>`+
  `<span class="spd">ふつうの出撃の途中、まれに「金色の裂け目」がひらく。その層を突破すると入れる。逃げ足が速く、30秒で逃げてしまう。</span></div>`}

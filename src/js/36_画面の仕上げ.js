@@ -22,16 +22,16 @@ function justFlash(dt){if(!(G.jfx>0))return;G.jfx-=dt;if(!fxOn())return;g.save()
 /* 当たった瞬間の火花 */
 function hitSpark(e,crit){if(!G||!fxOn())return;G.spkN=(G.spkN||0);if(G.spkT===G.t&&G.spkN>6)return;if(G.spkT!==G.t){G.spkT=G.t;G.spkN=0}G.spkN++;
  G.FX.push({k:'spark',x:e.x+R(-4,4),y:e.y,h:e.r*1.1,t:0,d:crit?.22:.15,a:R(0,TAU),n:crit?8:5,big:crit})}
-/* たおした敵は光の粒になって消える */
+/* 倒した敵は光の粒になって消える */
 function deathFx(e){if(!fxOn())return;const c=e.d.boss?'#ffd34e':e.d.elite?'#ff9a3c':'#f2ede4',n=e.d.boss?40:e.d.elite?18:9;for(let i=0;i<n;i++)G.PT.push({x:e.x+R(-e.r,e.r),y:e.y+R(-e.r*.4,e.r*.4),vx:0,vy:0,t:-R(0,.15),d:R(.5,1),c,s:R(1.5,3),gl:1,h:R(0,e.r*2),ghost:1,rise:R(20,50)})}
 /* 走ると土ぼこり */
 const DUSTC={grass:'#d8e8b0',forest:'#b8d0a0',cave:'#a8a0b8',desert:'#f0d8a0',snow:'#ffffff',hell:'#a06050'};
 function fxUpd(dt){if(!G||G.end||!fxOn())return;const P=G.P,mv=inputVec(),moving=!!(mv[0]||mv[1]);G.dsT=(G.dsT||0)-dt;if((moving||P.dash>0)&&G.dsT<=0&&!P.jump){G.dsT=P.dash>0?.03:.13;const c=DUSTC[THK_]||'#ddd';for(let i=0;i<(P.dash>0?2:1);i++)G.PT.push({x:P.x+R(-5,5)-mv[0]*6,y:P.y+R(-2,2)-mv[1]*4,vx:R(-12,12),vy:R(-8,4),t:0,d:R(.35,.55),c,s:R(2.5,4),ghost:1,puff:1})}}
-/* ボスが出たとき・たおしたとき、少し寄る */
+/* ボスが出たとき・倒したとき、少し寄る */
 function camT(dt){const c=G.cam;if(!c)return;c.t+=dt;const p=c.t/c.d;if(p>=1){G.cam=null;return}const env=p<.18?1-Math.pow(1-p/.18,3):p<.6?1:1-Math.pow((p-.6)/.4,2),z=1+(c.z-1)*env;const[fx,fy]=pj(c.x,c.y),cx=LW/2+(fx-LW/2)*.6,cy=LH*.45+(fy-LH*.45)*.6;g.translate(cx,cy);g.scale(z,z);g.translate(-cx,-cy)}
 /* 火花の絵（効果の描画にまぜる） */
 function drawSpark(f,p){const[x,y,k]=pj(f.x,f.y),yy=y-f.h*k;g.save();g.lineCap='round';for(let i=0;i<f.n;i++){const a=f.a+i/f.n*TAU,l0=(4+p*(f.big?26:16))*k,l1=l0+(f.big?16:10)*(1-p)*k;g.strokeStyle=f.big?`rgba(255,226,120,${1-p})`:`rgba(255,250,230,${1-p})`;g.lineWidth=(f.big?2.6:1.8)*(1-p*.6);g.beginPath();g.moveTo(x+Math.cos(a)*l0,yy+Math.sin(a)*l0*.8);g.lineTo(x+Math.cos(a)*l1,yy+Math.sin(a)*l1*.8);g.stroke()}
  if(p<.4){g.fillStyle=`rgba(255,255,255,${(.4-p)*2})`;g.beginPath();g.arc(x,yy,(f.big?9:6)*k*(1-p),0,TAU);g.fill()}g.restore()}
 /* 設定 */
 document.addEventListener('click',e=>{if(!e.target.closest('#fxT'))return;S.fxLo=!S.fxLo;save();$('#fxT').textContent='画面の演出：'+(S.fxLo?'軽め':'きれい')});
-{const _camp=camp;camp=function(){const r=_camp.apply(this,arguments);const b=$('#fxT');if(b)b.textContent='画面の演出：'+(S.fxLo?'軽め':'きれい');return r}}
+onCamp(()=>{const b=$('#fxT');if(b)b.textContent='画面の演出：'+(S.fxLo?'軽め':'きれい')});

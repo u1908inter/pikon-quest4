@@ -31,7 +31,7 @@ function update(dt){const P=G.P;G.t+=dt;if(G.fade){roomFade(dt);return}previewUp
   e.x+=e.vx*dt;e.y+=e.vy*dt;const fr=Math.pow(.003,dt);e.vx*=fr;e.vy*=fr;
   const dx=P.x-e.x,dy=P.y-e.y,d=Math.hypot(dx,dy)||1;
   if(G.end){continue}
-  e.at-=dt;affUpd(e,dt);
+  e.at-=dt;affUpd(e,dt);extraAI(e,dt,d,dx,dy);
   if(e.st==='charge'){e.x+=Math.cos(e.ca)*400*dt;e.y+=Math.sin(e.ca)*400*dt;e.ct-=dt;if(e.ct<=0){e.st='';e.at=R(2.5,4)}}
   else if(e.st==='aim2'){if(!e.tele||e.tele.dead){e.st='';fireEB(e)}}
   else if(e.st==='aim'||e.st==='slam'){if(!e.tele||e.tele.dead){if(e.st==='aim'){e.st='charge';e.ct=.45}else{e.st='';e.at=R(2.2,3.4)}}}

@@ -41,7 +41,7 @@ function shinUpd(dt){if(!G||G.sp!=='shin'||G.end)return;const b=G.boss;if(!b||!b
  else{txt(b.x,b.y-90,'眷属召喚','#c070ff',15,1.2);if(G.E.filter(e=>!e.dead).length<10)['imp','darkskull',b.rage?'maknight':'imp'].forEach((t,i)=>{const e=spawn(t,b.x+(i-1)*60,b.y+40);part(e.x,e.y-10,14,'#c070ff',160,1)})}}
 function shinLoot(e){if(!e.shin)return;const o={x:e.x,y:e.y},L=G.L+4,first=!S.trueEnd;G.shinWin=1;drop(o,legend(gen(1,L)));if(first)drop(o,legend(gen(1,L)));drop(o,mkSet(JSETOF[S.job]||JSETOF[dropJob()],L));drop(o,gen(1,L));
  if(Math.random()<(first?.25:.08)){const rk=REDK.filter(k=>k!=='pikon');drop(o,mk(rk[RI(0,rk.length-1)]))}S.mat.gem+=20;S.mat.soul+=10;S.st.shin=(S.st.shin||0)+1}
-{const _ar=abyssResult;abyssResult=function(k){if(G&&G.sp==='shin')return k==='clear'?'<tr><td>真・魔王</td><td>討伐！</td></tr>':'<tr><td>真・魔王</td><td>たおれた</td></tr>';return _ar(k)}}
+{const _ar=abyssResult;abyssResult=function(k){if(G&&G.sp==='shin')return k==='clear'?'<tr><td>真・魔王</td><td>討伐！</td></tr>':'<tr><td>真・魔王</td><td>倒れた</td></tr>';return _ar(k)}}
 {const _fin=finish;finish=function(){const first=!!(G&&G.sp==='shin'&&G.shinWin&&!S.trueEnd);if(first)S.trueEnd=1;_fin.apply(this,arguments);
  if(first){const bk=$('#back');if(bk){const b=document.createElement('button');b.className='go gold';b.id='toTrue';b.textContent='真のエンディングへ';bk.before(b);b.onclick=()=>{$('#res').hidden=true;showTrueEnding()}}}}}
 const TRUE_ENDING=['真・魔王は、深淵の底で','静かに目を閉じた。','','「ひらめきとは、','あきらめなかった者にだけ','おとずれるものか……」','','深淵の穴はゆっくりとふさがり、','番人たちは、それぞれの地へ帰っていった。','','旅人は、ふり返らずに歩きだす。','頭の上の電球は、','今日もどこかで光っている。','','ピコーン・クエスト4','TRUE END','','つくった人：u1908inter','','最後まで遊んでくれて、ありがとう'];
@@ -49,15 +49,15 @@ function showTrueEnding(){const o=$('#ending');o.hidden=false;const c=o.querySel
 document.addEventListener('click',e=>{if(e.target.closest('#trueAgain'))showTrueEnding()});
 /* 特別な出撃に玉座のカードを足す */
 {const _cs=campSpecial;campSpecial=function(){_cs.apply(this,arguments);if(!S.ending)return;const op=shinOpen(),w=(S.st&&S.st.shin)||0;
- $('#special').insertAdjacentHTML('afterbegin',`<button class="spb2 shin${op?'':' off'}" ${op?'data-sp="shin"':'disabled'}><span class="sph2"><b>真・魔王の玉座</b><em>${op?(w?'討伐 '+w+'回':'まだたおしていない'):'とじている'}</em></span><span class="spg">うれしい：${op?'伝説の装備が確定（はじめては2つ）。赤の装備が出ることも。はじめて倒すと真のエンディング':'？？？'}</span><span class="spd">${op?'深淵'+SHIN_D+'層の強さ。真・魔王は盾・俊足・炎をすべて持ち、流星・弾の環・眷属召喚を使う。HPが半分を切ると本気を出す。':'深淵の30層に届くと、玉座への道がひらくらしい。'}</span></button>`)}}
+ $('#special').insertAdjacentHTML('afterbegin',`<button class="spb2 shin${op?'':' off'}" ${op?'data-sp="shin"':'disabled'}><span class="sph2"><b>真・魔王の玉座</b><em>${op?(w?'討伐 '+w+'回':'まだ倒していない'):'とじている'}</em></span><span class="spg">うれしい：${op?'伝説の装備が確定（はじめては2つ）。赤の装備が出ることも。はじめて倒すと真のエンディング':'？？？'}</span><span class="spd">${op?'深淵'+SHIN_D+'層の強さ。真・魔王は盾・俊足・炎をすべて持ち、流星・弾の環・眷属召喚を使う。HPが半分を切ると本気を出す。':'深淵の30層に届くと、玉座への道がひらくらしい。'}</span></button>`)}}
 {const _sp=startSp;startSp=function(kind){if(kind==='shin'){au();return startShin()}return _sp(kind)}}
 
 /* 実績と目標を足す */
-ACH.push(['shin','真の勇者','真・魔王をたおす',()=>(S.st&&S.st.shin||0)>=1],['shin10','玉座の常連','真・魔王を10回たおす',()=>(S.st&&S.st.shin||0)>=10],['music','音楽好き','音楽室の曲をすべて聴く',()=>TRACKS.every(t=>S.heard&&S.heard[t[0]])]);
-GOALS.push(['g_shin','真・魔王をたおす',()=>(S.st&&S.st.shin||0)>=1]);
+ACH.push(['shin','真の勇者','真・魔王を倒す',()=>(S.st&&S.st.shin||0)>=1],['shin10','玉座の常連','真・魔王を10回倒す',()=>(S.st&&S.st.shin||0)>=10],['music','音楽好き','音楽室の曲をすべて聴く',()=>TRACKS.every(t=>S.heard&&S.heard[t[0]])]);
+GOALS.push(['g_shin','真・魔王を倒す',()=>(S.st&&S.st.shin||0)>=1]);
 
 /* 拠点を開くたびに更新 */
-{const _camp=camp;camp=function(){const r=_camp.apply(this,arguments);try{campMusic();campStatsTitle();const ea=$('#endAgain');if(ea&&S.trueEnd&&!$('#trueAgain'))ea.insertAdjacentHTML('afterend','<button id="trueAgain">真のエンディングをもう一度見る</button>')}catch(e){console.error(e)}return r}}
+onCamp(()=>{campMusic();campStatsTitle();const ea=$('#endAgain');if(ea&&S.trueEnd&&!$('#trueAgain'))ea.insertAdjacentHTML('afterend','<button id="trueAgain">真のエンディングをもう一度見る</button>')});
 setTimeout(titleScreenTitle,0);
 
 /* デバッグ：音楽室の曲をすべて解放 */
@@ -69,4 +69,4 @@ function volDraw(){for(const id of['#volBox','#pzVol']){const o=$(id);if(o&&!o.c
 document.addEventListener('input',e=>{const r=e.target.closest('[data-vol]');if(!r)return;const k=r.dataset.vol,v=+r.value;S[k]=v;r.nextElementSibling.textContent=v;
  if(k==='bgmV'&&BGM.el)BGM.el.volume=bgmVol()*(G&&G.pause?.33:1);if(k==='seV'){au();if(M)M.gain.value=seVol();if(once('volse',90))SE.pick()}});
 document.addEventListener('change',e=>{const r=e.target.closest('[data-vol]');if(!r)return;save();for(const id of['#volBox','#pzVol']){const o=$(id);if(o&&!o.contains(r))o.innerHTML=volHTML()}});
-{const _camp=camp;camp=function(){const r=_camp.apply(this,arguments);try{const o=$('#volBox');if(o&&!o.contains(document.activeElement))o.innerHTML=volHTML()}catch(e){}return r}}
+onCamp(()=>{const o=$('#volBox');if(o&&!o.contains(document.activeElement))o.innerHTML=volHTML()});

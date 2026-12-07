@@ -5,7 +5,7 @@ const mastN=()=>JK.filter(mastered).length,techN=()=>nk(S.tech),kiwaN=()=>Object
 const setMax=()=>Math.max(0,...Object.values((ST&&ST.set)||{}));
 const eqItems=()=>Object.values(S.eq).map(find).filter(Boolean);
 const allyTypes=()=>new Set(S.allies.map(a=>a.t)).size;
-/* 目標：上から順にたっせいしていく。ごほうびは素材（後半は宝の地図も） */
+/* 目標：上から順に達成していく。ごほうびは素材（後半は宝の地図も） */
 const GOALS=[
  ['g_run','はじめて出撃する',()=>stv('runs')>=1],
  ['g_c1','第1層を突破する',()=>S.clr>=1],
@@ -39,7 +39,7 @@ const GOALS=[
  ['g_ach10','実績を10こ達成する',()=>achN()>=10,()=>achN()+'/10'],
  ['g_ab15','深淵の15層に届く',()=>(S.abBest||0)>=15,()=>(S.abBest||0)+'/15'],
  ['g_mast5','ジョブを5つマスターする',()=>mastN()>=5,()=>mastN()+'/5'],
- ['g_greed','欲張りスライムをたおす',()=>stv('greedK')>=1],
+ ['g_greed','欲張りスライムを倒す',()=>stv('greedK')>=1],
  ['g_mapg','金の宝の地図で出撃する',()=>stv('mapg')>=1],
  ['g_set6','セット装備を6部位そろえる',()=>setMax()>=6],
  ['g_ab30','深淵の30層に届く',()=>(S.abBest||0)>=30,()=>(S.abBest||0)+'/30',{map:'g'}],
@@ -63,7 +63,7 @@ function claimGoal(k){const i=GOALS.findIndex(g=>g[0]===k);if(i<0||S.goals[k]||!
 let goalListOpen=0;
 function campGoals(){const o=$('#goals');if(!o)return;const list=goalsShown(),done=goalsDone(),rd=goalsReady();
  let h=`<div class="gh"><b>目標</b><span>${done}／${GOALS.length}</span><button data-gl="1">${goalListOpen?'一覧をとじる':'一覧'}</button>${rd>=2?'<button class="gall" data-gall="1">まとめて受け取る</button>':''}</div>`;
- if(!list.length)h+='<p class="note">すべての目標をたっせいした！</p>';
+ if(!list.length)h+='<p class="note">すべての目標を達成した！</p>';
  else h+=list.map(({g,i})=>{const ok=goalOk(g),pg=!ok&&g[3]?`<em>${g[3]()}</em>`:'';return`<div class="gi${ok?' ok':''}"><span class="gt"><b>${ok?'★ ':''}${g[1]}</b>${pg}<small>ごほうび：${rewTxt(goalReward(i))}</small></span><button data-goal="${g[0]}"${ok?'':' disabled'}>受け取る</button></div>`}).join('');
  if(goalListOpen){const first=GOALS.findIndex(g=>!S.goals[g[0]]),lim=first<0?GOALS.length:first+5;
   h+='<div class="glist">'+GOALS.map((g,i)=>{const got=S.goals[g[0]],ok=!got&&goalOk(g),hide=!got&&!ok&&i>=lim;return`<p class="${got?'got':ok?'ok':''}"><b>${got?'✓':ok?'★':'・'}</b><span>${hide?'？？？':g[1]}${!got&&!ok&&!hide&&g[3]?'　'+g[3]():''}</span><small>${hide?'':rewTxt(goalReward(i))}</small></p>`}).join('')+'</div>'}
@@ -89,9 +89,9 @@ const ACH=[
  ['ab50','深淵の主','深淵の50層に届く',()=>(S.abBest||0)>=50],
  ['ab100','深淵の果て','深淵の100層に届く',()=>(S.abBest||0)>=100],
  ['abnd','深淵の無傷','ダメージを受けずに深淵を突破する',c=>c&&c.win&&c.ab&&!c.hurtN],
- ['k1k','千体斬り','敵を合計1000体たおす',()=>stv('kills')>=1000],
- ['k10k','万体斬り','敵を合計10000体たおす',()=>stv('kills')>=10000],
- ['k100k','伝説の狩人','敵を合計100000体たおす',()=>stv('kills')>=100000],
+ ['k1k','千体斬り','敵を合計1000体倒す',()=>stv('kills')>=1000],
+ ['k10k','万体斬り','敵を合計10000体倒す',()=>stv('kills')>=10000],
+ ['k100k','伝説の狩人','敵を合計100000体倒す',()=>stv('kills')>=100000],
  ['run10','かけだし冒険者','10回出撃する',()=>stv('runs')>=10],
  ['run100','歴戦の勇者','100回出撃する',()=>stv('runs')>=100],
  ['run500','生きる伝説','500回出撃する',()=>stv('runs')>=500],
@@ -118,15 +118,15 @@ const ACH=[
  ['pikon','ピコーン！','ピコーンの剣を手に入れる',()=>!!S.book['u:pikon']],
  ['bty7','賞金稼ぎ','賞金首を7日分討伐する',()=>nk(S.bounty)>=7],
  ['bty30','名うての賞金稼ぎ','賞金首を30日分討伐する',()=>nk(S.bounty)>=30],
- ['greed1','欲張り退治','欲張りスライムをたおす',()=>stv('greedK')>=1],
- ['greed10','黄金の常連','欲張りスライムを10回たおす',()=>stv('greedK')>=10],
+ ['greed1','欲張り退治','欲張りスライムを倒す',()=>stv('greedK')>=1],
+ ['greed10','黄金の常連','欲張りスライムを10回倒す',()=>stv('greedK')>=10],
  ['gold1','黄金の間','ノーダメージ突破で黄金の間に入る',()=>stv('gold')>=1],
- ['mapg','金の地図の覇者','金の宝の地図で番人をたおす',c=>c&&c.win&&c.sp==='map'&&c.mapQ==='g'],
+ ['mapg','金の地図の覇者','金の宝の地図で番人を倒す',c=>c&&c.win&&c.sp==='map'&&c.mapQ==='g'],
  ['pg100','深淵の力','深淵の力を100ポイント割り当てる',()=>pgUsed()>=100],
  ['sv500','分解の鬼','装備を合計500こ分解する',()=>stv('sv')>=500],
  ['craft50','鍛冶の匠','鍛冶で装備を50こ作る',()=>stv('craft')>=50],
  ['tmod10','技の研究家','技の効果を10こ抽出する',()=>(S.tmods||[]).length>=10],
- ['goalA','目標達成者','目標をすべてたっせいする',()=>goalsDone()>=GOALS.length]];
+ ['goalA','目標達成者','目標をすべて達成する',()=>goalsDone()>=GOALS.length]];
 const achN=()=>nk(S.ach);
 function achCheck(c){const got=[];for(const a of ACH){if(S.ach[a[0]])continue;let ok=false;try{ok=!!a[3](c)}catch(_){}if(ok){S.ach[a[0]]=1;got.push(a[1])}}if(got.length)save();return got}
 function campAch(){const o=$('#ach');if(!o)return;const n=achN();
@@ -146,4 +146,4 @@ function campAch(){const o=$('#ach');if(!o)return;const n=achN();
  if(got.length)setTimeout(()=>SE.pikon(),300)}}
 {const _gl=greedLoot;greedLoot=function(e){if(e.greedy&&G)G.greedK=1;return _gl(e)}}
 /* 拠点を開くたびに、目標と実績を更新 */
-{const _camp=camp;camp=function(){const r=_camp.apply(this,arguments);try{if(S.job&&$('#camp')&&!$('#camp').hidden){const got=achCheck(null);if(got.length)toast('★ 実績「'+got.join('」「')+'」を達成！');campGoals();campAch()}}catch(e){console.error(e)}return r}}
+onCamp(()=>{if(S.job&&$('#camp')&&!$('#camp').hidden){const got=achCheck(null);if(got.length)toast('★ 実績「'+got.join('」「')+'」を達成！');campGoals();campAch()}});
