@@ -474,7 +474,7 @@ JUST とジャスト回避のあとは「ひらめき」やすい。技は U・I
 <h2>試作用</h2>
 <p class="note" style="margin:0 0 6px">ステージを選ぶ（デバッグ）</p>
 <div class="lay" id="dbg"></div>
-<div class="row2"><button id="dcard">カードを3枚もらう</button><button id="dbcard">ボスカードを1枚もらう</button><button id="dlg">伝説の装備をもらう</button><button id="dgin">次の出撃で銀スライム</button><button id="d10">第10層まで行けるようにする</button><button id="dend">エンディング済みにする（深淵）</button><button id="dally">仲間を1体もらう</button><button id="dunl">ジョブを全部開放する</button></div>
+<div class="row2"><button id="dcard">カードを3枚もらう</button><button id="dbcard">ボスカードを1枚もらう</button><button id="dlg">伝説の装備をもらう</button><button id="dmusic">音楽室の曲をすべて解放</button><button id="dgin">次の出撃で銀スライム</button><button id="d10">第10層まで行けるようにする</button><button id="dend">エンディング済みにする（深淵）</button><button id="dally">仲間を1体もらう</button><button id="dunl">ジョブを全部開放する</button></div>
 <p class="note" style="margin:10px 0 6px">全ジョブの技を見る（デバッグ。覚えていない技も見られる）</p>
 <div id="dbgTech"></div>
 <div class="row2"><button id="gift">ユニーク＋雷神3点をもらう</button><button id="trash">ふつうの装備を全部捨てる</button><button id="reset">データを消す</button></div>
@@ -2403,7 +2403,7 @@ var SUMON=0;
 const TRACKS=[['camp','拠点のテーマ'],['grass','草原'],['forest','森'],['cave','洞窟'],['desert','砂漠'],['snow','雪山'],['hell','魔界'],['boss','ボス戦'],['boss2','ボス戦2'],['ending','エンディング']];
 const MR={cur:null};
 {const _bgm=bgm;bgm=function(name,fromMR){if(!fromMR){if(MR.cur&&name==='camp')name=MR.cur;else if(name!=='camp')MR.cur=null}if(name&&S){S.heard=S.heard||{};if(!S.heard[name]){S.heard[name]=1}}return _bgm(name)}}
-function campMusic(){const o=$('#music');if(!o)return;if(!S.ending){o.innerHTML='<p class="note">エンディングを見るとひらく。</p>';return}const H=S.heard||{};
+function campMusic(){const o=$('#music');if(!o)return;if(!S.ending&&!S.mrDbg){o.innerHTML='<p class="note">エンディングを見るとひらく。</p>';return}const H=S.heard||{};
  o.innerHTML=`<p class="note" style="margin:0 0 6px">一度聴いた曲を、いつでも聴ける。${S.bgmOff?'（いまBGMがオフ。設定でオンにすると流れる）':''}</p><div class="mr">${TRACKS.map(([k,n],i)=>{const on=H[k],pl=MR.cur===k;return`<button class="mt${pl?' pl':''}" ${on?`data-mr="${k}"`:'disabled'}><span>${String(i+1).padStart(2,'0')}</span><b>${on?n:'？？？'}</b><em>${pl?'■ 停止':on?'▶ 再生':''}</em></button>`}).join('')}</div>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-mr]');if(!b)return;e.stopPropagation();au();const k=b.dataset.mr;if(MR.cur===k){MR.cur=null;bgm('camp',1)}else{MR.cur=k;bgm(k,1)}campMusic()},true);
 
@@ -2455,6 +2455,9 @@ GOALS.push(['g_shin','真・魔王をたおす',()=>(S.st&&S.st.shin||0)>=1]);
 /* 拠点を開くたびに更新 */
 {const _camp=camp;camp=function(){const r=_camp.apply(this,arguments);try{campMusic();campStatsTitle();const ea=$('#endAgain');if(ea&&S.trueEnd&&!$('#trueAgain'))ea.insertAdjacentHTML('afterend','<button id="trueAgain">真のエンディングをもう一度見る</button>')}catch(e){console.error(e)}return r}}
 setTimeout(titleScreenTitle,0);
+
+/* デバッグ：音楽室の曲をすべて解放 */
+document.addEventListener('click',e=>{if(!e.target.closest('#dmusic'))return;e.stopPropagation();S.heard=S.heard||{};for(const[k]of TRACKS)S.heard[k]=1;S.mrDbg=1;save();toast('音楽室の曲をすべて解放した');camp()},true);
 /* ===== ボスカードは装備に挿して使う（1つの装備に1枚。効くのは付けている装備の1枚だけ） ===== */
 function activeBC(){for(const[sl]of SLOTS){const it=find(S.eq[sl]);if(it&&it.bc&&BCARD[it.bc])return it.bc}return''}
 let bSel='',bTgt=0;

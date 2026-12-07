@@ -7,7 +7,7 @@ var SUMON=0;
 const TRACKS=[['camp','拠点のテーマ'],['grass','草原'],['forest','森'],['cave','洞窟'],['desert','砂漠'],['snow','雪山'],['hell','魔界'],['boss','ボス戦'],['boss2','ボス戦2'],['ending','エンディング']];
 const MR={cur:null};
 {const _bgm=bgm;bgm=function(name,fromMR){if(!fromMR){if(MR.cur&&name==='camp')name=MR.cur;else if(name!=='camp')MR.cur=null}if(name&&S){S.heard=S.heard||{};if(!S.heard[name]){S.heard[name]=1}}return _bgm(name)}}
-function campMusic(){const o=$('#music');if(!o)return;if(!S.ending){o.innerHTML='<p class="note">エンディングを見るとひらく。</p>';return}const H=S.heard||{};
+function campMusic(){const o=$('#music');if(!o)return;if(!S.ending&&!S.mrDbg){o.innerHTML='<p class="note">エンディングを見るとひらく。</p>';return}const H=S.heard||{};
  o.innerHTML=`<p class="note" style="margin:0 0 6px">一度聴いた曲を、いつでも聴ける。${S.bgmOff?'（いまBGMがオフ。設定でオンにすると流れる）':''}</p><div class="mr">${TRACKS.map(([k,n],i)=>{const on=H[k],pl=MR.cur===k;return`<button class="mt${pl?' pl':''}" ${on?`data-mr="${k}"`:'disabled'}><span>${String(i+1).padStart(2,'0')}</span><b>${on?n:'？？？'}</b><em>${pl?'■ 停止':on?'▶ 再生':''}</em></button>`}).join('')}</div>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-mr]');if(!b)return;e.stopPropagation();au();const k=b.dataset.mr;if(MR.cur===k){MR.cur=null;bgm('camp',1)}else{MR.cur=k;bgm(k,1)}campMusic()},true);
 
@@ -59,3 +59,6 @@ GOALS.push(['g_shin','真・魔王をたおす',()=>(S.st&&S.st.shin||0)>=1]);
 /* 拠点を開くたびに更新 */
 {const _camp=camp;camp=function(){const r=_camp.apply(this,arguments);try{campMusic();campStatsTitle();const ea=$('#endAgain');if(ea&&S.trueEnd&&!$('#trueAgain'))ea.insertAdjacentHTML('afterend','<button id="trueAgain">真のエンディングをもう一度見る</button>')}catch(e){console.error(e)}return r}}
 setTimeout(titleScreenTitle,0);
+
+/* デバッグ：音楽室の曲をすべて解放 */
+document.addEventListener('click',e=>{if(!e.target.closest('#dmusic'))return;e.stopPropagation();S.heard=S.heard||{};for(const[k]of TRACKS)S.heard[k]=1;S.mrDbg=1;save();toast('音楽室の曲をすべて解放した');camp()},true);
