@@ -59,3 +59,7 @@ const SE={
  slam(){if(once('sl',60)){noise(.35,.28,600,{f2:120,rv:1});tone('sine',72,.35,.24,32)}},
  clear(){[72,76,79,84,79,84,88].forEach((m,i)=>tone('square',mid(m),.22,.07,0,i*.1,{det:7}));[84,88,91,96].forEach(m=>tone('triangle',mid(m),1.1,.045,0,.7,{det:6}))}};
 
+/* 画面が裏にまわったら（アプリ切りかえ・タブ切りかえ・画面オフ）、音をすべて止める。もどったら再開 */
+function bgHide(h){try{if(h){for(const k in BGMC){const a=BGMC[k];if(!a.paused)a.pause()}if(AC&&AC.state==='running')AC.suspend()}else{if(AC)AC.resume();if(BGM.want&&!S.bgmOff&&BGM.el&&BGM.el.paused)BGM.el.play().catch(()=>{})}}catch(e){}}
+document.addEventListener('visibilitychange',()=>bgHide(document.hidden));
+addEventListener('pagehide',()=>bgHide(true));addEventListener('pageshow',()=>{if(!document.hidden)bgHide(false)});
