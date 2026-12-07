@@ -346,7 +346,7 @@ div.spb2.map.off{opacity:1}
 html.plicy #wrap{height:calc(100vh - var(--boxTop));height:calc(100dvh - var(--boxTop));margin-top:var(--boxTop)}
 html.plicy{--boxTop:92px}
 html.plicy #title,html.plicy #tut,html.plicy #ending,html.plicy #cview,html.plicy #fuseBan{top:var(--boxTop)}
-</style><script>(function(){var d=document.documentElement,h=location.hostname,q=location.search;if(/(^|\.)plicy\.net$/.test(h)||/[?&]plicy\b/.test(q))d.classList.add('plicy')})();</script></head><body>
+</style><script>(function(){var d=document.documentElement,h=location.hostname,q=location.search;if(/(^|\.)plicy\.net$/.test(h)||/[?&]plicy\b/.test(q))d.classList.add('plicy')})();</script><style id="dbgHide">.dbgOnly{display:none!important}</style></head><body>
 <div id="wrap">
 <canvas id="cv"></canvas>
 <button id="pauseB" hidden aria-label="ポーズ"><i></i><i></i></button>
@@ -507,16 +507,16 @@ JUST とジャスト回避のあとは「ひらめき」やすい。技は U・I
 <div id="volBox" class="volbox"></div>
 <h2>セーブの持ち出し</h2>
 <p class="note" style="margin:0 0 6px">セーブはこのブラウザの中にだけある。機種変更やデータ消去の前に書き出しておくと、別の端末でも続きから遊べる。</p>
-<div class="row2"><button id="svOut">セーブを書き出す</button><button id="svImp">セーブを読み込む</button></div>
+<div class="row2"><button id="svOut">セーブを書き出す</button><button id="svImp">セーブを読み込む</button><button id="reset">データを消す</button></div>
 <div id="svBox" class="svbox"></div>
-<h2>試作用</h2>
+<div class="dbgOnly"><h2>試作用</h2>
 <p class="note" style="margin:0 0 6px">ステージを選ぶ（デバッグ）</p>
 <div class="lay" id="dbg"></div>
 <div class="row2"><button id="dcard">カードを3枚もらう</button><button id="dbcard">ボスカードを1枚もらう</button><button id="dlg">伝説の装備をもらう</button><button id="dmusic">音楽室の曲をすべて解放</button><button id="dgin">次の出撃で銀スライム</button><button id="d10">第10層まで行けるようにする</button><button id="dend">エンディング済みにする（深淵）</button><button id="dally">仲間を1体もらう</button><button id="dunl">ジョブを全部開放する</button></div>
 <p class="note" style="margin:10px 0 6px">全ジョブの技を見る（デバッグ。覚えていない技も見られる）</p>
 <div id="dbgTech"></div>
-<div class="row2"><button id="gift">ユニーク＋雷神3点をもらう</button><button id="trash">ふつうの装備を全部捨てる</button><button id="reset">データを消す</button></div>
-<p class="note">装備の効果は、外して出撃したときと付けて出撃したときで比べてみてください。</p>
+<div class="row2"><button id="gift">ユニーク＋雷神3点をもらう</button><button id="trash">ふつうの装備を全部捨てる</button></div>
+</div><p class="note dbgOnly">装備の効果は、外して出撃したときと付けて出撃したときで比べてみてください。</p>
 </section>
 </div>
 <div id="res" class="ov res" hidden></div>

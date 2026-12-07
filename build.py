@@ -17,7 +17,7 @@ html=html.replace('__BUILD__',datetime.date.today().strftime('%Y.%m.%d'))
 GC='<script data-goatcounter="https://u1908inter.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>'
 def wr(name,h):
     out=os.path.join(D,name);open(out,'w',encoding='utf-8').write(h);print('wrote',out,len(h),'bytes')
-if '--dev' in sys.argv: wr('dev.html',html.replace('<!--GC-->','').replace('/*@@DEV@@*/','window.PQ={ev:s=>eval(s)};'))
+if '--dev' in sys.argv: wr('dev.html',html.replace('<style id="dbgHide">.dbgOnly{display:none!important}</style>','').replace('<!--GC-->','').replace('/*@@DEV@@*/','window.PQ={ev:s=>eval(s)};'))
 else:
     wr('index.html',html.replace('<!--GC-->',GC))
     wr('artifact.html',html.replace('<!--GC-->',''))
