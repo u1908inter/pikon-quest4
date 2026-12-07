@@ -190,3 +190,5 @@ const ring=(x,y,rx,ry,c,w)=>{g.strokeStyle=c;g.lineWidth=w;g.beginPath();g.ellip
 /* 攻撃しない補助の技は、◆の「威力」ではなく「再使用短縮」がつくように */
 for(const k of ['kizuna','kiseki','tozokuo','muga','tsukime','gosso'])TA_NODMG.add(k);
 onCamp(()=>{if(!S.inv||S.nodm2)return;S.nodm2=1;for(const it of S.inv)for(const a of it.tas||[])if(a.t==='dmg'&&TA_NODMG.has(a.k)){a.t='cd';a.v=Math.min(40,Math.round(a.v*.3))}save()});
+/* しばらく強くなる技は、効果が続くあいだ◆の威力がのる */
+const TBUF={mgou:8,mniji:10,ryuka:10,tajuu:8,gattai:10,oboro:10};
