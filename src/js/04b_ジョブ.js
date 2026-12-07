@@ -10,7 +10,7 @@ const JOBS={
 const JBASE=['kenshi','mahou','kari'],jobOpen=k=>JBASE.includes(k)||(S.unl||[]).includes(k);
 const JK=Object.keys(JOBS),MASTER=20,MAXLV=999;
 const job=()=>JOBS[S.job]||JOBS.kenshi;
-const JW=()=>{const J=job(),w=J.win?Object.assign({},J.win):J.atk==='melee'?{min:.12,a:.31,b:.43,end:.62}:{min:.45,a:.56,b:.68,end:.95};if(bcOn('time')){const h=w.b-w.a;w.a=Math.max(w.min+.01,w.a-h);w.b+=h;w.end+=h}if(typeof G!=='undefined'&&G&&G.P&&G.t<(G.P.mokoT||0)){const h=w.b-w.a;w.a=Math.max(w.min+.01,w.a-h*.6);w.b+=h*.6}const tj=trb('just');if(tj){const h=(w.b-w.a)*.06*tj;w.a=Math.max(w.min+.01,w.a-h/2);w.b+=h/2}const q=wtr('quick');if(q){const f=1-q/100;for(const k in w)w[k]*=f}return w};
+const JW=()=>{const J=job(),w=J.win?Object.assign({},J.win):J.atk==='melee'?{min:.12,a:.31,b:.43,end:.62}:{min:.45,a:.56,b:.68,end:.95};if(bcOn('time')){const h=w.b-w.a;w.a=Math.max(w.min+.01,w.a-h);w.b+=h;w.end+=h}if(typeof G!=='undefined'&&G&&G.P&&G.t<(G.P.mokoT||0)){const h=w.b-w.a;w.a=Math.max(w.min+.01,w.a-h*.6);w.b+=h*.6}if(typeof G!=='undefined'&&G&&G.P&&G.t<(G.P.mugaT||0)){w.a=w.min+.005;w.b=w.end}const tj=trb('just');if(tj){const h=(w.b-w.a)*.06*tj;w.a=Math.max(w.min+.01,w.a-h/2);w.b+=h/2}const q=wtr('quick');if(q){const f=1-q/100;for(const k in w)w[k]*=f}return w};
 const tk=()=>tkEq();
 const jst=k=>(S.jobs[k||S.job]=S.jobs[k||S.job]||{lv:1,xp:0});
 /* 深淵の経験値：深さ1ごとに7.7%ずつ増える（深さ30で約9倍、60で約85倍） */
