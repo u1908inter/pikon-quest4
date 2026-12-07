@@ -12,7 +12,7 @@ const COLL=[['c6','カードを6種類集める',()=>Object.keys(S.cards).length
  ['j9','9つのジョブを開放する',()=>JK.filter(jobOpen).length>=9,{atk:3},'攻撃+3%']];
 function collCheck(){const got=[];for(const c of COLL)if(!S.rew[c[0]]&&c[2]()){S.rew[c[0]]=1;got.push(c)}if(got.length){save();setTimeout(()=>{SE.pikon();toast('収集の報酬：'+got.map(c=>c[4]).join('、'))},600)}}
 function applyColl(s){let a=0,h=0;for(const c of COLL)if(S.rew[c[0]]){const r=c[3];a+=r.atk||0;h+=r.hp||0;s.crit+=r.crit||0;s.luck=(s.luck||0)+(r.luck||0)}s.atk=Math.round(s.atk*(1+a/100));s.hp=Math.round(s.hp*(1+h/100))}
-function campBook(){const b=bookCount(),lst=Object.keys(S.book).filter(k=>k[0]!=='l');$('#book').innerHTML=`<div class="bookn"><span>ユニーク <b>${b.u}/${BOOKU.length}</b></span><span>セット <b>${b.s}/${setPieces()}</b></span><span>伝説 <b>${b.l}/7</b></span><span>赤 <b>${b.r}/${REDK.length}</b></span></div>`+
+function campBook(){const b=bookCount(),lst=Object.keys(S.book).filter(k=>k[0]!=='l');{const o=$('#bookSum');if(o)o.innerHTML=`集めた数 <b>${b.u+b.s+b.l+b.r}</b>／${BOOKU.length+setPieces()+7+REDK.length}　<small>タップで一覧</small>`}$('#book').innerHTML=`<div class="bookn"><span>ユニーク <b>${b.u}/${BOOKU.length}</b></span><span>セット <b>${b.s}/${setPieces()}</b></span><span>伝説 <b>${b.l}/7</b></span><span>赤 <b>${b.r}/${REDK.length}</b></span></div>`+
  `<div class="booku">${BOOKU.map(k=>`<span class="${S.book['u:'+k]?'on':''}">${S.book['u:'+k]?UNI[k].n:'？？？'}</span>`).join('')}</div>`+
  `<div class="booku red">${REDK.map(k=>`<span class="${S.book['u:'+k]?'on':''}">${S.book['u:'+k]?UNI[k].n:'？？？'}</span>`).join('')}</div>`+
  `<h3 class="sub">収集の報酬</h3>`+COLL.map(c=>`<p class="coll${S.rew[c[0]]?' on':''}"><b>${S.rew[c[0]]?'✓':'・'}</b>${c[1]}<span>${c[4]}</span></p>`).join('')}
