@@ -26,4 +26,10 @@ const EXTN={blast:'爆裂の力（吹っ飛んだ敵が壁で大爆発）',pikon
 let smMode='re',smHq=0;
 const SMM={re:['付け直し','魔石3で、名前の前の効果（鋭い・広い・強い・速い）を引き直す'],sv:['分解','装備をこわして素材にする。付けている装備は分解できない'],ta:['技の付け直し','魔石5で、◆技の効果の行き先を、いまのジョブの別の技に変える。強さはそのまま'],ex:['力の抽出','ユニーク装備や伝説の装備をこわして、その力や技の形だけを取り出す。取り出した力と形は、それぞれ1つずつ身にまとえる']};
 function salvageAll(){const eqd=new Set(Object.values(S.eq));let n=0;for(const i of S.inv.slice())if(i.rar===0&&!eqd.has(i.u)&&!(i.cards||[]).length){salvage(i);removeItem(i.u);n++}save();toast(n?n+'個を分解した':'分解できるふつうの装備がない')}
-function toast(t){const o=$('#toast');o.textContent=t;o.classList.remove('on');void o.offsetWidth;o.classList.add('on')}
+const TQ=[];let tCur=null,tTm=0;
+function toast(t){t=String(t);if(tCur===t||TQ.includes(t))return;const short=t.length<=16;if(tCur&&short&&!TQ.length&&tCur.length<=16){tShow(t);return}TQ.push(t);if(!tCur)tNext();else tMark()}
+function tMark(){const o=$('#toast');let m=o.querySelector('small');if(!m){m=document.createElement('small');o.append(m)}m.textContent=TQ.length?'タップで次へ（あと'+TQ.length+'件）':'タップで閉じる'}
+function tShow(t){const o=$('#toast');tCur=t;o.innerHTML='';o.append(t);if(TQ.length||t.length>16)tMark();o.classList.add('on');clearTimeout(tTm);tTm=setTimeout(tHide,Math.min(12000,Math.max(2200,1200+t.length*110)))}
+function tNext(){const t=TQ.shift();if(t==null){tCur=null;return}tShow(t)}
+function tHide(){const o=$('#toast');clearTimeout(tTm);o.classList.remove('on');setTimeout(()=>{tCur=null;tNext()},TQ.length?220:0)}
+document.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('#toast')){e.preventDefault();e.stopPropagation();tHide()}},true);
