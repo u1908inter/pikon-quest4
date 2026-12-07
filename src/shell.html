@@ -343,7 +343,10 @@ div.spb2.map.off{opacity:1}
 .go.greedb{background:linear-gradient(90deg,#ffd34e,#fff3b0,#ffd34e)!important;color:#15131a!important;margin-top:8px}.spb2.off{opacity:.55;cursor:default;box-shadow:none}
 .spb2 .sph2{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.spb2 .sph2 b{font-size:16px}.spb2 .sph2 em{font-style:normal;font-size:11px;font-weight:800;color:var(--ac);white-space:nowrap}
 .spb2 .spg{font-size:13px;font-weight:700;color:#0f8a4c;line-height:1.5}.spb2 .spd{font-size:12px;color:var(--dim);line-height:1.6}
-</style></head><body>
+html.plicy #wrap{height:calc(100vh - var(--boxTop));height:calc(100dvh - var(--boxTop));margin-top:var(--boxTop)}
+html.plicy{--boxTop:92px}
+html.plicy #title,html.plicy #tut,html.plicy #ending,html.plicy #cview,html.plicy #fuseBan{top:var(--boxTop)}
+</style><script>(function(){var d=document.documentElement,h=location.hostname,q=location.search;if(/(^|\.)plicy\.net$/.test(h)||/[?&]plicy\b/.test(q))d.classList.add('plicy')})();</script></head><body>
 <div id="wrap">
 <canvas id="cv"></canvas>
 <button id="pauseB" hidden aria-label="ポーズ"><i></i><i></i></button>

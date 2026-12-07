@@ -343,7 +343,10 @@ div.spb2.map.off{opacity:1}
 .go.greedb{background:linear-gradient(90deg,#ffd34e,#fff3b0,#ffd34e)!important;color:#15131a!important;margin-top:8px}.spb2.off{opacity:.55;cursor:default;box-shadow:none}
 .spb2 .sph2{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.spb2 .sph2 b{font-size:16px}.spb2 .sph2 em{font-style:normal;font-size:11px;font-weight:800;color:var(--ac);white-space:nowrap}
 .spb2 .spg{font-size:13px;font-weight:700;color:#0f8a4c;line-height:1.5}.spb2 .spd{font-size:12px;color:var(--dim);line-height:1.6}
-</style></head><body>
+html.plicy #wrap{height:calc(100vh - var(--boxTop));height:calc(100dvh - var(--boxTop));margin-top:var(--boxTop)}
+html.plicy{--boxTop:92px}
+html.plicy #title,html.plicy #tut,html.plicy #ending,html.plicy #cview,html.plicy #fuseBan{top:var(--boxTop)}
+</style><script>(function(){var d=document.documentElement,h=location.hostname,q=location.search;if(/(^|\.)plicy\.net$/.test(h)||/[?&]plicy\b/.test(q))d.classList.add('plicy')})();</script></head><body>
 <div id="wrap">
 <canvas id="cv"></canvas>
 <button id="pauseB" hidden aria-label="ポーズ"><i></i><i></i></button>
@@ -3090,6 +3093,20 @@ for(const k of ['kizuna','kiseki','tozokuo','muga','tsukime','gosso'])TA_NODMG.a
 onCamp(()=>{if(!S.inv||S.nodm2)return;S.nodm2=1;for(const it of S.inv)for(const a of it.tas||[])if(a.t==='dmg'&&TA_NODMG.has(a.k)){a.t='cd';a.v=Math.min(40,Math.round(a.v*.3))}save()});
 /* しばらく強くなる技は、効果が続くあいだ◆の威力がのる */
 const TBUF={mgou:8,mniji:10,ryuka:10,tajuu:8,gattai:10,oboro:10};
+/* ===== アクセス解析（GoatCounter）：節目ごとに、セーブごとに1回だけ送る =====
+   パスは pq4-〇〇。github.io 以外は pq4-x-〇〇、PLiCy は pq4-plicy-〇〇。試作用のボタンを使ったセーブでは送らない */
+function track(k,title){try{const gc=window.goatcounter;if(!gc||typeof gc.count!=='function'||!S||S.dbgU)return;S.trk=S.trk||{};if(S.trk[k])return;S.trk[k]=1;save();const h=location.hostname,site=h.includes('github.io')?'':h.includes('plicy')?'plicy-':'x-';gc.count({path:'pq4-'+site+k,title:'PQ4 '+title,event:true})}catch(_){}}
+document.addEventListener('click',e=>{if(e.target.closest('#dbg button,#dbgTech button,#dcard,#dbcard,#dlg,#dmusic,#dgin,#d10,#dend,#dally,#dunl')&&S){S.dbgU=1;save()}},true);
+onCamp(()=>{if(!S||!S.job)return;const st=S.st||{};
+ if((st.runs||0)>=1)track('start','はじめて 出撃');
+ for(let l=1;l<=Math.min(10,S.clr||0);l++)track('L'+l,'第'+l+'層 突破');
+ if(S.ending)track('ending','エンディング');
+ for(let d=10;d<=Math.min(300,S.abBest||0);d+=10)track('ab'+d,'深淵 '+d+'層');
+ if(st.shin)track('shin','真・魔王 撃破');
+ (S.unl||[]).forEach(j=>JOBS[j]&&track('job-'+j,'ジョブ '+JOBS[j].n));
+ for(const j of JK)if(S.jobs&&S.jobs[j]&&mastered(j))track('m-'+j,'マスター '+JOBS[j].n);
+ const n=Object.keys(S.tech||{}).length;for(const m of [10,30,60,100])if(n>=m)track('t'+m,'技 '+m+'個')});
+window.addEventListener('error',e=>{try{const m0=String(e.message||'');let hh=0;for(let i=0;i<m0.length;i++)hh=(hh*31+m0.charCodeAt(i))|0;track('err'+(Math.abs(hh)%100000),'エラー '+m0.slice(0,80))}catch(_){}});
 /* ---------- 拠点 ---------- */
 function jobCv(k){const f=frame(heroK(k),heroPal(k),3,.5),c=document.createElement('canvas');c.width=f.c.width;c.height=f.c.height;c.getContext('2d').drawImage(f.c,0,0);return c}
 function jobSel(){const o=$('#jobsel');o.hidden=false;$('#camp').hidden=true;
