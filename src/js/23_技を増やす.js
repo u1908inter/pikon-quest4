@@ -36,11 +36,11 @@ function techJob3(k,lv,mult,n){const P=G.P,fa=P.face,cx=Math.cos(fa),cy=Math.sin
  case'barrier':P.bar=3;buff('barT',8,'バリア×3','#c08aff');return 1
  case'kakusan':fan(9,.16,600,A2*.9,{pc:1});noise(.1,.08,3500);return 1
  case'bakuya':G.SH.push({k:'orb',x:P.x,y:P.y,vx:cx*560,vy:cy*560,dmg:A2*1.4,boom:64,life:1,hit:new Set(),just:true,big:1});tone('triangle',300,.2,.07,120);return 1
- case'takame':buff('critT',5+lv,'すべて会心','#7fe0ff');return 1
+ case'takame':P.hawkT=G.t+6+lv;txt(P.x,P.y-64,'鷹の目：矢が追いかけ、2本ずつ飛ぶ','#7fe0ff',12,1.1);G.FX.push({k:'ring',x:P.x,y:P.y,t:0,d:.4,r:46});tone('sine',1320,.2,.05,1980);return 1
  case'backstep':P.dx=-cx;P.dy=-cy;P.dash=.16;P.inv=.3;fan(5,.18,620,A2*1.1,{maxbn:1});return 1
  case'shoryu':{const[x,y]=front(26);G.FX.push({k:'punch',x:P.x,y:P.y,a:fa,r:40,t:0,d:.28,big:1,side:1,just:true});shock(x,y,40,A2*3,600,true);P.vz=1;G.shake=Math.max(G.shake,7);tone('sawtooth',200,.25,.08,900);return 1}
  case'senpuk':G.FX.push({k:'spin',x:P.x,y:P.y-8,r:62,t:0,d:.35,lv:2});shock(P.x,P.y,62,A2*1.8,480,true);noise(.15,.12,2000);return 1
- case'moko':P.atkB=.6;buff('atkT',6+lv,'猛虎：攻撃+60%','#e8590c');return 1
+ case'moko':P.atkB=.3;P.mokoT=G.t+6+lv;buff('atkT',6+lv,'猛虎：攻撃+30%・JUSTが広がる','#e8590c');return 1
  case'tenshin':{const e=nearN(1,240)[0];if(e){const a=Math.atan2(e.y-P.y,e.x-P.x);P.x=Math.min(A.x1-10,Math.max(A.x0+10,e.x+Math.cos(a)*(e.r+14)));P.y=Math.min(A.y1-6,Math.max(A.y0+10,e.y+Math.sin(a)*(e.r+14)));P.face=a+Math.PI}P.inv=.6;P.ctr=G.t+1.6;txt(P.x,P.y-60,'反撃のチャンス','#ff9a3c',11,.9);part(P.x,P.y-14,14,'#e8590c',150,1);return 1}
  case'kyoka':buff('alT',8+lv,'仲間の攻撃2倍','#ff9ac0');return 1
  case'muchiarashi':G.FX.push({k:'spin',x:P.x,y:P.y-10,r:86,t:0,d:.4,lv:2});shock(P.x,P.y,86,A2*1.6,360,false);noise(.2,.1,5000);return 1

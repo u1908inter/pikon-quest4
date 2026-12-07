@@ -53,7 +53,7 @@ function techJob4(k,lv,mult){const P=G.P,fa=P.face,cx=Math.cos(fa),cy=Math.sin(f
  case'rasen':for(let i=0;i<6;i++)G.B.push({x:0,y:0,t:i*.06,f:()=>{if(!G||G.end)return;meleeHit(P.x,P.y,P.face,82,.6,A2*.75,i===5?520:60,i===5);G.FX.push({k:'streak',x:P.x,y:P.y-14,a:P.face,t:0,d:.12,lv:1});SE.hit()}});return 1
  case'yarinage':G.SH.push({k:'pierce',big:1,x:P.x,y:P.y,vx:cx*680,vy:cy*680,dmg:A2*2.4,bn:0,maxbn:1,life:1.2,hit:new Set()});noise(.12,.1,2500);return 1
  case'ryunoiki':for(let i=0;i<7;i++)G.B.push({x:0,y:0,t:i*.08,f:()=>{if(!G||G.end)return;const d=34+i*14;magicBoom(P.x+Math.cos(P.face)*d,P.y+Math.sin(P.face)*d,24+i*3,A2*.7,'#6fb4ff',1)}});return 1
- case'ryukon':P.atkB=.5;buff('atkT',6+lv,'竜の魂：攻撃+50%','#1c7ed6');P.critT=G.t+3;return 1}
+ case'ryukon':P.atkB=.25;P.ryukT=G.t+6+lv;buff('atkT',6+lv,'竜の魂：攻撃+25%・ジャンプし放題','#1c7ed6');return 1}
  return 0}
 function advCharge2(c,m,full){const P=G.P;
  if(S.job==='paladin'){const r=(60+34*c)*(1+ST.area/100);G.FX.push({k:'spin',x:P.x,y:P.y-12,r,t:0,d:.38,lv:full?3:2});for(const e of G.E){if(e.dead)continue;const dx=e.x-P.x,dy=e.y-P.y,d=Math.hypot(dx,dy);if(d>r+e.r)continue;const a=Math.atan2(dy,dx);damage(e,ST.atk*2.1*m,{kx:Math.cos(a)*540,ky:Math.sin(a)*540,launch:true,src:'chg'})}if(full)for(let i=0;i<6;i++){const a=i/6*TAU;pillar(P.x+Math.cos(a)*r*.8,P.y+Math.sin(a)*r*.8,ST.atk*1.2,.2)}tone('sawtooth',260,.3,.07,900);return 1}

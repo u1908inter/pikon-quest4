@@ -10,7 +10,7 @@ const JOBS={
 const JBASE=['kenshi','mahou','kari'],jobOpen=k=>JBASE.includes(k)||(S.unl||[]).includes(k);
 const JK=Object.keys(JOBS),MASTER=20,MAXLV=999;
 const job=()=>JOBS[S.job]||JOBS.kenshi;
-const JW=()=>{const J=job(),w=J.win?Object.assign({},J.win):J.atk==='melee'?{min:.12,a:.31,b:.43,end:.62}:{min:.45,a:.56,b:.68,end:.95};if(bcOn('time')){const h=w.b-w.a;w.a=Math.max(w.min+.01,w.a-h);w.b+=h;w.end+=h}const tj=trb('just');if(tj){const h=(w.b-w.a)*.06*tj;w.a=Math.max(w.min+.01,w.a-h/2);w.b+=h/2}const q=wtr('quick');if(q){const f=1-q/100;for(const k in w)w[k]*=f}return w};
+const JW=()=>{const J=job(),w=J.win?Object.assign({},J.win):J.atk==='melee'?{min:.12,a:.31,b:.43,end:.62}:{min:.45,a:.56,b:.68,end:.95};if(bcOn('time')){const h=w.b-w.a;w.a=Math.max(w.min+.01,w.a-h);w.b+=h;w.end+=h}if(typeof G!=='undefined'&&G&&G.P&&G.t<(G.P.mokoT||0)){const h=w.b-w.a;w.a=Math.max(w.min+.01,w.a-h*.6);w.b+=h*.6}const tj=trb('just');if(tj){const h=(w.b-w.a)*.06*tj;w.a=Math.max(w.min+.01,w.a-h/2);w.b+=h/2}const q=wtr('quick');if(q){const f=1-q/100;for(const k in w)w[k]*=f}return w};
 const tk=()=>tkEq();
 const jst=k=>(S.jobs[k||S.job]=S.jobs[k||S.job]||{lv:1,xp:0});
 /* 深淵の経験値：深さ1ごとに7.7%ずつ増える（深さ30で約9倍、60で約85倍） */
@@ -33,7 +33,7 @@ function shoot(step,just){const P=G.P,J=job();aimFace(300);P.sw=G.t;P.just=just;
 function magicBoom(x,y,r,dmg,col,sub,nl){r*=(sb('taiken')>=2?1.3:1)*(1+wtr('blastr')/100);if(!sub&&hasP('yoha'))G.B.push({x,y,t:.25,f:()=>magicBoom(x+R(-12,12),y+R(-12,12),r*.55,dmg*.45,col,1)});if(!sub&&sb('taiken')>=4)for(let i=1;i<=3;i++)G.B.push({x,y,t:i*.4,f:()=>{G.FX.push({k:'shock',x,y,t:0,d:.35,r:r*.6});part(x,y,6,'#ff7a3a',60,1);for(const e of G.E){if(e.dead)continue;if(Math.hypot(e.x-x,e.y-y)<r*.6+e.r)damage(e,ST.atk*.45,{src:'chain'})}}});G.FX.push({k:'boom',x,y,t:0,d:.35,r});part(x,y,18,col||'#c08aff',220,1);SE.boom();G.shake=Math.max(G.shake,5);G.stop=Math.max(G.stop,.04);
  for(const e of G.E){if(e.dead)continue;const dx=e.x-x,dy=e.y-y,d=Math.hypot(dx,dy);if(d>r+e.r)continue;const a=Math.atan2(dy,dx);damage(e,dmg,{kx:Math.cos(a)*(nl?80:440),ky:Math.sin(a)*(nl?80:440),launch:!nl,src:'magic'})}}
 function updShots(dt){for(const e of G.E)if(e.sl>0)e.sl-=dt;
- for(const s of G.SH){TKC=s.tk||null;s.life-=dt;s.x+=s.vx*dt;s.y+=s.vy*dt;if(s.k==='orb'&&Math.random()<.7)G.PT.push({x:s.x,y:s.y,vx:R(-20,20),vy:R(-20,20),t:0,d:.3,c:s.just?'#ffd34e':'#c08aff',s:3,gl:1,h:14,vh:0,ghost:1});
+ for(const s of G.SH){TKC=s.tk||null;if(s.k==='arrow'&&G.t<(G.P.hawkT||0))hawkSteer(s,dt);s.life-=dt;s.x+=s.vx*dt;s.y+=s.vy*dt;if(s.k==='orb'&&Math.random()<.7)G.PT.push({x:s.x,y:s.y,vx:R(-20,20),vy:R(-20,20),t:0,d:.3,c:s.just?'#ffd34e':'#c08aff',s:3,gl:1,h:14,vh:0,ghost:1});
   let w=0;if(s.x<A.x0){s.x=A.x0;s.vx=Math.abs(s.vx);w=1}if(s.x>A.x1){s.x=A.x1;s.vx=-Math.abs(s.vx);w=1}if(s.y<A.y0){s.y=A.y0;s.vy=Math.abs(s.vy);w=1}if(s.y>A.y1){s.y=A.y1;s.vy=-Math.abs(s.vy);w=1}
   if(w){if(s.k==='orb'){if(s.boom)magicBoom(s.x,s.y,s.boom,s.dmg,0,0,s.nl&&!s.just);else part(s.x,s.y,6,'#c08aff',90,1);s.dead=1;continue}if(s.bn>=s.maxbn){s.dead=1;continue}s.bn++;s.dmg*=1.08;s.hit.clear();if(sb('kaze')>=4&&s.k==='arrow'){const n=nearest(s.x,s.y,220);if(n){const sp=Math.hypot(s.vx,s.vy),a=Math.atan2(n.y-s.y,n.x-s.x);s.vx=Math.cos(a)*sp;s.vy=Math.sin(a)*sp}}part(s.x,s.y,5,'#ffe9b0',100,1);SE.bounce()}
   for(const e of G.E){if(e.dead||s.hit.has(e))continue;if(Math.hypot(e.x-s.x,e.y-s.y)>e.r+(s.wave?14:6))continue;s.hit.add(e);const a=Math.atan2(s.vy,s.vx);if(s.nui)e.sl=Math.max(e.sl||0,2.5);
