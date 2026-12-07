@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ピコーン・クエスト4 ｜ ブラウザで遊べる見下ろしハクスラRPG</title>
+<meta name="description" content="戦いの中で技をひらめく、見下ろし型ハクスラRPG。JUSTで決めて、吹っ飛ばして、装備を組み上げる。スマホ・PCのブラウザですぐ遊べる無料ゲーム。">
+<meta property="og:title" content="ピコーン・クエスト4">
+<meta property="og:description" content="戦いの中で技をひらめく、見下ろし型ハクスラRPG。ブラウザですぐ遊べる無料ゲーム。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://u1908inter.github.io/pikon-quest4/about/">
+<meta property="og:image" content="https://u1908inter.github.io/pikon-quest4/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Dela+Gothic+One&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f2ede4;--paper2:#e8e1d4;--card:#fbf8f2;--ink:#15131a;--ink2:#5a5560;--ac:#1f5fff;--gold:#ffd34e;--red:#e8352b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'M PLUS Rounded 1c',sans-serif;font-weight:500;line-height:1.75;-webkit-text-size-adjust:100%}
+a{color:inherit}
+.dela{font-family:'Dela Gothic One',sans-serif;font-weight:400}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+
+/* ヒーロー */
+.hero{background:var(--ink);color:#fff;position:relative;overflow:hidden;border-bottom:6px solid var(--ac)}
+.hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-28deg,transparent 0 46px,rgba(31,95,255,.12) 46px 92px)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding-top:56px;padding-bottom:64px}
+.kicker{display:inline-block;background:var(--ac);color:#fff;font-weight:800;font-size:14px;letter-spacing:.2em;padding:4px 14px;transform:skewX(-10deg)}
+.logo{font-family:'Dela Gothic One',sans-serif;font-size:clamp(46px,8vw,84px);line-height:1.02;margin:18px 0 0;letter-spacing:.01em;color:#fff;text-shadow:6px 6px 0 var(--ac)}
+.logo em{font-style:normal;color:var(--gold);font-size:1.4em;margin-left:.06em}
+.tag{font-family:'Dela Gothic One',sans-serif;font-size:clamp(18px,2.6vw,24px);margin:22px 0 8px;letter-spacing:.06em}
+.lead{color:#d8d4de;margin:0 0 28px;max-width:30em}
+.btns{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.play{display:inline-flex;align-items:center;gap:10px;background:var(--gold);color:var(--ink);text-decoration:none;font-family:'Dela Gothic One',sans-serif;font-size:22px;padding:14px 30px 16px;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ac);transform:skewX(-8deg);transition:transform .12s,box-shadow .12s}
+.play span{display:inline-block;transform:skewX(8deg)}
+.play:hover{transform:skewX(-8deg) translate(-2px,-2px);box-shadow:8px 8px 0 var(--ac)}
+.play:active{transform:skewX(-8deg) translate(3px,3px);box-shadow:2px 2px 0 var(--ac)}
+.free{font-weight:800;font-size:14px;color:#d8d4de}
+.phone{justify-self:center;width:min(300px,78vw);aspect-ratio:9/16;border:6px solid #fff;border-radius:26px;overflow:hidden;background:#000;box-shadow:12px 12px 0 var(--ac);transform:rotate(2deg)}
+.phone video{width:100%;height:100%;object-fit:cover;display:block}
+
+/* 見出し */
+section{padding:72px 0 8px}
+h2{font-family:'Dela Gothic One',sans-serif;font-weight:400;font-size:clamp(26px,4vw,36px);margin:0 0 10px;display:flex;align-items:center;gap:14px}
+h2::before{content:"";width:18px;height:18px;background:var(--ac);transform:rotate(45deg);flex:none}
+.sub{color:var(--ink2);margin:0 0 32px}
+
+/* 特徴 */
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.card{background:var(--card);border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);display:flex;flex-direction:column}
+.card img{display:block;width:100%;aspect-ratio:9/12;object-fit:cover;object-position:center 30%;border-bottom:3px solid var(--ink);background:var(--ink)}
+.card .tx{padding:16px 18px 20px}
+.card .no{font-family:'Dela Gothic One',sans-serif;color:var(--ac);font-size:14px;letter-spacing:.1em}
+.card h3{font-family:'Dela Gothic One',sans-serif;font-weight:400;font-size:21px;line-height:1.35;margin:2px 0 8px}
+.card p{margin:0;font-size:15px;color:#2e2b33}
+
+/* ひらめき */
+.hira{display:grid;grid-template-columns:.8fr 1.2fr;gap:36px;align-items:center;background:var(--ink);color:#fff;border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ac);padding:30px}
+.hira img{width:100%;border:3px solid #fff;display:block}
+.hira h3{font-family:'Dela Gothic One',sans-serif;font-weight:400;font-size:clamp(24px,3.4vw,32px);margin:0 0 12px;line-height:1.3}
+.hira h3 b{color:var(--gold);font-weight:400}
+.hira p{color:#d8d4de;margin:0 0 14px}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 0;padding:0;list-style:none}
+.steps li{background:#2a2730;border:2px solid #3d3946;padding:6px 12px;font-weight:800;font-size:14px}
+.steps li.on{background:var(--ac);border-color:var(--ac)}
+
+/* ジョブ */
+.jobs{display:flex;flex-wrap:wrap;gap:10px}
+.job{background:var(--card);border:3px solid var(--ink);padding:8px 16px;font-weight:800;box-shadow:4px 4px 0 var(--ink)}
+.job.start{background:var(--ac);color:#fff}
+.job.q{background:var(--paper2);color:var(--ink2);border-style:dashed;box-shadow:none}
+.note{color:var(--ink2);font-size:14px;margin:16px 0 0}
+
+/* 遊び方 */
+.how{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.how div{background:var(--card);border:3px solid var(--ink);padding:16px 20px}
+.how b{font-family:'Dela Gothic One',sans-serif;font-weight:400;font-size:18px;display:block;margin-bottom:4px}
+.how b i{font-style:normal;display:inline-block;background:var(--ink);color:#fff;font-size:13px;padding:1px 8px;margin-left:8px;font-family:'M PLUS Rounded 1c';font-weight:800;vertical-align:3px}
+.how p{margin:0;font-size:15px}
+
+/* 仕様 */
+table{width:100%;border-collapse:collapse;background:var(--card);border:3px solid var(--ink)}
+th,td{text-align:left;padding:14px 18px;border-bottom:2px solid var(--paper2);vertical-align:top}
+th{width:9em;font-weight:800;background:var(--paper2)}
+tr:last-child th,tr:last-child td{border-bottom:0}
+
+/* 最後 */
+.final{text-align:center;padding:84px 0 90px}
+.final .logo{color:var(--ink);text-shadow:5px 5px 0 var(--ac);font-size:clamp(38px,6vw,60px)}
+.final p{margin:14px 0 30px;font-weight:800}
+footer{background:var(--ink);color:#bdb8c4;font-size:14px;padding:26px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:#fff}
+
+@media (max-width:820px){
+ .hero .wrap{grid-template-columns:1fr;padding-top:40px;gap:44px;text-align:center}
+ .lead{margin-left:auto;margin-right:auto}
+ .btns{justify-content:center}
+ .feat{grid-template-columns:1fr 1fr;gap:18px}
+ .hira{grid-template-columns:1fr;padding:22px}
+ .hira img{max-width:320px;margin:0 auto}
+ .how{grid-template-columns:1fr}
+}
+@media (max-width:520px){
+ .feat{grid-template-columns:1fr}
+ .card img{aspect-ratio:4/3}
+ th{width:6.5em}
+}
+@media (prefers-reduced-motion:reduce){.play{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+ <div class="wrap">
+  <div>
+   <span class="kicker">見下ろしハクスラRPG</span>
+   <h1 class="logo">ピコーン・<br>クエスト<em>4</em></h1>
+   <p class="tag">ひらめけ。斬れ。吹っ飛ばせ。</p>
+   <p class="lead">戦いの最中に新しい技をひらめく、見下ろし型のハック＆スラッシュ。タイミングよく攻撃を決め、敵を壁まで吹っ飛ばし、拾った装備で自分だけの強さを組み上げよう。</p>
+   <div class="btns">
+    <a class="play" href="../"><span>▶ 今すぐ遊ぶ</span></a>
+    <span class="free">無料・登録なし<br>スマホ／PCのブラウザで</span>
+   </div>
+  </div>
+  <div class="phone"><video src="promo.mp4" poster="poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="プレイ動画"></video></div>
+ </div>
+</header>
+
+<main>
+<section>
+ <div class="wrap">
+  <h2>ここが楽しい</h2>
+  <p class="sub">1回の出撃は数分。サクッと遊べて、組み上げるほど強くなる。</p>
+  <div class="feat">
+   <div class="card"><img src="ss_s1.jpg" alt="JUSTで攻撃を決めている場面" loading="lazy"><div class="tx"><div class="no">01</div><h3>JUSTで決めろ</h3><p>主人公のまわりの輪が金色に光った瞬間に攻撃すると「JUST」。ダメージが大きくなり、敵を必ず吹っ飛ばす。連続で決めるほど気持ちいい。</p></div></div>
+   <div class="card"><img src="ss_s2.jpg" alt="敵を吹っ飛ばしている場面" loading="lazy"><div class="tx"><div class="no">02</div><h3>吹っ飛ばして壁に当てろ</h3><p>吹っ飛んだ敵は壁で跳ね返り、まわりの敵を巻きこむ。群れのど真ん中に叩きこんで、まとめて片づけよう。</p></div></div>
+   <div class="card"><img src="ss_s3.jpg" alt="技をひらめいた場面" loading="lazy"><div class="tx"><div class="no">03</div><h3>戦いの中で技をひらめく</h3><p>強い敵のそばで技を使っていると、突然「ピコーン！」。新しい技は戦いの中でしか手に入らない。</p></div></div>
+   <div class="card"><img src="ss_s4a.jpg" alt="魔法使いの技の場面" loading="lazy"><div class="tx"><div class="no">04</div><h3>12のジョブ、100種以上の技</h3><p>剣士・魔法使い・狩人から始まり、遊ぶほど新しいジョブがひらく。ジョブごとに技も戦い方もまるで違う。</p></div></div>
+   <div class="card"><img src="ss_s5.jpg" alt="ボスと戦っている場面" loading="lazy"><div class="tx"><div class="no">05</div><h3>個性ゆたかなボス</h3><p>草原から森、洞窟、砂漠、雪山、そして魔界へ。大技の前に出る「！」を見切って、ジャスト回避で切り抜けろ。</p></div></div>
+   <div class="card"><img src="ss_s4c.jpg" alt="召喚士の技の場面" loading="lazy"><div class="tx"><div class="no">06</div><h3>装備を組み上げる</h3><p>白から伝説まで、めずらしさの違う装備。セット装備、技を強くする「◆」つきの装備、まれに落ちるカード、仲間になる魔物も。</p></div></div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <div class="hira">
+   <img src="ss_camp_skill.jpg" alt="技の系統図の画面" loading="lazy">
+   <div>
+    <h3>技は<b>系統</b>でつながっている</h3>
+    <p>各ジョブの技は3つの系統に分かれていて、1段目の技を使いこむと2段目、その先に3段目がひらめく。強い敵ほどひらめきやすいから、あえて手ごわい相手に挑むのもアリ。</p>
+    <p>ひらめいた技はその場ですぐ使える。技は2つまで付けられるので、どの組み合わせで行くかが腕の見せどころ。</p>
+    <ul class="steps"><li class="on">1段目</li><li>→</li><li>2段目</li><li>→</li><li>3段目</li><li>→</li><li>？？？</li></ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <h2>ジョブ</h2>
+  <p class="sub">最初は3つ。条件を満たすと新しいジョブがひらき、2つのジョブを極めると上級ジョブへ。</p>
+  <div class="jobs">
+   <span class="job start">剣士</span><span class="job start">魔法使い</span><span class="job start">狩人</span>
+   <span class="job">武闘家</span><span class="job">魔物使い</span><span class="job">盗賊</span><span class="job">僧侶</span>
+   <span class="job">魔法剣士</span><span class="job">忍者</span><span class="job">聖騎士</span><span class="job">召喚士</span><span class="job">竜騎士</span>
+   <span class="job q">？？？</span>
+  </div>
+  <p class="note">どうすればひらくかは、遊びながら確かめてみてください。</p>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <h2>遊び方</h2>
+  <p class="sub">スマホは縦画面で、画面下の操作エリアを使います。</p>
+  <div class="how">
+   <div><b>うごく<i>WASD／矢印</i></b><p>操作エリアの左側をドラッグして歩く。</p></div>
+   <div><b>攻撃<i>J／スペース</i></b><p>攻撃ボタン。3回目で敵を吹っ飛ばす。</p></div>
+   <div><b>JUST</b><p>攻撃のあと、まわりの輪が縮みきって金色に光った瞬間にもう一度攻撃。</p></div>
+   <div><b>回避<i>K／Shift</i></b><p>赤い予兆が消える直前によけるとジャスト回避。</p></div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <h2>このゲームについて</h2>
+  <table>
+   <tr><th>ジャンル</th><td>見下ろし型ハック＆スラッシュRPG</td></tr>
+   <tr><th>遊べる環境</th><td>スマホ・PCのブラウザ（スマホは縦画面がおすすめ）。ホーム画面に追加すると、アプリのように起動できます。</td></tr>
+   <tr><th>料金</th><td>無料（登録なし）</td></tr>
+   <tr><th>セーブ</th><td>ブラウザに自動で保存。セーブデータの書き出し・読み込みで、別の端末に引っ越せます。</td></tr>
+   <tr><th>作った人</th><td>u1908inter</td></tr>
+  </table>
+ </div>
+</section>
+
+<div class="final">
+ <div class="wrap">
+  <div class="logo">ピコーン・<br>クエスト<em>4</em></div>
+  <p>ブラウザですぐ遊べます</p>
+  <a class="play" href="../"><span>▶ 今すぐ遊ぶ</span></a>
+ </div>
+</div>
+</main>
+
+<footer>
+ <div class="wrap">
+  <span>ピコーン・クエスト4 ／ u1908inter</span>
+  <a href="https://u1908inter.github.io/">ピコーン・クエスト シリーズのページへ</a>
+ </div>
+</footer>
+</body>
+</html>
