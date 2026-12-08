@@ -1,6 +1,6 @@
 /* ---------- 画面と床 ---------- */
 const KF=.62;let S0=104,SB=600;
-function fit(){const r=cv.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);cv.width=Math.max(1,Math.round(r.width*d));cv.height=Math.max(1,Math.round(r.height*d));SC=cv.width/LW;LH=cv.height/SC;S0=110;SB=LH-20-9*CURV;A={x0:16,y0:100,x1:LW-16,y1:100+(SB-S0)/.72};makePillars();makeFloor();placePause()}
+function fit(){const r=cv.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);cv.width=Math.max(1,Math.round(r.width*d));cv.height=Math.max(1,Math.round(r.height*d));SC=cv.width/LW;LH=cv.height/SC;S0=110;SB=LH-20-9*CURV;A={x0:16,y0:100,x1:LW-16,y1:100+Math.max(150,(SB-S0)/.72)};rotChk();makePillars();makeFloor();placePause()}
 /* 奥行き：奥ほど小さく、手前ほど大きく見せる */
 const CURV=1.4;
 function pj(x,y){const t=(y-A.y0)/(A.y1-A.y0),k=KF+(1-KF)*t,n=(1+KF)/2,nx=(x-LW/2)/((A.x1-A.x0)/2),ny=t*2-1,dr=CURV*(nx*nx*14+ny*ny*(ny<0?18:9))*k;return[LW/2+(x-LW/2)*k*(1-.06*CURV*nx*nx),S0+(SB-S0)*(KF*t+(1-KF)*t*t/2)/n+dr,k,(SB-S0)*k/n/(A.y1-A.y0)]}
@@ -21,3 +21,7 @@ function pillarLight(){if(!TH.light)return;g.save();g.globalCompositeOperation='
  const[gx,gy,k,vy]=pj(p.x+(p.x<LW/2?40:-40),p.y+10);const lg=g.createRadialGradient(0,0,0,0,0,80*k*f);lg.addColorStop(0,'rgba(255,150,60,.22)');lg.addColorStop(1,'rgba(255,120,40,0)');g.save();g.translate(gx,gy);g.scale(1,vy/k);g.fillStyle=lg;g.beginPath();g.arc(0,0,80*k*f,0,TAU);g.fill();g.restore();
  const gr=g.createRadialGradient(fx,fy-4,0,fx,fy-4,30*f);gr.addColorStop(0,'rgba(255,180,80,.6)');gr.addColorStop(1,'rgba(255,120,30,0)');g.fillStyle=gr;g.beginPath();g.arc(fx,fy-4,30*f,0,TAU);g.fill();g.fillStyle='#ffd27a';g.fillRect(fx-2,fy-8+Math.sin(rt*20+p.y),4,6);g.fillStyle='#fff3c0';g.fillRect(fx-1,fy-5,2,3)}g.restore()}
 const torchX=()=>{const bl=pj(A.x0,A.y0)[0],br=pj(A.x1,A.y0)[0];return[bl+34,(bl+br)/2,br-34]};
+
+/* 画面の縦が足りないとき（スマホの横向きなど）は、縦向きにするよう案内してポーズ */
+function rotChk(){const o=document.getElementById('rotOv');if(!o)return;const w=document.getElementById('wrap'),h=w?w.getBoundingClientRect().height:innerHeight,bad=h>0&&h<440;if(o.hidden!==!bad)o.hidden=!bad;if(bad&&typeof G!=='undefined'&&G&&!G.pause&&!G.end&&typeof setPause==='function')setPause(1)}
+addEventListener('resize',()=>{try{rotChk()}catch(e){}});

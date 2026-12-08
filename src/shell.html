@@ -239,6 +239,7 @@ button.acell{text-align:left;font:inherit;font-size:11px;cursor:pointer;display:
 .tab{grid-column:1/3;height:5px;background:rgba(21,19,26,.08);border-radius:3px;overflow:hidden}.tab i{display:block;height:100%;background:var(--ac)}
 .tarow.aw .tam{color:#a87a00;text-shadow:0 0 10px rgba(255,200,60,.7)}.tarow.aw .tab i{background:linear-gradient(90deg,#ffd34e,#ff9a3c)}.tarow.off{opacity:.45}
 #pauseB{position:absolute;z-index:5;display:flex;align-items:center;justify-content:center;gap:4px;border:2px solid #15131a;background:#fbf7ee;border-radius:6px;padding:0;box-shadow:2px 2px 0 rgba(0,0,0,.45);cursor:pointer}#pauseB[hidden]{display:none}#pauseB i{display:block;width:3px;height:45%;background:#15131a;border-radius:1px}
+#rotOv{position:fixed;inset:0;z-index:9000;background:#15131a;color:#fbf7ee;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px;text-align:center}#rotOv[hidden]{display:none}#rotOv .rt{font-size:40px;margin:0;transform:rotate(-90deg)}#rotOv .rm{font-size:20px;font-weight:800;margin:0}#rotOv .rs{font-size:13px;opacity:.85;margin:0;line-height:1.6}
 #pauseOv{position:absolute;inset:0;z-index:40;background:rgba(10,8,16,.78);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;color:#fbf7ee;text-align:center}#pauseOv[hidden]{display:none}
 #pauseOv .pt{margin:0;font:800 12px 'M PLUS Rounded 1c',sans-serif;letter-spacing:.6em;padding-left:.6em;color:#ffd34e}#pauseOv .ps{margin:0 0 12px;font-family:'Dela Gothic One',sans-serif;font-size:40px;letter-spacing:.1em}
 #pauseOv .go{max-width:300px;width:100%;background:#ffd34e;color:#15131a;border-color:#ffd34e}#pauseOv .go2{max-width:300px;background:transparent;color:#fbf7ee;border-color:#fbf7ee}#pauseOv .go2.warn{background:#e8352b;border-color:#e8352b}#pauseOv .note{color:#c9c2d6;max-width:300px;margin:4px 0 0;font-size:12px}
@@ -352,6 +353,7 @@ html.plicy #title,html.plicy #tut,html.plicy #ending,html.plicy #cview,html.plic
 <button id="pauseB" hidden aria-label="ポーズ"><i></i><i></i></button>
 <div id="lrnOv" hidden><div class="hb"><p class="hk">ピコーン！</p><p class="ht" id="lrnTx"></p><div class="lrnb" id="lrnB"></div><p class="hn">選ぶまでゲームは止まっている</p></div></div>
 <div id="hintOv" hidden><div class="hb"><p class="hk">HINT</p><p class="ht" id="hintTx"></p><button class="go" id="hintOk">わかった</button><p class="hn">ヒントの間はゲームが止まっている</p></div></div>
+<div id="rotOv" hidden><p class="rt">📱</p><p class="rm">画面の縦が足りません</p><p class="rs">スマホは縦向きに、PCはウィンドウを縦に広げてください。<br>戻すと続きから遊べます（ポーズ中）。</p></div>
 <div id="pauseOv" hidden><p class="pt">PAUSE</p><p class="ps">ポーズ中</p><p class="pl" id="pzLv"></p><div id="pzVol" class="volbox pz"></div><button class="go" id="pzGo">つづける</button><button class="go2 ghost" id="pzQuit">あきらめて拠点にもどる</button><p class="note" id="pzNote">力尽きたときと同じ扱いになる。拾った装備は持ち帰れる。</p></div>
 <div id="pad" hidden>
 <div id="zone"><div id="base"></div><div id="knob"></div><span class="hint">ここをドラッグして移動</span></div>

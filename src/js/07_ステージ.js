@@ -23,7 +23,7 @@ function mkNoise(seed){const P=new Uint8Array(512),p=[...Array(256).keys()];let 
  return(x,y)=>{const xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi,X=xi&255,Y=yi&255,a=P[P[X]+Y],b=P[P[X+1]+Y],c=P[P[X]+Y+1],d=P[P[X+1]+Y+1],u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf);return(a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v)/255}}
 function fbm(n,x,y,o){let s=0,a=.5,f=1,t=0;for(let i=0;i<o;i++){s+=a*n(x*f,y*f);t+=a;f*=2.03;a*=.5}return s/t}
 /* 地面：起伏（高さ）を作り、光の当たり方で陰影をつけた1枚の絵 */
-function groundTex(){const s=1.5,W=Math.ceil((A.x1-A.x0)*s),H=Math.ceil((A.y1-A.y0)*s),c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),img=x.createImageData(W,H),d=img.data,n=mkNoise(7),n2=mkNoise(13),hm=new Float32Array(W*H),cm=new Float32Array(W*H),ty=TH.deco,AW=A.x1-A.x0;
+function groundTex(){const s=1.5,W=Math.max(1,Math.ceil((A.x1-A.x0)*s)),H=Math.max(1,Math.ceil((A.y1-A.y0)*s)),c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),img=x.createImageData(W,H),d=img.data,n=mkNoise(7),n2=mkNoise(13),hm=new Float32Array(W*H),cm=new Float32Array(W*H),ty=TH.deco,AW=A.x1-A.x0;
  for(let j=0;j<H;j++)for(let i=0;i<W;i++){const wx=i/s,wy=j/s;let h,m;
   if(ty==='grass'){h=fbm(n,wx/42,wy/42,3)*8+n2(wx/2.6,wy/1.6)*1.8;m=fbm(n2,wx/60,wy/60,3)}
   else if(ty==='leaf'){h=fbm(n,wx/30,wy/30,3)*7+n2(wx/3.5,wy/3.5)*1.5;m=fbm(n2,wx/34,wy/34,3)}
