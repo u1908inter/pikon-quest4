@@ -2169,7 +2169,7 @@ function rollTA(it,lg){const P=taPool(it.tj),k=P[RI(0,P.length-1)],nd=TA_NODMG.h
  const t=nd||Math.random()<.35?'cd':'dmg';it.tas=[t==='dmg'?(()=>{const[lo,hi]=DSC(50,100,.015,.035);return{k,t,v:RV(lo,hi),lo,hi}})():{k,t,v:RV(15,30),lo:15,hi:30}];return it}
 /* まだ覚えていない隠し技は名前を伏せる */
 function tkN(k){return typeof HIDN!=='undefined'&&HIDN[k]&&!(S.tech&&S.tech[k])?'？？？':(TECH[k]||{n:k}).n}
-function taDesc(a){const n=tkN(a.k)+(taPool().includes(a.k)||S.job==='mono'?'':'（'+(JOBS[JK.find(j=>JOBS[j].techs&&JOBS[j].techs.includes(a.k))]||{n:'?'}).n+'）');const r=S.showRg!==0&&a.lo!==undefined?`［${a.lo}〜${a.hi}］`:'';return a.t==='dmg'?`◆${n}の威力+${a.v}%${r}`:a.t==='cd'?`◆${n}の待ち時間-${a.v}%${r}`:`◆${n}：${modOf(a.k).d}`}
+function taDesc(a){const oj=JK.find(j=>j!=='mono'&&JOBS[j].techs&&JOBS[j].techs.includes(a.k)),n=tkN(a.k)+(oj?'（'+JOBS[oj].n+'）':'');const r=S.showRg!==0&&a.lo!==undefined?`［${a.lo}〜${a.hi}］`:'';return a.t==='dmg'?`◆${n}の威力+${a.v}%${r}`:a.t==='cd'?`◆${n}の待ち時間-${a.v}%${r}`:`◆${n}：${modOf(a.k).d}`}
 /* 装備から技ごとの倍率をまとめる（calcのたびに） */
 function taCalc(){const m={},c={},md={};for(const[s]of SLOTS){const it=find(S.eq[s]);if(!it||!it.tas)continue;for(const a of it.tas){if(a.t==='dmg')m[a.k]=(m[a.k]||1)*(1+a.v/100);else if(a.t==='cd')c[a.k]=(c[a.k]||1)*(1-a.v/100);else md[a.k]=1}}
  if(S.tmodOn)md[S.tmodOn]=1;for(const k in c)c[k]=Math.max(.3,c[k]);ST.tam=m;ST.tac=c;ST.tmod=md}
