@@ -2054,7 +2054,7 @@ function campSmith(){const m=S.mat;
  const eqd=new Set(Object.values(S.eq));let L=S.inv.slice();if(smMode==='re')L=L.filter(i=>i.af);if(smMode==='sv')L=L.filter(i=>!eqd.has(i.u));if(smMode==='ta')L=L.filter(i=>i.tas);if(smMode==='ex')L=L.filter(i=>(i.fx&&!S.ext.includes(i.fx))||(i.tas&&i.tas.some(a=>a.t==='mod'&&!(S.tmods||[]).includes(a.k))));L.sort((a,b)=>eqd.has(b.u)-eqd.has(a.u)||b.rar-a.rar||b.u-a.u);L=L.slice(0,60);
  const act=i=>{if(smMode==='re'){const a=AFX.find(q=>q[0]===i.af);return`<p class="note">いまの効果：<b>${a[1]}</b>（${STK.find(q=>q[0]===i.af)[1]}+${i.afv}）→ 鋭い・広い・強い・速い のどれかに引き直す。<br>魔石3を使う（持っている魔石 ${S.mat.gem}）</p><button class="go2" data-smgo="${i.u}"${S.mat.gem<3?' disabled':''}>${S.mat.gem<3?'魔石が足りない':'引き直す'}</button>`}
   if(smMode==='sv')return i.lock?`<p class="note">ロック中なので分解できない。装備タブでロックを外せる。</p>`:`<p class="note">もらえる素材：${salvTxt(i)}${(i.cards||[]).length?'<br><span class="lack">挿したカードも一緒になくなる</span>':''}</p><button class="go2${smArm===i.u?' warn':''}" data-smgo="${i.u}">${smArm===i.u?'もう一度押すと分解する':'分解する'}</button>`;
-  if(smMode==='ta'){const cur=i.tas[0].k,P=taPool().filter(k=>k!==cur);return`<p class="note">いまの効果：${i.tas.map(taDesc).join('　')}<br>付け直す先の技をえらぶ（魔石5を使う。持っている魔石 ${S.mat.gem}）</p><div class="dbgt">${P.map(k=>`<button data-smta="${i.u}:${k}"${S.mat.gem<5?' disabled':''}>→ ${TECH[k].n}</button>`).join('')}</div>`}
+  if(smMode==='ta'){const cur=i.tas[0].k,P=taPool().filter(k=>k!==cur);return`<p class="note">いまの効果：${i.tas.map(taDesc).join('　')}<br>付け直す先の技をえらぶ（魔石5を使う。持っている魔石 ${S.mat.gem}）</p><div class="dbgt">${P.map(k=>`<button data-smta="${i.u}:${k}"${S.mat.gem<5?' disabled':''}>→ ${tkN(k)}</button>`).join('')}</div>`}
   const md=i.tas&&i.tas.find(a=>a.t==='mod'&&!(S.tmods||[]).includes(a.k));if(md&&!(i.fx&&!S.ext.includes(i.fx)))return`<p class="note">取り出す形：${taDesc(md)}<br><span class="lack">装備そのものはなくなる</span></p><button class="go2${smArm===i.u?' warn':''}" data-smgo="${i.u}">${smArm===i.u?'もう一度押すと取り出す':'技の形を取り出す'}</button>`;
   return`<p class="note">取り出す力：${EXTN[i.fx]||i.fx}<br><span class="lack">装備そのものはなくなる</span></p><button class="go2${smArm===i.u?' warn':''}" data-smgo="${i.u}">${smArm===i.u?'もう一度押すと取り出す':'力を取り出す'}</button>`};
  $('#smList').innerHTML=L.length?L.map(i=>`<button class="it${smSel===i.u?' open':''}${i.lock?' lockd':''}" data-sm-u="${i.u}"><span class="sl">${SLN(i.slot)}</span><span style="flex:1;min-width:0"><span class="nm" style="color:${RCL[i.rar]}">${esc(i.n)}</span><span class="ds">${eqd.has(i.u)?'【装備中】':''}${esc(desc(i))}</span></span><span class="tag">${smSel===i.u?'とじる':'えらぶ'}</span></button>`+(smSel===i.u?`<div class="acts">${act(i)}</div>`:'')).join(''):`<p class="note">${smMode==='ex'?'力を取り出せるユニーク装備や、技の形がついた伝説の装備を持っていない。':smMode==='ta'?'◆技の効果がついた装備を持っていない。':smMode==='re'?'付け直せる装備がない（名前の前に 鋭い・広い・強い・速い が付いた青い装備が対象）。':'分解できる装備がない。'}</p>`;
@@ -2167,7 +2167,9 @@ function modOf(k){if(TMOD_FIX[k])return{m:TMOD_FIX[k][0],d:TMOD_FIX[k][1]};if(TA
 function rollTA(it,lg){const P=taPool(it.tj),k=P[RI(0,P.length-1)],nd=TA_NODMG.has(k);
  if(lg){it.tas=[{k,t:'mod'},nd?{k,t:'cd',v:RV(30,40),lo:30,hi:40}:(()=>{const[lo,hi]=DSC(100,150,.015,.035);return{k,t:'dmg',v:RV(lo,hi),lo,hi}})()];return it}
  const t=nd||Math.random()<.35?'cd':'dmg';it.tas=[t==='dmg'?(()=>{const[lo,hi]=DSC(50,100,.015,.035);return{k,t,v:RV(lo,hi),lo,hi}})():{k,t,v:RV(15,30),lo:15,hi:30}];return it}
-function taDesc(a){const n=(TECH[a.k]||{n:a.k}).n+(taPool().includes(a.k)||S.job==='mono'?'':'（'+(JOBS[JK.find(j=>JOBS[j].techs&&JOBS[j].techs.includes(a.k))]||{n:'?'}).n+'）');const r=S.showRg!==0&&a.lo!==undefined?`［${a.lo}〜${a.hi}］`:'';return a.t==='dmg'?`◆${n}の威力+${a.v}%${r}`:a.t==='cd'?`◆${n}の待ち時間-${a.v}%${r}`:`◆${n}：${modOf(a.k).d}`}
+/* まだ覚えていない隠し技は名前を伏せる */
+function tkN(k){return typeof HIDN!=='undefined'&&HIDN[k]&&!(S.tech&&S.tech[k])?'？？？':(TECH[k]||{n:k}).n}
+function taDesc(a){const n=tkN(a.k)+(taPool().includes(a.k)||S.job==='mono'?'':'（'+(JOBS[JK.find(j=>JOBS[j].techs&&JOBS[j].techs.includes(a.k))]||{n:'?'}).n+'）');const r=S.showRg!==0&&a.lo!==undefined?`［${a.lo}〜${a.hi}］`:'';return a.t==='dmg'?`◆${n}の威力+${a.v}%${r}`:a.t==='cd'?`◆${n}の待ち時間-${a.v}%${r}`:`◆${n}：${modOf(a.k).d}`}
 /* 装備から技ごとの倍率をまとめる（calcのたびに） */
 function taCalc(){const m={},c={},md={};for(const[s]of SLOTS){const it=find(S.eq[s]);if(!it||!it.tas)continue;for(const a of it.tas){if(a.t==='dmg')m[a.k]=(m[a.k]||1)*(1+a.v/100);else if(a.t==='cd')c[a.k]=(c[a.k]||1)*(1-a.v/100);else md[a.k]=1}}
  if(S.tmodOn)md[S.tmodOn]=1;for(const k in c)c[k]=Math.max(.3,c[k]);ST.tam=m;ST.tac=c;ST.tmod=md}
@@ -2199,7 +2201,7 @@ function drawPF(){if(!G||!G.PF)return;for(const h of G.PF){const[x,y,k]=pj(h.x,h
 /* ---------- 技の強さの欄 ---------- */
 function campTA(){const o=$('#taBox');if(!o)return;const ks=[...new Set([...Object.keys(ST.tam||{}),...Object.keys(ST.tac||{}),...Object.keys(ST.tmod||{})])].filter(k=>TECH[k]);
  if(!ks.length){o.innerHTML='<p class="note">技の効果（◆）がついた装備を付けると、ここに技ごとの強さが出る。同じ技の効果は掛け算で重なり、5倍を超えると覚醒する。</p>';return}
- ks.sort((a,b)=>taMul(b)-taMul(a));o.innerHTML=ks.map(k=>{const m=taMul(k),c=taCd(k),w=m>=TA_WAKE,own=taPool().includes(k)||S.job==='mono';return`<div class="tarow${w?' aw':''}${own?'':' off'}"><b>${TECH[k].n}</b><span class="tam">×${m.toFixed(1)}</span><span class="tad">${c<1?'待ち時間-'+Math.round((1-c)*100)+'%　':''}${hasMod(k)?modOf(k).d:''}${w?'　<i>覚醒</i>':''}${own?'':'（このジョブでは使えない）'}</span><span class="tab"><i style="width:${Math.min(100,Math.log(m)/Math.log(TA_WAKE)*100)}%"></i></span></div>`}).join('')}
+ ks.sort((a,b)=>taMul(b)-taMul(a));o.innerHTML=ks.map(k=>{const m=taMul(k),c=taCd(k),w=m>=TA_WAKE,own=taPool().includes(k)||S.job==='mono';return`<div class="tarow${w?' aw':''}${own?'':' off'}"><b>${tkN(k)}</b><span class="tam">×${m.toFixed(1)}</span><span class="tad">${c<1?'待ち時間-'+Math.round((1-c)*100)+'%　':''}${hasMod(k)?modOf(k).d:''}${w?'　<i>覚醒</i>':''}${own?'':'（このジョブでは使えない）'}</span><span class="tab"><i style="width:${Math.min(100,Math.log(m)/Math.log(TA_WAKE)*100)}%"></i></span></div>`}).join('')}
 
 /* ---------- ポーズ ---------- */
 function placePause(){const b=$('#pauseB');if(!b)return;const k=cv.getBoundingClientRect().width/LW;Object.assign(b.style,{left:Math.round(192*k)+'px',top:Math.round(38*k)+'px',width:Math.round(30*k)+'px',height:Math.round(18*k)+'px'})}
@@ -2325,7 +2327,7 @@ function campSpecial(){const b=bountyInfo(),nm=mapsN(),R0=S.mapR;
  $('#special').innerHTML=
  `<button class="spb2 bounty" data-sp="bounty"><span class="sph2"><b>今日の賞金首</b><em>${b.got?'今日の賞金 受け取り済み':'今日の賞金 まだ'}</em></span>`+
  `<span class="spg">報酬：1日1回、討伐すると賞金が確定でもらえる。自分のジョブのセット装備・今日の技が強くなる「◆」つきの青装備・魔石${S.ending?'。伝説の装備が出ることも':''}</span>`+
- `<span class="spd">今日の獲物は <b>${b.nm}</b>（${THEMES[b.th].n}）。特徴：${b.aff.map(a=>AFF[a].n).join('・')}。${b.tk&&TECH[b.tk]?'今日の技：'+TECH[b.tk].n+'（'+job().n+'）。':''}HPが高く手ごわい。日付が変わると別の獲物になる。</span></button>`+
+ `<span class="spd">今日の獲物は <b>${b.nm}</b>（${THEMES[b.th].n}）。特徴：${b.aff.map(a=>AFF[a].n).join('・')}。${b.tk&&TECH[b.tk]?'今日の技：'+tkN(b.tk)+'（'+job().n+'）。':''}HPが高く手ごわい。日付が変わると別の獲物になる。</span></button>`+
  `<div class="spb2 map${nm?'':' off'}"><span class="sph2"><b>宝の地図で出撃</b><em>${nm?'地図 '+nm+'枚':'地図がない'}</em></span>`+
  `<span class="spg">報酬：ユニーク・セット装備が手に入りやすい。ランクが高いほど敵も宝も豪華</span>`+
  `<span class="spd">銅：宝箱3つ。銀：宝箱4つ・敵がもっと強い・伝説が出やすい。金：宝箱5つ・とても強い・エンディング後は番人が伝説を必ず落とし、赤の装備が出ることも。地図はボスがたまに落とす（深淵では銀・金が出やすい）。</span>`+

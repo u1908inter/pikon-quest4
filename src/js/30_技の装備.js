@@ -19,7 +19,9 @@ function modOf(k){if(TMOD_FIX[k])return{m:TMOD_FIX[k][0],d:TMOD_FIX[k][1]};if(TA
 function rollTA(it,lg){const P=taPool(it.tj),k=P[RI(0,P.length-1)],nd=TA_NODMG.has(k);
  if(lg){it.tas=[{k,t:'mod'},nd?{k,t:'cd',v:RV(30,40),lo:30,hi:40}:(()=>{const[lo,hi]=DSC(100,150,.015,.035);return{k,t:'dmg',v:RV(lo,hi),lo,hi}})()];return it}
  const t=nd||Math.random()<.35?'cd':'dmg';it.tas=[t==='dmg'?(()=>{const[lo,hi]=DSC(50,100,.015,.035);return{k,t,v:RV(lo,hi),lo,hi}})():{k,t,v:RV(15,30),lo:15,hi:30}];return it}
-function taDesc(a){const n=(TECH[a.k]||{n:a.k}).n+(taPool().includes(a.k)||S.job==='mono'?'':'（'+(JOBS[JK.find(j=>JOBS[j].techs&&JOBS[j].techs.includes(a.k))]||{n:'?'}).n+'）');const r=S.showRg!==0&&a.lo!==undefined?`［${a.lo}〜${a.hi}］`:'';return a.t==='dmg'?`◆${n}の威力+${a.v}%${r}`:a.t==='cd'?`◆${n}の待ち時間-${a.v}%${r}`:`◆${n}：${modOf(a.k).d}`}
+/* まだ覚えていない隠し技は名前を伏せる */
+function tkN(k){return typeof HIDN!=='undefined'&&HIDN[k]&&!(S.tech&&S.tech[k])?'？？？':(TECH[k]||{n:k}).n}
+function taDesc(a){const n=tkN(a.k)+(taPool().includes(a.k)||S.job==='mono'?'':'（'+(JOBS[JK.find(j=>JOBS[j].techs&&JOBS[j].techs.includes(a.k))]||{n:'?'}).n+'）');const r=S.showRg!==0&&a.lo!==undefined?`［${a.lo}〜${a.hi}］`:'';return a.t==='dmg'?`◆${n}の威力+${a.v}%${r}`:a.t==='cd'?`◆${n}の待ち時間-${a.v}%${r}`:`◆${n}：${modOf(a.k).d}`}
 /* 装備から技ごとの倍率をまとめる（calcのたびに） */
 function taCalc(){const m={},c={},md={};for(const[s]of SLOTS){const it=find(S.eq[s]);if(!it||!it.tas)continue;for(const a of it.tas){if(a.t==='dmg')m[a.k]=(m[a.k]||1)*(1+a.v/100);else if(a.t==='cd')c[a.k]=(c[a.k]||1)*(1-a.v/100);else md[a.k]=1}}
  if(S.tmodOn)md[S.tmodOn]=1;for(const k in c)c[k]=Math.max(.3,c[k]);ST.tam=m;ST.tac=c;ST.tmod=md}
@@ -51,7 +53,7 @@ function drawPF(){if(!G||!G.PF)return;for(const h of G.PF){const[x,y,k]=pj(h.x,h
 /* ---------- 技の強さの欄 ---------- */
 function campTA(){const o=$('#taBox');if(!o)return;const ks=[...new Set([...Object.keys(ST.tam||{}),...Object.keys(ST.tac||{}),...Object.keys(ST.tmod||{})])].filter(k=>TECH[k]);
  if(!ks.length){o.innerHTML='<p class="note">技の効果（◆）がついた装備を付けると、ここに技ごとの強さが出る。同じ技の効果は掛け算で重なり、5倍を超えると覚醒する。</p>';return}
- ks.sort((a,b)=>taMul(b)-taMul(a));o.innerHTML=ks.map(k=>{const m=taMul(k),c=taCd(k),w=m>=TA_WAKE,own=taPool().includes(k)||S.job==='mono';return`<div class="tarow${w?' aw':''}${own?'':' off'}"><b>${TECH[k].n}</b><span class="tam">×${m.toFixed(1)}</span><span class="tad">${c<1?'待ち時間-'+Math.round((1-c)*100)+'%　':''}${hasMod(k)?modOf(k).d:''}${w?'　<i>覚醒</i>':''}${own?'':'（このジョブでは使えない）'}</span><span class="tab"><i style="width:${Math.min(100,Math.log(m)/Math.log(TA_WAKE)*100)}%"></i></span></div>`}).join('')}
+ ks.sort((a,b)=>taMul(b)-taMul(a));o.innerHTML=ks.map(k=>{const m=taMul(k),c=taCd(k),w=m>=TA_WAKE,own=taPool().includes(k)||S.job==='mono';return`<div class="tarow${w?' aw':''}${own?'':' off'}"><b>${tkN(k)}</b><span class="tam">×${m.toFixed(1)}</span><span class="tad">${c<1?'待ち時間-'+Math.round((1-c)*100)+'%　':''}${hasMod(k)?modOf(k).d:''}${w?'　<i>覚醒</i>':''}${own?'':'（このジョブでは使えない）'}</span><span class="tab"><i style="width:${Math.min(100,Math.log(m)/Math.log(TA_WAKE)*100)}%"></i></span></div>`}).join('')}
 
 /* ---------- ポーズ ---------- */
 function placePause(){const b=$('#pauseB');if(!b)return;const k=cv.getBoundingClientRect().width/LW;Object.assign(b.style,{left:Math.round(192*k)+'px',top:Math.round(38*k)+'px',width:Math.round(30*k)+'px',height:Math.round(18*k)+'px'})}
