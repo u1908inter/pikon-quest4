@@ -55,7 +55,7 @@ function recScore(it,m){if(!it)return 0;const st=k=>it[k]||0;
 function recPlan(m){m=m||recMode();const plan={};for(const[s]of SLOTS){const cur=find(S.eq[s]);let best=cur,bs=recScore(cur,m);for(const it of S.inv)if(it.slot===s&&canWear(it)){const v=recScore(it,m);if(v>bs+1e-9){best=it;bs=v}}if(best&&(!cur||best.u!==cur.u))plan[s]=best}return plan}
 /* 付け替えたらどう変わるか（実際に計算してみる） */
 function recPreview(pl,m){const keep=Object.assign({},S.eq),b0={atk:ST.atk,hp:ST.hp,crit:ST.crit,def:ST.def||0},k=m.startsWith('t:')?m.slice(2):null,t0=k?taMul(k):0;for(const s in pl)S.eq[s]=pl[s].u;calc();const r={atk:[b0.atk,ST.atk],hp:[b0.hp,ST.hp],crit:[b0.crit,ST.crit],def:[b0.def,ST.def||0]};if(k)r.ta=[t0,taMul(k),hasMod(k)];S.eq=keep;calc();return r}
-function campRec(){const m=recMode(),ks=[...new Set(tk().filter(Boolean).concat(taPool()))].filter(k=>TECH[k]&&(S.tech[k]||S.inv.some(it=>it.tas&&it.tas.some(a=>a.k===k))));
+function campRec(){const m=recMode(),ks=[...new Set(tk().filter(Boolean).concat(taPool()))].filter(k=>TECH[k]&&(S.tech[k]||(!(typeof HIDN!=='undefined'&&HIDN[k])&&S.inv.some(it=>it.tas&&it.tas.some(a=>a.k===k)))));
  if(m.startsWith('t:')&&!ks.includes(m.slice(2)))S.recM='bal';
  const pl=recPlan(),n=Object.keys(pl).length,M=recMode();let pv='';
  if(n){const r=recPreview(pl,M),f=(a,b,u='')=>a===b?'':`<span>${a}${u}→<b class="${b>a?'up':'dn'}">${b}${u}</b></span>`;pv=`<p class="recpv">${M.startsWith('t:')?`<span>◆${TECH[M.slice(2)].n} ×${r.ta[0].toFixed(1)}→<b class="${r.ta[1]>r.ta[0]?'up':'dn'}">×${r.ta[1].toFixed(1)}</b>${r.ta[2]?'（形あり）':''}</span>`:''}${f(r.atk[0],r.atk[1])?'攻撃 '+f(r.atk[0],r.atk[1]):''}${f(r.hp[0],r.hp[1])?' HP '+f(r.hp[0],r.hp[1]):''}${f(r.crit[0],r.crit[1],'%')?' 会心 '+f(r.crit[0],r.crit[1],'%'):''}</p>`}
