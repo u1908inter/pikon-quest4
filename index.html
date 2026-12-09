@@ -524,7 +524,7 @@ JUST とジャスト回避のあとは「ひらめき」やすい。技は U・I
 <div id="res" class="ov res" hidden></div>
 <div id="jobsel" class="ov" hidden></div>
 </div>
-<div id="title"><div class="tbg"></div><p class="tk">PIKON QUEST</p><h1 class="tth">ピコーン・<br>クエスト<span>4</span></h1><canvas id="titleCv" width="176" height="200"></canvas><p id="tTitle" class="tttl" hidden></p><p class="tap">タップしてはじめる</p><p class="tf">つくった人：u1908inter　ver.2026.12.08</p></div>
+<div id="title"><div class="tbg"></div><p class="tk">PIKON QUEST</p><h1 class="tth">ピコーン・<br>クエスト<span>4</span></h1><canvas id="titleCv" width="176" height="200"></canvas><p id="tTitle" class="tttl" hidden></p><p class="tap">タップしてはじめる</p><p class="tf">つくった人：u1908inter　ver.2026.12.09</p></div>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -997,7 +997,7 @@ function dodgePress(){const P=G.P;if(G.end)return;if(P.dcd>0||P.dash>0||P.jump)r
 function justEvent(){if(G.sp==='preview')return;const left=job().techs.filter(k=>!S.tech[k]);if(!left.length)return;G.pity++;const p=bcOn('time')||G.sp==='secret'?1:(S.job==='hirame'?3:1)*(hasP('hpk')?3:1)*.12*(ST.fx.pikon?2:1)*(1+.25*trb('pk'));if(Math.random()<p||G.pity>=6){G.pity=0;learn(S.job==='hirame'?left[RI(0,left.length-1)]:left[0])}}
 function learn(k){hint('tech');S.tech[k]={n:0};S.st.learnN=(S.st.learnN||0)+1;autoEquip(k);save();SE.pikon();G.stop=Math.max(G.stop,.45);G.flash=.3;G.flashC='#ffd34e';G.banner={a:'ピコーン！',b:TECH[k].n+' をひらめいた！',t:0,d:2.4,c:'#ffd34e',bulb:1};techBtns()}
 function useTech(i){const k=tk()[i],P=G.P;if(G.end||!S.tech[k]||P.cd[i]>0||P.dash>0)return;const lv0=tlv(k);S.tech[k].n++;const lv=tlv(k);if(lv>lv0){txt(P.x,P.y-74,TECH[k].n+' Lv'+lv+'！','#ffd34e',14,1.2);SE.lv()}
- kiwamiCheck(k);const big=trk(k,'big'),mult=(ST.rj>=3?4:1)*(1+.35*(lv-1))*(1+.15*trk(k,'pow'))*(big?1.8:1)*kiwamiMult(k);P.cd[i]=bcOn('abyss')?.4:TECH[k].cd*(hasP('junkan')?.8:1)*(1-.1*trk(k,'cd'))*(big?1.3:1)*(TECH[k].sm&&sb('genju')>=2?.75:1)*taCd(k);G.lt={k,i,t:G.t};if(trk(k,'big')&&trk(k,'yoin'))P.yoinT=G.t+3;SE.swing();
+ kiwamiCheck(k);const big=trk(k,'big'),mult=(ST.rj>=3?4:1)*(1+.35*(lv-1))*(1+.15*trk(k,'pow'))*(big?1.8:1)*kiwamiMult(k);P.cd[i]=bcOn('abyss')?.4:TECH[k].cd*(hasP('junkan')?.8:1)*(1-.1*trk(k,'cd'))*(big?1.3:1)*(TECH[k].sm&&sb('genju')>=2?.75:1)*taCd(k)*(ST.fx.sunadokei?1.4:1);G.lt={k,i,t:G.t};if(trk(k,'big')&&trk(k,'yoin'))P.yoinT=G.t+3;SE.swing();
  const n=nearest(P.x,P.y,170),[ix,iy]=inputVec();if(ix||iy)P.face=Math.atan2(iy,ix);else if(n)P.face=Math.atan2(n.y-P.y,n.x-P.x);
  const nB=G.B.length,nS=G.SH.length;TKC=k;techFire(k,lv,mult,n);TKC=null;if(trk(k,'dbl'))G.B.push({x:0,y:0,t:.4,f:()=>{if(!G||G.end)return;txt(P.x,P.y-64,'二連！','#ffd34e',12,.6);techFire(k,lv,mult*.6,nearest(P.x,P.y,170))}});if(trk(k,'dbl')&&trk(k,'tri'))G.B.push({x:0,y:0,t:.8,f:()=>{if(!G||G.end)return;txt(P.x,P.y-64,'三連！','#ffd34e',13,.6);techFire(k,lv,mult*.4,nearest(P.x,P.y,170))}});taTag(k,nB,nS);taAfter(k,lv,mult)}
 function techFire(k,lv,mult,n){const P=G.P;
@@ -1893,7 +1893,7 @@ function drawHint(){if(!G||!G.hint)return;const h=G.hint;h.t+=1/60;if(h.t>h.d){G
 Object.assign(UNI,{
  kanmuri:{n:'スライム王の冠',slot:'head',rar:4,hp:40,fx:'kanmuri',d:'キングスライムがごくまれに落とす。連れていける仲間+1、仲間の攻撃+50%'},
  kegawa:{n:'氷狼の毛皮',slot:'body',rar:4,hp:60,spd:15,fx:'kegawa',d:'氷狼フェンリルがごくまれに落とす。回避すると、まわりの敵が凍りつく'},
- sunadokei:{n:'砂時計の小手',slot:'hand',rar:4,atk:8,fx:'sunadokei',d:'砂の大蠍がごくまれに落とす。ジャスト回避で時間がゆっくりになり、技の待ち時間がなくなる'},
+ sunadokei:{n:'砂時計の小手',slot:'hand',rar:4,atk:8,fx:'sunadokei',d:'砂の大蠍がごくまれに落とす。ふだんの技の待ち時間+40%。ジャスト回避で時間がゆっくりになり、技の待ち時間がなくなる（8秒に1回まで）'},
  ginkutsu:{n:'銀色の靴',slot:'feet',rar:4,spd:30,luck:50,d:'はぐれ銀スライムがごくまれに落とす。とても速く走れて、運がとても良くなる'},
  maouyubi:{n:'魔王の指輪',slot:'ring',rar:4,atk:12,fx:'maouyubi',d:'深淵の魔王がごくまれに落とす。与えるダメージ+40%、受けるダメージ+30%'},
  ougon:{n:'黄金の首飾り',slot:'amulet',rar:4,crit:10,luck:30,fx:'ougon',d:'黄金の間の黄金スライムがごくまれに落とす。どの部屋にも隠し部屋のひびが出る'}
@@ -1911,7 +1911,7 @@ function pikonAtk(){let n=0,k=0;for(const t in S.tech){n++;if(S.tech[t].n>=KIWAM
 function pikonSync(){for(const it of S.inv)if(it.k==='pikon')it.atk=pikonAtk()}
 /* 効果 */
 function redDodge(){if(!ST.fx.kegawa)return;const P=G.P;for(const e of G.E){if(e.dead||Math.hypot(e.x-P.x,e.y-P.y)>110)continue;e.sl=Math.max(e.sl||0,1.6)}G.FX.push({k:'ring',x:P.x,y:P.y,t:0,d:.35,r:110});part(P.x,P.y-10,10,'#bfe6ff',120,1)}
-function redJust(){if(!ST.fx.sunadokei)return;const P=G.P;G.slow=Math.max(G.slow,1.4);if(P.cd)for(let i=0;i<P.cd.length;i++)P.cd[i]=0;txt(P.x,P.y-88,'時よ、ゆるやかに','#ffe08a',11,1)}
+function redJust(){if(!ST.fx.sunadokei)return;const P=G.P;G.slow=Math.max(G.slow,1.4);if(G.t-(G.sdT==null?-99:G.sdT)>=8){G.sdT=G.t;if(P.cd)for(let i=0;i<P.cd.length;i++)P.cd[i]=0;txt(P.x,P.y-88,'時よ、ゆるやかに','#ffe08a',11,1)}}
 const redHurtMul=()=>ST.fx.maouyubi?1.3:1,redDmg=()=>ST.fx.maouyubi?.4:0;
 const crackP=()=>ST.fx.ougon?1:hasP('takara')?.75:.4;
 
