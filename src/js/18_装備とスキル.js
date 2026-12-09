@@ -50,7 +50,7 @@ function branchPts(tech){let n=0;for(const q of TORD)n+=trk(tech,q);return n}
 function canBuy(tech,node){const D=tech==='b'?TB[node]:TN[node],cur=tech==='b'?trb(node):trk(tech,node);if(cur>=D.max)return'最大';if(spUsed()>=spTotal())return'ポイント不足';if(D.par&&trk(tech,D.par)<(D.pmax||1))return'「'+TN[D.par].n.replace(/^(派生|極意)：/,'')+'」'+(D.pmax?'が'+D.pmax+'で開く':'が必要');if(D.ex&&trk(tech,D.ex))return'どちらか1つ';return''}
 let trTab=0;
 function campTree(){const J=job(),sp=spTotal()-spUsed();$('#spN').textContent=sp;const tabs=tkEq().filter(Boolean).concat(['b']);if(trTab>=tabs.length)trTab=0;
- $('#trTabs').innerHTML=tabs.map((t,i)=>{const pts=t==='b'?BORD.reduce((a,q)=>a+trb(q),0):branchPts(t);return`<button class="${trTab===i?'sel':''}" data-trt="${i}">${t==='b'?'基礎':TECH[t].n}<small>${pts}</small></button>`}).join('');
+ $('#trTabs').innerHTML=tabs.map((t,i)=>{const pts=t==='b'?BORD.reduce((a,q)=>a+trb(q),0)+trb('uatk')+trb('uhp'):branchPts(t);return`<button class="${trTab===i?'sel':''}" data-trt="${i}">${t==='b'?'基礎':TECH[t].n}<small>${pts}</small></button>`}).join('');
  const t=tabs[trTab],nodeB=(q,D,cur,x,y)=>{const why=canBuy(t,q);return`<button class="tn${cur?' on':''}${why&&!cur?' lk':''}" style="left:${x}%;top:${y}px" data-tn="${t}|${q}"><span class="tnn">${D.n.replace(/^(派生|極意)：/,'')}</span><span class="tnp">${'●'.repeat(cur)}${'○'.repeat(D.max-cur)}</span><span class="tnd">${D.d}</span>${why&&why!=='最大'&&why!=='ポイント不足'&&!cur?'<i>'+why+'</i>':''}</button>`};
  const L=(x1,y1,x2,y2,on)=>`<path d="M${x1} ${y1} L${x1} ${(y1+y2)/2} L${x2} ${(y1+y2)/2} L${x2} ${y2}" class="${on===2?'on':on?'av':''}"/>`;let h,svg,nodes;
  if(t!=='b'){const dl=trk(t,'dbl'),bg=trk(t,'big');h=440;
@@ -61,9 +61,15 @@ function campTree(){const J=job(),sp=spTotal()-spUsed();$('#spN').textContent=sp
   if(!S.tech[t])nodes=`<p class="note tnote">この技はまだ覚えていない。ポイントは先に振っておける。</p>`+nodes}
  else{h=330;nodes=`<div class="hub">基礎</div>`+nodeB('hp',TB.hp,trb('hp'),27,70)+nodeB('just',TB.just,trb('just'),73,70)+nodeB('crit',TB.crit,trb('crit'),27,210)+nodeB('pk',TB.pk,trb('pk'),73,210);
   svg=L(50,38,27,70,trb('hp')?2:1)+L(50,38,73,70,trb('just')?2:1)+`<path d="M50 38 L50 190 L27 190 L27 210" class="${trb('crit')?'on':'av'}"/><path d="M50 190 L73 190 L73 210" class="${trb('pk')?'on':'av'}"/>`}
+ campTU(t==='b');
  $('#tree').style.height=h+'px';$('#tree').innerHTML=`<svg viewBox="0 0 100 ${h}" preserveAspectRatio="none">${svg}</svg>`+nodes}
-function treeClick(b){if(b.dataset.trt!==undefined){trTab=+b.dataset.trt;return 1}if(b.id==='trReset'){S.jobs[S.job].tr={};save();calc();toast('スキルポイントを振り直した');return 1}if(!b.dataset.tn)return 0;const[t,q]=b.dataset.tn.split('|');const why=canBuy(t,q);if(why){if(why!=='最大')toast(why);return 1}const tr=jtree();tr[t+'.'+q]=(tr[t+'.'+q]||0)+1;save();SE.pick();return 1}
+function treeClick(b){if(b.dataset.tus!==undefined){tuStep=+b.dataset.tus;return 1}if(b.dataset.tu){const f=spTotal()-spUsed(),n=tuStep?Math.min(tuStep,f):f;if(n<=0){toast('ポイント不足');return 1}const tr=jtree();tr['b.'+b.dataset.tu]=(tr['b.'+b.dataset.tu]||0)+n;save();calc();SE.pick();return 1}if(b.dataset.trt!==undefined){trTab=+b.dataset.trt;return 1}if(b.id==='trReset'){S.jobs[S.job].tr={};save();calc();toast('スキルポイントを振り直した');return 1}if(!b.dataset.tn)return 0;const[t,q]=b.dataset.tn.split('|');const why=canBuy(t,q);if(why){if(why!=='最大')toast(why);return 1}const tr=jtree();tr[t+'.'+q]=(tr[t+'.'+q]||0)+1;save();SE.pick();return 1}
 function stepTrait(step){if(step!==2)return;const P=G.P;
  if(wtr('wave3')){G.SH.push({k:'pierce',wave:1,x:P.x,y:P.y,vx:Math.cos(P.face)*420,vy:Math.sin(P.face)*420,dmg:ST.atk*.9,bn:0,maxbn:0,life:.7,hit:new Set()})}
  if(wtr('throw')){for(let i=0;i<3;i++){const a=P.face+(i-1)*.2;G.SH.push({k:'arrow',nui:1,x:P.x,y:P.y,vx:Math.cos(a)*620,vy:Math.sin(a)*620,dmg:ST.atk*.6,launch:false,bn:0,maxbn:0,life:.8,hit:new Set()})}}
  if(wtr('quake')){G.FX.push({k:'ring',x:P.x,y:P.y,t:0,d:.35,r:72});G.shake=Math.max(G.shake,5);for(const e of G.E){if(e.dead||e.fly)continue;const dx=e.x-P.x,dy=e.y-P.y,d=Math.hypot(dx,dy);if(d<72+e.r){const an=Math.atan2(dy,dx);damage(e,ST.atk*.8,{kx:Math.cos(an)*380,ky:Math.sin(an)*380,launch:!e.d.boss,src:'shock'})}}}}
+
+/* 鍛錬：上限なしで伸ばせる（余ったスキルポイントの行き先） */
+const TU={uatk:{n:'鍛錬：力',d:'攻撃+0.4%',v:.004},uhp:{n:'鍛錬：体',d:'最大HP+0.4%',v:.004}};let tuStep=1;
+function campTU(on){const o=$('#trU');if(!o)return;o.hidden=!on;if(!on)return;const f=spTotal()-spUsed();
+ o.innerHTML=`<h3>鍛錬（上限なし）</h3><p class="note" style="margin:0 0 8px">余ったスキルポイントをいくらでも振れる。ジョブごとに別々。</p><div class="pgst"><span>1回に</span>${[[1,'+1'],[10,'+10'],[100,'+100'],[0,'残り全部']].map(([v,t])=>`<button data-tus="${v}" class="${tuStep===v?'sel':''}">${t}</button>`).join('')}</div><div class="pgw">${Object.keys(TU).map(k=>{const n=trb(k);return`<button class="pgb" data-tu="${k}"${f<=0?' disabled':''}><b>${TU[k].n.replace('鍛錬：','')}</b><span>${n}</span><small>${TU[k].d}／いま+${(n*TU[k].v*100).toFixed(1)}%</small></button>`}).join('')}</div>`}
