@@ -73,3 +73,9 @@ function stepTrait(step){if(step!==2)return;const P=G.P;
 const TU={uatk:{n:'鍛錬：力',d:'攻撃+0.4%',v:.004},uhp:{n:'鍛錬：体',d:'最大HP+0.4%',v:.004}};let tuStep=1;
 function campTU(on){const o=$('#trU');if(!o)return;o.hidden=!on;if(!on)return;const f=spTotal()-spUsed();
  o.innerHTML=`<h3>鍛錬（上限なし）</h3><p class="note" style="margin:0 0 8px">余ったスキルポイントをいくらでも振れる。ジョブごとに別々。</p><div class="pgst"><span>1回に</span>${[[1,'+1'],[10,'+10'],[100,'+100'],[0,'残り全部']].map(([v,t])=>`<button data-tus="${v}" class="${tuStep===v?'sel':''}">${t}</button>`).join('')}</div><div class="pgw">${Object.keys(TU).map(k=>{const n=trb(k);return`<button class="pgb" data-tu="${k}"${f<=0?' disabled':''}><b>${TU[k].n.replace('鍛錬：','')}</b><span>${n}</span><small>${TU[k].d}／いま+${(n*TU[k].v*100).toFixed(1)}%</small></button>`}).join('')}</div>`}
+/* 技を付け替えたら、外した技に振ったスキルポイントを、付けた技へそのまま移す（付けた技にも振ってあれば入れ替え） */
+function trMigrate(){if(!S||!S.job||!S.jobs||!S.jobs[S.job]||!S.teq)return;const J=S.jobs[S.job],cur=(S.teq[S.job]||[]).slice(0,2);if(!J.tp){J.tp=cur.slice();return}const prev=J.tp;let ch=0;
+ for(let i=0;i<2;i++){const o=prev[i],n=cur[i];if(!o||!n||o===n||cur.includes(o)||prev.includes(n))continue;const tr=jtree(),A={},B={};for(const q of TORD){if(tr[o+'.'+q])A[q]=tr[o+'.'+q];if(tr[n+'.'+q])B[q]=tr[n+'.'+q];delete tr[o+'.'+q];delete tr[n+'.'+q]}for(const q in A)tr[n+'.'+q]=A[q];for(const q in B)tr[o+'.'+q]=B[q];if(Object.keys(A).length)ch=1}
+ J.tp=cur.slice();if(ch&&typeof toast==='function'&&typeof G!=='undefined'&&!G)toast('スキルポイントを付け替えた技へ移した')}
+{const _c=calc;calc=function(){try{trMigrate()}catch(e){}return _c.apply(this,arguments)}}
+{const _t=campTree;campTree=function(){try{trMigrate()}catch(e){}return _t.apply(this,arguments)}}
