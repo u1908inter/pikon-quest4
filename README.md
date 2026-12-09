@@ -14,5 +14,5 @@
 
 ## アクセス解析とPLiCy
 
-- GitHub Pages 版（index.html と about/）は GoatCounter（u1908inter.goatcounter.com）で計測する。節目（はじめて出撃、各層の突破、エンディング、深淵10層ごと、真・魔王、ジョブ解放・マスター、技の数、エラー）をセーブごとに1回だけ送る。パスは `pq4-〇〇`。github.io 以外は `pq4-x-〇〇`、PLiCy は `pq4-plicy-〇〇`。試作用のボタンを使ったセーブでは送らない。
+- GitHub Pages 版（index.html と about/）は GoatCounter（u1908inter.goatcounter.com）で計測する。節目（はじめて出撃、各層の突破、エンディング、深淵10層ごと、真・魔王、ジョブ解放・マスター、技の数、赤の装備の入手、エラー）をセーブごとに1回だけ送る。パスは `pq4-〇〇`。github.io 以外は `pq4-x-〇〇`、PLiCy は `pq4-plicy-〇〇`。試作用のボタンを使ったセーブでは送らない。
 - PLiCy 用のデータは `python3 build.py` で `dist/pikon-quest4-plicy.zip`（index.html・game.js・bgm/・アイコン）にできる。PLiCy では上のミニ実況の帯のぶん画面を下げる（URL に `?plicy` をつけると手元でも確認できる）。

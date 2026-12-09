@@ -10,5 +10,6 @@ onCamp(()=>{if(!S||!S.job)return;const st=S.st||{};
  if(st.shin)track('shin','真・魔王 撃破');
  (S.unl||[]).forEach(j=>JOBS[j]&&track('job-'+j,'ジョブ '+JOBS[j].n));
  for(const j of JK)if(S.jobs&&S.jobs[j]&&mastered(j))track('m-'+j,'マスター '+JOBS[j].n);
+ for(const k of REDK)if(S.book&&S.book['u:'+k])track('red-'+k,'赤の装備 '+UNI[k].n);
  const n=Object.keys(S.tech||{}).length;for(const m of [10,30,60,100])if(n>=m)track('t'+m,'技 '+m+'個')});
 window.addEventListener('error',e=>{try{const m0=String(e.message||'');let hh=0;for(let i=0;i<m0.length;i++)hh=(hh*31+m0.charCodeAt(i))|0;track('err'+(Math.abs(hh)%100000),'エラー '+m0.slice(0,80))}catch(_){}});
