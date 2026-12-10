@@ -405,7 +405,7 @@ html.plicy #title,html.plicy #tut,html.plicy #ending,html.plicy #cview,html.plic
 <p class="tabnote">いまのジョブのパッシブ・技・スキルツリーを選ぶ。パッシブはジョブのレベルで増え、技はJUSTや、強い敵のそばで技を使うとひらめく（系統図で次の技が分かる）。技は2つまで付けられる。</p>
 <h2>パッシブ（4つまで付けられる）</h2>
 <div id="pas"></div>
-<h2>サポート枠</h2>
+<h2 id="supH">サポート枠（1つまで付けられる）</h2>
 <div id="sup"></div>
 <h2>覚えた技</h2>
 <div id="tech" class="card"></div>
@@ -1636,7 +1636,7 @@ function advCharge(c,m,full){const P=G.P,fa=P.face,cx=Math.cos(fa),cy=Math.sin(f
 const SUPK=['mikiri','shippu','karuwaza','shoheki','yobikake','shiiku','mamori','takara','gouyoku','saisei','tekkai'];
 const supSlots=()=>(S.abBest||0)>=10?2:1,sups=()=>(S.sup[S.job]=S.sup[S.job]||[]);
 function supPool(){const L=[];for(const j of JK){if(j===S.job||!mastered(j))continue;for(const p of PASS[j])if(SUPK.includes(p[0])&&!PASS[S.job].some(q=>q[0]===p[0])&&!L.some(x=>x[1]===p[0]))L.push([j,p[0],p[1],p[2]])}return L}
-function campSup(){const pool=supPool(),sl=sups().filter(k=>pool.some(p=>p[1]===k));S.sup[S.job]=sl;
+function campSup(){{const h=$('#supH');if(h)h.textContent='サポート枠（'+supSlots()+'つまで付けられる）'}const pool=supPool(),sl=sups().filter(k=>pool.some(p=>p[1]===k));S.sup[S.job]=sl;
  $('#sup').innerHTML=pool.length?pool.map(([j,k,n,d])=>{const on=sl.includes(k);return`<button class="pa${on?' on':''}" data-sup="${k}"><span class="ck">${on?'✓':''}</span><span><span class="nm">${n}<small style="font-weight:500;color:var(--dim)">（${JOBS[j].n}）</small></span><span class="ds" style="display:block;font-size:12px;color:var(--dim)">${esc(d)}</span></span></button>`}).join('')+`<p class="note">サポート枠 ${sl.length}/${supSlots()}${supSlots()<2?'（深淵10層を突破すると2枠）':''}</p>`:'<p class="note">ほかのジョブをマスター（Lv'+MASTER+'）すると、そのジョブの便利なアビリティ（移動速度・回避・宝探しなど）を1つ借りられる。攻撃力を上げるものは借りられない。</p>'}
 function supClick(b){const k=b.dataset.sup;if(!k)return 0;const sl=sups(),i=sl.indexOf(k);if(i>=0)sl.splice(i,1);else if(sl.length<supSlots())sl.push(k);else{SE.hurt();return 1}save();calc();SE.pick();return 1}
 /* ---------- 技を増やす（各ジョブ6つ）と、付ける技2つ ---------- */
