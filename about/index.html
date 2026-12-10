@@ -89,6 +89,13 @@ th,td{text-align:left;padding:14px 18px;border-bottom:2px solid var(--paper2);ve
 th{width:9em;font-weight:800;background:var(--paper2)}
 tr:last-child th,tr:last-child td{border-bottom:0}
 
+
+/* 更新履歴 */
+.log{background:var(--card);border:3px solid var(--ink);padding:6px 22px 14px}
+.log h3{font-family:'Dela Gothic One',sans-serif;font-weight:400;font-size:17px;margin:16px 0 4px;color:var(--ac)}
+.log ul{margin:0;padding-left:1.2em}
+.log li{margin:2px 0;font-size:15px}
+
 /* 最後 */
 .final{text-align:center;padding:84px 0 90px}
 .final .logo{color:var(--ink);text-shadow:5px 5px 0 var(--ac);font-size:clamp(38px,6vw,60px)}
@@ -199,6 +206,33 @@ footer a{color:#fff}
    <tr><th>セーブ</th><td>ブラウザに自動で保存。セーブデータの書き出し・読み込みで、別の端末に引っ越せます。</td></tr>
    <tr><th>作った人</th><td>u1908inter</td></tr>
   </table>
+ </div>
+</section>
+
+<section id="log">
+ <div class="wrap">
+  <h2>更新履歴</h2>
+  <div class="log">
+   <h3>2026-12-10</h3>
+   <ul>
+    <li>与えるダメージの数字が大きくなったら、「12K」「1.2M」のようにまとめて表示するようにしました</li>
+    <li>技を付け替えたとき、外した技に振っていたスキルポイントを、付けた技へそのまま引き継ぐようにしました</li>
+   </ul>
+   <h3>2026-12-09</h3>
+   <ul>
+    <li>スキルツリーの「基礎」に、上限なしで振れる「鍛錬（力・体）」を追加しました</li>
+    <li>赤の装備「砂時計の小手」を調整しました（ふだんの技の待ち時間+40%、ジャスト回避で待ち時間がなくなるのは8秒に1回まで）</li>
+   </ul>
+   <h3>2026-12-08</h3>
+   <ul>
+    <li>装備の◆の効果に、自分のジョブの技でもジョブ名を出すようにしました</li>
+    <li>まだ覚えていない隠し技の名前を「？？？」で伏せるようにしました</li>
+    <li>画面の縦が短いとき（スマホの横向きなど）にエラーになることがあるのを直しました。縦が足りないときは、縦向きにする案内を出してポーズします</li>
+    <li>装備図鑑をカードタブから装備タブへ移しました</li>
+    <li>草原の曲を新しい曲に差し替えました</li>
+    <li>公開しました</li>
+   </ul>
+  </div>
  </div>
 </section>
 
