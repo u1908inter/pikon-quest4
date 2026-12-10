@@ -32,4 +32,5 @@ function tMark(){const o=$('#toast');let m=o.querySelector('small');if(!m){m=doc
 function tShow(t){const o=$('#toast');tCur=t;o.innerHTML='';o.append(t);if(TQ.length||t.length>16)tMark();o.classList.add('on');clearTimeout(tTm);tTm=setTimeout(tHide,Math.min(12000,Math.max(2200,1200+t.length*110)))}
 function tNext(){const t=TQ.shift();if(t==null){tCur=null;return}tShow(t)}
 function tHide(){const o=$('#toast');clearTimeout(tTm);o.classList.remove('on');setTimeout(()=>{tCur=null;tNext()},TQ.length?220:0)}
-document.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('#toast')){e.preventDefault();e.stopPropagation();tHide()}},true);
+/* 閉じるのは click で（pointerdown で消すと、そのあとの click が下のボタンに届いてしまう） */
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#toast')){e.preventDefault();e.stopPropagation();tHide()}},true);

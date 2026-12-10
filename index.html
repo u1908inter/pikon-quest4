@@ -100,7 +100,7 @@ h2::before{content:'';flex:none;width:14px;height:14px;background:var(--ac);tran
 .mat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;font-size:12px;color:var(--ink2)}
 .mat span{display:flex;flex-direction:column}.mat b{font-family:'Dela Gothic One',sans-serif;font-weight:400;font-size:22px;color:var(--ink)}
 #craft button,#craftC button,#smMode button{padding:0 12px}.lay button:disabled{opacity:.4;box-shadow:none}
-#toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--ink);color:var(--paper);padding:10px 18px;font-size:14px;border:2px solid var(--ac);opacity:0;pointer-events:none;z-index:50;transition:opacity .2s,transform .2s;width:max-content;max-width:min(90vw,460px);box-sizing:border-box;line-height:1.5;cursor:pointer}
+#toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--ink);color:var(--paper);padding:10px 18px;font-size:14px;border:2px solid var(--ac);opacity:0;pointer-events:none;z-index:8500;transition:opacity .2s,transform .2s;width:max-content;max-width:min(90vw,460px);box-sizing:border-box;line-height:1.5;cursor:pointer}
 #toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}#toast small{display:block;margin-top:4px;font-size:11px;opacity:.65;text-align:right}
 .sph{display:flex;align-items:center;gap:10px}.sph span{font-size:12px;color:var(--ink2)}.sph b{font-family:'Dela Gothic One',sans-serif;font-weight:400;font-size:30px;flex:1}.sph button{padding:0 12px}
 #tree{position:relative;margin-top:6px}#tree svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}#tree path{fill:none;stroke:#b9b2a6;stroke-width:3;stroke-dasharray:5 4;vector-effect:non-scaling-stroke}#tree path.av{stroke:var(--ink);stroke-width:2.5;stroke-dasharray:none}#tree path.on{stroke:var(--ac);stroke-width:4;stroke-dasharray:none}
@@ -1340,7 +1340,8 @@ function tMark(){const o=$('#toast');let m=o.querySelector('small');if(!m){m=doc
 function tShow(t){const o=$('#toast');tCur=t;o.innerHTML='';o.append(t);if(TQ.length||t.length>16)tMark();o.classList.add('on');clearTimeout(tTm);tTm=setTimeout(tHide,Math.min(12000,Math.max(2200,1200+t.length*110)))}
 function tNext(){const t=TQ.shift();if(t==null){tCur=null;return}tShow(t)}
 function tHide(){const o=$('#toast');clearTimeout(tTm);o.classList.remove('on');setTimeout(()=>{tCur=null;tNext()},TQ.length?220:0)}
-document.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('#toast')){e.preventDefault();e.stopPropagation();tHide()}},true);
+/* 閉じるのは click で（pointerdown で消すと、そのあとの click が下のボタンに届いてしまう） */
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#toast')){e.preventDefault();e.stopPropagation();tHide()}},true);
 /* ---------- 新ジョブ（武闘家・魔物使い・盗賊・僧侶）と開放 ---------- */
 function checkUnlock(){const nu=[];for(const k of JK){if(jobOpen(k)||!JOBS[k].unl||!JOBS[k].unl())continue;S.unl.push(k);nu.push(k)}if(!nu.length)return nu;save();
  if(G){G.newJ=(G.newJ||[]).concat(nu);if(!G.end){SE.pikon();G.stop=Math.max(G.stop,.35);G.flash=.3;G.flashC=JOBS[nu[0]].c;G.banner={a:'新しいジョブ！',b:JOBS[nu[0]].n+'（'+JOBS[nu[0]].w+'）が開放された',t:0,d:2.6,c:JOBS[nu[0]].c}}}
