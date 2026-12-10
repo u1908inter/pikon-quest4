@@ -113,6 +113,7 @@ h2::before{content:'';flex:none;width:14px;height:14px;background:var(--ac);tran
 .it.lockd .nm::before{content:'🔒';margin-right:2px}
 .abrow{display:flex;align-items:center;gap:6px;justify-content:center}.abrow b{font-family:'Dela Gothic One',sans-serif;font-weight:400;font-size:34px;min-width:70px;text-align:center}.abrow button{padding:0 10px}.abgo{background:#3a1a5a!important;color:#fff!important}
 .pgst{display:flex;align-items:center;gap:5px;margin:0 0 8px;font-size:12px;font-weight:800}.pgst span{margin-right:2px}.pgst button{flex:1;padding:6px 0;border:2px solid var(--ink);background:var(--paper);color:var(--ink);font:inherit;font-weight:800;box-shadow:2px 2px 0 var(--ink)}.pgst button.sel{background:var(--ink);color:var(--paper)}
+.it.eqon{border-color:var(--ac);background:#e9efff;box-shadow:3px 3px 0 var(--ac)}.eqb{display:inline-block;background:var(--ac);color:#fff;font-size:10px;font-weight:800;padding:1px 6px;margin-right:6px;vertical-align:2px;border-radius:2px}
 #trU{margin-top:12px}#trU h3{margin:0 0 4px;font-size:15px}#trU .pgw{grid-template-columns:repeat(2,minmax(0,1fr))}
 .pgb{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .pgw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.pgb{height:auto;display:flex;flex-direction:column;align-items:center;padding:8px 2px;border:2px solid var(--ink);background:var(--paper);box-shadow:3px 3px 0 var(--ink);font:inherit;color:var(--ink)}.pgb b{font-size:16px}.pgb span{font-family:'Dela Gothic One',sans-serif;font-size:20px;color:var(--ac)}.pgb small{font-size:9.5px}.pgb:disabled{opacity:.55;box-shadow:none}
@@ -149,7 +150,7 @@ details{margin-top:10px}summary{cursor:pointer;min-height:32px;font-size:14px}
 .xpb{display:block;height:5px;background:rgba(21,19,26,.12);margin-top:6px}.xpb i{display:block;height:100%;background:var(--ink)}
 .jobc.lock{opacity:.5;min-height:56px;box-shadow:none;border-style:dashed}
 .pa{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--card);border:2px solid var(--ink);padding:8px 10px;margin-bottom:8px;color:var(--ink);font:inherit;min-height:52px}
-.pa.on{background:var(--ink);color:var(--paper)}.pa.on .ds{color:#cfc9d4!important}.pa.on .nm{color:var(--paper)!important}
+.pa.on{background:var(--ink);color:var(--paper);box-shadow:3px 3px 0 var(--ac)}.pa.on .eqb{vertical-align:1px}.pa.on .ds{color:#cfc9d4!important}.pa.on .nm{color:var(--paper)!important}
 .pa.lock{opacity:.45;border-style:dashed}
 .pa .ck{flex:none;width:22px;height:22px;border:2px solid currentColor;display:grid;place-items:center;transform:rotate(45deg);font-size:12px}.pa.on .ck{background:var(--ac);border-color:var(--ac);color:#fff}
 .rumor{position:relative;font-size:13px;background:var(--ink);color:var(--paper);padding:10px 12px 10px 44px;margin:14px 0 4px;clip-path:polygon(0 0,100% 0,100% 100%,14px 100%,0 calc(100% - 14px))}
@@ -414,6 +415,7 @@ html.plicy #title,html.plicy #tut,html.plicy #ending,html.plicy #cview,html.plic
 <div class="lay trtabs" id="trTabs"></div>
 <div id="tree"></div>
 <div id="trU" class="card" hidden></div>
+<div id="wearS" hidden><h2>身にまとう力</h2><p class="note" style="margin:-4px 0 8px">取り出した力と技の形を付け外しできる（鍛冶の「力を身にまとう」と同じ）。それぞれ1つずつ付けられる。</p><p class="step">ユニークの力</p><div id="extS"></div><p class="step" style="margin-top:12px">技の形</p><div id="extTS"></div></div>
 </section>
 <section data-t="eq" hidden>
 <p class="tabnote">拾った装備を付ける・外す。色はめずらしさ（白＜青＜緑のセット＜橙のユニーク＜赤＜金の伝説）。◆のついた効果は、その技だけを強くする。同じ技の◆をいくつもそろえると、掛け算でぐんぐん強くなる。いらない装備のまとめて分解は「鍛冶」タブで。</p>

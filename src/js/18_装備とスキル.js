@@ -78,4 +78,4 @@ function trMigrate(){if(!S||!S.job||!S.jobs||!S.jobs[S.job]||!S.teq)return;const
  for(let i=0;i<2;i++){const o=prev[i],n=cur[i];if(!o||!n||o===n||cur.includes(o)||prev.includes(n))continue;const tr=jtree(),A={},B={};for(const q of TORD){if(tr[o+'.'+q])A[q]=tr[o+'.'+q];if(tr[n+'.'+q])B[q]=tr[n+'.'+q];delete tr[o+'.'+q];delete tr[n+'.'+q]}for(const q in A)tr[n+'.'+q]=A[q];for(const q in B)tr[o+'.'+q]=B[q];if(Object.keys(A).length)ch=1}
  J.tp=cur.slice();if(ch&&typeof toast==='function'&&typeof G!=='undefined'&&!G)toast('スキルポイントを付け替えた技へ移した')}
 {const _c=calc;calc=function(){try{trMigrate()}catch(e){}return _c.apply(this,arguments)}}
-{const _t=campTree;campTree=function(){try{trMigrate()}catch(e){}return _t.apply(this,arguments)}}
+{const _t=campTree;campTree=function(){try{trMigrate()}catch(e){}const r=_t.apply(this,arguments);try{renderWear()}catch(e){}return r}}
