@@ -18,10 +18,11 @@ function bgmBoss(){if(!G||G.end||G.sp==='preview')return;if(G.bgmChk>0)return;G.
 /* バトル中のヒント：出ている間はゲームを止める */
 let hintAt=0;
 function showHintOv(s){if(!G||G.end)return;G.hintP=1;hintAt=performance.now();$('#hintTx').textContent=s;$('#hintOv').hidden=false;for(const k in keys)delete keys[k];stick=null;SE.pick()}
-function closeHint(){if(performance.now()-hintAt<350)return;$('#hintOv').hidden=true;if(G)G.hintP=0;SE.pick()}
+function closeHint(){if(performance.now()-hintAt<900)return;$('#hintOv').hidden=true;if(G)G.hintP=0;SE.pick()}
 $('#hintOk').addEventListener('click',e=>{e.stopPropagation();closeHint()});
-$('#hintOv').addEventListener('click',e=>{e.stopPropagation();closeHint()});
-addEventListener('keydown',e=>{if(G&&G.hintP&&(e.code==='Enter'||e.code==='Space'||e.code==='KeyJ'||e.code==='Escape')){e.preventDefault();e.stopImmediatePropagation();closeHint()}},true);
+$('#hintOv').addEventListener('click',e=>{e.stopPropagation()});
+/* 攻撃キー（J・スペース）では閉じない。連打でうっかり飛ばさないように */
+addEventListener('keydown',e=>{if(G&&G.hintP){if(e.code==='Enter'||e.code==='Escape'){e.preventDefault();e.stopImmediatePropagation();closeHint()}else if(e.code==='Space'||e.code==='KeyJ'||e.code==='KeyK'||e.code==='KeyU'||e.code==='KeyI'){e.preventDefault();e.stopImmediatePropagation()}}},true);
 
 /* タイトル画面：タップで音を鳴らして始める */
 (function(){const t=$('#title');if(!t)return;if(navigator.webdriver&&!location.hash.includes('title')){t.hidden=true;return}let on=true,a=0;const cv=$('#titleCv'),x=cv.getContext('2d');x.imageSmoothingEnabled=false;

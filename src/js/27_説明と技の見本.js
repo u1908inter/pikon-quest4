@@ -39,9 +39,13 @@ const TUT=[
  ['部屋を進む','1つの層は4つの部屋。敵を倒すと部屋のボスが出て、倒すと奥へ進む。4部屋目の番人を倒すと層を突破。'],
  ['拠点','出撃のあとは拠点に戻る。拾った装備を付ける・ジョブを育てる・カードを挿す・鍛冶で装備を作る。わからないときは、各タブの上の説明を見てね。']];
 let tutI=0;
-function showTut(){tutI=0;$('#tut').hidden=false;tutDraw()}
-function tutDraw(){const[t,d]=TUT[tutI];$('#tutT').textContent=t;$('#tutD').textContent=d;$('#tutN').textContent=(tutI+1)+' / '+TUT.length;$('#tutNext').textContent=tutI<TUT.length-1?'つぎへ':'はじめる';$('#tutPrev').style.visibility=tutI?'visible':'hidden'}
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='tutNext'){if(tutI<TUT.length-1){tutI++;tutDraw()}else{$('#tut').hidden=true;S.tut=1;save()}}else if(b.id==='tutPrev'){if(tutI>0){tutI--;tutDraw()}}else if(b.id==='pvBack')endPreview()});
+/* ひらめきの流れを図で見せる */
+const TUTF={'ひらめき':'<div class="tfig"><div><b>💡</b><span>頭上に電球が出た<br>敵を見つける</span></div><i>→</i><div><b>⚔</b><span>そばで技を使う<br>（JUSTでもOK）</span></div><i>→</i><div><b class="pk">ピコーン！</b><span>新しい技を<br>ひらめく</span></div></div><p class="tfn">ひらめいた技はその場で使える。強い敵ほどひらめきやすい。</p>'};
+let tutAt=0;function showTut(){tutI=0;$('#tut').hidden=false;tutDraw()}
+/* チュートリアル中はスペース・Jなどで進まない（ボタンにフォーカスがあってもキーで押されないように） */
+addEventListener('keydown',e=>{const t=$('#tut');if(t&&!t.hidden&&(e.code==='Space'||e.code==='KeyJ'||e.code==='Enter')){e.preventDefault();e.stopImmediatePropagation()}},true);
+function tutDraw(){tutAt=performance.now();const[t,d]=TUT[tutI];$('#tutT').textContent=t;$('#tutD').textContent=d;{const f=$('#tutFig');if(f)f.innerHTML=TUTF[t]||''}$('#tutN').textContent=(tutI+1)+' / '+TUT.length;$('#tutNext').textContent=tutI<TUT.length-1?'つぎへ':'はじめる';$('#tutPrev').style.visibility=tutI?'visible':'hidden'}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='tutNext'){if(performance.now()-tutAt<600)return;b.blur();if(tutI<TUT.length-1){tutI++;tutDraw()}else{$('#tut').hidden=true;S.tut=1;save()}}else if(b.id==='tutPrev'){if(tutI>0){tutI--;tutDraw()}}else if(b.id==='pvBack')endPreview()});
 /* 戦闘中のひとことヒント（はじめて起きたときに1回だけ） */
 const HINTS={shield:'盾にひびが入った！3秒間はどの攻撃でも盾を削れる',shieldE:'青い盾の敵：JUST・ため攻撃で削れる。攻撃をジャスト回避すると盾にひびが入る',drop:'装備が落ちた！突破すると持ち帰れる。拠点の「装備」タブで付けよう',tech:'技をひらめいた！画面右下の技ボタンで使える。この技を強い敵のそばで使うと、次の技をひらめくかも。拠点の「スキル」タブで系統図を見られる',room:'部屋を突破！4部屋目の番人を倒すと、この層をクリア',elite:'エリート出現。頭の上の能力に注意。盾はJUST・ため攻撃・ぶつけた敵で崩せる。ジャスト回避でひびが入り、12回叩いても割れる',card:'カードを手に入れた！拠点の「カード」タブで装備の◇に挿せる',ally:'魔物が仲間になった！拠点の「仲間」タブで連れていく仲間を選べる',bullet:'弾を撃つ敵。近接攻撃をタイミングよく振ると弾き返せる',crack:'壁にひびがある。吹っ飛ばした敵をぶつけると…？',boss:'ボスの攻撃は赤い予兆を見てよけよう。消える直前に回避するとジャスト回避'};
 function hint(k){if(!S||S.hints[k]||!G||G.sp==='preview')return;S.hints[k]=1;showHintOv(HINTS[k])}

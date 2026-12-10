@@ -130,7 +130,7 @@ h3.sub{font-size:13px;margin:10px 0 4px}.coll{margin:2px 0;font-size:12px;displa
 .tutb{width:100%;margin:10px 0 0;height:40px}
 .tlr{display:flex;gap:4px;align-items:stretch}.tlr .tl{flex:1}.pvb{width:52px;margin:0 0 4px;border:2px solid var(--ink);background:var(--ink);color:var(--paper);font:800 12px "M PLUS Rounded 1c",sans-serif}.tl .td{color:var(--ink)!important;font-size:11.5px!important}.pvc{width:100%;height:38px;margin:4px 0 0}
 #pvBox{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#15131a;color:#f2ede4;padding:12px 14px 18px;display:flex;flex-direction:column;gap:4px;border-top:3px solid var(--ac)}#pvBox[hidden]{display:none}#pvBox b{font-size:17px}#pvBox span{font-size:12px;color:#d6d0c2}#pvBack{margin-top:6px;height:44px;font:800 14px "M PLUS Rounded 1c",sans-serif}
-#tut{position:fixed;inset:0;z-index:70;background:rgba(13,10,20,.72);display:flex;align-items:center;justify-content:center;padding:20px}#tut[hidden]{display:none}.tutc{background:var(--paper);border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ac);padding:18px;max-width:340px;width:100%}.tutc small{color:var(--dim)}.tutc h3{font-size:20px;margin:4px 0 8px}.tutc p{font-size:14px;line-height:1.7;margin:0 0 14px;min-height:96px}.tutr{display:flex;gap:8px}.tutr button{flex:1;height:44px}
+#tut{position:fixed;inset:0;z-index:70;background:rgba(13,10,20,.72);display:flex;align-items:center;justify-content:center;padding:20px}#tut[hidden]{display:none}.tutc{background:var(--paper);border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ac);padding:18px;max-width:340px;width:100%}.tutc small{color:var(--dim)}.tutc h3{font-size:20px;margin:4px 0 8px}.tutc p{font-size:14px;line-height:1.7;margin:0 0 14px;min-height:96px}.tutr{display:flex;gap:8px}.tfig{display:flex;align-items:center;justify-content:center;gap:4px;margin:4px 0 6px}.tfig div{flex:1;display:flex;flex-direction:column;align-items:center;background:#fbf7ee;border:2px solid #15131a;padding:6px 2px;color:#15131a}.tfig b{font-size:22px;line-height:1.2}.tfig b.pk{font-size:14px;color:#c97a00;padding:5px 0}.tfig span{font-size:10.5px;line-height:1.35;text-align:center;font-weight:800}.tfig i{font-style:normal;font-weight:800}.tfn{font-size:12px;margin:0 0 8px}.tutr button{flex:1;height:44px}
 details{margin-top:10px}summary{cursor:pointer;min-height:32px;font-size:14px}
 
 
@@ -354,7 +354,7 @@ html.plicy #title,html.plicy #tut,html.plicy #ending,html.plicy #cview,html.plic
 <canvas id="cv"></canvas>
 <button id="pauseB" hidden aria-label="ポーズ"><i></i><i></i></button>
 <div id="lrnOv" hidden><div class="hb"><p class="hk">ピコーン！</p><p class="ht" id="lrnTx"></p><div class="lrnb" id="lrnB"></div><p class="hn">選ぶまでゲームは止まっている</p></div></div>
-<div id="hintOv" hidden><div class="hb"><p class="hk">HINT</p><p class="ht" id="hintTx"></p><button class="go" id="hintOk">わかった</button><p class="hn">ヒントの間はゲームが止まっている</p></div></div>
+<div id="hintOv" hidden><div class="hb"><p class="hk">HINT</p><p class="ht" id="hintTx"></p><button class="go" id="hintOk">わかった</button><p class="hn">ヒントの間はゲームが止まっている（「わかった」で閉じる）</p></div></div>
 <div id="rotOv" hidden><p class="rt">📱</p><p class="rm">画面の縦が足りません</p><p class="rs">スマホは縦向きに、PCはウィンドウを縦に広げてください。<br>戻すと続きから遊べます（ポーズ中）。</p></div>
 <div id="pauseOv" hidden><p class="pt">PAUSE</p><p class="ps">ポーズ中</p><p class="pl" id="pzLv"></p><div id="pzVol" class="volbox pz"></div><button class="go" id="pzGo">つづける</button><button class="go2 ghost" id="pzQuit">あきらめて拠点にもどる</button><p class="note" id="pzNote">力尽きたときと同じ扱いになる。拾った装備は持ち帰れる。</p></div>
 <div id="pad" hidden>
@@ -510,6 +510,7 @@ JUST とジャスト回避のあとは「ひらめき」やすい。技は U・I
 <h2>設定</h2>
 <div class="row2"><button id="endAgain">エンディングをもう一度見る</button></div>
 <div class="row2"><button id="bgmT">BGM：オン</button><button id="fxT">画面の演出：きれい</button></div>
+<div class="row2"><button id="flT">画面の点滅：ふつう</button></div>
 <div id="volBox" class="volbox"></div>
 <h2>セーブの持ち出し</h2>
 <p class="note" style="margin:0 0 6px">セーブはこのブラウザの中にだけある。機種変更やデータ消去の前に書き出しておくと、別の端末でも続きから遊べる。</p>
@@ -537,5 +538,5 @@ JUST とジャスト回避のあとは「ひらめき」やすい。技は U・I
 <div id="toast"></div>
 <div id="ending" hidden><div class="crawl"></div><button class="go" id="endClose">拠点へ</button></div>
 <div id="pvBox" hidden><b id="pvName"></b><span id="pvDesc"></span><button id="pvBack">拠点にもどる</button></div>
-<div id="tut" hidden><div class="tutc"><small id="tutN"></small><h3 id="tutT"></h3><p id="tutD"></p><div class="tutr"><button id="tutPrev">もどる</button><button id="tutNext" class="go">つぎへ</button></div></div></div>
+<div id="tut" hidden><div class="tutc"><small id="tutN"></small><h3 id="tutT"></h3><p id="tutD"></p><div id="tutFig"></div><div class="tutr"><button id="tutPrev">もどる</button><button id="tutNext" class="go">つぎへ</button></div></div></div>
 </body></html>

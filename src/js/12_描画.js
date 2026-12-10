@@ -144,7 +144,7 @@ function hud(rdt){const P=G.P,ac=job().c,ink='#15131a',paper='#f2ede4';g.setTran
   const sc=b.t<.25?1+(.25-b.t)*2:1;g.textAlign='center';otext(b.a,LW/2,cy+4,'800 '+Math.round(31*sc)+'px "M PLUS Rounded 1c",sans-serif',paper,6);
   g.font='700 12px "M PLUS Rounded 1c",sans-serif';const tw=Math.min(LW-30,g.measureText(b.b).width+24);plate(LW/2-tw/2,cy+28,tw,20,6,paper,3);g.fillStyle=ink;g.fillText(b.b,LW/2+3,cy+42,LW-40);g.restore();g.textAlign='left'}}
  if(G.cardShow)drawCardShow(rdt);
- if(G.flash>0){g.globalAlpha=Math.min(.5,G.flash*2);g.fillStyle=G.flashC;g.fillRect(0,0,LW,LH);g.globalAlpha=1;G.flash-=rdt}}
+ if(G.flash>0){if(G.flash>(G._fp||0)+.001){if(G.t-(G._ft==null?-9:G._ft)<.4)G.flash=0;else G._ft=G.t}if(G.flash>0){if(!S.noFlash){g.globalAlpha=Math.min(.22,G.flash*1.2);g.fillStyle=G.flashC;g.fillRect(0,0,LW,LH);g.globalAlpha=1}G.flash-=rdt}G._fp=Math.max(0,G.flash)}}
 
 
 function heroBox(){const P=G.P,[x,y,k]=pj(P.x,P.y);return[x-16*k,y-46*k,x+16*k,y+6*k]}

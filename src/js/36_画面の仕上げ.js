@@ -18,7 +18,8 @@ const BOK=Array.from({length:7},(_,i)=>({x:Math.random(),y:Math.random()*.8,r:18
 function bokeh(dt){if(!fxOn())return;const c=grd()[3];g.save();g.globalCompositeOperation='lighter';for(const b of BOK){b.p+=dt*.6;b.x+=b.s*dt*(THK_==='desert'?3:1);b.y+=Math.sin(b.p)*dt*.004;if(b.x>1.15)b.x=-.15;const x=b.x*LW,y=A.y0+b.y*(LH-A.y0),a=.05+.03*Math.sin(b.p*1.7),gr=g.createRadialGradient(x,y,0,x,y,b.r);gr.addColorStop(0,c+'00');gr.addColorStop(.0001,hexA(c,a));gr.addColorStop(1,hexA(c,0));g.fillStyle=gr;g.beginPath();g.arc(x,y,b.r,0,TAU);g.fill()}g.restore()}
 function hexA(h,a){h=hx(h);return`rgba(${parseInt(h.slice(1,3),16)},${parseInt(h.slice(3,5),16)},${parseInt(h.slice(5,7),16)},${a})`}
 /* JUSTの一瞬、画面の色が反転 */
-function justFlash(dt){if(!(G.jfx>0))return;G.jfx-=dt;if(!fxOn())return;g.save();g.globalCompositeOperation='difference';g.globalAlpha=Math.min(1,G.jfx/.1)*.85;g.fillStyle='#ffffff';g.fillRect(-20,-20,LW+40,LH+40);g.restore()}
+/* JUSTの光：画面を反転させず、うすく光らせる。0.4秒以内には続けて光らない（点滅をおさえる設定なら光らない） */
+function justFlash(dt){if(!(G.jfx>0))return;if(G.jfx>=.099){if(G.t-(G._jt==null?-9:G._jt)<.4){G.jfx=0;return}G._jt=G.t}G.jfx-=dt;if(!fxOn()||S.noFlash)return;g.save();g.globalAlpha=Math.min(1,G.jfx/.1)*.16;g.fillStyle='#fff6d8';g.fillRect(-20,-20,LW+40,LH+40);g.restore()}
 /* 当たった瞬間の火花 */
 function hitSpark(e,crit){if(!G||!fxOn())return;G.spkN=(G.spkN||0);if(G.spkT===G.t&&G.spkN>6)return;if(G.spkT!==G.t){G.spkT=G.t;G.spkN=0}G.spkN++;
  G.FX.push({k:'spark',x:e.x+R(-4,4),y:e.y,h:e.r*1.1,t:0,d:crit?.22:.15,a:R(0,TAU),n:crit?8:5,big:crit})}
@@ -35,3 +36,7 @@ function drawSpark(f,p){const[x,y,k]=pj(f.x,f.y),yy=y-f.h*k;g.save();g.lineCap='
 /* 設定 */
 document.addEventListener('click',e=>{if(!e.target.closest('#fxT'))return;S.fxLo=!S.fxLo;save();$('#fxT').textContent='画面の演出：'+(S.fxLo?'軽め':'きれい')});
 onCamp(()=>{const b=$('#fxT');if(b)b.textContent='画面の演出：'+(S.fxLo?'軽め':'きれい')});
+
+/* 画面の点滅をおさえる（JUSTや大技で画面全体が光らない） */
+document.addEventListener('click',e=>{if(!e.target.closest('#flT'))return;S.noFlash=!S.noFlash;save();$('#flT').textContent='画面の点滅：'+(S.noFlash?'おさえる':'ふつう')});
+onCamp(()=>{const b=$('#flT');if(b)b.textContent='画面の点滅：'+(S.noFlash?'おさえる':'ふつう')});
