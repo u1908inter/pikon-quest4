@@ -1,6 +1,6 @@
 /* ===== 試作：なめらかな絵と細かい演出（URL に ?hq をつけたときだけ） ===== */
 var HQ=/[?&]hq\b/.test(location.search);
-/* 箱の絵を2倍の細かさで描いてから縮める。面はグラデーション、角は丸め、縁はやわらかく */
+/* 箱の絵を2倍の細かさで描いてから縮める（ぼかしは使わない）。面は少しグラデーション、縁どりは細かい段差で */
 function frameHQ(k,p,s,i,ph){const SS=2,a=i/NF*TAU,ca=Math.cos(a),sa=Math.sin(a),u0=s*2,u=u0*SS,P=p==='W'?null:p.startsWith('D:')?grey(PAL[p.slice(2)]):PAL[p];
  const Wk=WALK[k],sw0=Wk?Math.sin(ph/NPH*TAU):0;
  const pts=vox(k).map(([x,h,z,ch])=>{if(Wk&&sw0){if(h<=Wk.h){const gp=Wk.ax==='z'?(x<0?-1:1):(Math.floor((x+5.5)/3)%2?1:-1),o=Wk.amp*sw0*gp*(Wk.h-h+1)/(Wk.h+1);if(Wk.ax==='z'){z+=o;if(o>0)h+=o*.25}else x+=o}else if(Wk.arm&&h>=4&&h<=5&&Math.abs(x)>3.5){z-=Wk.amp*.7*sw0*(x<0?-1:1)}}return[x*ca-z*sa,h,x*sa+z*ca,ch,x,z]}).sort((A,B)=>A[2]-B[2]||A[1]-B[1]);
@@ -12,26 +12,14 @@ function frameHQ(k,p,s,i,ph){const SS=2,a=i/NF*TAU,ca=Math.cos(a),sa=Math.sin(a)
  /* 1) 色だけの下絵（面の明暗は控えめに） */
  for(const [X,h,Z,ch,vx,vz] of pts){const col=P?(P[ch]||(ch==='q'?'#ff8fab':ch==='e'?'#1a1330':null)):'#ffffff';if(!col)continue;
   const px=ox+X*u-u*.55,py=oy-(h+1)*u*CP+Z*u*SP,fw=u*1.12,th=u*SP,sh=u*CP;
-  x.fillStyle=shade(col,1.16);x.fillRect(px,py-th,fw,th+1);x.fillStyle=shade(col,.9+.06*X/6-.02*Z);x.fillRect(px,py,fw,sh+1);
+  {const g1=x.createLinearGradient(0,py-th,0,py);g1.addColorStop(0,shade(col,1.26));g1.addColorStop(1,shade(col,1.12));x.fillStyle=g1;x.fillRect(px,py-th,fw,th+1);const b=.86+.06*X/6-.02*Z,g2=x.createLinearGradient(0,py,0,py+sh);g2.addColorStop(0,shade(col,b*1.03));g2.addColorStop(1,shade(col,b*.9));x.fillStyle=g2;x.fillRect(px,py,fw,sh+1)}
   /* 目などの細部は別の層に、くっきり描く */
-  if(!k.startsWith('hero3')&&P&&ch==='e'&&ca>.12&&vz===FZ[vx+','+h]){dx.fillStyle=col;dx.beginPath();dx.ellipse(px+fw/2,py+sh/2,fw*.5,sh*.56,0,0,TAU);dx.fill()}
-  if(!k.startsWith('hero3')&&P&&ch==='e'&&ca>.12&&vz===FZ[vx+','+h]&&!ES.has(vx+','+(h+1))){dx.fillStyle='#ffffff';dx.beginPath();dx.ellipse(px+fw*.34,py+sh*.32,fw*.2,sh*.24,0,0,TAU);dx.fill()}
+    if(!k.startsWith('hero3')&&P&&ch==='e'&&ca>.12&&vz===FZ[vx+','+h]&&!ES.has(vx+','+(h+1))){dx.fillStyle='#ffffff';dx.beginPath();dx.ellipse(px+fw*.34,py+sh*.32,fw*.2,sh*.24,0,0,TAU);dx.fill()}
   if(k.startsWith('hero3')&&P&&ca>.3&&vz===FZ[vx+','+h]){if(ch==='e'){dx.fillStyle=h===8?'#1a1330':'#2c2460';dx.beginPath();dx.ellipse(px+fw/2,py+sh/2,fw*.5,sh*.55,0,0,TAU);dx.fill();if(h===8){dx.fillStyle='#ffffff';dx.beginPath();dx.ellipse(px+fw*.36,py+sh*.34,fw*.2,sh*.22,0,0,TAU);dx.fill()}}else if(h===7&&(vx===-2.5||vx===2.5)){dx.fillStyle='rgba(255,110,140,.4)';dx.beginPath();dx.ellipse(px+fw/2,py+sh*.55,fw*.5,sh*.3,0,0,TAU);dx.fill()}}}
- /* 2) ぼかしてから形を切り直す：角が丸まり、面のしましまが消える */
- const R=u*.42,[bc,bx]=mk();bx.filter='blur('+R+'px)';bx.drawImage(c,0,0);bx.filter='none';
- const [cc,cx]=mk();cx.filter='blur('+(u*.22)+'px)';cx.drawImage(c,0,0);cx.filter='none';
- const A=bx.getImageData(0,0,W,H).data,C=cx.getImageData(0,0,W,H),D=C.data,img=x.getImageData(0,0,W,H),O=img.data;
- for(let j=0;j<O.length;j+=4){const al=A[j+3],m=al<96?0:al>150?1:(al-96)/54;if(!m){O[j+3]=0;continue}
-  /* 上から光：形の上側ほど明るく */
-  const yy=(j>>2)/W|0,lt=1+.10*(1-Math.min(1,(yy-(oy-12*u*CP))/(12*u*CP+4*u*SP)));
-  const ca2=D[j+3]||1,f=255/ca2;O[j]=Math.min(255,(D[j]*(ca2>0?1:0))*lt);O[j+1]=Math.min(255,D[j+1]*lt);O[j+2]=Math.min(255,D[j+2]*lt);O[j+3]=255*m}
- x.putImageData(img,0,0);x.drawImage(dc,0,0);
- /* 3) やわらかい縁どり */
- const [sl,sx]=mk();sx.drawImage(c,0,0);sx.globalCompositeOperation='source-in';sx.fillStyle='rgba(16,10,28,.88)';sx.fillRect(0,0,W,H);
- const [ol,olx]=mk();olx.globalCompositeOperation='source-over';olx.putImageData(img,0,0);
- const [fin,fx]=mk();fx.filter='blur('+(R*1.1)+'px)';fx.drawImage(sl,0,0);fx.drawImage(sl,0,0);fx.filter='none';
- {const q=fx.getImageData(0,0,W,H),Q=q.data;for(let j=3;j<Q.length;j+=4){const v=Q[j];Q[j]=v<40?0:v>90?225:(v-40)/50*225}fx.putImageData(q,0,0)}
- fx.drawImage(c,0,0,0,0);fx.drawImage(x.canvas,0,0);
+ /* 2) ぼかさずに：2倍の細かさのまま縁どりを付け、縮めるときに角をなめらかにする */
+ x.drawImage(dc,0,0);
+ const [sl,sx]=mk();sx.drawImage(c,0,0);sx.globalCompositeOperation='source-in';sx.fillStyle='rgba(12,6,22,.92)';sx.fillRect(0,0,W,H);
+ const [fin,fx]=mk();for(let t=0;t<16;t++){const an=t/16*TAU;fx.drawImage(sl,Math.cos(an)*SS*2,Math.sin(an)*SS*2)}fx.drawImage(c,0,0);
  /* 4) 縮めて仕上げ */
  const o=document.createElement('canvas');o.width=W0;o.height=H0;const ox2=o.getContext('2d');ox2.imageSmoothingEnabled=true;ox2.imageSmoothingQuality='high';ox2.drawImage(fin,0,0,W0,H0);
  return{c:o,ax:ox0,ay:oy0,hh:12*CP*u0}}
