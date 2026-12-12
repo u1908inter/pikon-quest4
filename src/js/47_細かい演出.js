@@ -1,7 +1,6 @@
-/* ===== 試作：細かい演出（URL に ?hq をつけたときだけ） ===== */
-var HQ=/[?&]hq\b/.test(location.search);
+/* ===== 細かい演出：当たったとき・倒したときの光の筋（画面の演出「軽め」では出さない） ===== */
 /* 細かい火花：当たったときと倒したとき。光は「加算」で重ねる */
-if(HQ){const HP=[];let hs=12345;const hr=()=>(hs=(hs*16807)%2147483647)/2147483647;
+{const HP=[];let hs=12345;const hr=()=>(hs=(hs*16807)%2147483647)/2147483647;
  {const _d=damage;damage=function(e,amt,o){const r=_d.apply(this,arguments);try{if(G&&e&&fxOn()&&HP.length<420){const n=e.dead?26:10,c=e.dead?(e.d.boss?'#ffd34e':'#ffe9a8'):'#fff6d0';for(let j=0;j<n;j++){const an=hr()*TAU,sp=(e.dead?140:90)+hr()*(e.dead?260:160);HP.push({x:e.x,y:e.y,z:e.r*1.2+hr()*e.r,vx:Math.cos(an)*sp,vy:Math.sin(an)*sp*.7,vz:60+hr()*120,t:0,d:.25+hr()*.35,c,w:1.2+hr()*1.6})}if(e.dead)HP.push({ring:1,x:e.x,y:e.y,t:0,d:.32,r:e.r})}}catch(_){}return r}}
  {const _dr=draw;draw=function(rdt){_dr.apply(this,arguments);if(!G||!HP.length)return;g.save();g.globalCompositeOperation='lighter';
   for(let j=HP.length-1;j>=0;j--){const q=HP[j];q.t+=rdt;if(q.t>=q.d){HP.splice(j,1);continue}const f=1-q.t/q.d;
