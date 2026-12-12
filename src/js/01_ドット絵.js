@@ -35,7 +35,6 @@ function vox(k){if(VOX[k])return VOX[k];if(k==='hero3')return VOX[k]=vox3('hero'
  for(let y=0;y<12;y++)for(let x=0;x<12;x++){if(!on(x,y))continue;let d=1;for(;d<4;d++){let ok=true;for(let j=-d;j<=d&&ok;j++)for(let i=-d;i<=d;i++)if(!on(x+i,y+j)){ok=false;break}if(!ok)break}const th=THK[k]||[2,0],t=Math.min(th[0],d-1+th[1]);for(let z=-t;z<=t;z++)v.push([x-5.5,11-y,z,rows[y][x]])}return VOX[k]=v}
 function shade(c,f){const k=c+f;if(SHD[k])return SHD[k];let r,gg,b;if(c.startsWith('rgb')){[r,gg,b]=c.match(/\d+/g).map(Number)}else{c=hx(c);r=parseInt(c.slice(1,3),16);gg=parseInt(c.slice(3,5),16);b=parseInt(c.slice(5,7),16)}const m=v=>Math.max(0,Math.min(255,Math.round(v*f)));return SHD[k]=`rgb(${m(r)},${m(gg)},${m(b)})`}
 function frame(k,p,s,yaw,ph){ph=WALK[k]?(ph||0):0;const i=((Math.round(yaw/TAU*NF)%NF)+NF)%NF,key=k+'|'+p+'|'+s+'|'+i+'|'+ph;if(FR[key])return FR[key];
- if(typeof HQ!=='undefined'&&HQ)return FR[key]=frameHQ(k,p,s,i,ph);
  const a=i/NF*TAU,ca=Math.cos(a),sa=Math.sin(a),u=s*2,P=p==='W'?null:p.startsWith('D:')?grey(PAL[p.slice(2)]):PAL[p];
  const Wk=WALK[k],sw0=Wk?Math.sin(ph/NPH*TAU):0;
  const pts=vox(k).map(([x,h,z,ch])=>{if(Wk&&sw0){if(h<=Wk.h){const gp=Wk.ax==='z'?(x<0?-1:1):(Math.floor((x+5.5)/3)%2?1:-1),o=Wk.amp*sw0*gp*(Wk.h-h+1)/(Wk.h+1);if(Wk.ax==='z'){z+=o;if(o>0)h+=o*.25}else x+=o}else if(Wk.arm&&h>=4&&h<=5&&Math.abs(x)>3.5){z-=Wk.amp*.7*sw0*(x<0?-1:1)}}return[x*ca-z*sa,h,x*sa+z*ca,ch,x,z]}).sort((A,B)=>A[2]-B[2]||A[1]-B[1]);
