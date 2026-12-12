@@ -8,3 +8,5 @@ if(/[?&]girl\b/.test(location.search)){
  JSPR.kenshi=[F,B,{},ex];/* 細く：体は横と奥行きを0.7倍、頭は0.88倍にしぼる */
  VOX['hero3:kenshi']=voxJ(F,B).concat(ex).map(([x,h,z,c])=>{const m=h<7?.7:.88;return[x*m,h,z*m,c]});WALK['hero3:kenshi']=WALK.hero3;JOBS.kenshi.pal='heroG';
 }
+/* 立ち絵（試作）：タイトル画面の回る主人公のかわりに出す */
+if(/[?&]girl\b/.test(location.search)){const t=document.getElementById('titleCv');if(t){const im=new Image();im.src='heroine.png';im.alt='主人公';im.style.cssText='position:relative;height:min(46vh,380px);width:auto;margin:0 0 6px;filter:drop-shadow(4px 6px 0 rgba(21,19,26,.3))';t.replaceWith(im)}}
