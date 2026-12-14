@@ -1,6 +1,6 @@
 /* 試作：URLに ?girl を付けたときだけ、剣士をスプライトの主人公にする（画像は proto/heroine_kenshi.png） */
 (()=>{if(!/[?&]girl/.test(location.search))return;
- const im=new Image();im.src='proto/heroine_kenshi.png';
+ const im=new Image();im.src='proto/heroine_kenshi.png?v=__HKV__';
  /* 1コマ161px四方・8列。待機6・走り12・攻撃8（斬撃の光を重ねたもの）・ダメージ2 */
  const C=161,AX=80.5,AY=149,SCL=.35,IDLE=0,RUN=6,ATK=18,HIT=26,ATT=.3,HTT=.3;
  {const _h=hurt;hurt=function(){const P=G&&G.P,b=P&&P.hp,r=_h.apply(this,arguments);if(P&&P.hp<b)P.ghT=G.t;return r}}
