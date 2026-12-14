@@ -14,6 +14,8 @@ js=''.join(open(os.path.join(D,'src/js',f),encoding='utf-8').read() for f in ord
 import hashlib,glob,json
 _hv={os.path.basename(f)[8:-4]:hashlib.md5(open(f,'rb').read()).hexdigest()[:8] for f in sorted(glob.glob(os.path.join(D,'proto/heroine_*.png')))}
 js=js.replace("'__HKV__'",json.dumps(_hv,separators=(',',':')))
+_pv={os.path.basename(f):hashlib.md5(open(f,'rb').read()).hexdigest()[:8] for f in sorted(glob.glob(os.path.join(D,'proto/world_*')))}
+js=js.replace("'__PV__'",json.dumps(_pv,separators=(',',':')))
 shell=open(os.path.join(D,'src/shell.html'),encoding='utf-8').read()
 html=shell.replace('\n/*@@JS@@*/\n',js)
 import datetime
