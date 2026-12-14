@@ -1,12 +1,14 @@
-/* 試作：URLに ?girl を付けたときだけ、剣士をスプライトの主人公にする（画像は proto/heroine_kenshi.png） */
+/* 試作：URLに ?girl を付けたときだけ、主人公をスプライトにする（画像は proto/heroine_ジョブ名.png。全14ジョブ） */
 (()=>{if(!/[?&]girl/.test(location.search))return;
- const im=new Image();im.src='proto/heroine_kenshi.png?v=__HKV__';
+ const HV='__HKV__',IM={};
+ /* 今のジョブの画像だけを、必要になったときに読み込む */
+ const img=j=>{if(!HV[j])return null;if(!IM[j]){IM[j]=new Image();IM[j].src='proto/heroine_'+j+'.png?v='+HV[j]}return IM[j]};
  /* 1コマ161px四方・8列。待機6・走り12・攻撃8（斬撃の光を重ねたもの）・ダメージ2 */
  const C=161,AX=80.5,AY=149,SCL=.35,IDLE=0,RUN=6,ATK=18,HIT=26,ATT=.3,HTT=.3;
  {const _h=hurt;hurt=function(){const P=G&&G.P,b=P&&P.hp,r=_h.apply(this,arguments);if(P&&P.hp<b)P.ghT=G.t;return r}}
  const _dh=drawHero;
  drawHero=function(P){
-  if(!im.naturalWidth||S.job!=='kenshi'||P.dragT>G.t)return _dh(P);
+  const im=img(S.job);if(!im||!im.naturalWidth||P.dragT>G.t)return _dh(P);
   if(P.hideT>G.t)return;const[x,y,k]=pj(P.x,P.y);softSh(x,y,11*k,4*k,.5);
   if(P.inv>0&&!P.dash&&Math.floor(rt*20)%2)return;
   const mv=inputVec(),moving=!!(mv[0]||mv[1]),se=G.t-P.sw,he=G.t-(P.ghT===undefined?-9:P.ghT);

@@ -11,9 +11,9 @@ D=os.path.dirname(os.path.abspath(__file__))
 order=[l.strip() for l in open(os.path.join(D,'src/js/ORDER.txt'),encoding='utf-8') if l.strip()]
 js=''.join(open(os.path.join(D,'src/js',f),encoding='utf-8').read() for f in order)
 # 試作の画像は、中身が変わるたびにURLも変えて、ブラウザに古い画像を使わせない
-import hashlib
-_hp=os.path.join(D,'proto/heroine_kenshi.png')
-js=js.replace('__HKV__',hashlib.md5(open(_hp,'rb').read()).hexdigest()[:8] if os.path.exists(_hp) else '0')
+import hashlib,glob,json
+_hv={os.path.basename(f)[8:-4]:hashlib.md5(open(f,'rb').read()).hexdigest()[:8] for f in sorted(glob.glob(os.path.join(D,'proto/heroine_*.png')))}
+js=js.replace("'__HKV__'",json.dumps(_hv,separators=(',',':')))
 shell=open(os.path.join(D,'src/shell.html'),encoding='utf-8').read()
 html=shell.replace('\n/*@@JS@@*/\n',js)
 import datetime
