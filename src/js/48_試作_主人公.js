@@ -15,7 +15,7 @@
   let f;
   if(he<HTT)f=HIT+(he<HTT/2?0:1);
   else if(se<ATT)f=ATK+Math.min(7,Math.floor(se/ATT*8));
-  else if(moving||P.dash>0)f=RUN+((Math.floor((P.wd||0)*6.5)%12)+12)%12; /* 移動距離でコマを進める：約63pxで1周（足がすべらない速さ） */
+  else if(moving||P.dash>0)f=RUN+((Math.floor((P.wd||0)*5.7)%12)+12)%12; /* 移動距離でコマを進める：約72pxで1周（足がすべらない速さ） */
   else f=IDLE+Math.floor(rt*7)%6;
   g.save();g.translate(x,y);g.scale(k*SCL*(P.gfl?-1:1),k*SCL);g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';
   g.drawImage(im,(f%8)*C,Math.floor(f/8)*C,C,C,-AX,-AY,C,C);g.restore()};
