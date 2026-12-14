@@ -17,9 +17,8 @@
   else if(se<ATT&&!(moving&&se>.2))f=ATK+Math.min(7,Math.floor(se/ATT*8)); /* 移動しながらのときは、振り終わったらすぐ走りに戻す */
   else if(moving||P.dash>0)f=RUN+((Math.floor((P.wd||0)*5.7)%12)+12)%12; /* 移動距離でコマを進める：約72pxで1周（足がすべらない速さ） */
   else f=IDLE+Math.floor(rt*7)%6;
-  /* 攻撃の踏み込み：振りかぶりで少し沈み、斬る瞬間に前へ出て前傾する */
-  let dx=0,dy=0,rot=0,sq=1;if(f>=ATK&&f<HIT){const p=se/ATT,dir=P.gfl?-1:1;
-   if(p<.3){sq=1-.06*p/.3;rot=-.06*p/.3}else if(p<.75){const q=Math.sin((p-.3)/.45*Math.PI);dx=dir*7*q;rot=.16*q;sq=.94+.06*(p-.3)/.45}else{const q=(1-p)/.25;dx=dir*2*q;rot=.03*q}}
+  /* 攻撃の踏み込みは絵に入っているので、斬る瞬間に少し前へ出すだけ */
+  let dx=0,dy=0,rot=0,sq=1;if(f>=ATK&&f<HIT){const p=se/ATT;if(p>.3&&p<.8)dx=(P.gfl?-1:1)*3*Math.sin((p-.3)/.5*Math.PI)}
   g.save();g.translate(x+dx*k,y+dy*k);if(rot)g.rotate((P.gfl?-1:1)*rot);g.scale(1,sq);g.scale(k*SCL*(P.gfl?-1:1),k*SCL);g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';
   g.drawImage(im,(f%8)*C,Math.floor(f/8)*C,C,C,-AX,-AY,C,C);g.restore()};
 })();
